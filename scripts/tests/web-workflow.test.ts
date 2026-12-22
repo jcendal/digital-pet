@@ -62,9 +62,11 @@ test("Actions leave Playwright to local runs while retaining checks, unit tests 
 
 test("merged PRs select releases automatically while infrastructure plans cannot publish", () => {
   const trigger = workflow("release-after-merge")
-  expect(trigger.on.pull_request_target.types).toContain("closed")
-  expect(trigger.on.pull_request_target.branches).toEqual(["main"])
+  expect(trigger.on).toEqual({ pull_request: { types: ["closed"], branches: ["main"] } })
   expect(trigger.jobs.plan.if).toContain("github.event.pull_request.merged == true")
+  expect(trigger.jobs.plan.steps[0].with?.ref).toBe("main")
+  expect(trigger.jobs.publish.needs).toBe("plan")
+  expect(trigger.jobs.publish.steps[0].with?.ref).toBe("main")
   expect(trigger.jobs.publish.steps.some((step) => step.run?.includes("dispatch-merged-releases.ts"))).toBe(true)
   const plan = workflow("plan-web-infrastructure")
   expect(plan.on.workflow_dispatch).toEqual({})
