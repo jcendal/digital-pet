@@ -1,4 +1,147 @@
 /* Geometry and interaction remain shared; only presentation tokens and assets vary. */
+[data-theme="color"] {
+  --signal: #51e4f6;
+  --energy: #ffd358;
+  --console: #10243b;
+  --display-blue: #124e78;
+}
+[data-theme="color"] .web-nav > :is(a, button),
+[data-theme="color"] .nav-more > button {
+  border-top-color: var(--console);
+}
+[data-theme="color"] .web-nav :is(a, button):is([aria-current="page"], [aria-expanded="true"]) {
+  border-top-color: var(--signal);
+  color: #fff;
+  background: var(--console);
+}
+[data-theme="color"] .web-nav [aria-current="page"] .nav-icon {
+  color: var(--signal);
+}
+[data-theme="color"] .device > .footer > .case-dots {
+  color: var(--signal);
+}
+[data-theme="color"] .device > .masthead > .brand {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+[data-theme="color"] .device > .masthead > .brand::before {
+  content: "";
+  flex: none;
+  width: 13px;
+  height: 10px;
+  background: linear-gradient(
+    90deg,
+    var(--signal) 0 4px,
+    transparent 4px 6px,
+    var(--signal) 6px 9px,
+    transparent 9px 11px,
+    var(--energy) 11px
+  );
+  transform: skewX(-18deg);
+}
+[data-theme="color"] .device :is(.dex-tabs, .map-tabs) button[aria-selected="true"] {
+  background: var(--display-blue);
+  box-shadow: inset 0 -3px var(--signal);
+  color: white;
+}
+[data-theme="color"] .device :is(.dex-tabs, .map-tabs) {
+  border-color: var(--display-blue);
+}
+[data-theme="color"] .partner-device #phase::before {
+  background: var(--signal);
+  outline: 2px solid var(--ink);
+  margin-inline: 2px 9px;
+}
+[data-theme="color"] .partner-device .battling #phase::before {
+  background: var(--energy);
+}
+[data-theme="color"] .partner-device #world-location {
+  color: var(--display-blue);
+}
+[data-theme="color"] .partner-device #meter {
+  background: #d3e2ec;
+  border-color: var(--display-blue);
+}
+[data-theme="color"] .partner-device #meter-fill {
+  background: repeating-linear-gradient(90deg, var(--accent) 0 8px, transparent 8px 10px);
+}
+[data-theme="color"] .partner-device #adventure-actions #adventure-toggle:enabled,
+[data-theme="color"]
+  :is(.device, .web-dialog, .egg-carousel)
+  :is(button.primary-action, #map-choose, #battle-login, #battle-request, #new-partner):enabled {
+  background: var(--console);
+  border-color: var(--console);
+  box-shadow: 0 2px var(--signal);
+  color: white;
+}
+[data-theme="color"] .partner-device #adventure-actions #adventure-toggle:enabled:is(:hover, :focus-visible),
+[data-theme="color"]
+  :is(.device, .web-dialog, .egg-carousel)
+  :is(button.primary-action, #map-choose, #battle-login, #battle-request, #new-partner):enabled:is(
+    :hover,
+    :focus-visible
+  ) {
+  background: var(--display-blue);
+  outline-color: white;
+}
+[data-theme="color"] .partner-device #boss-intro {
+  background: var(--console);
+  color: white;
+  border-color: var(--energy);
+}
+[data-theme="color"] .partner-device #boss-intro span {
+  color: var(--energy);
+}
+[data-theme="color"] .map-device {
+  --map-water: #72c6e1;
+  --map-star: var(--energy);
+}
+[data-theme="color"] .map-pin path:last-child {
+  fill: var(--signal);
+}
+[data-theme="color"] .map-place[data-preview] .map-pin path:last-child {
+  fill: var(--energy);
+}
+[data-theme="color"] .map-face {
+  --face-ink: #162137;
+  --face-base: #ffefcc;
+  --face-shadow: #b4928e;
+  --face-light: #fff;
+}
+[data-theme="color"] [data-level="easy"] .map-face {
+  --face-base: #ffce99;
+  --face-shadow: #e88564;
+  --face-light: #d58444;
+  --face-accent: #85402e;
+}
+[data-theme="color"] [data-level="hard"] .map-face {
+  --face-base: #ff3c39;
+  --face-shadow: #ac1738;
+  --face-light: #ff9370;
+  --face-accent: #ffce60;
+}
+[data-theme="color"] .map-boss-star {
+  color: var(--energy);
+  --star-outline: var(--console);
+}
+[data-theme="color"] .map-risk::before {
+  background: var(--energy);
+  color: var(--console);
+  box-shadow: 0 0 0 1px var(--console);
+}
+[data-theme="color"] .world-regions .world-here,
+[data-theme="color"] .world-regions .world-locations button[aria-pressed="true"] {
+  background: var(--display-blue);
+  color: white;
+  border-color: var(--display-blue);
+}
+[data-theme="color"] .map-traveler-body path:nth-child(2) {
+  fill: var(--signal);
+}
+[data-theme="color"] .map-traveler-body path:nth-child(3) {
+  fill: var(--energy);
+}
 [data-theme="color"] .device::before {
   border-color: var(--case-edge);
   background: none;
@@ -9,11 +152,12 @@
 [data-theme="color"] .world-scenery {
   opacity: 1;
 }
+[data-theme="color"] .map-landscape,
 [data-theme="color"] .world-scenery img,
 [data-theme="color"] .region-card-thumbnail img,
 [data-theme="color"] .world-preview img {
   opacity: 1;
-  filter: none;
+  filter: saturate(1.32) contrast(1.04);
 }
 [data-theme="color"] svg[data-color-ready] > :not(.theme-color-art) {
   display: none;
@@ -25,8 +169,34 @@
 [data-theme="color"] .egg-pet-star {
   color: #c56a0d;
 }
-[data-theme="color"] .pet-poop {
-  color: #795035;
+[data-theme="color"] .pet-poop svg {
+  background: url("../../../../assets/theme/poop.svg") center bottom / 80% 75% no-repeat;
+  color: #241c35;
+}
+[data-theme="color"] .care-indicator[data-indicator="care"] svg {
+  background: url("../../../../assets/theme/poop.svg") center / contain no-repeat;
+}
+[data-theme="color"] .care-indicator[data-indicator="victories"] svg {
+  background: url("../../../../assets/theme/dumbbell.svg") center / contain no-repeat;
+}
+[data-theme="color"] :is(.pet-food, #adventure-loot[data-item="food"]) svg,
+[data-theme="color"] svg.social-food-art {
+  background: url("../../../../assets/theme/apple.svg") center / contain no-repeat;
+}
+[data-theme="color"] #adventure-loot[data-item="fragment"] svg {
+  background: url("../../../../assets/theme/fragment.svg") center / contain no-repeat;
+}
+[data-theme="color"] .care-indicator[data-indicator="victories"] path,
+[data-theme="color"]
+  :is(.pet-poop, .pet-food, #adventure-loot, .care-indicator[data-indicator="care"], .social-food-art)
+  path {
+  display: none;
+}
+[data-theme="color"] :is(.pet-poop, .pet-food, #adventure-loot) svg {
+  filter: drop-shadow(0 2px 0 #15203966);
+}
+[data-theme="color"] .partner-device #adventure-actions #adventure-toggle:enabled svg {
+  color: var(--energy);
 }
 [data-theme="color"] .world-boss-star {
   color: #986411;
@@ -57,9 +227,92 @@
   margin-bottom: 10px;
 }
 
-[data-theme="color"] .social-food-art {
-  color: #8f442b;
+[data-theme="color"] .battle-intro:not(.boss-intro):has(#artwork[data-banner]) .arena {
+  background-color: var(--console);
 }
-[data-theme="color"] .social-food-art path:nth-child(2) {
-  fill: #e95f45;
+[data-theme="color"] .battle-intro:not(.boss-intro):has(#artwork[data-banner]) .world-scenery {
+  visibility: visible;
+  filter: brightness(0.52);
+}
+[data-theme="color"] .battle-intro:not(.boss-intro):has(#artwork[data-banner]) #artwork {
+  visibility: hidden;
+}
+[data-theme="color"] .battle-intro:not(.boss-intro):has(#artwork[data-banner]) .arena::before,
+[data-theme="color"] .battle-intro:not(.boss-intro):has(#artwork[data-banner]) .arena::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+[data-theme="color"] .battle-intro:not(.boss-intro):has(#artwork[data-banner]) .arena::before {
+  background: repeating-conic-gradient(
+    from 6deg,
+    #37caff40 0deg 3deg,
+    transparent 3deg 14deg,
+    #fff4bd26 14deg 15deg,
+    transparent 15deg 23deg
+  );
+}
+[data-theme="color"] .battle-intro:not(.boss-intro):has(#artwork[data-banner]) .arena::after {
+  inset: 2%;
+  background: url("../../../../assets/theme/battle.svg") center / contain no-repeat;
+}
+[data-theme="color"] #battle-caption:not([hidden]) {
+  --flash: var(--energy);
+  background: var(--console);
+  color: var(--flash);
+  border: 2px solid var(--flash);
+  box-shadow:
+    0 0 0 3px var(--console),
+    4px 5px 0 #15234180;
+  width: fit-content;
+  max-width: 90%;
+  margin: auto;
+  padding: 3px 14px 5px;
+  bottom: clamp(6px, calc(25% - 50px), 14%);
+  z-index: 2;
+  font-size: clamp(16px, 5vw, 22px);
+  transform: skewX(-7deg);
+}
+[data-theme="color"] #battle-caption[data-result="miss"] {
+  --flash: var(--signal);
+}
+[data-theme="color"] #battle-caption[data-result="outcome"] {
+  --flash: #ffffff;
+}
+[data-theme="color"] .score-pip {
+  background: #132444ad;
+  border-color: var(--console);
+  box-shadow: inset 0 0 0 1px #fff9;
+}
+[data-theme="color"] #player-score .filled {
+  background: var(--signal);
+}
+[data-theme="color"] #opponent-score .filled {
+  background: #ff6552;
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-theme="color"] .battle-intro:not(.boss-intro):has(#artwork[data-banner]) .arena::after {
+    animation: battle-arrival 260ms steps(5, end) both;
+  }
+  [data-theme="color"] #battle-caption:not([hidden]) {
+    animation: battle-impact 140ms steps(3, end);
+  }
+}
+@keyframes battle-arrival {
+  from {
+    transform: scale(0.76) rotate(-4deg);
+  }
+  70% {
+    transform: scale(1.02);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes battle-impact {
+  from {
+    transform: translateY(6px) scale(0.8) skewX(-7deg);
+  }
 }

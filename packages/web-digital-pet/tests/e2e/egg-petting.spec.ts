@@ -47,7 +47,7 @@ test("egg clicks sparkle, earn 1% once, persist offline, and stop at hatching", 
   await expect(sidebar.locator("#percent")).toHaveText("4%")
   await page.evaluate(async () => {
     const database = await new Promise<IDBDatabase>((resolve, reject) => {
-      const request = indexedDB.open("web-digital-pet", 2)
+      const request = indexedDB.open("web-digital-pet")
       request.onsuccess = () => resolve(request.result)
       request.onerror = () => reject(request.error)
     })
@@ -55,7 +55,8 @@ test("egg clicks sparkle, earn 1% once, persist offline, and stop at hatching", 
       const transaction = database.transaction("pet", "readwrite")
       const store = transaction.objectStore("pet")
       const request = store.get("current")
-      request.onsuccess = () => store.put({ ...request.result, gauge: 4_950_000, lastTickAt: Date.now() }, "current")
+      request.onsuccess = () =>
+        store.put({ ...request.result, xp: { ...request.result.xp, gauge: 99, lastTickAt: Date.now() } }, "current")
       transaction.oncomplete = () => resolve()
       transaction.onerror = () => reject(transaction.error)
     })

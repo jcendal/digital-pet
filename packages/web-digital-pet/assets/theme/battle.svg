@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 72" shape-rendering="crispEdges">
+  <title>Battle</title>
+  <path fill="#16213f" d="M12 14h47L52 3l34 11L99 0l-2 14h36L158 4l-7 10h26l-11 20 12 14h-17l6 10h-56l-4 12-18-12H38L18 68l5-10H2l11-20L0 25h20z"/>
+  <path fill="#fe5540" d="M3 19h41L33 9l42 10h96l-7 12H20zM16 43h149l-5 10H26L9 60l8-10H5z"/>
+  <path fill="#ffb331" d="M0 23h40v3H0zm138 23h42v3h-42zM6 38h21v3H6zm149-8h23v3h-23z"/>
+  <path fill="#111934" d="M22 18h137v36H22z"/>
+  <defs>
+    <linearGradient id="gold" x2="0" y2="1"><stop stop-color="#fffdd5"/><stop offset=".47" stop-color="#ffe76c"/><stop offset=".48" stop-color="#ffb42c"/><stop offset="1" stop-color="#ff772b"/></linearGradient>
+    <path id="letters" fill-rule="evenodd" d="M0 0h4v1h1v2H4v1h1v2H4v1H0zM2 1v2h1V1zm0 3v2h1V4zM6 1h1V0h3v1h1v6H9V5H8v2H6zM8 1v3h1V1zM12 0h5v2h-1.6v5h-1.8V2H12zM18 0h5v2h-1.6v5h-1.8V2H18zM24 0h2v5h3v2h-5zM30 0h5v1.5h-3v1.3h2.5v1.4H32v1.3h3V7h-5z"/>
+  </defs>
+  <g transform="translate(30 21) skewX(-9) scale(3.6 4)">
+    <use href="#letters" y="1" fill="#aa3041" stroke="#131d39" stroke-width="1.25" paint-order="stroke"/>
+    <use href="#letters" fill="url(#gold)" stroke="#131d39" stroke-width=".75" paint-order="stroke"/>
+  </g>
+  <path fill="#fffddd" d="M20 6h3v5h5v3h-5v5h-3v-5h-5v-3h5zM152 51h3v4h4v3h-4v4h-3v-4h-4v-3h4z"/>
+</svg>

@@ -88,7 +88,7 @@ export const linkSocialPeers = async (pages: Page[], adopt = true, injectSocketF
           if (location.protocol !== "http:") return
           localStorage.setItem("online:migration-dismissed", "1")
           await new Promise<void>((resolve, reject) => {
-            const open = indexedDB.open("web-digital-pet", 2)
+            const open = indexedDB.open("web-digital-pet")
             open.onupgradeneeded = () => {
               if (!open.result.objectStoreNames.contains("pet")) open.result.createObjectStore("pet")
             }
@@ -145,11 +145,12 @@ export const seedSocialPet = (page: Page, id: string, node: string, historyLengt
         currentNodeId: node,
         createdAt,
         lastTickAt: now,
-        gauge: 100,
+        gauge: node.startsWith("4-") ? 15_625_000 : 11_111_111,
         isTerminal: false,
         events: Array.from({ length: historyLength }, () => ({ currentNodeId: node, createdAt })),
         food: { kind: "scheduled", availableAt: now + 600000 },
       })
+      await (await import(url)).readLocalState()
       window.dispatchEvent(new Event("digital-pet:save-updated"))
     },
     { id, node, historyLength },

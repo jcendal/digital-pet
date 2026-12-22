@@ -1,17 +1,13 @@
 import { DIGIMON_CATALOG } from "@jcendal/digital-pet-core/data/catalog.ts"
 import { LANGUAGE_PREFERENCE_KEY } from "@jcendal/digital-pet-intl"
 import type { ExperienceLevel } from "../../../domain/pet/progress.ts"
-import {
-  MAX_BACKUP_BYTES,
-  type PetTransfer,
-  parsePetTransfer,
-  TRANSFER_VERSION,
-} from "../../../domain/transfer/protocol.ts"
+import { MAX_BACKUP_BYTES, type PortableSave, parsePortableSave } from "../../../domain/transfer/protocol.ts"
 import { ACTION_ICON_PATHS } from "../../../shared/action-icons.ts"
 import { IntlModule } from "../../../shared/i18n.ts"
 import { LANDSCAPE_MOTION_KEY, landscapeMotionEnabled } from "../../../shared/scene-motion.ts"
 import { type OnlineContext, readOnlineContext, sameContext } from "../../persistence/online-store.ts"
 import {
+  exportSave,
   hasPreviousSave,
   readLocalState,
   replaceLocalState,
@@ -89,7 +85,7 @@ export const initBrowserOptions = async (): Promise<void> => {
   const importDialog = byId<HTMLDialogElement>("backup-import-dialog")
   const importStatus = byId("backup-import-status")
   const backupResult = byId("backup-result")
-  let pendingBackup: PetTransfer | null = null
+  let pendingBackup: PortableSave | null = null
   let importContext: OnlineContext | undefined
   let undoContext: OnlineContext | undefined
   let previousSelected = false
@@ -168,7 +164,10 @@ export const initBrowserOptions = async (): Promise<void> => {
   }
   const refreshSettings = async (): Promise<void> => {
     if (source !== "browser") return
-    const level = (await readLocalState()).experienceLevel ?? "high"
+    const pet = await readLocalState()
+    byId("growth-help").hidden = !pet.webXP
+    byId("experience-control").closest("section")!.hidden = Boolean(pet.webXP)
+    const level = pet.experienceLevel ?? "high"
     slider.value = String(levels.indexOf(level))
     describe(level)
     byId("backup-previous").hidden = !(await hasPreviousSave())
@@ -256,8 +255,7 @@ export const initBrowserOptions = async (): Promise<void> => {
   byId("backup-download").addEventListener("click", async () => {
     if (source !== "browser") return
     try {
-      const state = await readLocalState()
-      const blob = new Blob([JSON.stringify({ version: TRANSFER_VERSION, state }, null, 2)], {
+      const blob = new Blob([JSON.stringify(await exportSave())], {
         type: "application/json",
       })
       const url = URL.createObjectURL(blob)
@@ -324,7 +322,7 @@ export const initBrowserOptions = async (): Promise<void> => {
       return
     }
     try {
-      pendingBackup = parsePetTransfer(JSON.parse(await file.text()) as unknown, MAX_BACKUP_BYTES)
+      pendingBackup = parsePortableSave(JSON.parse(await file.text()) as unknown, MAX_BACKUP_BYTES)
       importContext = await readOnlineContext()
       byId("backup-pet-name").textContent = DIGIMON_CATALOG.byId.get(pendingBackup.state.currentNodeId)?.nameEn ?? ""
       byId("backup-preview").textContent = file.name
@@ -355,7 +353,7 @@ export const initBrowserOptions = async (): Promise<void> => {
       if (previousSelected) {
         if (!(await restorePreviousSave(importContext)))
           throw new Error(IntlModule.translate("controller.thereIsNoPreviousSaveToRestore"))
-      } else if (pendingBackup) await replaceLocalState(pendingBackup.state, importContext)
+      } else if (pendingBackup) await replaceLocalState(pendingBackup, importContext)
       const resultKey = previousSelected ? "backup.recovered" : "backup.imported"
       importDialog.close()
       refreshBrowserViews()

@@ -99,3 +99,31 @@ test("backend and web infrastructure changes release only the web product", () =
     })
   }
 })
+
+test("web-only publication is explicit and cannot hide direct Cursor or OpenCode changes", () => {
+  const input = {
+    changedFiles: [
+      "packages/digital-pet-core/src/domain/experience.ts",
+      "packages/web-digital-pet/src/client/index.ts",
+    ],
+    tags: ["opencode-digital-pet-v0.20.0", "cursor-digital-pet-v0.21.0", "web-digital-pet-v0.18.0"],
+    title: "feat(web): add adventures",
+    labels: ["release:web-only"],
+    opencodeVersion: "0.20.1-dev.0",
+    alreadyReleased: { opencode: false, cursor: false, web: false },
+  }
+  expect(planMergedRelease(input)).toEqual({
+    opencode: { release: false, bump: "minor" },
+    cursor: { release: false, bump: "minor" },
+    web: { release: true, bump: "minor" },
+  })
+  expect(Object.values(planMergedRelease({ ...input, labels: [] })).every((product) => product.release)).toBe(true)
+  for (const product of ["cursor", "opencode"]) {
+    expect(() =>
+      planMergedRelease({
+        ...input,
+        changedFiles: [...input.changedFiles, `packages/${product}-digital-pet/package.json`],
+      }),
+    ).toThrow()
+  }
+})

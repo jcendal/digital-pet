@@ -28,6 +28,16 @@ function initWebBridge(page, locationIds) {
       { once: true },
     )
   const deliver = (data) => {
+    if (page === "sidebar" && data.type === "animation-frame") {
+      // The first solo frame after the outcome still belongs to the battle phase.
+      document.getElementById("artwork")?.toggleAttribute("data-banner", !data.hud && !data.visual)
+      const scene = data.visual?.kind === "battle" ? data.visual.scene : null
+      const caption = document.getElementById("battle-caption")
+      if (caption) {
+        const result = scene?.lastResult ?? (scene?.outcomeLabel ? "outcome" : "")
+        if (caption.dataset.result !== result) caption.dataset.result = result
+      }
+    }
     window.dispatchEvent(new MessageEvent("message", { data }))
     if (page === "sidebar" && data.type === "presentation-state" && window.parent !== window)
       window.parent.postMessage({ type: "digital-pet:presentation-state", phase: data.state.phase }, location.origin)
@@ -46,6 +56,7 @@ function initWebBridge(page, locationIds) {
     if (!browserSave() && !ending) return
     if (message?.type === "sidebar-model" && message.kind === "partner") {
       playerBattle = battleId
+      document.getElementById("trial-retry")?.remove()
       localPresenter?.cancelEvolutionPresentation()
       localPresenter?.updateFoodButton(
         null,
@@ -152,6 +163,29 @@ function initWebBridge(page, locationIds) {
             window.parent.postMessage({ type: "digital-pet:save-changed" }, location.origin)
             refresh()
           })
+          let retry = document.getElementById("trial-retry")
+          if (!snapshot.retry) retry?.remove()
+          else {
+            if (!retry) {
+              retry = document.createElement("button")
+              retry.type = "button"
+              retry.id = "trial-retry"
+              retry.className = "primary-action"
+              document.querySelector(".arena")?.append(retry)
+            }
+            retry.textContent = IntlModule.translate("social.retry")
+            retry.onclick = async () => {
+              if (!active() || !valid() || retry.disabled) return
+              retry.disabled = true
+              try {
+                if (await local.requestTrialRetry(snapshot.retry.partnerId, snapshot.retry.revision))
+                  window.parent.postMessage({ type: "digital-pet:save-changed" }, location.origin)
+              } finally {
+                retry.disabled = false
+                refresh()
+              }
+            }
+          }
           if (snapshot.pending)
             void local
               .presentPendingEvolution(width, deliverCurrent, active, valid, () => {
@@ -168,6 +202,7 @@ function initWebBridge(page, locationIds) {
           deliverCurrent({ type: page + "-model", model: await local[page]() })
         }
       } else {
+        document.getElementById("trial-retry")?.remove()
         localPresenter?.cancelEvolutionPresentation()
         if (page === "sidebar")
           localPresenter?.updateFoodButton(
@@ -364,6 +399,7 @@ function initWebBridge(page, locationIds) {
   }
   window.addEventListener("storage", (event) => {
     if (event.key === "digital-pet:preferred-source") {
+      document.getElementById("trial-retry")?.remove()
       localPresenter?.cancelEvolutionPresentation()
       refresh()
     }
@@ -381,8 +417,9 @@ function initWebBridge(page, locationIds) {
       )
         return
       if (!locationIds.includes(event.data.locationId)) return
-      document.querySelector(".arena").style.backgroundImage =
-        `url("${webAsset(`/regions/${event.data.locationId}/scene.svg`)}")`
+      document
+        .querySelector(".arena")
+        .style.setProperty("--location-background", `url("${webAsset(`/regions/${event.data.locationId}/scene.svg`)}")`)
       document.querySelector(".arena").dataset.locationId = event.data.locationId
       scenery?.setLocation(event.data.locationId)
       document.getElementById("world-location").textContent = event.data.name + " →"
@@ -402,7 +439,8 @@ function initWebBridge(page, locationIds) {
       event.origin === location.origin &&
       event.data?.type === "browser-save-updated"
     ) {
-      localPresenter?.cancelEvolutionPresentation()
+      // Social sync also refreshes the save. The running duel checks its own
+      // pending evolution key every frame, so only a real change should stop it.
       refresh()
     }
   })

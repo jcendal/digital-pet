@@ -388,6 +388,9 @@ export class SocialService {
         return trade
       }
       if (trade.state !== "pending" || trade.expiresAt <= now) throw new OnlineError("trade-finished", 409)
+      const other = Object.values(trade.sides)[0]?.offer
+      if (other && typeof other === "object" && "progress" in other !== "progress" in offer)
+        throw new OnlineError("invalid-offer", 409)
       trade.sides[actor] = { destination, offer, applied: false }
       return trade
     })

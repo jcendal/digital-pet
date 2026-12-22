@@ -18,6 +18,7 @@ type FoodView = {
   readonly available: boolean
   readonly canEat: boolean
   readonly givesExperience: boolean
+  readonly points: boolean
 }
 type FoodActions = {
   readonly width: number
@@ -55,9 +56,11 @@ const eat = async (): Promise<void> => {
     if (button) button.hidden = true
     if (feedback) {
       feedback.hidden = false
-      feedback.textContent = view.givesExperience
-        ? IntlModule.translate("food.experience", { percent: BROWSER_FEEDING_POLICY.experienceFraction * 100 })
-        : IntlModule.translate("food.yum")
+      feedback.textContent = view.points
+        ? "+3 XP"
+        : view.givesExperience
+          ? IntlModule.translate("food.experience", { percent: BROWSER_FEEDING_POLICY.experienceFraction * 100 })
+          : IntlModule.translate("food.yum")
     }
     await runForegroundEvolution({
       active: actions.active,
@@ -139,9 +142,11 @@ export const updateFoodButton = (
   if (feedback && !isPresentingEvolution()) feedback.hidden = true
   button.hidden = !view?.available || isPresentingEvolution()
   button.disabled = !view?.canEat || isPresentingEvolution()
-  const label = view?.givesExperience
-    ? IntlModule.translate("food.feedYourCompanion5Experience")
-    : IntlModule.translate("food.feedYourCompanion")
+  const label = view?.points
+    ? IntlModule.translate("food.feedYourCompanion") + " · +3 XP"
+    : view?.givesExperience
+      ? IntlModule.translate("food.feedYourCompanion5Experience")
+      : IntlModule.translate("food.feedYourCompanion")
   button.setAttribute("aria-label", label)
   button.title = label
 }

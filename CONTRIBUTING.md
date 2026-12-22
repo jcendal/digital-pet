@@ -209,3 +209,11 @@ implementation and maintenance guidance in `docs/` or this contribution guide.
 - [Biome editor integration](https://biomejs.dev/reference/vscode/)
 - [Biome configuration](https://biomejs.dev/reference/configuration/)
 - [esbuild text loader](https://esbuild.github.io/content-types/#text)
+
+### Web-only publication
+
+When shared code supports a web feature and the other products should keep their
+current releases, apply the `release:web-only` label to the pull request before
+merging. This limits publication to the web and backend workflow. Affected
+packages still run their normal CI checks. The planner rejects this label if
+the pull request directly modifies Cursor or OpenCode packages.

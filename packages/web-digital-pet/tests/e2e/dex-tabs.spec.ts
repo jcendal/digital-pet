@@ -86,7 +86,7 @@ test("Team opens first and tabs preserve filters, support keyboard navigation, h
   await expect(page.locator("#world-map-view")).toBeVisible()
 })
 
-test("hosted web hides save selectors and evolution experience has no outer input border", async ({
+test("hosted web hides save selectors and explains capped time XP instead of changing the old multiplier", async ({
   page,
 }, testInfo) => {
   await page.goto("/")
@@ -95,17 +95,10 @@ test("hosted web hides save selectors and evolution experience has no outer inpu
   for (const width of [320, 390]) {
     await page.setViewportSize({ width, height: 800 })
     await expect(page.locator("#save-source-section")).toBeHidden()
-    const slider = page.locator("#experience-level")
-    await slider.scrollIntoViewIfNeeded()
-    for (const side of ["top", "right", "bottom", "left"]) await expect(slider).toHaveCSS(`border-${side}-width`, "0px")
+    await expect(page.locator("#experience-level")).toBeHidden()
+    await expect(page.locator("#growth-help")).toContainText("20%")
     await page.screenshot({ path: testInfo.outputPath(`options-controls-${width}.png`) })
   }
-  await page.locator('[data-experience-index="0"]').click()
-  await expect(page.locator("#experience-level")).toHaveValue("0")
-  await expect(page.locator("#experience-amount")).toHaveText("10%")
-  await page.locator("#experience-level").focus()
-  await page.locator("#experience-level").press("ArrowRight")
-  await expect(page.locator("#experience-amount")).toHaveText("50%")
 })
 
 test("the local companion server retains accessible save-source controls", async ({ page }) => {

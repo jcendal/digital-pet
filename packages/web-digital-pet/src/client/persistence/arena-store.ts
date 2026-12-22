@@ -3,6 +3,7 @@ import type { LocalPetState } from "../../domain/pet/progress.ts"
 import { IntlModule } from "../../shared/i18n.ts"
 import { assertNoExchange, completed, openDatabase, resultOf } from "./database.ts"
 import { readLocalState } from "./pet-store.ts"
+import { storedView } from "./progress-store.ts"
 
 export const readArenaFighter = async (state?: LocalPetState): Promise<LocalPetState> => {
   const team = state ?? (await readLocalState())
@@ -23,7 +24,7 @@ export const selectArenaFighter = async (partnerId: string): Promise<void> => {
     const done = completed(transaction)
     const store = transaction.objectStore("pet")
     await assertNoExchange(store)
-    const state = await resultOf<LocalPetState | undefined>(store.get("current"))
+    const state = await storedView(store)
     if (!state || (await resultOf(store.get("pending-battle")))) throw new Error(IntlModule.translate("social.busy"))
     const partner = arenaPartner(state, partnerId)
     if (partner.partnerId !== partnerId || !arenaEligible(partner))

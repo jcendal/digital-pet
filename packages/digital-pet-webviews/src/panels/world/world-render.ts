@@ -5,6 +5,7 @@ import { REGIONS_BY_DIFFICULTY } from "@jcendal/digital-pet-fields/data/regions.
 import type { Region, WorldVisit } from "@jcendal/digital-pet-fields/domain/world.ts"
 import { IntlModule } from "../../i18n.ts"
 import { escapeHtml } from "../../shared/escape-html.ts"
+import { difficultyIcon } from "./difficulty-icon.ts"
 import type { WorldPanelModel } from "./world-model.ts"
 import worldStylesSource from "./world-styles.css" with { type: "text" }
 
@@ -16,8 +17,10 @@ export const worldRegionsMarkup = (photos: readonly string[]) => /* html */ `
 
 const defaultSceneUrl = (locationId: string): string => `/regions/${locationId}/scene.svg`
 
+export const starIcon = `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M7 1h2v3h1v1h5v2h-2v1h-1v1h-1v2h1v3h-2v-1H9v-1H7v1H6v1H4v-3h1V9H4V8H3V7H1V5h5V4h1z"/></svg>`
+
 const bossStar = (): string =>
-  `<span class="world-boss-star" role="img" aria-label="${escapeHtml(IntlModule.translate("world.bossDefeated"))}"><svg viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges"><path d="M7 1h2v3h1v1h5v2h-2v1h-1v1h-1v2h1v3h-2v-1H9v-1H7v1H6v1H4v-3h1V9H4V8H3V7H1V5h5V4h1z"/></svg></span>`
+  `<span class="world-boss-star" role="img" aria-label="${escapeHtml(IntlModule.translate("world.bossDefeated"))}">${starIcon}</span>`
 
 export const renderWorldOverview = (
   registered: ReadonlySet<string>,
@@ -25,14 +28,22 @@ export const renderWorldOverview = (
   sceneUrl = defaultSceneUrl,
   bossVictories: readonly BossVictory[] = [],
 ): string => `
-<p class="world-intro" data-i18n="webviews:worldRender.chooseAPlaceToExploreWithYourCompanion">${escapeHtml(IntlModule.translate("worldRender.chooseAPlaceToExploreWithYourCompanion"))}</p>
 <div class="world-grid">${REGIONS_BY_DIFFICULTY.map((region) => {
-  const field = getField(region)
   const progress = getRegionProgress(region.id, registered)
-  return `<button class="region-card" type="button" data-region="${region.id}" aria-label="${escapeHtml(IntlModule.translate("world.explore", { name: region.name }))}">
-    <span class="region-card-thumbnail"><img src="${escapeHtml(sceneUrl(region.defaultLocationId))}" alt="" width="160" height="160">${bossVictories.some((victory) => victory.regionId === region.id) ? bossStar() : ""}</span>
-    <span class="region-card-meta">${field.code}${visit.regionId === region.id ? `<span class="world-here" data-i18n="webviews:worldRender.here">${escapeHtml(IntlModule.translate("worldRender.here"))}</span>` : ""}</span>
-    <strong>${escapeHtml(region.name)}</strong><small class="region-difficulty">${escapeHtml(IntlModule.translate(`world.difficulty.${region.difficulty}`))}</small><small>${escapeHtml(IntlModule.translate("world.registeredCount", { count: progress.registered, total: progress.total }))}</small></button>`
+  const cleared = bossVictories.some((victory) => victory.regionId === region.id)
+  return `<button class="region-card" type="button" data-region="${escapeHtml(region.id)}" ${visit.regionId === region.id ? 'aria-current="location"' : ""} aria-label="${escapeHtml(IntlModule.translate("world.explore", { name: region.name }))}" aria-describedby="level-${escapeHtml(region.id)}">
+    <span class="region-card-thumbnail"><img src="${escapeHtml(sceneUrl(region.defaultLocationId))}" alt="" width="58" height="58"></span>
+    <span class="region-summary">
+      <strong>${escapeHtml(region.name)}</strong>
+      <span class="region-card-meta" id="level-${escapeHtml(region.id)}">
+        <small class="region-difficulty map-level" data-level="${region.difficulty}">${difficultyIcon(region.difficulty)}${escapeHtml(IntlModule.translate(`world.difficulty.${region.difficulty}`))}</small>
+        ${cleared ? `<small class="region-cleared">${bossStar()}${escapeHtml(IntlModule.translate("map.cleared"))}</small>` : ""}
+        <small class="map-risk" data-risk-region="${escapeHtml(region.id)}" hidden>${escapeHtml(IntlModule.translate("map.risk"))}</small>
+      </span>
+      <small class="region-count">${escapeHtml(IntlModule.translate("world.registeredCount", { count: progress.registered, total: progress.total }))}</small>
+    </span>
+    ${visit.regionId === region.id ? `<span class="world-here" aria-hidden="true">${escapeHtml(IntlModule.translate("worldRender.here"))}</span>` : `<svg viewBox="0 0 8 12" width="10" height="14" aria-hidden="true"><path fill="currentColor" d="M0 0h2v2h2v2h2v2H4v2H2v2H0V8h2V6h2V4H2V2H0z"/></svg>`}
+    </button>`
 }).join("")}</div>`
 
 export const renderWorldRegion = (
@@ -40,10 +51,11 @@ export const renderWorldRegion = (
   model: WorldPanelModel,
   visit: WorldVisit,
   sceneUrl = defaultSceneUrl,
+  previewLocation = visit.locationId,
 ): string => {
   const field = getField(region)
   const locations = getRegionLocations(region.id)
-  const selected = locations.find((location) => location.id === visit.locationId) ?? locations[0]!
+  const selected = locations.find((location) => location.id === previewLocation) ?? locations[0]!
   const residentStage = (resident: WorldPanelModel["residents"][number]) =>
     resident.stageKey && IntlModule.locale !== "en" ? CoreIntlModule.translate(resident.stageKey) : resident.stage
   const renderResidents = (residents: WorldPanelModel["residents"]) =>
@@ -60,7 +72,7 @@ export const renderWorldRegion = (
     ]!
   return `<nav class="world-region-navigation" aria-label="${escapeHtml(IntlModule.translate("worldRender.allRegions"))}"><button class="world-back text-action" type="button" data-world-back data-i18n="webviews:worldRender.allRegions">${escapeHtml(IntlModule.translate("worldRender.allRegions"))}</button><button class="world-next text-action" type="button" data-region="${nextRegion.id}" data-i18n="webviews:worldRender.nextRegion">${escapeHtml(IntlModule.translate("worldRender.nextRegion"))}</button></nav>
     <div class="world-preview"><img id="world-preview-image" src="${escapeHtml(sceneUrl(selected.id))}" alt="${escapeHtml(IntlModule.translate("world.landscape", { name: selected.name }))}"><span>${escapeHtml(field.name)}</span></div>
-    <h3 class="region-title">${escapeHtml(region.name)}</h3><p class="setting-caption region-difficulty">${escapeHtml(IntlModule.translate(`world.difficulty.${region.difficulty}`))}</p><p class="section-description">${escapeHtml(region.description)}</p>
+    <h3 class="region-title">${escapeHtml(region.name)}</h3><div class="map-region-info"><span class="region-difficulty map-level" data-level="${region.difficulty}">${difficultyIcon(region.difficulty)}${escapeHtml(IntlModule.translate(`world.difficulty.${region.difficulty}`))}</span><span class="map-risk" data-risk-region="${region.id}" hidden>${escapeHtml(IntlModule.translate("map.risk"))}</span></div><p class="section-description">${escapeHtml(region.description)}</p>
     <p class="setting-caption">${escapeHtml(field.description)}</p>
     <div class="world-locations" role="group" aria-label="${escapeHtml(IntlModule.translate("worldRender.locations"))}" data-i18n-aria-label="webviews:worldRender.locations">${locations.map((location) => `<button type="button" data-location="${location.id}" aria-pressed="${location.id === selected.id}">${escapeHtml(location.name)}</button>`).join("")}</div>
     <button id="world-travel" class="primary-action" type="button" data-location="${selected.id}"><span>${escapeHtml(IntlModule.translate(visit.locationId === selected.id ? "world.youAreHere" : "world.travelHere"))}</span><span aria-hidden="true">→</span></button>

@@ -1,6 +1,5 @@
 import { adventureBusy, parseAdventure } from "@jcendal/digital-pet-core/domain/adventure.ts"
-import type { LocalPetState } from "../../domain/pet/progress.ts"
-import { applyExchange, offerMatches } from "../../domain/social/exchange.ts"
+import { offerMatches } from "../../domain/social/exchange.ts"
 import {
   addSocialLog,
   type Envelope,
@@ -15,6 +14,9 @@ import {
 } from "../../domain/social/model.ts"
 import { completed, openDatabase, resultOf, TRADE_LOCK_KEY } from "./database.ts"
 import { assertContext, BATTLE_INTENT_KEY, type OnlineContext } from "./online-store.ts"
+import { storedView } from "./progress-store.ts"
+import { readOwner } from "./saved-owner.ts"
+import { commitExchange } from "./trade-store.ts"
 
 const KEY = "social:v1"
 export const updateSocial = async <T>(
@@ -74,7 +76,7 @@ export const queueSocial = (
     )
       throw new Error("social.notFriend")
     if (event.kind === "trade-offer") {
-      const current = await resultOf<LocalPetState | undefined>(store.get("current"))
+      const current = await storedView(store)
       if (!current || !offerMatches(current, event.offer)) throw new Error("social.stale")
       if (pendingTrade(s) || current.pendingEvolution || current.reserve?.pendingEvolution)
         throw new Error("social.busy")
@@ -223,7 +225,7 @@ export const removeFriend = (code: string): Promise<void> =>
 export const collectGift = (id: string): Promise<void> =>
   updateSocial(async (s, store) => {
     const r = s.inbox[id]
-    const state = await resultOf<LocalPetState | undefined>(store.get("current"))
+    const state = await readOwner(store)
     const lock = await resultOf(store.get(TRADE_LOCK_KEY))
     if (
       !r ||
@@ -231,7 +233,7 @@ export const collectGift = (id: string): Promise<void> =>
       r.state !== "pending" ||
       !state ||
       lock ||
-      state.pendingEvolution ||
+      ("pendingEvolution" in state && state.pendingEvolution) ||
       state.currentNodeId.startsWith("0-") ||
       state.food?.kind === "available"
     )
@@ -275,7 +277,7 @@ export const prepareTrade = (trade: Trade, expected?: OnlineContext): Promise<vo
       )
     )
       throw new Error("social.invalid")
-    const current = await resultOf<LocalPetState | undefined>(store.get("current"))
+    const current = await storedView(store)
     const battle = await resultOf(store.get("pending-battle"))
     const trip = await resultOf<{ partnerId: string; state: unknown } | undefined>(store.get("adventure"))
     if (
@@ -288,7 +290,8 @@ export const prepareTrade = (trade: Trade, expected?: OnlineContext): Promise<vo
       adventureBusy(trip?.partnerId === current.partnerId ? parseAdventure(trip.state) : undefined)
     )
       throw new Error("social.busy")
-    if (!offerMatches(current, trade.local)) throw new Error("social.stale")
+    if (Boolean(trade.local.progress) !== Boolean(trade.remote.progress) || !offerMatches(current, trade.local))
+      throw new Error("social.stale")
     if ((current.retiredPartners?.length ?? 0) >= 128 || Date.parse(trade.local.partner.createdAt) > Date.now())
       throw new Error("social.full")
     s.trades[trade.id] = trade
@@ -315,9 +318,9 @@ export const commitTrade = (id: string, code: string): Promise<void> =>
     const t = s.trades[id]
     if (!t || t.code !== code || t.phase === "aborted") throw new Error("social.invalid")
     if (t.phase !== "prepared") return
-    const current = await resultOf<LocalPetState | undefined>(store.get("current"))
+    const current = await storedView(store)
     if (!current) throw new Error("social.invalid")
-    store.put(applyExchange(current, t.local, t.remote, crypto.randomUUID(), Date.now()), "current")
+    await commitExchange(store, current, t.local, t.remote)
     if (t.local.slot === "principal") store.delete("adventure")
     t.phase = "committed"
   })

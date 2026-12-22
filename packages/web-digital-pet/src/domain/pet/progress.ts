@@ -55,6 +55,9 @@ export type LocalArchivedPartner = {
 }
 
 export type LocalPartnerState = {
+  /** Browser view metadata. Legacy progress functions never consume this projection. */
+  readonly webXP?: import("./web-experience.ts").WebPartner
+  readonly onRoute?: boolean
   readonly adventureReadyAt?: number
   readonly combatVictories?: number
   readonly originEggId?: string

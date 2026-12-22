@@ -1,10 +1,15 @@
-import { type PetTransfer, parsePetTransfer, TRANSFER_VERSION } from "../../../domain/transfer/protocol.ts"
+import {
+  MAX_TRANSFER_BYTES,
+  PORTABLE_VERSION,
+  type PortableSave,
+  parsePortableSave,
+} from "../../../domain/transfer/protocol.ts"
 import { IntlModule } from "../../../shared/i18n.ts"
 import type { OnlineContext } from "../../persistence/online-store.ts"
 import {
+  exportSave,
   getPairedDevice,
   hasPreviousSave,
-  readLocalState,
   replaceLocalState,
   restorePreviousSave,
   setPairedDevice,
@@ -15,8 +20,8 @@ import { browserSaveSelected, refreshBrowserViews } from "../../platform/save-so
 import { BrowserTransfer, CODE_LENGTH, displayDeviceCode, normalizeDeviceCode, validDeviceCode } from "./transport.ts"
 
 type PairMessage =
-  | { type: "request"; version: 4; sync: boolean }
-  | { type: "snapshot"; transfer: PetTransfer }
+  | { type: "request"; version: 5; sync: boolean }
+  | { type: "snapshot"; transfer: PortableSave }
   | { type: "result"; accepted: boolean }
   | { type: "decline" }
 
@@ -65,7 +70,7 @@ export const initBrowserPairing = async (otherBusy: () => boolean = () => false)
   let connection: DataConnection | null = null
   let expectedContext: Promise<OnlineContext> | undefined
   let direction: "send" | "receive" | null = null
-  let pendingTransfer: PetTransfer | null = null
+  let pendingTransfer: PortableSave | null = null
   let timer: number | undefined
   let ready = false
   let enabled = browserSaveSelected()
@@ -91,6 +96,11 @@ export const initBrowserPairing = async (otherBusy: () => boolean = () => false)
     sync.disabled = !ready || !enabled || connection !== null || pairedCode === null
     forget.disabled = connection !== null
     button.disabled = !enabled
+    if (!onlineConfigured()) {
+      input.disabled = true
+      ownCode.textContent = IntlModule.translate("social.offline")
+      note(IntlModule.translate("online.unconfigured"))
+    }
   }
   async function openDialog(): Promise<void> {
     if (onlineConfigured()) {
@@ -210,7 +220,7 @@ export const initBrowserPairing = async (otherBusy: () => boolean = () => false)
     remote.on("open", () => {
       if (connection !== remote) return
       if (role === "receive") {
-        remote.send({ type: "request", version: TRANSFER_VERSION, sync: syncRequest } satisfies PairMessage)
+        remote.send({ type: "request", version: PORTABLE_VERSION, sync: syncRequest } satisfies PairMessage)
         note(
           syncRequest
             ? IntlModule.translate("controller.requestingTheLatestSaveFromYourPairedDevice")
@@ -244,18 +254,18 @@ export const initBrowserPairing = async (otherBusy: () => boolean = () => false)
     requireBrowser()
     if (remote !== connection || direction !== "send" || approved) return
     approved = true
-    const state = await readLocalState()
+    const transfer = await exportSave(MAX_TRANSFER_BYTES)
     if (remote !== connection) return
     requireBrowser()
     remote.send({
       type: "snapshot",
-      transfer: parsePetTransfer({ version: TRANSFER_VERSION, state }),
+      transfer,
     } satisfies PairMessage)
     incoming.hidden = true
     note(IntlModule.translate("controller.saveSentWaitingForTheOtherDeviceTo"))
   }
 
-  async function importSnapshot(remote: DataConnection, snapshot: PetTransfer): Promise<void> {
+  async function importSnapshot(remote: DataConnection, snapshot: PortableSave): Promise<void> {
     requireBrowser()
     if (remote !== connection || direction !== "receive" || receiving) return
     receiving = true
@@ -263,7 +273,7 @@ export const initBrowserPairing = async (otherBusy: () => boolean = () => false)
     try {
       const expected = await expectedContext
       if (!expected || remote !== connection) throw new Error("online.saveChanged")
-      await replaceLocalState(snapshot.state, expected)
+      await replaceLocalState(snapshot, expected)
       await remember(remote)
       finish(
         { type: "result", accepted: true },
@@ -282,11 +292,11 @@ export const initBrowserPairing = async (otherBusy: () => boolean = () => false)
   async function receive(remote: DataConnection, data: unknown): Promise<void> {
     if (remote !== connection || finishing || typeof data !== "object" || data === null || !("type" in data)) return
     const message = data as { type: string; [key: string]: unknown }
-    if (direction === "send" && message.type === "request" && message.version !== TRANSFER_VERSION) {
+    if (direction === "send" && message.type === "request" && message.version !== PORTABLE_VERSION) {
       finish({ type: "result", accepted: false }, IntlModule.translate("protocol.unsupportedSaveFormat"))
       return
     }
-    if (direction === "send" && message.type === "request" && message.version === TRANSFER_VERSION && !approved) {
+    if (direction === "send" && message.type === "request" && message.version === PORTABLE_VERSION && !approved) {
       requireBrowser()
       pairedCode = await getPairedDevice()
       if (remote !== connection) return
@@ -306,11 +316,11 @@ export const initBrowserPairing = async (otherBusy: () => boolean = () => false)
       return
     }
     if (direction === "receive" && message.type === "snapshot" && !pendingTransfer && !receiving) {
-      const parsed = parsePetTransfer(message.transfer)
+      const parsed = parsePortableSave(message.transfer)
       const catalog = await import("../../presentation/browser-session.ts")
       const events = [
         ...parsed.state.events,
-        ...(parsed.state.reserve?.events ?? []),
+        ...((parsed.version === 5 ? parsed.state.reserve?.partner.events : parsed.state.reserve?.events) ?? []),
         ...(parsed.state.retiredPartners ?? []).flatMap((partner) => partner.events),
       ]
       if (

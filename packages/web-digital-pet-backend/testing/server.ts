@@ -1,7 +1,7 @@
 // Loopback-only integration fixture. Never included in Lambda entrypoints or deployment assets.
 import { createHash, randomBytes } from "node:crypto"
 import { MAX_BACKUP_BYTES } from "@jcendal/digital-pet-online/contracts.ts"
-import { parsePetTransfer } from "@jcendal/web-digital-pet/protocol/transfer"
+import { parsePortableSave } from "@jcendal/web-digital-pet/protocol/transfer"
 import type { ServerWebSocket } from "bun"
 import { Accounts } from "../src/accounts.ts"
 import { AuthService, digest, SESSION_COOKIE, type Session } from "../src/auth.ts"
@@ -88,7 +88,7 @@ const services = {
       },
     },
     (value) => {
-      parsePetTransfer(value, MAX_BACKUP_BYTES)
+      parsePortableSave(value, MAX_BACKUP_BYTES)
     },
   ),
 }

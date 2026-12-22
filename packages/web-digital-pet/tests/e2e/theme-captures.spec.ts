@@ -14,7 +14,7 @@ const seed = async (page: Page) => {
     const now = Date.now()
     const createdAt = new Date(now).toISOString()
     const database = await new Promise<IDBDatabase>((resolve, reject) => {
-      const request = indexedDB.open("web-digital-pet", 2)
+      const request = indexedDB.open("web-digital-pet")
       request.onsuccess = () => resolve(request.result)
       request.onerror = () => reject(request.error)
     })
@@ -25,7 +25,7 @@ const seed = async (page: Page) => {
       request.onsuccess = () =>
         store.put(
           {
-            ...request.result,
+            teamRevision: 0,
             partnerId: "theme-review",
             currentNodeId: "3-001",
             createdAt,
@@ -74,12 +74,16 @@ test(
       await setTheme(page, theme)
       await page.locator("#map-button").click()
       await page.locator("#map-atlas-tab").click()
-      await page.locator('[data-map-zone="digital-ocean"]').click()
+      const ocean = page.locator('[data-map-zone="digital-ocean"]')
+      await expect(ocean).toBeEnabled()
+      if (!(await ocean.evaluate((element) => element.hasAttribute("data-preview")))) await ocean.click()
+      await page.locator("#map-choose").click()
       await page.locator('#map-location-picker [data-map-location="dragon-eye-lake"]').click()
       await expect(page.locator("#world-map-view")).toHaveAttribute("aria-busy", "false")
       await page.locator('a[data-page="sidebar"]').click()
       await expect(pet.locator("#world-location")).toHaveText("Dragon Eye Lake →")
       const capture = async (name: string) => {
+        await page.evaluate(() => document.fonts.ready.then(() => undefined))
         await page.screenshot({ path: info.outputPath(`${name}--${theme}.png`) })
       }
       if (theme === "color") await expect(pet.locator('#artwork path[fill^="#"]')).not.toHaveCount(0)
@@ -87,9 +91,11 @@ test(
       await capture("01-partner")
       await openOptions(page)
       await capture("02-options")
-      await page.locator("#backup-download").scrollIntoViewIfNeeded()
+      await page.locator("#backup-download").evaluate((element) => element.scrollIntoView({ block: "start" }))
       await capture("03-options-backup")
       await page.locator("#pair-button").click()
+      await expect(page.locator("#pair-request")).toBeDisabled()
+      await expect(page.locator("#pair-status")).toContainText("unavailable")
       await capture("04-pairing")
       await page.locator("dialog[open] .dialog-close").last().click()
       if (await page.locator("#options-dialog").isVisible()) await page.locator("#options-dialog .dialog-close").click()
@@ -100,7 +106,9 @@ test(
       await capture("06-locked-egg")
       await page.locator("#egg-close").click()
       await page.locator('a[data-page="dex"]').click()
+      await page.locator("#dex-dex-tab").click()
       const dex = page.frameLocator('iframe[data-page="dex"]')
+      await expect(page.locator('iframe[data-page="dex"]')).toBeVisible()
       await expect(dex.locator(".detail-name h2")).not.toBeEmpty()
       if ((await dex.locator("#filters").getAttribute("open")) !== null) await dex.locator("#filters summary").click()
       await capture("07-dex")
@@ -136,6 +144,14 @@ test(
       for (const [i, region] of regions.entries()) {
         await page.locator(`.region-card[data-region="${region}"]`).click()
         await expect(page.locator(".world-locations button")).toHaveCount(2)
+        const clipped = await page
+          .locator(".world-locations button")
+          .evaluateAll((buttons) =>
+            buttons
+              .filter((button) => button.scrollWidth > button.clientWidth || button.scrollHeight > button.clientHeight)
+              .map((button) => button.textContent),
+          )
+        expect(clipped).toEqual([])
         await capture(`region-${String(i + 1).padStart(2, "0")}`)
         const locations = await page
           .locator(".world-locations button")
@@ -145,6 +161,9 @@ test(
           const locationName = await destination.textContent()
           await destination.click()
           await page.locator("#world-travel").click()
+          const warning = page.locator("#map-warning[open]")
+          await expect(warning.or(page.locator('iframe[data-page="sidebar"]:visible'))).toBeVisible()
+          if (await warning.isVisible()) await warning.locator('[value="travel"]').click()
           await expect(page.locator("#world-map-view")).toBeHidden()
           await expect(page.locator('iframe[data-page="sidebar"]')).toBeVisible()
           await expect(pet.locator("#world-location")).toHaveText(`${locationName?.trim()} →`)

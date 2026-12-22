@@ -10,7 +10,7 @@ const savedIdentity = (page: import("@playwright/test").Page) =>
   page.evaluate(
     () =>
       new Promise<string>((resolve, reject) => {
-        const open = indexedDB.open("web-digital-pet", 2)
+        const open = indexedDB.open("web-digital-pet")
         open.onerror = () => reject(open.error)
         open.onsuccess = () => {
           const database = open.result
@@ -56,7 +56,7 @@ for (const [browserLocale, locale] of [
     await expect(partner.locator("html")).toHaveAttribute("lang", locale)
     await expect(partner.locator("html")).toHaveAttribute("translate", "no")
     await expect(partner.locator('meta[name="google"]')).toHaveAttribute("content", "notranslate")
-    await expect(partner.locator("#progress-label")).toHaveText(webviews[locale]["sidebarClient.nextCheck"])
+    await expect(partner.locator("#progress-label")).toHaveText("XP")
     await expect(partner.locator("#world-location")).toHaveText(`${fields[locale]["regions.dragonEyeLake"]} →`)
     expect(await page.evaluate((key) => localStorage.getItem(key), LANGUAGE_PREFERENCE_KEY)).toBeNull()
     await page.locator("#map-button").click()
@@ -79,6 +79,7 @@ for (const [browserLocale, locale] of [
     await expect(page.locator(".region-title")).toHaveText(fields[locale]["regions.coelaBeach"])
 
     await page.locator('a[data-page="dex"]').click()
+    await page.locator("#dex-dex-tab").click()
     const dex = page.frameLocator('iframe[data-page="dex"]')
     await expect(dex.locator("#entries")).not.toBeEmpty()
     await expect(dex.locator("html")).toHaveAttribute("lang", locale)
@@ -132,7 +133,8 @@ test("explicit language overrides the browser and survives offline reloads witho
   expect(await page.evaluate((key) => localStorage.getItem(key), LANGUAGE_PREFERENCE_KEY)).toBe("gl")
   await page.reload()
   await expect(page.locator("html")).toHaveAttribute("lang", "gl")
-  await expect(partner.locator("#progress-label")).toHaveText(webviews.gl["sidebarClient.nextCheck"])
+  await expect(partner.locator("#progress-label")).toHaveText("XP")
+  await expect(partner.locator("#world-location")).toHaveText(`${fields.gl["regions.dragonEyeLake"]} →`)
   expect(await savedIdentity(page)).toBe(identity)
   await context.close()
 })

@@ -23,7 +23,7 @@ window.createAdventureClient = (bridge, intl) => {
     const running = traveling && trip.running
     const event = trip?.event
     const destination = document.getElementById("world-location")
-    if (destination) destination.disabled = Boolean(traveling)
+    if (destination) destination.disabled = Boolean(traveling || view.resumeRoute)
     accept.disabled = !view.available || phase !== "idle"
     decline.disabled = !view.available || phase !== "idle"
     const offered = event?.kind === "offer"
@@ -44,7 +44,9 @@ window.createAdventureClient = (bridge, intl) => {
     const countdown = `${Math.floor(minutes / 60)}:${String(minutes % 60).padStart(2, "0")}`
     const label = coolingDown
       ? intl.translate("adventure.cooldown", { time: countdown })
-      : intl.translate(running ? "adventure.pause" : traveling ? "adventure.resume" : "adventure.start")
+      : intl.translate(
+          running ? "adventure.pause" : traveling || view.resumeRoute ? "adventure.resume" : "adventure.start",
+        )
     toggle.setAttribute("aria-label", label)
     toggle.title = label
     toggle.querySelector("span").textContent = coolingDown ? countdown : traveling ? "" : label

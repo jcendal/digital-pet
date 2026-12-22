@@ -1,0 +1,221 @@
+# Review log · web adventure and XP
+
+[Resume brief](implementation-brief.md) · [Plan](../../web-adventure-experience-plan.md) · [Screens](screens.md) · [Next implementation steps](acceptance.md)
+
+## Integrated web build · local review on 2026-12-22
+
+This entry supersedes the earlier implementation status below. No deployment.
+The local browser now opens IndexedDB v4 and writes version 5 portable saves.
+Keep the Lambda reader compatible before publishing the web client. A rollback
+must retain the newer reader. A pre-conversion snapshot exists in IndexedDB
+and is separate from the user-facing undo for imported saves.
+
+1. Reviewed presentation and time. Primary actions use the color theme's navy
+   and cyan edge. Tabs and selected destinations use blue. Secondary actions
+   retain outlines. The reveal now centers the opaque sprite bounds. The
+   attack and reveal checkpoints belong to the stored encounter. XP labels
+   replace the old check prompt and hide unearned forms from Team and History.
+2. Followed a lake journey through combat, shelter, choice, pause, restore,
+   recruitment, evolution with surplus and boss settlement. A clipped preview
+   marker needed layout before scrolling. An obsolete route could survive
+   recruitment under the previous owner. Retire that record atomically and
+   close panels whose owner or journey revision has changed.
+3. Replayed migration and online flows. The test upload endpoint still parsed
+   v4 only. Both endpoints now use the same portable reader. Sending the
+   history twice exceeded the offer limit for long histories. Keep one
+   history and a separately validated XP ledger. A Social threshold trial now
+   has a reload and duplicate-credit regression test. Old team and travel
+   fixtures needed their original schema or explicit version 5 assertions.
+
+The first Chromium run had 99 passes and 11 failures. All 26 cases in the
+affected files passed on rerun. Remaining release considerations include
+physical devices, live authenticated storage and longer balance sessions.
+
+### Additional regression findings
+
+- Parallel browser tests shared an HTTP request log and simulated server
+  errors. A warm reload appeared to fetch 85 assets. The isolated run fetched
+  none. The service-worker suite now has its own preview port and the
+  parallel Chromium run passed all 112 cases, including the v3 snapshot.
+- The trial reducer supported retry after a draw, but the scene loader could
+  roll a new battle on refresh. Only the player's retry action may move from
+  retry to queued. Check both partner and revision. A forced draw with a full
+  bar survives reload in WebKit. When a normal form needs more wins, report
+  the nearest compatible victory threshold using its care mask.
+- WebKit exposed a width-dependent overflow in the device code field at 320px.
+  The device field uses fixed-width text at 16px with a 44px touch target.
+  Both a wide synthetic code and the issued code are checked before transfer.
+
+### Final local checks
+
+- Root validation, including 136 web, 67 backend and 120 animation unit
+  tests, and the static export passed. Vite still warns about large chunks.
+- Chromium passed all 113 cases. WebKit passed the selected 44 cases with
+  mobile emulation. The local visual gallery contains 57 captures.
+- A separate simulation completed 2,400 trips and 28,800 stops. It used
+  all ten regions, both boss slots, four starting forms (1-016, 3-001,
+  4-054, 7-001), seeds 33i + slot for i from 1 to 30, alternating recommended
+  and boss routes, random available choices, skipping playback and declining
+  recruits. Agumon started at 359 XP, the other forms at zero. There were
+  730 form changes and 622 stars. For every fifth seed, serialized and read
+  the portable snapshot at each choice (5,760 reads). This tests continuity,
+  not player pacing or balance.
+- The anonymous public site and the sign-in redirects through Cognito
+  reached Google. No account was selected. Authenticated tests used local
+  services. Live S3 restoration and physical device testing remain unverified.
+
+## Historical checkpoints
+
+**2026-12-22 · baseline 59a972a · design reviewed three times · production implementation pending.** Existing working changes in frame, theme, options, assets and evolution-duel tests are outside this review's edits. No migration, game feature, release or change to cloud services was performed. Recheck the live diff before starting. The Spanish gallery, study scripts and captures are in the companion design package. This directory retains the decisions, traces to code, samples and three CSV reports.
+
+## Follow-up · automatic migration and evolution presentation
+
+**Supersedes the original status for these two slices only.** [Implemented locally and reviewed](migration-and-reveal.md). Physical database v3 and portable v1–4 now have ordered migration paths. Web evolution hides its target through the charge and draws a new reveal, including reduced motion. The ten 60-frame comparisons used original stand-ins. P2 save conversion, the new routes, XP rules, durable reveal resumption and deployment remain pending.
+
+## Implementation progress
+
+2026-12-22, working tree against 59a972a. The implementation request supersedes the design-only status. The production web app still opens IndexedDB v3, writes v4 transfers and plays legacy adventures. No cloud changes were made. The new transaction body requires a v4 database and an explicit rules 2 owner. Only a disposable browser fixture supplies them.
+
+1. **Baseline.** Added v1–4 unit fixtures, legacy rollover and clipped PvP behavior, and a browser assertion for the abbreviated legacy battle. Repeated the 200,000 seeded combat plans from the study with identical win counts. Seven existing adventure browser cases passed in Chromium. This does not isolate the intermittent restart in the old foreground controller.
+2. **Rules.** Added opt-in core odds, rewards and ledger modules and a web policy. Tested passive caps and fractions, care identity, waiting predicates, mastery, retained surplus, retry, the last credited source, the rolling Social cap and multiple evolutions. The pure conversion uses the old scale for both slots, settles old time once and defers busy saves. Activation and Social receipt delivery still require host integration.
+3. **Routes and storage.** Exercised the generator with 38,940 recommended inputs and extra explicit boss attempts. Checked adjacent choices, usable effects, incentives, difficulty, slots and fallback destinations. Played a full lake route through a form change. Tested ordered reveal, offer, recruitment, star, pause, skip, retreat and summary transitions. The isolated IndexedDB test raced two tabs, reloaded at shot three, forced a duplicate-key abort and settled once. Six journey and migration browser cases passed in Chromium and six in WebKit. These checks cover saved state, not the new map or visual playback.
+4. **Reader work started.** Added parsePortableSave for legacy and v5 validation in the shared web contract and Lambda backup validation. Kept parsePetTransfer and TRANSFER_VERSION legacy-only for existing controllers. Tested two paused journeys, modified payloads, private fields, byte limits and the backend publication path with in-memory storage. The new reader checks the saved itinerary against the generation draws and current catalogue. Freeze or migrate these inputs before any future catalogue or algorithm revision. No v5 upload or save conversion is enabled.
+
+**Verification.** Root check and validate passed, including builds, 134 web and 66 backend unit tests. The build still reports large browser chunks. No browser tests were added to CI.
+
+**Resume at the outstanding storage and integration cases of slices 3–4.** Add separate care records for changes while paused, peer and trade negotiation, main and reserve Social receipts with a persisted trial, and strict local battle and presentation recovery. Implement the whole-save undo and upgrade snapshot, lock handling, rollback and stale-client checks before changing the physical opener. Integrate the foreground owner and the web map only after compatible readers and recovery are verified. Finish the lake pilot, calibration and visual matrix from slices 5–6. Keep writer activation and deployment separate.
+
+### Follow-up · regional difficulty and local opponents
+
+The latest travel decision supersedes the alternate-region recommendation in the three historical passes below. The new route generator keeps the intended destination even for the 198 previously unsupported combinations per seed. It uses the best available local opponents and retains the regional finale when no guardian fits. The current catalogue passed 38,940 recommended previews plus explicit extreme boss checks. No change to the live random encounter odds or writer activation.
+
+The web map now shows tier and primary-partner risk separately. The live game uses the legacy encounter distribution. The route estimator is tested separately and must be selected when the new adventure rules are enabled. See [R1](rules.md) for the adjustable thresholds. Both entry paths check the active partner, allow cancellation and guard the save against a partner change. The computer preference path stays independent.
+
+Reviewed Color and LCD captures at 390 × 844 and 320 × 568. Increased the legibility of difficulty bars, added a legend, folded the warning into the pin and centered the confirmation actions. Root check and validate passed, including 136 web unit tests. One Chromium reload showed unstyled HTML during a concurrent build. With the build complete, all eight map and risk cases passed in Chromium and all eight in WebKit. Physical phones and user calibration remain unverified.
+
+### Follow-up · regional icons
+
+Five visual passes compared flat silhouettes, shaded skulls, a human portrait, curved horns and the final separated teeth with bright eyes. The web map uses the fifth set of original 20 × 20 pixel icons for the ten destinations, legend, current location, selector and regional guide. Use the same silhouettes for LCD. The exclamation mark still indicates personal risk. Boss stars sit outside the traveler's silhouette. The new icons replace the earlier difficulty bars without changing tier, odds, saved state or travel decisions.
+
+### Follow-up · approved atlas and progress view
+
+The approved revision replaces the face pins above with the original blue point, showing a yellow center and brackets for the preview. The traveler's location and preview are independent. Tap a point to preview it, then use the destination button or tap the same point again. The arrows cycle through the atlas. The difficulty artwork appears in the preview, dialog and regional guide. High-risk destinations retain the confirmation before travel.
+
+The counter switches between ordinary points and stars for cleared regions. One or both regional bosses defeated count as one cleared region. The regional list retains habitat navigation, registration totals and both local destinations in the detailed guide. No change to saved state or combat policy is required.
+
+Reviewed Color and LCD with three and ten cleared regions, a genuine battle result after reload, location selection and cancellation, offline visits and the computer preference path. Fixed WebKit focus restoration on Escape by focusing the launcher before opening the native dialog. Root validation passed. The local browser cases stay outside CI.
+
+## Pass 1 · Establish contracts against existing behavior
+
+- Traced XP producers, thresholds, care, transfer scale, combat results, catalog and field data. Identified premature trials on reads, clipped display vs actual XP, failed-trial reset, travel ending on threshold and missing active route in portable state. A visibility restart is a reported symptom. Instrument shot ownership before claiming a single proven root cause.
+- Defined the local ledger, one award per outcome and a persisted presentation cursor. Kept the shared three-hit combat rule. Separated confirmed decisions from proposed prices and pacing in [R1–R4](rules.md).
+- [First sweep](routes-first.csv) picked nearby mandatory residents greedily. A good early match could leave too few later opponents. 594, 656 and 656 combinations failed for seeds 1, 17 and 93.
+- 20 states × two sizes in Chromium Color. The 40 renders exposed a missing background asset. Inspection also found a cropped partner label and ambiguous protection text at 320 px. See the [side-by-side comparison](screens.md).
+
+## Pass 2 · Check ownership and failure boundaries
+
+- Followed the active and reserve partner through switching, Arena, exchange, import, cloud backup, rollback and old clients. A form change can invalidate the saved route owner. A pending reserve trial can prevent the switch needed to resolve it. Store the new form with its route in one transaction, defer reserve presentation, and ship compatible readers first. See [A1–A3](architecture.md) and [P1–P4](compatibility.md).
+- Tested eligibility separately from bar completion. Gekomon at three piles and four wins must wait. A fifth win or one cleanup allows different branches. Preserve overflow and the actual source while blocked. Distinguish this case from a terminal partner.
+- [Second sweep](routes-second.csv) reserved enough unique residents for later mandatory fights. 458 failures per seed remained. Selecting the nearest guardian could still consume the only suitable resident.
+- Reframed the current location, fixed the background, strengthened the LCD pointer and clarified protection. 20 states × two themes × four sizes gave 160 Chromium cases with no automated layout findings. Review still found a misleading default choice and excessive reveal texture.
+
+## Pass 3 · Stress alternatives and recovery
+
+- [Third sweep](routes.csv) filters guardian candidates for enough remaining compulsory opponents. Of 12,980 combinations per seed, 9,005 use the original finale and 3,777 use a recommended guardian. The remaining 198 require a different proposal. Never silently swap a boss or a region. A guardian does not award a star.
+- 66 castle cases have no guardian, 64 jungle and 66 pyramid cases have fewer than three eligible residents, and two jungle cases fail the compulsory search. Village of Beginnings supplied a candidate for both slots of all 649 partners in each sample. Revalidate it against the current catalog and unlocked destinations before suggesting a move. Keep Cancel available and the cooldown untouched.
+- Equalized alternate actions, simplified the reveal and added eight exceptional states. [28 scenes](screens.md) × Color and LCD × 320 × 568, 390 × 844, 430 × 932 and 1280 × 900. 224 cases in Chromium and 224 in WebKit with no findings in the scripted layout and asset checks. Separately exercised gallery navigation, the linked crossing, LCD, the blocked branch and map centering at 360 and 1280 px in both engines. Corrected initial iframe sizing during that check. These engines do not establish device, translation or production compatibility.
+- Root check passed 10 tasks. Web unit suite passed 107 tests. These cover the existing tree. [Acceptance](acceptance.md) lists the separate tests required for implementation.
+
+## Reproducing and interpreting the route study
+
+Run `node routes.cjs` in the extracted design package beside `datos.js` and `modelo.js`. It regenerates the final report with the embedded historical catalog. Earlier CSVs are archived runs. Use the actual field tier instead of a positional tier array in production. Each row aggregates one region for one seed. Counts are per form and slot, not unique users or estimates of traffic. Each pass examined 38,940 inputs.
+
+1. Compute exact odds for 649 hatched forms × ten regions × two boss slots. Remove self and both boss IDs. Exclude ordinary matches below .20. For a boss below .20 prefer a guardian nearest .38 leaving at least 3, 4 or 5 other opponents at equal or better odds for the player, according to tier. Remove the guardian. Enforce the finale floor. Reject pools under three.
+2. Fill compulsory positions first. Sort unused candidates at or below previous player odds from easiest to hardest. With k positions remaining, exclude the last k − 1 candidates from the current draw. Rank the rest by target distance then ID. Choose among the first three with the seeded generator. Reserve an optional elite at least one percentage point harder than the last compulsory fight if possible.
+3. At each rival fork avoid adjacent fixed species. Prefer unused matches. Count a two-rival fork only if it meets the gap and both payout checks in R1. Otherwise budget the data alternative. A missing elite budgets a resource fork. These are structural checks. They do not enumerate all possible sequences of resources, substitutes, recruitments and changing forms.
+4. Production must separately validate each explicitly selected boss, legal resource choices along every path, and the absence of consecutive repeats. The sweep measures one recommended itinerary per input. It cannot certify all opt-in extreme bosses, a final price curve or every random seed.
+
+## Handoff
+
+Start with characterization and a disposable lake fixture, then implement the pure reducers. Keep writers disabled until migration, concurrent tabs, storage failure and rollback checks pass. Before rollout recalibrate actual time to **eligible evolution** with the revised shield, multiplier, carry and changing opponents. Measure care-only play and unavailable-region explanations. Check all four languages on small screens and actual mobile devices. No requested gameplay change is marked shipped by this review.
+
+## Browser audit · 2026-12-22
+
+### Pass 1 · Reproduction
+
+The audit compares the working tree above 59a972a with the latest atlas decisions. The live browser still uses the original adventure and XP rules. The isolated journey store and the rules 2 tests cannot establish playable route coverage.
+
+- QA01 · The visual tour captured Team as Dex, then retried a hidden frame on the Filters step. Reproduced on Chromium at 390 × 844. Team correctly opens first. The tour needs to select Dex explicitly and handle high-risk travel confirmations before checking scenery.
+- QA02 · At 390 × 844 the device pairing input clips the example after its third group. Check the actual formatted code, the surrounding controls and the 320 px layout before fixing.
+- QA03 · Open Map → Regions → Digital City, select Factorial Town and trigger a save notification. The guide resets to Digital City and scrolls to the top without a travel command. The new button could send the player to the wrong destination. Reproduced in es, gl, ko and en.
+- QA04 · Map → Team → browser Back restores Partner. The map entered the history stack as the home page and briefly notified the companion frame that it was active.
+- QA05 · The Social activity label hides the count at 320 px in Spanish and 360 px in Galician. A full friend code overflows by 81 px at 320 px. The pairing input overflows by 103 px. The last digits are visible while the beginning scrolls away.
+- QA06 · The add and invite prompts require simultaneous presence despite queued mail. Gift and delivery details imply synchronous delivery. Spanish and Galician habitat labels mix English boss terminology with localized risk warnings.
+- QA07 · The first 106-case Chromium run ended with 100 passes and six failures. Alongside QA01, the Dex filter, Team order, Spanish More and English Social navigation checks use outdated paths or labels. The battle receipt fixture calls a restore now forbidden during pending playback. Keep the guard, assert the refusal and exercise a conflicting legacy record separately.
+- QA08 · The live battle result formats the full theoretical award even when the remaining gauge is smaller. The baseline already reproduces 98% → 100% as a nominal 20% win. Display the credited fraction for the selected fighter and preserve the original flat reward for pre-awarded legacy records. Keep progression and storage formats unchanged.
+- QA09 · During the 12-second friend lookup, the user can edit the code or leave Social. Only the child section was checked, so the old lookup could still send the original invitation when the parent view was hidden. Invalidate the lookup on input or exit and check the destination before sending.
+
+### Pass 2 · Fixes and targeted checks
+
+The updated Chromium subset passed 33 cases, including all six failing specs, a new map history case and the 96-image tour. In five viewport and locale combinations the destination now stays on Factorial Town, Back restores Map and the formatted codes and activity count fit. Checked the saved-duel intro, contact, result, offer and reveal frames. The browser test for returning after 12 hours completed a single duel after a save refresh.
+
+- QA10 · The static build with no online endpoint shows empty copy controls and an indefinite connection in device pairing and code combat. The socket cannot start in this configuration. Keep existing account actions for a configured service and show the actual unavailable state in the static build.
+- QA11 · The guide refresh still replaces focused controls even if the data is identical. Preserve interaction on refresh, including focus when possible. The visual tour also captures the same viewport twice for Options and Backups.
+- QA12 · Cross-theme review of the ten guides found truncated destination names in LCD (e.g. Ancient Dino Region and Upside-Down Pyramid). Wrapping was restricted to Color.
+- Validation note · Running a separate production build while Playwright served dist/client briefly removed service-worker.js. The server exited with ENOENT. Discard that interrupted run and execute the full suite after building.
+- QA13 · Reproduced a lost confirmation with a weak primary. Choose Dark Terminal, leave the warning open, deliver a save update and confirm. The preview still shows the castle, the saved location remains Dragon Eye Lake and no error appears. The busy flag prevented the first probe from waiting on the refresh, so the second probe read the selected location after the dialog closed. Save notifications increment the same revision used to reject stale navigation.
+- QA14 · During regression testing the new missing-service status overwrote the result after resuming an agreed duel without the socket. Reproduced in battle.spec.ts. The unavailable message must be an initial state only. The outcome remains authoritative.
+- QA15 · The boss-star check reloads directly on Map, previously assumed to reopen Partner. Verify that #map restores the saved region, then explicitly switch to Partner for the gauge assertion. Check that the progress toggle and single victory still survive navigation.
+- QA16 · WebKit exposed a second hidden-frame assumption in the regional risk fixture. Loading /#map does not require the hidden Partner frame to paint. Wait on the map readiness and the persisted primary's expected cleared count instead.
+
+### Pass 3 · Regression results and remaining scope
+
+| Findings | Resolution and evidence |
+| --- | --- |
+| QA01, QA07, QA15, QA16 | The tour selects each active panel and accepts the risk dialog when present. The test for an old battle first checks that a current restore is refused and only then constructs a conflicting legacy fixture. The boss and regional tests check the visible route on reload. |
+| QA02, QA05, QA12 | Formatted codes wrap their actions when needed. Tabs reserve room for the activity count. Both themes wrap location labels. The tour checks both choices in every regional guide for clipping. |
+| QA03, QA04, QA11 | Map has a history entry at /#map. The regional preview, focus, scroll and expanded residents survive a normal save refresh. Changing the visit or source discards the preview. The map test exercises Back and Forward without committing travel. |
+| QA06, QA09 | The four locales describe asynchronous friend requests and gifts. Spanish and Galician use consistent boss names. Changing the input or leaving the view cancels the outstanding lookup. The regression checks that no old invitation reaches the outbox. |
+| QA08, QA14 | Battle completion reports the actual credited gauge fraction of the selected fighter. The 39.2M → 40M case yields 2%. An already rewarded legacy record keeps its historical flat prize. An unavailable socket cannot replace the restored result text. |
+| QA10 | Offline-only builds identify unavailable features, disable unavailable inputs and prevent copying an empty code. A configured signed-out game keeps its login path. |
+| QA13 | Save notifications during travel are coalesced until confirmation or cancellation. The transaction still verifies the original partner and form. Repeating the castle case now saves Dark Terminal. Both guide and atlas paths were exercised. |
+
+The focused 19-case regression set passed in Chromium and WebKit. It covers both themes, reduced motion, reveal timing, a twelve-hour absence, playback recovery, partial XP, two-tab isolated journey recovery, WebSocket reconnect, signed-out traffic, pairing, friend lookup, offline region travel and navigation. Additional disposable browser sessions checked Spanish at 320 × 568 and 390 × 844, Galician at 360 × 720, Korean at 320 × 568 and English at 1280 × 900. With Color enabled at 320 × 568, both engines retained two piles and 10% after one cleaning, one feeding and a reload. The visual tour captured 96 states, including all 20 destinations and 10 regional guides in both themes. The local review gallery also contains before and after comparisons.
+
+Production credentials, Google OAuth, deployed AWS services, real devices and physical network loss are outside this local audit. Browser tests use isolated storage and local backend adapters. The inactive rules 2 route UI, new XP policy and v5 writer are not validated as a live playthrough. Retain the implementation boundary above. Web bundles still trigger Vite's size warning. Run the static export after the build and before browser tests, never concurrently with their preview server.
+
+Final verification · All 108 Playwright cases passed in Chromium, including the visual tour. The 19 targeted WebKit cases passed. Root validation and the static export passed. The local gallery loaded all 142 images at 360 and 1080 px.
+
+## 2026-12-22 · Migration audit of the local working tree
+
+The local implementation has advanced since the earlier v3 notes. The checked-in database opener at 59a972a requests version 2. The working tree requests version 4. Neither observation establishes the production version. Release numbers do not select migrations.
+
+- IndexedDB applies contiguous steps in one version change transaction. Step 2 → 3 assigns clocks and preserves a preimage when needed. Step 3 → 4 fences old clients. Gameplay conversion to rules 2 runs separately on a safe read, after pending legacy commitments resolve. A failed gameplay write can leave a v4 database with a legacy save, so retry must inspect the save itself.
+- Files, device transfers and cloud restores share the portable reader. Versions 1–4 use the legacy chain through v4. Format 5 has a separate decoder. Accepting a legacy file does not run a standalone 4 → 5 script or update an S3 object in place. The first pre-conversion snapshot is local and separate from undo.
+- All 136 web unit tests passed. The six migration cases and one journey storage case passed in both Chromium and WebKit. Additional isolated local probes with a stage 3 owner at 20,000,000 of 40,000,000 preserved 180 of 360 from database versions 1 and 2. Two concurrent openers converged on one converted owner. A simulated exception on the converted owner write left the old owner and no partial conversion snapshot. This does not simulate physical disk exhaustion.
+
+### Open findings before rollout
+
+In isolated browser profiles, create a v4 database with a pet store and a legacy-shaped current owner at node 3-001, current timestamps and one valid event. Apply one mutation per run and open the game. Both browser engines reproduced the following results.
+
+| Mutation | Observed persisted result | Required regression |
+| --- | --- | --- |
+| Add rules 3 and an unknown progress field to the owner or its legacy reserve | Converted to rules 2 and dropped the unknown field from the active record | Reject unknown rule versions before treating either slot as legacy. Preserve all records and explain that a newer client is required. |
+| Remove the owner's gauge | Wrote a legacy gauge of 40,000,000 | Reject incomplete local data without advancing time, triggering evolution or writing a replacement. |
+| Set the owner's gauge to −6,000,000 | Wrote −54 on the new scale | Validate input and converted output inside the transaction. Preserve the original and support recovery. |
+
+These are synthetic malformed or future records, distinct from a newer IndexedDB version, which the opener already rejects. Add durable regression tests for these cases, both slots, retry after abort and unknown rules in previous saves. Validate a full local round trip before committing, without imposing portable size limits on local saves. Test recovery from the preserved snapshot and keep readers compatible with the highest deployed version. This pass audited the implementation only. It did not change runtime behavior or access production data.
+
+References include [IndexedDB transaction abort](https://www.w3.org/TR/IndexedDB-3/#abort-transaction), [MongoDB schema versioning](https://www.mongodb.com/docs/manual/data-modeling/design-patterns/data-versioning/schema-versioning/) and [migrate-mongo pending scripts](https://github.com/seppevs/migrate-mongo).
+
+## 2026-12-22 · Migration implementation and follow-up
+
+The [revised contract](save-migrations.md) supersedes the earlier physical v3 status. The explicit registries remain. They now validate the first supported revision even if the caller starts later. No new version, applied-script log, filename ordering, external dependency or automatic historical snapshot replacement was introduced.
+
+- The physical upgrade validates existing owners before clock conversion. A shared local reader checks both slots before use by gameplay, social effects or undo. Legacy file parsing rejects incompatible unit markers before projection. Future rules and malformed gauge probes above now fail without advancing the affected save.
+- The XP write preserves the original owner, legacy timer, previous owner and both adventure records in the first local preimage. Conversion checks both ledgers and reads the new owner back inside its transaction. A simulated write failure and a deliberately mismatched write both rolled back, including the clock and snapshot. A subsequent read completed once. Checks include two tabs, incompatible undo, deferred trade, long histories and old files 1–4 through export to 5 and undo. Replacement before the first gameplay read now attaches the old timer to the outgoing save.
+- WebKit's local upload test intermittently submitted a multipart body with an empty file instead of the declared 542 bytes. The local backend rejected the checksum with HTTP 409. This recurred once in 12 isolated runs. The client now materializes the browser-encoded multipart body with its matching boundary before sending it. The failure did not recur in 20 isolated repeats. Backend integrity checks are unchanged.
+
+Validation uses disposable profiles, generated saves and local service adapters. Injected exceptions exercise transaction handling, not real disk exhaustion or power loss. A failed migration can retry. An already damaged save remains untouched for a compatible reader or deliberate repair. Do not silently restore a potentially unrelated snapshot. Before release confirm that the deployed readers support format 5 and use a rollback build compatible with database 4.
+
+Final local checks passed. Root validation included 140 web and 67 backend unit tests. Static export succeeded. The same 38 integration cases passed in Chromium and WebKit, including 18 migration cases in each engine.

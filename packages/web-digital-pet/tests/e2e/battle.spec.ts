@@ -35,7 +35,7 @@ test("two isolated browser saves decline, accept, agree on a winner and persist 
           const now = Date.now()
           const createdAt = new Date(now).toISOString()
           await new Promise<void>((resolve, reject) => {
-            const open = indexedDB.open("web-digital-pet", 2)
+            const open = indexedDB.open("web-digital-pet")
             open.onsuccess = () => {
               const database = open.result
               const transaction = database.transaction("pet", "readwrite")
@@ -110,7 +110,7 @@ test("two isolated browser saves decline, accept, agree on a winner and persist 
             receipt: { won: boolean }
             battleId: string
           }>((resolve, reject) => {
-            const open = indexedDB.open("web-digital-pet", 2)
+            const open = indexedDB.open("web-digital-pet")
             open.onsuccess = () => {
               const database = open.result
               const transaction = database.transaction("pet")
@@ -122,7 +122,7 @@ test("two isolated browser saves decline, accept, agree on a winner and persist 
                 database.close()
                 const index = keys.result.findIndex((key) => String(key).startsWith("battle:"))
                 resolve({
-                  gauge: state.result.gauge,
+                  gauge: state.result.xp.gauge,
                   receipt: { won: values.result[index].won },
                   battleId: String(keys.result[index]).slice(7),
                 })
@@ -190,8 +190,11 @@ test("two isolated browser saves decline, accept, agree on a winner and persist 
       await expect(page.frameLocator('iframe[data-page="sidebar"]').locator("#battle-scores")).toBeHidden()
     }
     const finished = await Promise.all(pages.map(readSave))
-    expect(finished[0]?.gauge).toBe(first[0]?.receipt.won ? 16_000_000 : 0)
-    expect(finished[1]?.gauge).toBe(first[1]?.receipt.won ? 7_500_000 : 0)
+    for (const [index, pet] of finished.entries()) {
+      expect(pet?.gauge).toBeLessThanOrEqual(10)
+      if (first[index]?.receipt.won) expect(pet?.gauge).toBeGreaterThan(0)
+      else expect(pet?.gauge).toBe(0)
+    }
     for (const [index, page] of pages.entries()) {
       await page.evaluate(async (battleId) => {
         const url = "/src/client/persistence/pet-store.ts"

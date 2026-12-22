@@ -4,7 +4,7 @@ import { saveAdventure as save } from "./helpers/adventure.ts"
 const saved = (page: Page) =>
   page.evaluate(async () => {
     const database = await new Promise<IDBDatabase>((resolve) => {
-      const request = indexedDB.open("web-digital-pet", 2)
+      const request = indexedDB.open("web-digital-pet")
       request.onsuccess = () => resolve(request.result)
     })
     const transaction = database.transaction("pet", "readonly")
@@ -14,15 +14,23 @@ const saved = (page: Page) =>
         const request = store.get(key)
         request.onsuccess = () => resolve(request.result)
       })
-    const pet = await read<{ gauge: number; combatVictories?: number }>("current")
+    const pet = await read<{
+      gauge: number
+      combatVictories?: number
+      xp?: { gauge: number; combatVictories: number }
+    }>("current")
     const adventure = await read<{
       state: { elapsedMs: number; running: boolean; event?: { plan?: unknown }; collected: number; victories: number }
     }>("adventure")
     database.close()
-    return { gauge: pet.gauge, combatVictories: pet.combatVictories ?? 0, adventure: adventure.state }
+    return {
+      gauge: pet.xp?.gauge ?? pet.gauge,
+      combatVictories: pet.xp?.combatVictories ?? pet.combatVictories ?? 0,
+      adventure: adventure?.state,
+    }
   })
 
-test("adventure walks quickly, finds move past, collection earns once, and reload resumes paused", async ({
+test("a legacy adventure walks quickly, finds move past, collection earns once, and reload resumes paused", async ({
   page,
   context,
 }, testInfo) => {
@@ -37,7 +45,7 @@ test("adventure walks quickly, finds move past, collection earns once, and reloa
   await page.goto("/")
   const pet = page.frameLocator('iframe[data-page="sidebar"]')
   await expect(pet.locator("#name")).not.toHaveText("")
-  await save(page)
+  await save(page, false, true)
   await page.evaluate(async () => {
     await navigator.serviceWorker.ready
     if (!navigator.serviceWorker.controller)
@@ -125,6 +133,11 @@ test("a saved adventure fight plays in the pet viewer and XP waits for the last 
   await save(page, true)
   await expect(pet.locator("#adventure-toggle")).toHaveAttribute("aria-label", "Continue")
   const original = (await saved(page)).adventure.event?.plan
+  // Old saves can contain abbreviated plans. Recovery must preserve the original shots.
+  expect(original).toEqual({
+    outcome: "player",
+    shots: Array.from({ length: 3 }, () => ({ shooter: "player", hit: true })),
+  })
   await page.clock.pauseAt(await page.evaluate(() => Date.now() + 1000))
   await pet.locator("#adventure-toggle").click()
   await expect(pet.locator(".pet-module")).toHaveClass(/battling/)
@@ -180,16 +193,14 @@ test("a disabled Adventure countdown persists on reload and becomes available af
   await page.setViewportSize({ width: 390, height: 844 })
   await page.screenshot({ path: testInfo.outputPath("adventure-ready.png") })
   await pet.locator("#adventure-toggle").click()
-  await expect(pet.locator(".pet-module")).toHaveClass(/adventuring/)
-  await page.mouse.move(0, 0)
-  await page.screenshot({ path: testInfo.outputPath("adventure-running.png") })
-  await pet.locator("#adventure-toggle").click()
+  const click = (id: string) => pet.locator('[data-route-action="' + id + '"]').click()
+  await click("start")
+  await click("pause")
   await expect(pet.locator("#adventure-toggle")).toHaveAttribute("aria-label", "Continue")
-  await page.mouse.move(0, 0)
-  await page.screenshot({ path: testInfo.outputPath("adventure-paused.png") })
   await pet.locator("#adventure-toggle").click()
-  await expect(pet.locator(".pet-module")).toHaveClass(/adventuring/)
-  await pet.locator("#adventure-stop").click()
+  await click("retreat")
+  await click("confirm")
+  await click("home")
   await expect(pet.locator("#adventure-toggle")).toBeVisible()
   await expect(pet.locator("#adventure-toggle")).toBeDisabled()
   await expect(pet.locator("#adventure-toggle")).toHaveText("2:00")
@@ -210,7 +221,7 @@ test("a disabled Adventure countdown persists on reload and becomes available af
   await expect(pet.locator("#adventure-toggle")).toBeEnabled()
   await expect(pet.locator("#adventure-toggle")).toHaveText("Adventure")
   await pet.locator("#adventure-toggle").click()
-  await expect(pet.locator(".pet-module")).toHaveClass(/adventuring/)
+  await expect(pet.locator('[data-route-action="start"]')).toBeVisible()
 })
 
 test.describe("battle intro artwork", () => {
@@ -270,7 +281,7 @@ test("recruitment survives reload and adopts a new generation with its own adven
   await expect(pet.locator("#adventure-toggle")).toBeEnabled()
   const result = await page.evaluate(async () => {
     const database = await new Promise<IDBDatabase>((resolve) => {
-      const request = indexedDB.open("web-digital-pet", 2)
+      const request = indexedDB.open("web-digital-pet")
       request.onsuccess = () => resolve(request.result)
     })
     const store = database.transaction("pet", "readonly").objectStore("pet")
@@ -278,6 +289,7 @@ test("recruitment survives reload and adopts a new generation with its own adven
     const state = await new Promise<{
       currentNodeId: string
       gauge: number
+      xp?: { gauge: number; combatVictories: number }
       events: { currentNodeId: string }[]
       retiredPartners: { partnerId: string; events: { currentNodeId: string }[] }[]
       food?: unknown
@@ -289,7 +301,7 @@ test("recruitment survives reload and adopts a new generation with its own adven
       request.onsuccess = () => resolve(request.result)
     })
     database.close()
-    return { state, now: Date.now() }
+    return { state: state.xp ? { ...state, ...state.xp } : state, now: Date.now() }
   })
   expect(result.state.currentNodeId).toBe("3-007")
   expect(result.state.gauge).toBe(0)
@@ -321,7 +333,7 @@ test("a boss reveals itself in the viewer, awards 50% after combat and leaves a 
   await save(page, true)
   await page.evaluate(async () => {
     const database = await new Promise<IDBDatabase>((resolve) => {
-      const request = indexedDB.open("web-digital-pet", 2)
+      const request = indexedDB.open("web-digital-pet")
       request.onsuccess = () => resolve(request.result)
     })
     await new Promise<void>((resolve) => {
@@ -357,15 +369,22 @@ test("a boss reveals itself in the viewer, awards 50% after combat and leaves a 
   await pet.locator("#adventure-stop").click()
   await pet.locator("#world-location").click()
   const star = page.locator('[data-map-zone="digital-ocean"] .map-boss-star')
+  await expect(page.locator("#map-cleared")).toBeVisible()
+  await page.locator("#map-progress").click()
   await expect(star).toBeVisible()
   await page.screenshot({ path: testInfo.outputPath("adventure-boss-map.png") })
   await page.locator("#map-regions-tab").click()
   await page.locator('[data-region="digital-ocean"]').click()
   await expect(page.locator(".world-bosses .world-boss-star")).toHaveCount(1)
   await page.reload()
+  await expect(page.locator("#world-map-view")).toBeVisible()
+  await expect(page.locator("#map-cleared")).toBeVisible()
+  await page.locator('a[data-page="sidebar"]').click()
   await expect(pet.locator("#percent")).toHaveText("50%")
   await pet.locator("#world-location").click()
+  await expect(page.locator("#map-cleared")).toBeVisible()
+  await page.locator("#map-progress").click()
   await expect(star).toBeVisible()
-  expect((await saved(page)).gauge).toBe(20_000_000)
+  expect((await saved(page)).gauge).toBe(180)
   expect(errors).toEqual([])
 })

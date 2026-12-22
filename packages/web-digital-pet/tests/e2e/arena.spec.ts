@@ -24,10 +24,24 @@ test("Arena selection persists separately from the principal and battles reward 
     await alice.evaluate(async () => {
       const url = "/src/client/persistence/pet-store.ts"
       const store = await import(url)
-      const pet = await store.readLocalState()
+      const pet = (await store.exportSave()).state
       await store.replaceLocalState({
-        ...pet,
-        reserve: { ...pet, partnerId: "alice-reserve", currentNodeId: "3-073", gauge: 100, pausedAt: Date.now() },
+        version: 5,
+        state: {
+          ...pet,
+          reserve: {
+            partner: {
+              partnerId: "alice-reserve",
+              currentNodeId: "3-073",
+              rules: 2,
+              revision: 0,
+              createdAt: pet.createdAt,
+              xp: { ...pet.xp, gauge: 100 },
+              events: [{ createdAt: pet.createdAt, currentNodeId: "3-073" }],
+            },
+            pausedAt: Date.now(),
+          },
+        },
       })
       window.dispatchEvent(new Event("digital-pet:save-updated"))
     })

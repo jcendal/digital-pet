@@ -28,7 +28,19 @@ export default defineConfig({
       url: "http://127.0.0.1:4178/health",
       reuseExistingServer: false,
     },
-    { command: "node tests/e2e/server.mjs", url: "http://127.0.0.1:4175", reuseExistingServer: false },
+    {
+      command: "node tests/e2e/server.mjs",
+      url: "http://127.0.0.1:4175",
+      env: { PORT: "4175" },
+      reuseExistingServer: false,
+    },
+    // The service-worker suite changes HTTP responses and counts network traffic.
+    {
+      command: "node tests/e2e/server.mjs",
+      url: "http://127.0.0.1:4179",
+      env: { PORT: "4179" },
+      reuseExistingServer: false,
+    },
     {
       command: "node dist/server.js",
       url: "http://127.0.0.1:4176",

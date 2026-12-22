@@ -6,8 +6,9 @@ import type { TeamCommand, TeamCommandOutcome } from "@jcendal/digital-pet-core/
 import { DEFAULT_WORLD_VISIT, isWorldVisit } from "@jcendal/digital-pet-fields/application/world.ts"
 import { discoveredEggFamilies } from "@jcendal/digital-pet-fields/data/egg-discoveries.ts"
 import type { WorldVisit } from "@jcendal/digital-pet-fields/domain/world.ts"
-import { rewardArenaWinner } from "../../domain/battle/arena.ts"
+import { creditedBattleFraction, rewardArenaWinner } from "../../domain/battle/arena.ts"
 import { type AgreedBattle, type PendingBattle, parsePendingBattle } from "../../domain/battle/saved-battle.ts"
+import { upgradeExperience } from "../../domain/pet/experience-upgrade.ts"
 import {
   advanceLocalPet,
   beginNewPartner,
@@ -21,10 +22,29 @@ import {
   petLocalEgg,
   replaceLocalPartner,
 } from "../../domain/pet/progress.ts"
+import { checkLegacyTrip, checkSavedProgress } from "../../domain/pet/saved-progress.ts"
 import { applyLocalTeamCommand } from "../../domain/pet/team.ts"
+import { tickPartner } from "../../domain/pet/web-experience.ts"
+import { changeTeam, needsTrial, teamView } from "../../domain/pet/web-team.ts"
+import { journeySnapshot } from "../../domain/transfer/journey-reader.ts"
+import {
+  MAX_BACKUP_BYTES,
+  type PortableSave,
+  parsePortableSave,
+  TRANSFER_VERSION,
+} from "../../domain/transfer/protocol.ts"
 import { IntlModule } from "../../shared/i18n.ts"
 import { assertNoExchange, completed, localMutationLocked, openDatabase, resultOf } from "./database.ts"
-import { assertContext, type OnlineContext, rotateSaveIdentity } from "./online-store.ts"
+import { readJourneySave, usesJourneyRules, writeJourneySave } from "./journey-store.ts"
+import {
+  assertContext,
+  EFFECT_LOCK_KEY,
+  type OnlineContext,
+  onlineTransaction,
+  rotateSaveIdentity,
+} from "./online-store.ts"
+import { awardSocial, blockedProgress, browserView, care, storedView } from "./progress-store.ts"
+import { readOwner, type Stored } from "./saved-owner.ts"
 
 const STORE_NAME = "pet"
 const STATE_KEY = "current"
@@ -38,10 +58,17 @@ const CODE_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"
 
 /** Consume the old save-wide timer once, assigning it only to its current owner. */
 const readStoredPartner = async (store: IDBObjectStore): Promise<LocalPetState | undefined> => {
-  const state = await resultOf<LocalPetState | undefined>(store.get(STATE_KEY))
+  const state = await readOwner(store)
   if (!state) return undefined
+  if (usesJourneyRules(state)) return undefined
   if (await localMutationLocked(store)) return state
   const legacy = await resultOf<number | undefined>(store.get(LEGACY_ADVENTURE_READY_KEY))
+  return consumeClock(store, state, legacy)
+}
+
+const consumeClock = (store: IDBObjectStore, state: LocalPetState, legacy: number | undefined) => {
+  if (legacy !== undefined && (!Number.isSafeInteger(legacy) || legacy < 0))
+    throw new Error(IntlModule.translate("petStore.invalidProgress"))
   const readyAt = limitAdventureReadyAt(state.adventureReadyAt ?? legacy ?? 0, Date.now())
   const next = state.adventureReadyAt === readyAt ? state : { ...state, adventureReadyAt: readyAt }
   if (next !== state) store.put(next, STATE_KEY)
@@ -60,7 +87,8 @@ export const applyBrowserTeamCommand = async (
     const transaction = database.transaction(STORE_NAME, "readwrite")
     const done = completed(transaction)
     const store = transaction.objectStore(STORE_NAME)
-    const state = await readStoredPartner(store)
+    const owner = await readOwner(store)
+    const state = owner && usesJourneyRules(owner) ? teamView({ owner }) : await readStoredPartner(store)
     const pending = await resultOf(store.get(PENDING_BATTLE_KEY))
     const saved = await resultOf<{ partnerId: string; state: unknown } | undefined>(store.get(ADVENTURE_KEY))
     const adventure = saved && saved.partnerId === state?.partnerId ? parseAdventure(saved.state) : undefined
@@ -78,6 +106,16 @@ export const applyBrowserTeamCommand = async (
     ) {
       await done
       return { kind: "rejected", reason: "invalid_input" }
+    }
+    if (owner && usesJourneyRules(owner)) {
+      const save = await readJourneySave(store, owner)
+      const blocked = Boolean(
+        pending || (await localMutationLocked(store)) || (await blockedProgress(store)) || !active(),
+      )
+      const changed = changeTeam(save, command, now, blocked, eggFamilyId)
+      if (changed.save) writeJourneySave(store, changed.save)
+      await done
+      return changed.outcome
     }
     const changed = applyLocalTeamCommand(
       state,
@@ -115,7 +153,8 @@ export const readAdventureState = async () => {
     const transaction = database.transaction(STORE_NAME, "readonly")
     const store = transaction.objectStore(STORE_NAME)
     const saved = await resultOf<{ partnerId: string; state: unknown } | undefined>(store.get(ADVENTURE_KEY))
-    const pet = await resultOf<LocalPetState | undefined>(store.get(STATE_KEY))
+    const pet = await readOwner(store)
+    if (usesJourneyRules(pet) || usesJourneyRules(saved?.state)) return undefined
     const adventure = saved?.partnerId === pet?.partnerId ? parseAdventure(saved?.state) : undefined
     return adventure?.nodeId === pet?.currentNodeId ? adventure : undefined
   } finally {
@@ -184,6 +223,7 @@ export const browserAdventureStore: AdventureStore = {
         if (next.adventure !== adventure)
           store.put({ partnerId: state.partnerId, state: next.adventure }, ADVENTURE_KEY)
         if (next.replacement) {
+          store.delete(ADVENTURE_KEY)
           const input = next.replacement
           store.put(
             replaceLocalPartner(
@@ -256,6 +296,19 @@ export const settleBattle = async (
     const pending = storedPending === undefined ? undefined : parsePendingBattle(storedPending)
     const adventure = await resultOf<{ partnerId: string; state: unknown } | undefined>(store.get(ADVENTURE_KEY))
     const trip = adventure?.partnerId === expected.partnerId ? parseAdventure(adventure?.state) : undefined
+    const owner = await readOwner(store)
+    if (owner && usesJourneyRules(owner) && !receipt) {
+      const fighter = owner.partnerId === expected.partnerId ? owner : owner.reserve?.partner
+      if (
+        !fighter ||
+        fighter.partnerId !== expected.partnerId ||
+        fighter.currentNodeId !== expected.currentNodeId ||
+        needsTrial(fighter) ||
+        (await blockedProgress(store)) ||
+        (fighter === owner ? adventure : owner.reserve?.trip)
+      )
+        throw new Error(IntlModule.translate("social.busy"))
+    }
     if (adventureBusy(trip)) throw new Error(IntlModule.translate("adventure.finishFirst"))
     if (pending && pending.battleId !== battle.battleId)
       throw new Error(IntlModule.translate("controller.finishTheSavedBattleFirst"))
@@ -317,7 +370,11 @@ export const checkpointBattle = (battleId: string, completedShots: number): Prom
   })
 
 /** Award XP, record completion and clear playback atomically after the outcome was shown. */
-export const finishPendingBattle = async (battleId: string): Promise<{ readonly rewarded: boolean } | undefined> => {
+export const finishPendingBattle = async (
+  battleId: string,
+): Promise<
+  { readonly rewarded: boolean; readonly points?: number; readonly creditedFraction?: number } | undefined
+> => {
   const database = await openDatabase()
   try {
     const transaction = database.transaction(STORE_NAME, "readwrite")
@@ -338,16 +395,36 @@ export const finishPendingBattle = async (battleId: string): Promise<{ readonly 
     const state = await readStoredPartner(store)
     const won = pending.plan.outcome === pending.localSide
     const opponent = pending.localSide === "player" ? pending.receiver : pending.challenger
+    const owner = await readOwner(store)
+    if (owner && usesJourneyRules(owner)) {
+      const now = Date.now()
+      const points =
+        won && !pending.rewarded && pending.rewardTarget && receipt?.completedAt === undefined
+          ? await awardSocial(store, owner, pending.rewardTarget, opponent.nodeId, now)
+          : 0
+      const rewarded = pending.rewarded || points > 0
+      store.put(
+        { won, settledAt: receipt?.settledAt ?? pending.agreedAt, rewarded, points, completedAt: now },
+        receiptKey,
+      )
+      store.delete(PENDING_BATTLE_KEY)
+      await done
+      return { rewarded, points }
+    }
     const next =
       state && won && !pending.rewarded && pending.rewardTarget && receipt?.completedAt === undefined
         ? rewardArenaWinner(state, pending.rewardTarget, opponent.nodeId, Date.now())
         : state
-    const rewarded = pending.rewarded || Boolean(state && next !== state)
+    const creditedFraction =
+      state && next && next !== state && pending.rewardTarget
+        ? creditedBattleFraction(state, next, pending.rewardTarget.partnerId)
+        : 0
+    const rewarded = pending.rewarded || creditedFraction > 0
     if (next !== state) store.put(next, STATE_KEY)
     store.put({ won, settledAt: receipt?.settledAt ?? pending.agreedAt, rewarded, completedAt: Date.now() }, receiptKey)
     store.delete(PENDING_BATTLE_KEY)
     await done
-    return { rewarded }
+    return creditedFraction > 0 ? { rewarded, creditedFraction } : { rewarded }
   } finally {
     database.close()
   }
@@ -367,34 +444,66 @@ const initialState = (now: number): LocalPetState => {
   }
 }
 
-export const readLocalState = async (): Promise<LocalPetState> => {
-  const database = await openDatabase()
-  try {
-    const transaction = database.transaction(STORE_NAME, "readwrite")
-    const done = completed(transaction)
-    const store = transaction.objectStore(STORE_NAME)
-    const stored = await readStoredPartner(store)
-    const now = Date.now()
-    const locked = await localMutationLocked(store)
-    const state = stored ? (locked ? stored : advanceLocalPet(stored, now)) : initialState(now)
-    if (state !== stored) store.put(state, STATE_KEY)
-    await done
-    return state
-  } finally {
-    database.close()
+const readProgress = async (store: IDBObjectStore): Promise<LocalPetState> => {
+  const now = Date.now()
+  const original = await readOwner(store)
+  const locked = Boolean(
+    (await localMutationLocked(store)) ||
+      (await resultOf(store.get(EFFECT_LOCK_KEY))) ||
+      (await resultOf(store.get(PENDING_BATTLE_KEY))),
+  )
+  if (original && usesJourneyRules(original)) {
+    const save = await readJourneySave(store, original)
+    const next = locked || save.trip?.phase.kind === "battle" ? original : tickPartner(original, now)
+    const owner = next === original ? original : { ...original, ...next }
+    if (owner !== original) store.put(owner, STATE_KEY)
+    return browserView(store, owner)
   }
-}
-
-/** Animation checkpoints inspect identity without advancing time or taking a write transaction. */
-export const peekLocalState = async (): Promise<LocalPetState | undefined> => {
-  const database = await openDatabase()
-  try {
-    const transaction = database.transaction(STORE_NAME, "readonly")
-    return await resultOf<LocalPetState | undefined>(transaction.objectStore(STORE_NAME).get(STATE_KEY))
-  } finally {
-    database.close()
+  if (locked && original) return original
+  const legacy = await resultOf<number | undefined>(store.get(LEGACY_ADVENTURE_READY_KEY))
+  const state = original ? consumeClock(store, original, legacy) : initialState(now)
+  const saved = await resultOf<{ partnerId: string; state: unknown } | undefined>(store.get(ADVENTURE_KEY))
+  if (saved !== undefined) checkLegacyTrip(saved?.state)
+  const trip = saved?.partnerId === state.partnerId ? parseAdventure(saved.state) : undefined
+  if (saved && !trip) throw new Error(IntlModule.translate("petStore.invalidProgress"))
+  const result = upgradeExperience({ owner: state, ...(trip ? { trip } : {}) }, now, locked)
+  if (result.kind === "ready") {
+    if (original && !(await resultOf(store.get("migration:before-v4")))) {
+      const previous = await resultOf(store.get(BACKUP_KEY))
+      const previousAdventure = await resultOf(store.get(backupAdventure))
+      store.add({ owner: original, previous, previousAdventure, adventure: saved, legacy }, "migration:before-v4")
+    }
+    writeJourneySave(store, result.save)
+    if (original) {
+      const written = await readOwner(store)
+      if (!written || JSON.stringify(written) !== JSON.stringify(result.save.owner))
+        throw new Error(IntlModule.translate("petStore.upgradeFailed"))
+    }
+    return teamView(result.save)
   }
+  const settled = locked ? state : advanceLocalPet(state, now)
+  if (settled !== original) store.put(settled, STATE_KEY)
+  return settled
 }
+export const readLocalState = () => onlineTransaction(readProgress)
+export const peekLocalState = () => onlineTransaction(storedView)
+export const exportSave = (limit = MAX_BACKUP_BYTES): Promise<PortableSave> =>
+  onlineTransaction(async (store) => {
+    await assertNoExchange(store)
+    if ((await blockedProgress(store)) || (await resultOf(store.get(PENDING_BATTLE_KEY))))
+      throw new Error(IntlModule.translate("social.busy"))
+    await readProgress(store)
+    const owner = await readOwner(store)
+    if (!owner) throw new Error(IntlModule.translate("petStore.upgradeFailed"))
+    if (usesJourneyRules(owner)) {
+      const save = await readJourneySave(store, owner)
+      if (needsTrial(owner) || (save.trip && save.trip.phase.kind !== "choice"))
+        throw new Error(IntlModule.translate("adventure.finishFirst"))
+      return parsePortableSave(journeySnapshot(save), limit)
+    }
+    if (await resultOf(store.get(ADVENTURE_KEY))) throw new Error(IntlModule.translate("adventure.finishFirst"))
+    return parsePortableSave({ version: TRANSFER_VERSION, state: owner }, limit)
+  })
 
 const newDeviceCode = (): string => {
   const random = crypto.getRandomValues(new Uint8Array(16))
@@ -428,53 +537,61 @@ export const hasPreviousSave = async (): Promise<boolean> => {
   }
 }
 
-export const replaceLocalState = async (incoming: LocalPetState, expected?: OnlineContext): Promise<void> => {
-  const database = await openDatabase()
-  try {
-    const transaction = database.transaction(STORE_NAME, "readwrite")
-    const done = completed(transaction)
-    const store = transaction.objectStore(STORE_NAME)
-    await assertNoExchange(store)
-    if (expected) await assertContext(store, expected)
-    if (expected && (await resultOf(store.get(PENDING_BATTLE_KEY)))) throw new Error("social.busy")
-    await rotateSaveIdentity(store)
-    const previous = await readStoredPartner(store)
-    if (previous) store.put(previous, BACKUP_KEY)
-    store.put(incoming, STATE_KEY)
-    store.delete(LEGACY_ADVENTURE_READY_KEY)
-    store.delete(ADVENTURE_KEY)
-    await done
-  } finally {
-    database.close()
+const backupAdventure = "previous-adventure"
+const checkReplace = async (store: IDBObjectStore, expected?: OnlineContext) => {
+  await assertNoExchange(store)
+  if (expected) await assertContext(store, expected)
+  if ((await blockedProgress(store)) || (await resultOf(store.get(PENDING_BATTLE_KEY)))) throw new Error("social.busy")
+  const owner = await readOwner(store)
+  if (owner && usesJourneyRules(owner)) {
+    const { trip } = await readJourneySave(store, owner)
+    if (needsTrial(owner) || (trip && trip.phase.kind !== "choice"))
+      throw new Error(IntlModule.translate("adventure.finishFirst"))
   }
 }
-
-export const restorePreviousSave = async (expected?: OnlineContext): Promise<boolean> => {
-  const database = await openDatabase()
-  try {
-    const transaction = database.transaction(STORE_NAME, "readwrite")
-    const done = completed(transaction)
-    const store = transaction.objectStore(STORE_NAME)
-    await assertNoExchange(store)
-    if (expected) await assertContext(store, expected)
-    if (expected && (await resultOf(store.get(PENDING_BATTLE_KEY)))) throw new Error("social.busy")
-    const previous = (await resultOf(store.get(BACKUP_KEY))) as LocalPetState | undefined
-    if (!previous) {
-      await done
-      return false
+const swapSave = async (store: IDBObjectStore, owner: Stored, trip: unknown) => {
+  checkSavedProgress(owner)
+  const current = await readOwner(store)
+  // Undo must retain a save-wide timer even if replacement precedes the first gameplay read.
+  const previous = current && !usesJourneyRules(current) ? await readStoredPartner(store) : current
+  const saved = await resultOf(store.get(ADVENTURE_KEY))
+  await rotateSaveIdentity(store)
+  if (previous) store.put(previous, BACKUP_KEY)
+  if (saved) store.put(saved, backupAdventure)
+  else store.delete(backupAdventure)
+  store.put(owner, STATE_KEY)
+  store.delete(LEGACY_ADVENTURE_READY_KEY)
+  if (trip) store.put(trip, ADVENTURE_KEY)
+  else store.delete(ADVENTURE_KEY)
+}
+export const replaceLocalState = (incoming: LocalPetState | PortableSave, expected?: OnlineContext): Promise<void> =>
+  onlineTransaction(async (store) => {
+    await checkReplace(store, expected)
+    if ("version" in incoming) {
+      const parsed = parsePortableSave(incoming, MAX_BACKUP_BYTES)
+      const trip = parsed.version === 5 ? parsed.principalAdventure : undefined
+      await swapSave(store, parsed.state, trip ? { partnerId: parsed.state.partnerId, state: trip } : undefined)
+    } else {
+      if (incoming.webXP) throw new Error("Expected a complete save")
+      await swapSave(store, incoming, undefined)
     }
-    const current = await readStoredPartner(store)
-    await rotateSaveIdentity(store)
-    store.put(previous, STATE_KEY)
-    store.delete(LEGACY_ADVENTURE_READY_KEY)
-    store.delete(ADVENTURE_KEY)
-    if (current) store.put(current, BACKUP_KEY)
-    await done
+  })
+export const restorePreviousSave = (expected?: OnlineContext) =>
+  onlineTransaction(async (store) => {
+    await checkReplace(store, expected)
+    const previous = await readOwner(store, BACKUP_KEY)
+    if (!previous) return false
+    const saved = await resultOf<{ partnerId: string; state: unknown } | undefined>(store.get(backupAdventure))
+    if (usesJourneyRules(previous)) {
+      await readJourneySave(store, previous, backupAdventure)
+    } else if (saved !== undefined) {
+      checkLegacyTrip(saved?.state)
+      if (saved.partnerId !== previous.partnerId || !parseAdventure(saved.state))
+        throw new Error(IntlModule.translate("petStore.invalidProgress"))
+    }
+    await swapSave(store, previous, saved)
     return true
-  } finally {
-    database.close()
-  }
-}
+  })
 
 const changeLocalState = async (
   change: (state: LocalPetState) => LocalPetState,
@@ -487,6 +604,7 @@ const changeLocalState = async (
     const done = completed(transaction)
     const store = transaction.objectStore(STORE_NAME)
     await assertNoExchange(store)
+    if (usesJourneyRules(await readOwner(store))) throw new Error(IntlModule.translate("social.busy"))
     const stored = await readStoredPartner(store)
     const state = advanceLocalPet(stored ?? initialState(Date.now()), Date.now())
     if (care) {
@@ -544,6 +662,14 @@ export const petEgg = async (partnerId: string, interactionId: string, active: (
     const receiptKey = `egg:${interactionId}`
     const receipt = await resultOf(store.get(receiptKey))
     const battle = await resultOf(store.get(PENDING_BATTLE_KEY))
+    const owner = await readOwner(store)
+    if (owner && usesJourneyRules(owner)) {
+      const accepted =
+        owner.partnerId === partnerId && !receipt && !battle && (await care(store, owner, { kind: "stroke" }, active))
+      if (accepted) store.put({ partnerId }, receiptKey)
+      await done
+      return accepted
+    }
     const state = await readStoredPartner(store)
     const next = state && active() && !receipt && !battle ? petLocalEgg(state, partnerId, Date.now()) : state
     const accepted = Boolean(state && next !== state)
@@ -558,33 +684,31 @@ export const petEgg = async (partnerId: string, interactionId: string, active: (
   }
 }
 
-export const cleanPoop = async (partnerId: string, poopId: number, active: () => boolean): Promise<boolean> => {
-  let cleaned = false
-  await changeLocalState(
-    (state) => {
-      const next = active() ? cleanLocalPoop(state, partnerId, poopId, Date.now()) : state
-      cleaned = next !== state
-      return next
-    },
-    false,
-    true,
-  )
-  return cleaned
-}
-
-export const consumeFood = async (partnerId: string, active: () => boolean): Promise<boolean> => {
-  let consumed = false
-  await changeLocalState(
-    (state) => {
-      const next = active() ? consumeLocalFood(state, partnerId, Date.now()) : state
-      consumed = next !== state
-      return next
-    },
-    false,
-    true,
-  )
-  return consumed
-}
+const handleCare = (
+  partnerId: string,
+  action: { kind: "food" } | { kind: "clean"; pile: number },
+  active: () => boolean,
+) =>
+  onlineTransaction(async (store) => {
+    await assertNoExchange(store)
+    const state = await readOwner(store)
+    if (!state || state.partnerId !== partnerId) return false
+    if (usesJourneyRules(state)) return care(store, state, action, active)
+    const saved = await resultOf<{ state: unknown } | undefined>(store.get(ADVENTURE_KEY))
+    if (adventureBusy(parseAdventure(saved?.state)) || (await resultOf(store.get(PENDING_BATTLE_KEY))) || !active())
+      return false
+    const now = Date.now()
+    const settled = advanceLocalPet(state, now)
+    const next =
+      action.kind === "food"
+        ? consumeLocalFood(settled, partnerId, now)
+        : cleanLocalPoop(settled, partnerId, action.pile, now)
+    if (next !== state) store.put(next, STATE_KEY)
+    return next !== settled
+  })
+export const cleanPoop = (partnerId: string, poopId: number, active: () => boolean) =>
+  handleCare(partnerId, { kind: "clean", pile: poopId }, active)
+export const consumeFood = (partnerId: string, active: () => boolean) => handleCare(partnerId, { kind: "food" }, active)
 
 export const getPairedDevice = async (): Promise<string | null> => {
   const database = await openDatabase()
@@ -611,7 +735,20 @@ export const setPairedDevice = async (code: string | null): Promise<void> => {
   }
 }
 
-export const setWorldVisit = (worldVisit: WorldVisit): Promise<void> => {
+export const setWorldVisit = (
+  worldVisit: WorldVisit,
+  expected?: Pick<LocalPetState, "partnerId" | "currentNodeId">,
+): Promise<void> => {
   if (!isWorldVisit(worldVisit)) throw new Error(IntlModule.translate("petStore.unknownDestination"))
-  return changeLocalState((state) => ({ ...state, worldVisit }))
+  return onlineTransaction(async (store) => {
+    await assertNoExchange(store)
+    const state = await readOwner(store)
+    if (!state || (await blockedProgress(store))) throw new Error(IntlModule.translate("social.busy"))
+    const saved = await resultOf<{ state: unknown } | undefined>(store.get(ADVENTURE_KEY))
+    if (saved && (usesJourneyRules(saved.state) || parseAdventure(saved.state)?.status === "travel"))
+      throw new Error(IntlModule.translate("adventure.finishFirst"))
+    if (expected && (state.partnerId !== expected.partnerId || state.currentNodeId !== expected.currentNodeId))
+      throw new Error(IntlModule.translate("controller.couldNotLoadYourWorldPleaseTryAgain"))
+    store.put({ ...state, worldVisit }, STATE_KEY)
+  })
 }

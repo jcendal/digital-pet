@@ -1,5 +1,6 @@
 import { expect, test } from "bun:test"
 import { createHash } from "node:crypto"
+import { MAX_BACKUP_BYTES, parsePortableSave } from "@jcendal/web-digital-pet/protocol/transfer"
 import { type BackupFiles, BackupService } from "../src/backups.ts"
 import { MemoryStore } from "./memory-store.ts"
 
@@ -54,6 +55,43 @@ const setup = (limit = 5) => {
     },
   }
 }
+
+test("the backup validator accepts both scales and never publishes an invalid XP ledger", async () => {
+  const { store, files, stage, published } = setup()
+  const service = new BackupService(store, files, (input) => parsePortableSave(input, MAX_BACKUP_BYTES))
+  const createdAt = "2026-01-01T00:00:00.000Z"
+  const lastTickAt = Date.parse(createdAt)
+  const identity = {
+    partnerId: "sample",
+    createdAt,
+    currentNodeId: "3-001",
+    events: [{ createdAt, currentNodeId: "3-001" }],
+  }
+  const state = {
+    ...identity,
+    rules: 2,
+    revision: 0,
+    teamRevision: 0,
+    bossVictories: [],
+    retiredPartners: [],
+    socialCredits: [],
+    worldVisit: { regionId: "digital-ocean", locationId: "dragon-eye-lake" },
+    xp: { gauge: 180, lastTickAt, passiveUsed: 0, combatVictories: 2, mastery: 0, held: 0, excess: 0 },
+  }
+  const upload = async (id: string, value: unknown) => {
+    const bytes = new TextEncoder().encode(JSON.stringify(value))
+    const checksum = createHash("sha256").update(bytes).digest("hex")
+    await service.create("alice", id, bytes.length, checksum, "Manual")
+    stage.set(`alice/${id}.json`, bytes)
+    return service.complete("alice", id)
+  }
+  await upload("legacy", { version: 4, state: { ...identity, gauge: 20000000, lastTickAt, isTerminal: false } })
+  await upload("journey", { version: 5, state })
+  await expect(
+    upload("broken", { version: 5, state: { ...state, xp: { ...state.xp, passiveUsed: 73 } } }),
+  ).rejects.toThrow("invalid-backup")
+  expect([...published.keys()]).toEqual(["alice/legacy.json", "alice/journey.json"])
+})
 
 test("backup ownership, checksum and concurrent reservation quota are enforced", async () => {
   const { service, reserve, stage } = setup(1)

@@ -166,9 +166,9 @@ body {
 }
 .partner-device .arena {
   --artwork-pixel-size: 7.5;
-  background: url("/regions/dragon-eye-lake/scene.svg") center / cover no-repeat;
+  background: var(--location-background, url("/regions/dragon-eye-lake/scene.svg")) center / cover no-repeat;
 }
-.partner-device .pet-module:not(.animating) .arena #artwork {
+.partner-device .pet-module:not(.animating) .arena #artwork:not([data-reveal]) {
   height: 85%;
   align-self: start;
 }

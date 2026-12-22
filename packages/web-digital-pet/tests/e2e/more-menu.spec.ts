@@ -9,7 +9,7 @@ test("More opens Options and closes on selection, outside taps and Escape", asyn
   const more = page.locator("#more-button")
   const menu = page.locator("#more-menu")
   const navigation = page.locator(".web-nav")
-  await expect(more).toHaveAccessibleName("More")
+  await expect(more).toHaveAccessibleName("Más")
   await expect(navigation.locator("a:visible, button:visible")).toHaveCount(5)
   await expect(page.locator("#options-button")).not.toBeVisible()
   await expect(menu.locator("a, button")).toHaveCount(2)

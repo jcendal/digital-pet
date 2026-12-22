@@ -10,12 +10,14 @@ import { isRegionalBossId } from "@jcendal/digital-pet-fields/data/bosses.ts"
 import { IntlModule } from "../../shared/i18n.ts"
 import type { ExperienceLevel, LocalArchivedPartner, LocalPetState, LocalReservePartner } from "../pet/progress.ts"
 import { partnerState } from "../pet/team.ts"
+import { type JourneyTransfer, readJourneyTransfer, readPartner } from "./journey-reader.ts"
+import { migrateTransfer, TRANSFER_VERSION } from "./migrations.ts"
 
-export const TRANSFER_VERSION = 4
+export { TRANSFER_VERSION }
 export const MAX_TRANSFER_BYTES = 64 * 1024
 export const MAX_BACKUP_BYTES = 4 * 1024 * 1024
 
-export type PetTransfer = { readonly version: 4; readonly state: LocalPetState }
+export type PetTransfer = { readonly version: typeof TRANSFER_VERSION; readonly state: LocalPetState }
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === "object" && value !== null && !Array.isArray(value)
@@ -40,16 +42,26 @@ const parseEvents = (value: unknown): LocalPetState["events"] => {
 }
 
 export const parsePetTransfer = (input: unknown, maxBytes = MAX_TRANSFER_BYTES): PetTransfer => {
-  if (
-    !isRecord(input) ||
-    (input.version !== 1 && input.version !== 2 && input.version !== 3 && input.version !== TRANSFER_VERSION) ||
-    !isRecord(input.state)
-  )
+  if (!isRecord(input) || !isRecord(input.state))
     throw new Error(IntlModule.translate("protocol.unsupportedSaveFormat"))
   if (new TextEncoder().encode(JSON.stringify(input)).byteLength > maxBytes)
     throw new Error(IntlModule.translate("protocol.theReceivedSaveIsTooLarge"))
 
-  const state = input.state
+  return parseCurrentTransfer(migrateTransfer(input.version, input.state))
+}
+
+export type PortableSave = PetTransfer | JourneyTransfer
+export const PORTABLE_VERSION = 5
+export const parsePortableSave = (input: unknown, maxBytes = MAX_TRANSFER_BYTES): PetTransfer | JourneyTransfer => {
+  if (!isRecord(input) || input.version !== 5) return parsePetTransfer(input, maxBytes)
+  if (new TextEncoder().encode(JSON.stringify(input)).byteLength > maxBytes)
+    throw new Error(IntlModule.translate("protocol.theReceivedSaveIsTooLarge"))
+  return readJourneyTransfer(input, (value) => parseCurrentTransfer(value).state)
+}
+
+export const parseTradePartner = (value: Record<string, unknown>) =>
+  readPartner(value, (fields) => parseCurrentTransfer(fields).state)
+const parseCurrentTransfer = (state: Record<string, unknown>): PetTransfer => {
   if (
     state.adventureReadyAt !== undefined &&
     (typeof state.adventureReadyAt !== "number" ||
@@ -68,8 +80,6 @@ export const parsePetTransfer = (input: unknown, maxBytes = MAX_TRANSFER_BYTES):
     throw new Error(IntlModule.translate("protocol.theReceivedSaveContainsInvalidPartnerData"))
   if (state.originEggId !== undefined && !isEggFamilyId(state.originEggId))
     throw new Error(IntlModule.translate("protocol.theReceivedSaveContainsInvalidPartnerData"))
-  if (input.version === 1 && state.reserve !== undefined)
-    throw new Error(IntlModule.translate("protocol.unsupportedSaveFormat"))
   if (
     typeof state.partnerId !== "string" ||
     state.partnerId.length < 1 ||
@@ -220,7 +230,7 @@ export const parsePetTransfer = (input: unknown, maxBytes = MAX_TRANSFER_BYTES):
       value.pausedAt > Date.now() + 24 * 60 * 60 * 1000
     )
       throw new Error(IntlModule.translate("protocol.theReceivedSaveContainsInvalidPartnerData"))
-    const parsed = parsePetTransfer({ version: 2, state: value }, maxBytes).state
+    const parsed = parseCurrentTransfer(value).state
     if (
       parsed.partnerId === state.partnerId ||
       parsed.lastTickAt > value.pausedAt ||

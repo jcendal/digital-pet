@@ -1,5 +1,6 @@
 import { readFile } from "node:fs/promises"
 import { expect, type Page, test } from "@playwright/test"
+import { saveAdventure } from "./helpers/adventure.ts"
 import { openOptions } from "./helpers/navigation.ts"
 import { themeContextOptions } from "./helpers/theme.ts"
 
@@ -8,7 +9,7 @@ test.use({ locale: "es-ES" })
 const state = (page: Page) =>
   page.evaluate(async () => {
     const database = await new Promise<IDBDatabase>((resolve, reject) => {
-      const open = indexedDB.open("web-digital-pet", 2)
+      const open = indexedDB.open("web-digital-pet")
       open.onsuccess = () => resolve(open.result)
       open.onerror = () => reject(open.error)
     })
@@ -17,7 +18,7 @@ const state = (page: Page) =>
       read.onsuccess = () => resolve(read.result)
     })
     database.close()
-    return saved
+    return { ...saved, reserve: (saved.reserve as { partner: unknown } | undefined)?.partner }
   })
 
 const openEggPicker = async (page: Page) => {
@@ -44,7 +45,7 @@ test("new journey chooses an egg, keeps the principal and switches both ways", a
   await expect(page.frameLocator('iframe[data-page="sidebar"]').locator("#name")).not.toBeEmpty()
   await page.evaluate(async () => {
     const database = await new Promise<IDBDatabase>((resolve) => {
-      const open = indexedDB.open("web-digital-pet", 2)
+      const open = indexedDB.open("web-digital-pet")
       open.onsuccess = () => resolve(open.result)
     })
     await new Promise<void>((resolve) => {
@@ -88,7 +89,7 @@ test("new journey chooses an egg, keeps the principal and switches both ways", a
   const reserve = placed.reserve as { partnerId: string; originEggId: string }
   expect(placed.partnerId).toBe(original.partnerId)
   expect(reserve.originEggId).toBe("starter")
-  await expect(page.locator("[data-dex-page]")).toHaveText(["DEX", "EQUIPO", "HISTORIAL"])
+  await expect(page.locator("[data-dex-page]")).toHaveText(["EQUIPO", "DEX", "HISTORIAL"])
   await expect(page.locator("#dex-eggs-tab, #dex-eggs-panel, #team-egg")).toHaveCount(0)
   await expect(page.locator("#team-switch")).toHaveText("Cambiar principal")
   await expect(page.locator("#team-switch .switch-symbol")).toBeVisible()
@@ -170,7 +171,7 @@ test("ten distinct regional eggs unlock individually and a discovered origin sur
   await page.locator("#egg-close").click()
   await page.evaluate(async () => {
     const database = await new Promise<IDBDatabase>((resolve) => {
-      const open = indexedDB.open("web-digital-pet", 2)
+      const open = indexedDB.open("web-digital-pet")
       open.onsuccess = () => resolve(open.result)
     })
     await new Promise<void>((resolve) => {
@@ -232,45 +233,18 @@ test("stale commands and locked eggs cannot overwrite a team", async ({ page }) 
 test("an active adventure rejects an otherwise current switch command", async ({ page }) => {
   await page.goto("/dex?tab=team")
   await expect(page.locator('[data-team-slot="principal"]')).toBeVisible()
+  await saveAdventure(page)
   await openEggPicker(page)
   await page.locator("#egg-create").click()
   await expect(page.locator("#team-switch")).toBeEnabled()
   const placed = await state(page)
-  await page.evaluate(async () => {
-    const open = indexedDB.open("web-digital-pet", 2)
-    await new Promise<void>((resolve) => {
-      open.onsuccess = () => {
-        const database = open.result
-        const transaction = database.transaction("pet", "readwrite")
-        const store = transaction.objectStore("pet")
-        const read = store.get("current")
-        read.onsuccess = () =>
-          store.put(
-            {
-              partnerId: read.result.partnerId,
-              state: {
-                id: "busy-trip",
-                nodeId: read.result.currentNodeId,
-                regionId: "digital-ocean",
-                running: true,
-                elapsedMs: 0,
-                lastTickAt: Date.now(),
-                nextEventAt: 60000,
-                sequence: 0,
-                collected: 0,
-                victories: 0,
-                status: "travel",
-              },
-            },
-            "adventure",
-          )
-        transaction.oncomplete = () => {
-          database.close()
-          resolve()
-        }
-      }
-    })
-  })
+  await page.locator('a[data-page="sidebar"]').click()
+  const pet = page.frameLocator('iframe[data-page="sidebar"]')
+  await pet.locator("#adventure-toggle").click()
+  await pet.locator('[data-route-action="start"]').click()
+  await expect(pet.locator('[data-route-action="choose-0"]')).toBeVisible()
+  await page.locator('a[data-page="dex"]').click()
+  await page.locator("#dex-team-tab").click()
   await page.locator("#team-switch").click()
   await expect(page.locator("#team-status")).toContainText("Termina")
   expect((await state(page)).partnerId).toBe(placed.partnerId)
@@ -312,7 +286,7 @@ test("regions show increasing difficulty and the corresponding real boss tiers",
   await page.screenshot({ path: testInfo.outputPath("bosses-hard-390.png") })
 })
 
-test("backup v4 exports both companions and restores them on another device", async ({ page, browser }) => {
+test("backup v5 exports both companions and restores them on another device", async ({ page, browser }) => {
   await page.goto("/dex?tab=team")
   await expect(page.locator('[data-team-slot="principal"]')).toBeVisible()
   await openEggPicker(page)
@@ -326,9 +300,9 @@ test("backup v4 exports both companions and restores them on another device", as
   const path = await download.path()
   if (!path) throw new Error("Missing backup")
   const exported = JSON.parse(await readFile(path, "utf8"))
-  expect(exported.version).toBe(4)
+  expect(exported.version).toBe(5)
   expect(exported.state.partnerId).toBe(team.partnerId)
-  expect(exported.state.reserve.partnerId).toBe((team.reserve as { partnerId: string }).partnerId)
+  expect(exported.state.reserve.partner.partnerId).toBe((team.reserve as { partnerId: string }).partnerId)
   const context = await browser.newContext({ ...themeContextOptions, locale: "es-ES" })
   try {
     const receiver = await context.newPage()

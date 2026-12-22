@@ -26,12 +26,8 @@ export const battleMarkup = /* html */ `
   <summary data-i18n="web:social.battleRules">${escapeHtml(IntlModule.translate("social.battleRules"))}</summary>
   <div class="battle-details-body battle-rules">
     <section><h3>${copy("battleUi.requirements")}</h3><ul><li>${copy("battleUi.keepOpen")}</li><li>${copy("battleUi.hatched")}</li></ul></section>
-    <section><h3>${copy("battleUi.victory")}</h3><dl class="battle-rewards">
-      <div><dt>${copy("battleUi.sameStage")}</dt><dd>20 %</dd></div>
-      <div><dt>${copy("battleUi.lowerStage")}</dt><dd>${copy("battleUi.half")}</dd></div>
-      <div><dt>${copy("battleUi.higherStage")}</dt><dd>${copy("battleUi.double")}</dd></div>
-    </dl></section>
-    <ul class="battle-rule-notes"><li>${copy("battleUi.draw")}</li><li>${copy("battleUi.finalStage")}</li></ul>
+    <section><h3>${copy("battleUi.victory")}</h3><p>${copy("route.social")}</p></section>
+    <ul class="battle-rule-notes"><li>${copy("battleUi.draw")}</li><li>${copy("route.trial")}</li></ul>
   </div>
 </details>
 <dialog id="battle-dialog" class="web-dialog" aria-labelledby="battle-title"><header class="dialog-head"><h2 id="battle-title" data-i18n="web:battleMarkup.battleRequest">${escapeHtml(IntlModule.translate("battleMarkup.battleRequest"))}</h2><form method="dialog"><button class="dialog-close" aria-label="${escapeHtml(IntlModule.translate("battleMarkup.closeBattle"))}">✕</button></form></header><div class="dialog-body"><section id="battle-incoming" hidden><p id="battle-incoming-text"></p><div class="dialog-actions"><button id="battle-accept" class="primary-action" type="button" data-i18n="web:battleMarkup.acceptBattle">${escapeHtml(IntlModule.translate("battleMarkup.acceptBattle"))}</button><button id="battle-decline" type="button" data-i18n="web:battleMarkup.decline">${escapeHtml(IntlModule.translate("battleMarkup.decline"))}</button></div></section></div></dialog>`

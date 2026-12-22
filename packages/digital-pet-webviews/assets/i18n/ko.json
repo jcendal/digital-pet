@@ -187,8 +187,19 @@
   "world.bosses": "보스",
   "world.bossDefeated": "보스 격파",
   "map.title": "지도",
+  "map.risk": "위험 높음",
+  "map.cancel": "취소",
+  "map.travel": "이동",
+  "map.encounters": "이 지역은 아직 {name}에게 너무 어려워요. 전투에서 질 가능성이 높아요. 그래도 이동할까요?",
+  "map.bosses": "{name}에게는 이 지역의 보스를 이기기 어려워요. 그래도 이동할까요?",
   "map.destinations": "세계 여행지",
-  "map.hint": "지역을 누른 후 장소를 선택하세요.",
+  "map.world": "디지털 월드",
+  "map.clearedZones": "클리어 지역",
+  "map.cleared": "클리어",
+  "map.toggleProgress": "클리어 지역 표시",
+  "map.previous": "이전 지역",
+  "map.next": "다음 지역",
+  "map.chooseDestination": "목적지 선택",
   "map.chooseLocation": "장소 선택",
   "map.closeLocations": "장소 선택 닫기",
   "dexClient.carePiles": "치우지 않은 배설물: {counts}",
@@ -234,5 +245,6 @@
   "phase.no_evolution": "진화 없음",
   "sidebar.noEvolutionsAvailable": "진화 가능한 경로가 없습니다.",
   "dexClient.victoryRequirementMinimum": "전투 승리: {count}회 이상",
-  "dexClient.victoryRequirementRange": "전투 승리: {minimum}–{maximum}회"
+  "dexClient.victoryRequirementRange": "전투 승리: {minimum}–{maximum}회",
+  "sidebar.cleanPoints": "똥 {number} 치우기 · +3 XP"
 }

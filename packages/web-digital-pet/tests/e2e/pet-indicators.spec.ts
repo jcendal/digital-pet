@@ -24,7 +24,7 @@ test("pet indicators follow the principal through cleaning, switching and reload
       hygiene: { poops, nextAt: poops.length === 3 ? null : now + 3_600_000, happyUntil: 0 },
     })
     const database = await new Promise<IDBDatabase>((resolve) => {
-      const request = indexedDB.open("web-digital-pet", 2)
+      const request = indexedDB.open("web-digital-pet")
       request.onsuccess = () => resolve(request.result)
     })
     await new Promise<void>((resolve) => {

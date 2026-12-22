@@ -1,6 +1,6 @@
 import { DIGIMON_CATALOG } from "@jcendal/digital-pet-core/data/catalog.ts"
 import { type BackupSummary, MAX_BACKUP_BYTES } from "@jcendal/digital-pet-online/contracts.ts"
-import { type PetTransfer, parsePetTransfer, TRANSFER_VERSION } from "../../../domain/transfer/protocol.ts"
+import { type PortableSave, parsePortableSave } from "../../../domain/transfer/protocol.ts"
 import { ACTION_ICON_PATHS, type ActionIcon } from "../../../shared/action-icons.ts"
 import { IntlModule } from "../../../shared/i18n.ts"
 import { resultOf } from "../../persistence/database.ts"
@@ -11,7 +11,7 @@ import {
   onlineTransaction,
   readOnlineContext,
 } from "../../persistence/online-store.ts"
-import { readLocalState, replaceLocalState } from "../../persistence/pet-store.ts"
+import { exportSave, replaceLocalState } from "../../persistence/pet-store.ts"
 import {
   ApiError,
   api,
@@ -42,7 +42,7 @@ export const initOnlineAccount = async (otherBusy: () => boolean): Promise<void>
   const accountDialog = el<HTMLDialogElement>("account-switch-dialog")
   let accountChoice: { accountId: string; context: OnlineContext } | undefined
   let settling: Promise<void> | undefined
-  let preview: { transfer: PetTransfer; context: OnlineContext } | undefined
+  let preview: { transfer: PortableSave; context: OnlineContext } | undefined
   let listGeneration = 0
   const setCopiesOpen = (open: boolean) => {
     el("online-backups").hidden = !open
@@ -125,10 +125,16 @@ export const initOnlineAccount = async (otherBusy: () => boolean): Promise<void>
     if (reserved.upload) {
       const form = new FormData()
       for (const [key, value] of Object.entries(reserved.upload.fields)) form.append(key, value)
-      form.append("file", new Blob([intent.json], { type: "application/json" }))
+      form.append("file", new File([intent.json], "save.json", { type: "application/json" }))
+      // Materialize the native multipart encoding before fetch. WebKit can otherwise
+      // send just the field headers and an empty file. Keep the generated boundary.
+      const multipart = new Response(form)
+      const body = await multipart.arrayBuffer()
+      if (body.byteLength <= intent.bytes) throw new Error("online.failed")
       const response = await fetch(allowedUrl(reserved.upload.url), {
         method: "POST",
-        body: form,
+        headers: multipart.headers,
+        body,
         credentials: "omit",
         signal: AbortSignal.timeout(60_000),
       })
@@ -201,7 +207,7 @@ export const initOnlineAccount = async (otherBusy: () => boolean): Promise<void>
             throw new Error("online.failed")
           const blob = await result.blob()
           if (blob.size > MAX_BACKUP_BYTES) throw new Error("online.failed")
-          const transfer = parsePetTransfer(JSON.parse(await blob.text()), MAX_BACKUP_BYTES)
+          const transfer = parsePortableSave(JSON.parse(await blob.text()), MAX_BACKUP_BYTES)
           preview = { transfer, context: active }
           el("online-preview-pet").textContent = DIGIMON_CATALOG.byId.get(transfer.state.currentNodeId)?.nameEn ?? ""
           el("online-preview-text").textContent = new Date(item.createdAt).toLocaleString(IntlModule.locale)
@@ -323,7 +329,7 @@ export const initOnlineAccount = async (otherBusy: () => boolean): Promise<void>
     run(async () => {
       if (otherBusy() || !browserSaveSelected()) throw new Error("online.busy")
       const context = await onlineContext()
-      const json = JSON.stringify({ version: TRANSFER_VERSION, state: await readLocalState() })
+      const json = JSON.stringify(await exportSave())
       const bytes = new TextEncoder().encode(json)
       if (bytes.length > MAX_BACKUP_BYTES) throw new Error("online.tooLarge")
       const checksum = Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", bytes)), (byte) =>
@@ -371,7 +377,7 @@ export const initOnlineAccount = async (otherBusy: () => boolean): Promise<void>
       const active = await onlineContext()
       if (preview !== candidate) return
       if (active.accountId !== candidate.context.accountId) throw new Error("online.saveChanged")
-      await replaceLocalState(candidate.transfer.state, candidate.context)
+      await replaceLocalState(candidate.transfer, candidate.context)
       preview = undefined
       restoreDialog.close()
       refreshBrowserViews()

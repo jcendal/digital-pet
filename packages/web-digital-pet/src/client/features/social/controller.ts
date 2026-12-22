@@ -148,7 +148,11 @@ export const initBrowserSocial = async (
     }
   }
   const ensureAccount = () => {
-    if (!onlineConfigured() || currentOnlineSession()) return true
+    if (!onlineConfigured()) {
+      note(IntlModule.translate("online.unconfigured"))
+      return false
+    }
+    if (currentOnlineSession()) return true
     el<HTMLDialogElement>("online-migration").showModal()
     return false
   }
@@ -245,8 +249,14 @@ export const initBrowserSocial = async (
     try {
       state = await readSocial()
       activeTrade = pendingTrade(state)
+      const configured = onlineConfigured()
+      const signedOut = configured && !currentOnlineSession()
+      const codeAvailable = configured && !signedOut && validCode(engine.code)
       for (const out of Array.from(document.querySelectorAll<HTMLElement>(".social-own-code")))
-        out.textContent = displayCode(engine.code)
+        out.textContent = codeAvailable ? displayCode(engine.code) : "—"
+      for (const id of ["friends-copy-code", "profile-copy-code", "profile-copy-invite"])
+        el<HTMLButtonElement>(id).disabled = !codeAvailable
+      el<HTMLButtonElement>("social-add").disabled = !configured
       const field = el<HTMLInputElement>("social-alias")
       if (document.activeElement !== field) field.value = state.profile?.alias ?? ""
       const friends = Object.values(state.friends)
@@ -258,7 +268,7 @@ export const initBrowserSocial = async (
       const fighterPartner = pet.reserve?.partnerId === fighter.partnerId ? pet.reserve : pet
       const battleReady = usable && arenaEligible(fighterPartner) && engine.ready && !engine.otherTab
       el("social-arena-status").textContent =
-        `■ ${t(!state.profile ? "chooseAlias" : !browserSaveSelected() ? "browserOnly" : battleReady ? "online" : !node?.stage ? "hatchFirst" : activeTrade || otherBusy() ? "occupied" : "offline")}`
+        `■ ${t(!configured || signedOut ? "offline" : !state.profile ? "chooseAlias" : !browserSaveSelected() ? "browserOnly" : battleReady ? "online" : !node?.stage ? "hatchFirst" : activeTrade || otherBusy() ? "occupied" : "offline")}`
       el("social-current").innerHTML =
         `${companionPortrait(fighter.currentNodeId)}<h3>${name(fighter.currentNodeId)}</h3><span class="social-eyebrow">${stage(fighter.currentNodeId)} · ${h("arenaFighter")}</span>`
       el("social-profile-companion").innerHTML =
@@ -342,13 +352,14 @@ export const initBrowserSocial = async (
           )
           .join("") || `<p class="social-hint">${h("noLog")}</p>`
       const networkStatus = el("social-network-status")
-      const signedOut = onlineConfigured() && !currentOnlineSession()
-      networkStatus.hidden = !engine.otherTab && !signedOut
-      networkStatus.textContent = signedOut
-        ? IntlModule.translate("online.signIn")
-        : engine.otherTab
-          ? t("anotherTab")
-          : ""
+      networkStatus.hidden = configured && !engine.otherTab && !signedOut
+      networkStatus.textContent = !configured
+        ? IntlModule.translate("online.unconfigured")
+        : signedOut
+          ? IntlModule.translate("online.signIn")
+          : engine.otherTab
+            ? t("anotherTab")
+            : ""
       if (!browserSaveSelected()) note(t("browserOnly"))
       else if (el("social-status").textContent === t("browserOnly")) note("")
       const unplayed = Object.values(state.trades).find((trade) => trade.phase === "resolved" && !trade.played)
@@ -701,24 +712,30 @@ export const initBrowserSocial = async (
     if (!form.hidden) el<HTMLInputElement>("social-target").focus()
   })
   el("social-connect").addEventListener("click", () => el<HTMLFormElement>("social-add-form").requestSubmit())
+  const friendCode = el<HTMLInputElement>("social-target")
+  const invalidateLookup = () => {
+    dialogRevision++
+    el("social-add-status").textContent = ""
+  }
+  friendCode.addEventListener("input", invalidateLookup)
+  const lookupView = new MutationObserver(invalidateLookup)
+  for (const id of ["social-view", "social-friends", "social-add-form"])
+    lookupView.observe(el(id), { attributeFilter: ["hidden"] })
   el<HTMLFormElement>("social-add-form").addEventListener("submit", (event) => {
     event.preventDefault()
     run(async () => {
       if (!ensureProfile()) return
-      const code = normalizeCode(el<HTMLInputElement>("social-target").value)
+      const code = normalizeCode(friendCode.value)
       if (!validCode(code)) throw new Error("social.invalid")
       if (code === engine.code) throw new Error("social.self")
       if (state.friends[code]) throw new Error("social.alreadyFriend")
       const revision = dialogRevision
+      const current = () =>
+        revision === dialogRevision && !friendCode.closest("[hidden]") && normalizeCode(friendCode.value) === code
       engine.connect(code)
       el("social-add-status").textContent = t("connecting")
       const deadline = Date.now() + 12000
-      while (
-        Date.now() < deadline &&
-        revision === dialogRevision &&
-        !el("social-add-form").hidden &&
-        !el("social-friends").hidden
-      ) {
+      while (Date.now() < deadline && current()) {
         const profile = engine.channels.get(code)?.profile
         if (profile) {
           el("social-add-status").textContent = ""
@@ -731,7 +748,8 @@ export const initBrowserSocial = async (
         }
         await new Promise((resolve) => setTimeout(resolve, 100))
       }
-      if (!el("social-add-form").hidden && !el("social-friends").hidden && revision === dialogRevision) {
+      if (current()) {
+        el("social-add-status").textContent = ""
         await invite(code)
       }
     })

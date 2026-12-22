@@ -187,8 +187,19 @@
   "world.bosses": "Bosses",
   "world.bossDefeated": "Boss defeated",
   "map.title": "MAP",
+  "map.risk": "High risk",
+  "map.cancel": "Cancel",
+  "map.travel": "Travel",
+  "map.encounters": "{name} is still too weak for this area and will probably lose a fight. Travel anyway?",
+  "map.bosses": "{name} is unlikely to beat the bosses here. Travel anyway?",
   "map.destinations": "World destinations",
-  "map.hint": "Touch a zone, then choose a location.",
+  "map.world": "Digital World",
+  "map.clearedZones": "Cleared areas",
+  "map.cleared": "Cleared",
+  "map.toggleProgress": "Show cleared areas",
+  "map.previous": "Previous area",
+  "map.next": "Next area",
+  "map.chooseDestination": "Choose destination",
   "map.chooseLocation": "Choose a location",
   "map.closeLocations": "Close locations",
   "dexClient.carePiles": "Unclean piles: {counts}",
@@ -234,5 +245,6 @@
   "phase.no_evolution": "NO EVOLUTIONS AVAILABLE",
   "sidebar.noEvolutionsAvailable": "No evolutions available.",
   "dexClient.victoryRequirementMinimum": "Combat victories: {count}+",
-  "dexClient.victoryRequirementRange": "Combat victories: {minimum}–{maximum}"
+  "dexClient.victoryRequirementRange": "Combat victories: {minimum}–{maximum}",
+  "sidebar.cleanPoints": "Clean poop {number} · +3 XP"
 }

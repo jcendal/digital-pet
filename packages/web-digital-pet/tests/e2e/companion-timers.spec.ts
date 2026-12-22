@@ -5,7 +5,7 @@ test.use({ locale: "es-ES" })
 const saved = (page: Page) =>
   page.evaluate(async () => {
     const database = await new Promise<IDBDatabase>((resolve) => {
-      const open = indexedDB.open("web-digital-pet", 2)
+      const open = indexedDB.open("web-digital-pet")
       open.onsuccess = () => resolve(open.result)
     })
     const store = database.transaction("pet").objectStore("pet")
@@ -19,7 +19,7 @@ const saved = (page: Page) =>
       adventureReadyAt: number
       food: { kind: string; availableAt?: number }
       hygiene: { poops: number[]; nextAt: number }
-      reserve: { partnerId: string; adventureReadyAt: number }
+      reserve: { partner: { partnerId: string; adventureReadyAt: number } }
     }>("current")
     const legacy = await read<number | undefined>("adventure-ready-at")
     database.close()
@@ -40,7 +40,7 @@ test("adventure waits advance in reserve while apples and piles pause through sw
   await page.evaluate(
     async ({ now, minute }) => {
       const database = await new Promise<IDBDatabase>((resolve) => {
-        const open = indexedDB.open("web-digital-pet", 2)
+        const open = indexedDB.open("web-digital-pet")
         open.onsuccess = () => resolve(open.result)
       })
       const partner = (partnerId: string, currentNodeId: string) => ({
@@ -95,9 +95,9 @@ test("adventure waits advance in reserve while apples and piles pause through sw
   expect((await saved(page)).state.food.availableAt).toBe(now + 30 * minute)
   expect((await saved(page)).state.hygiene.nextAt).toBe(now + 50 * minute)
   await sidebar.locator("#adventure-toggle").click()
-  await expect(sidebar.locator(".pet-module")).toHaveClass(/adventuring/)
-  await sidebar.locator("#adventure-toggle").click()
-  await expect(sidebar.locator(".pet-module")).not.toHaveClass(/adventuring/)
+  await sidebar.locator('[data-route-action="start"]').click()
+  await sidebar.locator('[data-route-action="pause"]').click()
+  await expect(sidebar.locator(".route-panel")).toHaveCount(0)
   expect((await saved(page)).state.adventureReadyAt).toBe(now + 130 * minute)
 
   await page.clock.setFixedTime(now + 20 * minute)
@@ -107,11 +107,11 @@ test("adventure waits advance in reserve while apples and piles pause through sw
   await expect(sidebar.locator("#pet-poops button")).toHaveCount(1)
   await expect(sidebar.locator(".pet-food")).toBeVisible()
   expect((await saved(page)).state.adventureReadyAt).toBe(now + 40 * minute)
-  expect((await saved(page)).state.reserve.adventureReadyAt).toBe(now + 130 * minute)
+  expect((await saved(page)).state.reserve.partner.adventureReadyAt).toBe(now + 130 * minute)
   await page.reload()
   await expect(sidebar.locator("#adventure-toggle")).toBeDisabled()
   expect((await saved(page)).state.adventureReadyAt).toBe(now + 40 * minute)
-  expect((await saved(page)).state.reserve.adventureReadyAt).toBe(now + 130 * minute)
+  expect((await saved(page)).state.reserve.partner.adventureReadyAt).toBe(now + 130 * minute)
 
   await page.clock.setFixedTime(now + 45 * minute)
   await expect(sidebar.locator("#adventure-toggle")).toBeEnabled()

@@ -54,22 +54,7 @@ export const parsePendingBattle = (value: unknown): PendingBattle => {
     value.completedShots > value.plan.shots.length
   )
     throw new Error(IntlModule.translate("savedBattle.invalidSavedBattle"))
-  const hits = { player: 0, opponent: 0 }
-  let previous: BattleSide | undefined
-  const plannedShots = value.plan.shots
-  const shots: BattleShot[] = plannedShots.map((shot: unknown, index: number) => {
-    if (!record(shot) || !side(shot.shooter) || typeof shot.hit !== "boolean" || shot.shooter === previous)
-      throw new Error(IntlModule.translate("savedBattle.invalidSavedBattleAttacks"))
-    previous = shot.shooter
-    if (shot.hit) hits[shot.shooter]++
-    if (hits[shot.shooter] === COMBAT_POLICY.hitsToWin && index !== plannedShots.length - 1)
-      throw new Error(IntlModule.translate("savedBattle.savedBattleContinuesAfterItsWinner"))
-    return { shooter: shot.shooter, hit: shot.hit }
-  })
-  const outcome =
-    hits.player === COMBAT_POLICY.hitsToWin ? "player" : hits.opponent === COMBAT_POLICY.hitsToWin ? "opponent" : "draw"
-  if (value.plan.outcome !== outcome || (outcome === "draw" && shots.length !== COMBAT_POLICY.maxShots))
-    throw new Error(IntlModule.translate("savedBattle.invalidSavedBattleResult"))
+  const { shots, outcome } = readCombatPlan(value.plan)
   const challenger = parseFighter(value.challenger)
   const receiver = parseFighter(value.receiver)
   const local = value.localSide === "player" ? challenger : receiver
@@ -98,4 +83,26 @@ export const parsePendingBattle = (value: unknown): PendingBattle => {
     agreedAt: value.agreedAt,
     ...(rewardTarget ? { rewardTarget } : {}),
   }
+}
+
+export const readCombatPlan = (plan: unknown): BattlePlan => {
+  if (!record(plan) || !Array.isArray(plan.shots) || !plan.shots.length || plan.shots.length > COMBAT_POLICY.maxShots)
+    throw new Error(IntlModule.translate("savedBattle.invalidSavedBattle"))
+  const hits = { player: 0, opponent: 0 }
+  let previous: BattleSide | undefined
+  const plannedShots = plan.shots
+  const shots: BattleShot[] = plannedShots.map((shot: unknown, index: number) => {
+    if (!record(shot) || !side(shot.shooter) || typeof shot.hit !== "boolean" || shot.shooter === previous)
+      throw new Error(IntlModule.translate("savedBattle.invalidSavedBattleAttacks"))
+    previous = shot.shooter
+    if (shot.hit) hits[shot.shooter]++
+    if (hits[shot.shooter] === COMBAT_POLICY.hitsToWin && index !== plannedShots.length - 1)
+      throw new Error(IntlModule.translate("savedBattle.savedBattleContinuesAfterItsWinner"))
+    return { shooter: shot.shooter, hit: shot.hit }
+  })
+  const outcome =
+    hits.player === COMBAT_POLICY.hitsToWin ? "player" : hits.opponent === COMBAT_POLICY.hitsToWin ? "opponent" : "draw"
+  if (plan.outcome !== outcome || (outcome === "draw" && shots.length !== COMBAT_POLICY.maxShots))
+    throw new Error(IntlModule.translate("savedBattle.invalidSavedBattleResult"))
+  return { shots, outcome }
 }

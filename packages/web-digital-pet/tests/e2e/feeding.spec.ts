@@ -9,7 +9,7 @@ test("eating preserves the pet's vertical position and scale through the entire 
   await expect(sidebar.locator("#name")).not.toHaveText("")
   await page.evaluate(async () => {
     const database = await new Promise<IDBDatabase>((resolve, reject) => {
-      const request = indexedDB.open("web-digital-pet", 2)
+      const request = indexedDB.open("web-digital-pet")
       request.onsuccess = () => resolve(request.result)
       request.onerror = () => reject(request.error)
     })
@@ -53,11 +53,11 @@ test("eating preserves the pet's vertical position and scale through the entire 
   const before = await position()
   await sidebar.locator(".pet-food").click()
   await expect(sidebar.locator("#phase")).toHaveText("FEEDING")
-  await expect(sidebar.locator(".food-feedback")).toHaveText("+5% EXPERIENCE")
+  await expect(sidebar.locator(".food-feedback")).toHaveText("+3 XP")
   expect(await position()).toEqual(before)
   await page.screenshot({ path: testInfo.outputPath("eating-320.png") })
   await expect(sidebar.locator("#phase")).toHaveText("ACTIVE", { timeout: 6_000 })
   expect(await position()).toEqual(before)
-  await expect(sidebar.locator("#percent")).toHaveText("5%")
+  await expect(sidebar.locator("#percent")).toHaveText("1%")
   await expect(sidebar.locator(".pet-food")).toBeHidden()
 })

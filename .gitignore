@@ -26,6 +26,7 @@ Thumbs.db
 
 # Coding agents
 .omo/
+/.codex-attachments/
 
 # Local configuration and credentials
 .env*

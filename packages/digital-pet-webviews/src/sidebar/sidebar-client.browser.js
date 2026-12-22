@@ -208,8 +208,11 @@ const renderPoops = () => {
     }
     button.style.left = index * 48 + "px"
     button.disabled = !hygiene.canClean || state.phase !== "idle"
-    button.title = IntlModule.translate("sidebarClient.cleanPoop5Experience")
-    button.setAttribute("aria-label", IntlModule.translate("sidebar.cleanPoop", { number: index + 1 }))
+    const cleanLabel = IntlModule.translate(hygiene.points ? "sidebar.cleanPoints" : "sidebar.cleanPoop", {
+      number: index + 1,
+    })
+    button.title = hygiene.points ? cleanLabel : IntlModule.translate("sidebarClient.cleanPoop5Experience")
+    button.setAttribute("aria-label", cleanLabel)
   }
 }
 const renderIndicators = () => {
@@ -318,10 +321,12 @@ const render = () => {
             ? IntlModule.translate("sidebar.defeatStage", { stage: stageText })
             : stageText
   byId("stage").title = byId("stage").textContent
-  const percent = Math.round(model.progress * 100)
-  byId("progress-label").textContent = model.terminal
-    ? IntlModule.translate("sidebarClient.finalStage")
-    : IntlModule.translate("sidebarClient.nextCheck")
+  const percent = Math.min(model.growthLabel && model.progress < 1 ? 99 : 100, Math.round(model.progress * 100))
+  byId("progress-label").textContent =
+    model.growthLabel ??
+    (model.terminal
+      ? IntlModule.translate("sidebarClient.finalStage")
+      : IntlModule.translate("sidebarClient.nextCheck"))
   byId("percent").textContent = model.terminal ? "" : percent + "%"
   byId("meter").hidden = model.terminal
   byId("meter").setAttribute("aria-valuenow", String(percent))
