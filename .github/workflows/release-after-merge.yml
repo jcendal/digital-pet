@@ -2,7 +2,7 @@ name: Release after PR merge
 run-name: Release merged PR #${{ github.event.pull_request.number }}
 
 on:
-  pull_request_target:
+  pull_request:
     types:
       - closed
     branches:
@@ -11,7 +11,6 @@ on:
 permissions:
   contents: read
   pull-requests: read
-  actions: write
 
 concurrency:
   group: digital-pet-auto-release
@@ -62,6 +61,9 @@ jobs:
   publish:
     name: Publish selected packages
     needs: plan
+    permissions:
+      contents: read
+      actions: write
     if: needs.plan.outputs.release_opencode == 'true' || needs.plan.outputs.release_cursor == 'true' || needs.plan.outputs.release_web == 'true'
     runs-on: ubuntu-latest
     steps:
