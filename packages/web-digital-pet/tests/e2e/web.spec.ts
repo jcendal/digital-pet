@@ -1,6 +1,8 @@
 import { expect, test } from "@playwright/test"
 import { openHistory, openOptions } from "./helpers/navigation.ts"
 
+test.use({ baseURL: "http://127.0.0.1:4179" })
+
 const ready = async (page: import("@playwright/test").Page) => {
   await expect(page.frameLocator('iframe[data-page="sidebar"]').locator("#name")).not.toHaveText("")
 }
@@ -8,7 +10,7 @@ const savedPartnerId = (page: import("@playwright/test").Page) =>
   page.evaluate(
     () =>
       new Promise<string>((resolve, reject) => {
-        const open = indexedDB.open("web-digital-pet", 2)
+        const open = indexedDB.open("web-digital-pet")
         open.onerror = () => reject(open.error)
         open.onsuccess = () => {
           const database = open.result
@@ -65,11 +67,16 @@ test("static pages initialize shared clients, scenery, options and all panels wi
       await page.screenshot({ path: testInfo.outputPath(`navigation-${width}.png`) })
     }
   })
-  await test.step("Open and close the battle panel", async () => {
-    await navigation.getByRole("button", { name: "BATTLE", exact: true }).click()
+  await test.step("Open and close Social", async () => {
+    await navigation.getByRole("button", { name: "SOCIAL", exact: true }).click()
     await expect(page.locator("#social-view")).toBeVisible()
     await expect(page.locator("#options-dialog")).not.toBeVisible()
     await expect(page.locator("#battle-button")).toHaveAttribute("aria-current", "page")
+    await page.locator("#social-code-battle summary").click()
+    await expect(page.locator("#battle-status")).toContainText("unavailable")
+    await expect(page.locator("#battle-target")).toBeDisabled()
+    await page.locator("#social-tab-friends").click()
+    await expect(page.locator("#friends-copy-code")).toBeDisabled()
     await page.locator('a[data-page="sidebar"]').click()
     await expect(page.locator("#social-view")).not.toBeVisible()
   })
@@ -92,7 +99,9 @@ test("static pages initialize shared clients, scenery, options and all panels wi
     await expect(page.locator("#world-preview-image")).not.toHaveJSProperty("naturalWidth", 0)
   })
   await test.step("Open the Dex and History", async () => {
-    await page.getByRole("link", { name: "DEX", exact: true }).click()
+    await navigation.getByRole("link", { name: "TEAM", exact: true }).click()
+    await expect(page.locator("#dex-team-panel")).toBeVisible()
+    await page.locator("#dex-dex-tab").click()
     await expect(page.frameLocator('iframe[data-page="dex"]').locator("#entries")).not.toBeEmpty()
     await openHistory(page)
     await expect(page.frameLocator('iframe[data-page="history"]').locator("#generation-count")).not.toHaveText("00")

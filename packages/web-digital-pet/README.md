@@ -38,16 +38,19 @@ a hosted copy of the app.
 
 ## Care and growth
 
-Browser companions gain **2%** of their evolution requirement every **2 hours**.
-Time while the app is closed counts too. Evolutions play when you return to the
-companion viewer.
+The web game uses XP. Stage goals are 100, 140, 220, 360, 480, 600, 720 and
+840 XP. Elapsed time can supply up to **20%** of a stage, including time away.
+It stops at 99%. The action that fills the bar determines how evolution starts.
+Care and adventure rewards can evolve a companion immediately. If a form needs
+more victories or specific care, the bar waits. Surplus XP carries forward.
+A companion without a normal evolution earns mastery levels.
 
 | Action | What happens |
 | --- | --- |
-| Tap the egg | Pixel stars and 1% toward hatching. |
+| Tap the egg | Gain 1 XP toward hatching. |
 | Pet your companion | Hearts and a happy reaction. A sleeping companion wakes with bolts and an angry or sad reaction. |
-| Collect food | Food appears after one hour; tap it for 5% experience. |
-| Clean a pile | Tap it for 5% experience and a happy reaction. Two or more piles make your companion sad. |
+| Collect food | Food appears after one hour. Tap it for 3 XP. |
+| Clean a pile | Gain 3 XP. Two or more piles make your companion sad. |
 
 Piles appear 2 hours after hatching, then another 8 hours later, then 16 hours later.
 Food and hygiene timers continue while the app is closed. Eggs have no food or
@@ -55,31 +58,23 @@ piles. Care actions wait during battles and evolution.
 
 ## Adventures
 
-Use the compass button in the companion viewer to start an adventure. A new trip
-is available every **2 hours** for each Digimon independently. Both companions'
-adventure waits continue in reserve and while the app is closed. Only apple and
-care timers pause in reserve; switching does not copy one companion's cooldown
-to the other.
+Open **Adventure** to preview a route and select a regional boss. Starting a trip
+starts a **two-hour cooldown** for that companion. The timer continues in reserve.
+A route has 5, 7 or 9 decisions according to region difficulty. At a fork, compare
+win chances and XP at stake. The first fighter to land three hits wins.
 
-Tap passing data and food to collect experience, fight roaming Digimon, and watch
-for regional bosses. Use the pause icon to take a break or the home icon to return.
-A trip also ends after defeat, evolution, or accepting a new companion. Closing
-the viewer pauses the adventure so you can continue later.
-
-| Find or victory | Experience |
+| Choice | Effect |
 | --- | --- |
-| Data or adventure food | 2% |
-| Lower-stage rival | 2% |
-| Same-stage rival | 5% |
-| Higher-stage rival | 15% |
-| Regional boss | 50% |
+| Rival | Harder fights pay more. Defeat can cost XP. The trip cannot take more than 12 XP from your starting balance. |
+| Data | Gain the displayed XP immediately. |
+| Shelter | Protect against the next defeat on this trip. |
+| Booster | Multiply victory XP by 1.5 for the next two fights. |
+| Boss | Win the regional star. A recommended training guardian awards XP only. |
 
-Rewards arrive after the battle finishes. A defeated rival has a **15%** chance
-of offering to become your new companion. Accepting keeps your previous partner
-in History and registers the new one in the Dex.
-
-Bosses have a special introduction. Defeat one to earn a star on its region's
-map card; these achievements remain when you start a new companion.
+Evolution keeps the route and subsequent fights use the new form. Pause at a
+choice to rest or switch partners. Resume interrupted battles from their saved
+shots. Retreat keeps earned progress and the cooldown. Recruiting a defeated
+opponent ends the trip and records the former companion in History.
 
 ## Explore the Digital World
 
@@ -107,41 +102,29 @@ below the first five cards to see more.
 
 ## Player battles
 
-Both players must have the app open and online with **This Browser** selected.
+Open **Social → Arena** with both players online. Challenge a connected friend,
+or share a six-digit battle code. The recipient accepts once. Both players watch
+the agreed battle in their companion viewers. Eggs and unavailable companions
+cannot enter.
 
-1. Open **Battle** in the bottom navigation.
-2. Share your six-digit code, or enter the other player's code and choose **Challenge**.
-3. The other player chooses **Accept Battle**.
-
-The invitation panel closes and both players watch the battle in their companion
-viewers. Eggs and companions waiting to evolve cannot enter a player battle.
-
-A win against the same stage gives **20%** experience. Each lower rival stage
-halves the reward, and each higher stage doubles it. Draws give no experience,
-and losing has no penalty. Experience is added after the animation finishes,
-up to the amount needed for the next evolution.
+Wins award up to **10 XP** according to difficulty, capped at **20 XP in a
+rolling 24 hours** across the team. Draws and defeats grant no XP. A Social win
+that fills the bar triggers an evolution duel. A loss in that duel leaves 90%
+of the bar and retains surplus XP. A draw keeps the bar full until you retry.
+A reserve companion waits to become principal
+before playing its duel.
 
 Keep both apps connected until the battle begins. Once saved, an interrupted
 battle can continue when you return or reload. Battle codes change when you reload.
 
 ## Options
 
-Open **More ···** in the bottom navigation for **Options**. Open **Dex** for the
-**Dex** and **History** tabs, which keep your catalog filters and generation
-selection while you switch between them.
-
-Choose your language, travel to another region, adjust growth speed, or start a
-new egg. Starting over keeps your previous companion in History.
+Open **More → Options** to choose language and theme or create an egg. Use
+**Team** to switch your principal companion and browse the Dex and History.
 
 <div align="center">
-  <img src="assets/screenshots/options.jpg" alt="Companion options and save choice" width="70%">
+  <img src="assets/screenshots/options.jpg" alt="Options in the local computer viewer" width="70%">
 </div>
-
-| Evolution experience | Effect |
-| --- | --- |
-| Low | Requires 10% of the original experience for faster evolution. |
-| Normal | Requires 50% of the original experience. |
-| High | Uses the original experience requirement. |
 
 The interface supports **English, Korean, Spanish, and Galician**. Your first visit
 uses your browser's language; **Options → Language** remembers your own choice.
@@ -153,20 +136,19 @@ briefly between repetitions. See the [soundtrack credits](assets/music/README.md
 
 ## Your saves
 
-| | Computer Save | This Browser |
-| --- | --- | --- |
-| Companion | Shared with Cursor and OpenCode on this computer. | A separate partner raised in the browser. |
-| Growth | Managed in Cursor or OpenCode. | Time, care, adventures, and player battles. |
-| Available offline | Needs the local server to show updated progress. | Available after the first completed load. |
-| Transfer to another device | Not available here. | Pair devices or use Sync. |
+Hosted browser play saves automatically on this device. Clearing site data
+removes this save. Use **Options → Save & backups** to download a file, import
+one, or save a manual cloud copy with your account. Restore a previous save
+to undo a replacement. A stable route is included and resumes paused. Finish
+pending battles, celebrations and recruitment decisions before making a copy.
 
-Switching saves preserves both companions. Browser progress stays in this browser
-on this site; another browser or address has a separate save. Clearing site data
-removes it. Transfer a copy to another device if you want to keep a backup.
+Web files use version 5. Earlier versions migrate on this device. A legacy
+adventure or evolution can finish with its original rules before conversion.
+The local computer viewer still supports separate Cursor and OpenCode saves.
 
 ## Transfer a browser save
 
-Keep both devices **open and online** with **This Browser** selected.
+Keep both devices **open and online** and use the same account for pairing.
 
 <div align="center">
   <img src="assets/screenshots/device-transfer.jpg" alt="Pair devices and request a save" width="70%">

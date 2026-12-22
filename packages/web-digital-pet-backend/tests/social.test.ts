@@ -133,6 +133,13 @@ test("expiry is enforced by server time even when physical objects still exist",
   await expect(service.claimGift("bob", id, 1, "gift", phone)).rejects.toThrow("gift-unavailable")
 })
 
+test("a legacy client cannot commit a trade that would discard a web XP ledger", async () => {
+  const { service, id } = await setup()
+  await service.prepareTrade("alice", id, 1, "mixed", phone, { partner: "a", progress: { rules: 2 } })
+  await expect(service.prepareTrade("bob", id, 1, "mixed", friend, { partner: "b" })).rejects.toThrow("invalid-offer")
+  expect((await service.readTrade("alice", id, "mixed")).state).toBe("pending")
+})
+
 test("trade needs both exact destinations and confirmations; removal cannot undo a committed result", async () => {
   const { service, id } = await setup()
   await service.prepareTrade("alice", id, 1, "trade", phone, { partner: "a" })

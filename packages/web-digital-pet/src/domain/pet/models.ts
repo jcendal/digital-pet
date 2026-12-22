@@ -2,8 +2,8 @@ import type { DigitalPetArchiveResult } from "@jcendal/digital-pet-core/applicat
 import { DEFAULT_DIGITAL_PET_SETTINGS } from "@jcendal/digital-pet-core/config/defaults.ts"
 import { STAGE_THRESHOLD_KEYS, type StageThresholdSettings } from "@jcendal/digital-pet-core/config/types.ts"
 import type { DigimonStage } from "@jcendal/digital-pet-core/domain/stage.ts"
-
 import { experienceThresholds, type LocalPetState } from "./progress.ts"
+import { WEB_EXPERIENCE } from "./web-experience.ts"
 
 export const archiveFor = (state: LocalPetState): DigitalPetArchiveResult => ({
   kind: "available",
@@ -38,7 +38,7 @@ export const settingsFor = (state: LocalPetState) => ({
     Object.fromEntries(
       STAGE_THRESHOLD_KEYS.map((key, index) => [
         key,
-        experienceThresholds(state.experienceLevel)[index as DigimonStage],
+        (state.webXP ? WEB_EXPERIENCE.goals : experienceThresholds(state.experienceLevel))[index as DigimonStage],
       ]),
     ),
   ) as StageThresholdSettings,

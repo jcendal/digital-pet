@@ -58,6 +58,9 @@ const firstOpenCodeBump = (tags: readonly string[], sourceVersion: string, fallb
 export const planMergedRelease = (input: ReleasePlanInput): ReleasePlan => {
   const firstOpenCodeRelease = latestStableTag(input.tags, PRODUCT_TAG_PREFIX.opencode) === undefined
   const firstCursorRelease = latestStableTag(input.tags, PRODUCT_TAG_PREFIX.cursor) === undefined
+  const webOnly = input.labels.includes("release:web-only")
+  if (webOnly && input.changedFiles.some((path) => /^packages\/(cursor|opencode)-digital-pet\//.test(path)))
+    throw new Error("Cannot limit publication to web when a desktop product was changed directly.")
   const sharedChanged = input.changedFiles.some(
     (path) => path.startsWith("packages/digital-pet-core/") || path.startsWith("packages/digital-pet-animation/"),
   )
@@ -94,11 +97,14 @@ export const planMergedRelease = (input: ReleasePlanInput): ReleasePlan => {
 
   return {
     opencode: {
-      release: !input.alreadyReleased.opencode && (firstOpenCodeRelease || opencodeChanged),
-      bump: firstOpenCodeRelease ? firstOpenCodeBump(input.tags, input.opencodeVersion, requestedBump) : requestedBump,
+      release: !webOnly && !input.alreadyReleased.opencode && (firstOpenCodeRelease || opencodeChanged),
+      bump:
+        !webOnly && firstOpenCodeRelease
+          ? firstOpenCodeBump(input.tags, input.opencodeVersion, requestedBump)
+          : requestedBump,
     },
     cursor: {
-      release: !input.alreadyReleased.cursor && (firstCursorRelease || cursorChanged),
+      release: !webOnly && !input.alreadyReleased.cursor && (firstCursorRelease || cursorChanged),
       bump: requestedBump,
     },
     web: {

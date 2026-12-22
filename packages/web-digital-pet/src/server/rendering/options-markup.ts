@@ -47,7 +47,7 @@ export const optionsMarkup = /* html */ `
         <div id="backup-result" class="backup-result" hidden>
           <span id="backup-result-message" role="status">${backupCopy("imported")}</span>
           <button id="backup-restore" class="text-action" type="button">${backupCopy("undo")}</button>
-          <button id="backup-result-close" class="dialog-close" type="button" aria-label="${escapeHtml(IntlModule.translate("backup.dismiss"))}" data-i18n-aria-label="web:backup.dismiss">✕</button>
+          <button id="backup-result-close" class="notice-dismiss" type="button" aria-label="${escapeHtml(IntlModule.translate("backup.dismiss"))}" data-i18n-aria-label="web:backup.dismiss">✕</button>
         </div>
       </div>
     </fieldset>
@@ -67,7 +67,7 @@ export const optionsMarkup = /* html */ `
       <aside id="browser-options-hint" class="source-notice" hidden><strong data-i18n="web:optionsMarkup.computerCompanion">${escapeHtml(IntlModule.translate("optionsMarkup.computerCompanion"))}</strong><p data-i18n="web:optionsMarkup.manageGrowthAndNewEggsInCursorOr">${escapeHtml(IntlModule.translate("optionsMarkup.manageGrowthAndNewEggsInCursorOr"))}</p></aside>
     </section>
     <fieldset id="browser-options"><legend class="sr-only" data-i18n="web:optionsMarkup.browserCompanionOptions">${escapeHtml(IntlModule.translate("optionsMarkup.browserCompanionOptions"))}</legend>
-      <section class="growth-section"><div class="section-heading"><h3 data-i18n="web:optionsMarkup.experienceToEvolve">${escapeHtml(IntlModule.translate("optionsMarkup.experienceToEvolve"))}</h3><span id="experience-amount" class="value-badge">100%</span></div>
+      <p id="growth-help" class="setting-caption" data-i18n="web:route.growth" hidden>${escapeHtml(IntlModule.translate("route.growth"))}</p><section class="growth-section" hidden><div class="section-heading"><h3 data-i18n="web:optionsMarkup.experienceToEvolve">${escapeHtml(IntlModule.translate("optionsMarkup.experienceToEvolve"))}</h3><span id="experience-amount" class="value-badge">100%</span></div>
         <div id="experience-control" class="experience-control" data-level="high">
           <label class="sr-only" for="experience-level" data-i18n="web:optionsMarkup.experienceToEvolve2">${escapeHtml(IntlModule.translate("optionsMarkup.experienceToEvolve2"))}</label>
           <input id="experience-level" class="experience-slider" type="range" min="0" max="2" step="1" value="2" aria-valuetext="High">

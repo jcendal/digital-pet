@@ -5,6 +5,8 @@ import { normalizeVisualTheme, type VisualThemeId } from "@jcendal/digital-pet-c
 import { LOCATIONS } from "@jcendal/digital-pet-fields/data/regions.ts"
 import { visualScenePaths } from "@jcendal/digital-pet-webviews/shared/visual-scene.ts"
 import { webAsset } from "../../platform/assets.ts"
+import { paintEvolution, type RevealSnapshot } from "./evolution.ts"
+import "./evolution.css"
 import "./styles.css"
 
 export const THEME_KEY = "digital-pet:theme"
@@ -116,10 +118,19 @@ export const initVisualTheme = () => {
     digitalPetVisuals: {
       paint(
         svg: SVGElement,
-        snapshot: ArtworkSnapshot | undefined,
+        snapshot: ArtworkSnapshot | RevealSnapshot | undefined,
         state: Record<string, string>,
         model: { team?: { principal?: { nodeId?: string } } } | null,
       ) {
+        const revealing = snapshot?.kind === "web-reveal" && (state.phase === "evolving" || state.phase === "evolved")
+        svg.toggleAttribute("data-reveal", revealing)
+        if (snapshot?.kind === "web-reveal") {
+          if (!revealing) return false
+          const pose =
+            current === "color" ? colors?.colorMonsterFrame(snapshot.nodeId, snapshot.pose, snapshot.origin) : undefined
+          paintEvolution(svg, snapshot, current, pose)
+          return true
+        }
         if (current !== "color" || !colors || !snapshot) return false
         const ids = [state.fromNodeId, state.toNodeId, state.opponentNodeId, model?.team?.principal?.nodeId].filter(
           (id): id is string => Boolean(id),

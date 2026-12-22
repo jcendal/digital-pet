@@ -17,6 +17,7 @@ export type EvolutionPresentationDependencies = {
   readonly onState?: PresentationStateListener
   readonly random?: () => number
   readonly resolveTarget?: (outcome: BattleOutcome) => Promise<string | null | undefined>
+  readonly reveal?: (committedNodeId: string) => Promise<void>
 }
 
 /** Hosts resolve the committed outcome after combat and before the optional reveal. */
@@ -55,7 +56,8 @@ export const presentEvolution = async (
   if (outcome === "player") {
     if (resolvedTarget) {
       assertEvolutionBranch(player, resolvedTarget)
-      await runEvolutionRevealSession({ fromNodeId, toNodeId: resolvedTarget }, width, dependencies)
+      if (dependencies.reveal) await dependencies.reveal(resolvedTarget)
+      else await runEvolutionRevealSession({ fromNodeId, toNodeId: resolvedTarget }, width, dependencies)
     } else {
       const frame = dependencies.frameCatalog.get(player.sprite, "walk_1")
       if (frame)

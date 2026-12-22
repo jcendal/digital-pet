@@ -3,25 +3,93 @@
   if (!view) return
   const zones = Array.from(view.querySelectorAll("[data-map-zone]"))
   const options = Array.from(view.querySelectorAll("[data-map-location]"))
-  const viewport = view.querySelector(".map-viewport")
   const picker = view.querySelector("#map-location-picker")
+  const progress = view.querySelector("#map-progress")
+  const risk = view.querySelector("#map-picker-risk")
   const traveler = view.querySelector("#map-traveler")
-  const heading = view.querySelector("#map-location-name")
-  const status = view.querySelector("#map-status")
+  const controls = view.querySelectorAll(".map-controls button")
   const tabs = Array.from(view.querySelectorAll('[role="tab"]'))
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)")
-  let selected = ""
-  let openZone
+  let visited
+  let current
+  let preview
   let walkingTimer
-  const closePicker = (restoreFocus = false) => {
-    const previous = openZone
-    picker.hidden = true
-    openZone = undefined
-    for (const zone of zones) zone.setAttribute("aria-expanded", "false")
-    if (restoreFocus) previous?.focus()
+
+  const showLevel = (id, zone) => {
+    const level = view.querySelector(id)
+    level.dataset.level = zone.dataset.level
+    level.querySelector("use").setAttribute("href", `#map-face-${zone.dataset.level}`)
+    level.querySelector("span").textContent = zone.dataset.levelName
   }
+  const selectZone = (zone) => {
+    preview = zone
+    for (const item of zones) item.toggleAttribute("data-preview", item === zone)
+    const cleared = zone.hasAttribute("data-cleared")
+    view.querySelector("#map-location-name").textContent = zone === current ? visited.dataset.name : zone.dataset.name
+    view.querySelector("#map-picker-name").textContent = zone.dataset.name
+    view.querySelector("#map-cleared").hidden = !cleared
+    view.querySelector("#map-picker-cleared").hidden = !cleared
+    risk.hidden = zone === current || !zone.hasAttribute("data-risk")
+    showLevel("#map-current-level", zone)
+    showLevel("#map-picker-level", zone)
+  }
+  const showProgress = (active) => {
+    progress.setAttribute("aria-pressed", String(active))
+    view.querySelector("#map-world-label").hidden = active
+    view.querySelector("#map-progress-label").hidden = !active
+    for (const zone of zones) {
+      const star = active && zone.hasAttribute("data-cleared")
+      zone.querySelector(".map-boss-star").hidden = !star
+      zone.toggleAttribute("data-star", star)
+    }
+  }
+  progress.addEventListener("click", () => showProgress(progress.getAttribute("aria-pressed") !== "true"))
+
+  const step = (direction) => {
+    if (!preview || preview.disabled) return
+    const index = (zones.indexOf(preview) + direction + zones.length) % zones.length
+    selectZone(zones[index])
+  }
+  view.querySelector("#map-prev").addEventListener("click", () => step(-1))
+  view.querySelector("#map-next").addEventListener("click", () => step(1))
+  const choose = (trigger) => {
+    if (!preview || preview.disabled || picker.open) return
+    for (const option of options) option.hidden = option.dataset.regionId !== preview.dataset.regionId
+    // WebKit does not focus a button on pointer activation. Give the dialog a return target.
+    trigger.focus({ preventScroll: true })
+    picker.showModal()
+    const target = visited.hidden ? options.find((option) => !option.hidden) : visited
+    target?.focus()
+  }
+  view.querySelector("#map-choose").addEventListener("click", (event) => choose(event.currentTarget))
+  view.querySelector("#map-picker-close").addEventListener("click", () => picker.close())
+  for (const zone of zones)
+    zone.addEventListener("click", () => {
+      if (zone === preview) choose(zone)
+      else selectZone(zone)
+    })
+  for (const option of options)
+    option.addEventListener("click", () => {
+      picker.close()
+      if (option !== visited)
+        window.dispatchEvent(new CustomEvent("digital-pet:map-travel", { detail: option.dataset.mapLocation }))
+    })
+  picker.addEventListener("click", (event) => {
+    if (event.target !== picker) return
+    const { left, right, top, bottom } = picker.getBoundingClientRect()
+    if (event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom) picker.close()
+  })
+  view.querySelector("#map-atlas-panel").addEventListener("keydown", (event) => {
+    if (picker.open || !current) return
+    if (event.key === "Escape") selectZone(current)
+    if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return
+    event.preventDefault()
+    step(event.key === "ArrowLeft" ? -1 : 1)
+    if (event.target.closest("[data-map-zone]")) preview.focus()
+  })
   const selectTab = (tab, focus = false) => {
-    closePicker()
+    picker.close()
+    if (current) selectZone(current)
     if (tab.getAttribute("aria-selected") === "true") {
       if (focus) tab.focus()
       return
@@ -49,96 +117,66 @@
       selectTab(tabs[next], true)
     })
   }
-  const positionPicker = () => {
-    if (!openZone || picker.hidden) return
-    const bounds = viewport.getBoundingClientRect()
-    const anchor = openZone.getBoundingClientRect()
-    const left = anchor.x + anchor.width / 2 - bounds.x - picker.offsetWidth / 2
-    const below = anchor.bottom - bounds.y + 4
-    const top = below + picker.offsetHeight <= bounds.height ? below : anchor.y - bounds.y - picker.offsetHeight - 4
-    picker.style.left = `${Math.max(8, Math.min(left, bounds.width - picker.offsetWidth - 8))}px`
-    picker.style.top = `${Math.max(8, Math.min(top, bounds.height - picker.offsetHeight - 8))}px`
-  }
+
   window.addEventListener("digital-pet:map-state", (event) => {
     const state = event.detail
-    const location = options.find((option) => option.dataset.mapLocation === state.locationId)
-    if (!location) return
-    const current =
-      zones.find((zone) => zone.dataset.mapZone === state.locationId) ??
-      zones.find((zone) => zone.dataset.regionId === location.dataset.regionId)
-    if (!current) return
-    for (const option of options) {
-      const name = state.names?.[option.dataset.mapLocation]
-      if (name) {
-        option.dataset.name = name
-        option.querySelector(".map-option-name").textContent = name
-      }
-      option.disabled = state.busy
-      option.setAttribute("aria-pressed", String(option === location))
-    }
-    for (const zone of zones) {
-      const name = state.names?.[zone.dataset.mapZone]
-      if (name) {
-        zone.setAttribute("aria-label", name)
-      }
-      zone.disabled = state.busy
-      zone.setAttribute("aria-pressed", String(zone === current))
-      zone.querySelector(".map-boss-star").hidden = !state.bossRegionIds.includes(zone.dataset.regionId)
-    }
-    heading.textContent = location.dataset.name
-    status.textContent = state.error ?? ""
-    view.setAttribute("aria-busy", String(state.busy))
-    if (selected !== state.locationId) {
+    const next = options.find((option) => option.dataset.mapLocation === state.locationId)
+    if (!next) return
+    const zone = zones.find((item) => item.dataset.regionId === next.dataset.regionId)
+    if (!zone) return
+    const changed = next !== visited
+    if (changed) {
+      picker.close()
       clearTimeout(walkingTimer)
-      const moved = traveler.style.left !== current.style.left || traveler.style.top !== current.style.top
-      const walking = selected && moved && !view.hidden && !reducedMotion.matches
-      traveler.classList.toggle("walking", Boolean(walking))
-      traveler.style.left = current.style.left
-      traveler.style.top = current.style.top
+      traveler.classList.toggle(
+        "walking",
+        Boolean(current && current !== zone && !view.hidden && !reducedMotion.matches),
+      )
+      traveler.style.left = zone.style.left
+      traveler.style.top = zone.style.top
       traveler.hidden = false
-      selected = state.locationId
       walkingTimer = setTimeout(() => traveler.classList.remove("walking"), 700)
+      current = zone
+      visited = next
     }
-    positionPicker()
-  })
-  view.addEventListener("click", (event) => {
-    const zone = event.target.closest("[data-map-zone]")
-    if (zone && !zone.disabled) {
-      if (openZone === zone) {
-        closePicker()
-        return
-      }
-      closePicker()
-      openZone = zone
-      for (const option of options) option.hidden = option.dataset.regionId !== zone.dataset.regionId
-      zone.setAttribute("aria-expanded", "true")
-      picker.hidden = false
-      positionPicker()
-      const visible = options.filter((option) => !option.hidden)
-      ;(visible.find((option) => option.dataset.mapLocation === selected) ?? visible[0])?.focus()
-      return
+    for (const option of options) {
+      const name = state.names[option.dataset.mapLocation]
+      option.dataset.name = name
+      option.querySelector(".map-option-name").textContent = name
+      option.disabled = state.busy
+      option.setAttribute("aria-pressed", String(option === visited))
     }
-    const option = event.target.closest("[data-map-location]")
-    if (option && !option.disabled) {
-      closePicker(true)
-      if (option.dataset.mapLocation !== selected)
-        window.dispatchEvent(new CustomEvent("digital-pet:map-travel", { detail: option.dataset.mapLocation }))
-    } else if (event.target.closest("#map-picker-close")) closePicker(true)
-  })
-  document.addEventListener("pointerdown", (event) => {
-    if (!picker.contains(event.target) && !event.target.closest("[data-map-zone]")) closePicker()
-  })
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && !picker.hidden) {
-      event.preventDefault()
-      closePicker(true)
+    let count = 0
+    const wonLabel = view.querySelector("#map-cleared span").textContent
+    for (const item of zones) {
+      const cleared = state.bossRegionIds.includes(item.dataset.regionId)
+      const dangerous = Boolean(state.risks[item.dataset.regionId])
+      if (cleared) count++
+      item.toggleAttribute("data-cleared", cleared)
+      item.toggleAttribute("data-risk", dangerous)
+      item.dataset.name = state.names[item.dataset.mapZone]
+      item.dataset.levelName = state.levels[item.dataset.level]
+      item.setAttribute(
+        "aria-label",
+        [item.dataset.name, item.dataset.levelName, cleared && wonLabel, dangerous && risk.textContent]
+          .filter(Boolean)
+          .join(", "),
+      )
+      item.disabled = state.busy
+      item.setAttribute("aria-pressed", String(item === current))
     }
+    for (const control of controls) control.disabled = state.busy
+    view.querySelector("#map-count").textContent = `${count} / ${zones.length}`
+    showProgress(progress.getAttribute("aria-pressed") === "true")
+    selectZone(changed ? current : preview)
+    view.querySelector("#map-status").textContent = state.error ?? ""
+    view.setAttribute("aria-busy", String(state.busy))
   })
-  window.addEventListener("resize", positionPicker)
   window.addEventListener("digital-pet:map-open", () => {
-    closePicker()
+    if (current) selectZone(current)
+    showProgress(false)
   })
   new MutationObserver(() => {
-    if (view.hidden) closePicker()
+    if (view.hidden) picker.close()
   }).observe(view, { attributes: true, attributeFilter: ["hidden"] })
 })()

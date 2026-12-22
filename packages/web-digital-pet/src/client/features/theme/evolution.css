@@ -1,0 +1,18 @@
+.partner-device .arena:has(#artwork[data-reveal]) {
+  background-image: none;
+  background-color: var(--lcd);
+}
+[data-theme="color"] .partner-device .arena:has(#artwork[data-reveal]) {
+  background: #0c1937;
+}
+.partner-device .arena:has(#artwork[data-reveal]) :is(.world-scenery, #egg-pet-feedback, .pet-food) {
+  visibility: hidden;
+}
+.partner-device .arena #artwork[data-reveal] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  align-self: center;
+  height: 100%;
+  shape-rendering: crispEdges;
+}

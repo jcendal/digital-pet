@@ -1,7 +1,5 @@
 import { sameDestination } from "@jcendal/digital-pet-online/contracts.ts"
 import type { OnlineGift, OnlineProfile, OnlineRelationship } from "@jcendal/digital-pet-online/social.ts"
-import type { LocalPetState } from "../../domain/pet/progress.ts"
-import { applyExchange } from "../../domain/social/exchange.ts"
 import { addSocialLog, type Event, parseOffer, parseProfile, type Receipt } from "../../domain/social/model.ts"
 import { resultOf, TRADE_LOCK_KEY } from "./database.ts"
 import {
@@ -11,19 +9,27 @@ import {
   onlineReceiptKey,
   onlineTransaction,
 } from "./online-store.ts"
+import { storedView } from "./progress-store.ts"
+import { readOwner, type Stored } from "./saved-owner.ts"
 import { updateSocial } from "./social-store.ts"
+import { commitExchange } from "./trade-store.ts"
 
 export type GiftIntent = { id: string; pair: string; generation: number; context: OnlineContext }
 export type AppliedAck = { kind: "gifts" | "trades"; id: string; pair: string }
-const foodEligible = (state: LocalPetState | undefined): state is LocalPetState =>
-  Boolean(state && !state.pendingEvolution && !state.currentNodeId.startsWith("0-") && state.food?.kind !== "available")
+const foodEligible = (state: Stored | undefined): state is Stored =>
+  Boolean(
+    state &&
+      !("pendingEvolution" in state && state.pendingEvolution) &&
+      !state.currentNodeId.startsWith("0-") &&
+      state.food?.kind !== "available",
+  )
 export const beginGiftClaim = (intent: GiftIntent): Promise<void> =>
   onlineTransaction(async (store) => {
     await assertContext(store, intent.context)
     const existing = await resultOf<GiftIntent | undefined>(store.get(EFFECT_LOCK_KEY))
     if (existing?.id === intent.id) return
     if (existing || (await resultOf(store.get(TRADE_LOCK_KEY)))) throw new Error("social.busy")
-    const state = await resultOf<LocalPetState | undefined>(store.get("current"))
+    const state = await readOwner(store)
     if (!foodEligible(state)) throw new Error("social.foodPending")
     store.put(intent, EFFECT_LOCK_KEY)
   })
@@ -39,7 +45,7 @@ const applyGift = async (store: IDBObjectStore, context: OnlineContext, gift: On
   if (!gift.destination || !sameDestination(context, gift.destination)) return false
   const key = onlineReceiptKey(context, "gift", gift.id)
   if (await resultOf(store.get(key))) return true
-  const state = await resultOf<LocalPetState | undefined>(store.get("current"))
+  const state = await readOwner(store)
   if (!foodEligible(state) || (await resultOf(store.get(TRADE_LOCK_KEY)))) return false
   store.put({ ...state, food: { kind: "available" } }, "current")
   store.put({ appliedAt: Date.now() }, key)
@@ -154,7 +160,7 @@ export const mergeOnlineRelationship = (
         const key = onlineReceiptKey(context, "trade", trade.id)
         if (!(await resultOf(store.get(key)))) {
           if (!local || local.phase !== "prepared") throw new Error("online.recoveryRequired")
-          const current = await resultOf<LocalPetState | undefined>(store.get("current"))
+          const current = await storedView(store)
           const remote = trade.sides[profile.id]
           if (
             !current ||
@@ -163,7 +169,7 @@ export const mergeOnlineRelationship = (
             JSON.stringify(local.remote) !== JSON.stringify(parseOffer(remote.offer))
           )
             throw new Error("social.stale")
-          store.put(applyExchange(current, local.local, local.remote, crypto.randomUUID(), Date.now()), "current")
+          await commitExchange(store, current, local.local, local.remote)
           if (local.local.slot === "principal") store.delete("adventure")
           store.put({ appliedAt: Date.now() }, key)
           local.phase = "resolved"

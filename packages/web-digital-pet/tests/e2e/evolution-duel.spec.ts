@@ -5,7 +5,7 @@ test.use({ locale: "es-ES" })
 const saved = (page: Page) =>
   page.evaluate(async () => {
     const database = await new Promise<IDBDatabase>((resolve) => {
-      const open = indexedDB.open("web-digital-pet", 2)
+      const open = indexedDB.open("web-digital-pet")
       open.onsuccess = () => resolve(open.result)
     })
     const state = await new Promise<Record<string, unknown>>((resolve) => {
@@ -13,10 +13,17 @@ const saved = (page: Page) =>
       read.onsuccess = () => resolve(read.result)
     })
     database.close()
-    return state
+    return state.xp ? { ...state, ...state.xp, isTerminal: false } : state
   })
 
-const openDuel = async (page: Page, nodeId: string, victories: number, dirty: boolean, isTerminal = false) => {
+const openDuel = async (
+  page: Page,
+  nodeId: string,
+  victories: number,
+  dirty: boolean,
+  isTerminal = false,
+  hoursAway = 0,
+) => {
   await page.addInitScript(() => {
     Math.random = () => 0
   })
@@ -24,9 +31,9 @@ const openDuel = async (page: Page, nodeId: string, victories: number, dirty: bo
   await page.goto("/")
   await expect(page.frameLocator('iframe[data-page="sidebar"]').locator("#name")).not.toBeEmpty()
   await page.evaluate(
-    async ({ nodeId, victories, dirty, isTerminal }) => {
+    async ({ nodeId, victories, dirty, isTerminal, hoursAway }) => {
       const database = await new Promise<IDBDatabase>((resolve) => {
-        const open = indexedDB.open("web-digital-pet", 2)
+        const open = indexedDB.open("web-digital-pet")
         open.onsuccess = () => resolve(open.result)
       })
       const now = Date.now()
@@ -38,8 +45,8 @@ const openDuel = async (page: Page, nodeId: string, victories: number, dirty: bo
             currentNodeId: nodeId,
             combatVictories: victories,
             createdAt: new Date(now).toISOString(),
-            lastTickAt: now,
-            gauge: 75_000_000,
+            lastTickAt: now - hoursAway * 3_600_000,
+            gauge: hoursAway ? 74_000_000 : 75_000_000,
             isTerminal,
             events: [{ currentNodeId: nodeId, createdAt: new Date(now).toISOString() }],
             hygiene: {
@@ -54,11 +61,36 @@ const openDuel = async (page: Page, nodeId: string, victories: number, dirty: bo
       })
       database.close()
     },
-    { nodeId, victories, dirty, isTerminal },
+    { nodeId, victories, dirty, isTerminal, hoursAway },
   )
   await page.reload()
   await expect(page.frameLocator('iframe[data-page="sidebar"]').locator("#phase")).toHaveText("COMBATE")
 }
+
+test("returning after 12 hours keeps a single duel through save refreshes", async ({ page }, testInfo) => {
+  await page.addInitScript(() => localStorage.setItem("digital-pet:theme", "color"))
+  await openDuel(page, "4-010", 0, true, false, 12)
+  const sidebar = page.frameLocator('iframe[data-page="sidebar"]')
+  await expect(sidebar.locator(".battle-intro #artwork[data-banner]")).toBeAttached()
+  await page.screenshot({ path: testInfo.outputPath("intro.png"), animations: "disabled" })
+  await expect(sidebar.locator("#player-score .filled").first()).toBeVisible()
+  await page.screenshot({ path: testInfo.outputPath("impact.png") })
+  const secondIntro = await sidebar.locator("#artwork").evaluateHandle(() => {
+    const state = { restarted: false }
+    window.addEventListener("message", ({ data }) => {
+      if (data?.type === "presentation-state" && data.state.phase === "battle") state.restarted = true
+    })
+    return state.xp ? { ...state, ...state.xp, isTerminal: false } : state
+  })
+  await page.evaluate(() => {
+    const frame = document.querySelector<HTMLIFrameElement>('iframe[data-page="sidebar"]')
+    frame?.contentWindow?.postMessage({ type: "browser-save-updated" }, location.origin)
+  })
+  await expect(sidebar.locator("#player-score .filled").nth(1)).toBeVisible()
+  await expect(sidebar.locator("#evolution-notice")).toBeVisible({ timeout: 25_000 })
+  expect(await secondIntro.jsonValue()).toEqual({ restarted: false })
+  expect(await saved(page)).toMatchObject({ currentNodeId: "4-010", gauge: 0, combatVictories: 1 })
+})
 
 test("a legacy final form with no outgoing connections still fights and retains a win after reload", async ({
   page,

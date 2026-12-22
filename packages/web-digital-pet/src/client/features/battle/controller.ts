@@ -79,6 +79,10 @@ export const initBrowserBattles = async (otherBusy: () => boolean): Promise<Brow
       : IntlModule.translate("controller.chooseThisBrowserInOptionsToBattle")
     request.disabled = !enabled || !ready || Boolean(session || playback || pending)
     element<HTMLButtonElement>("battle-copy").disabled = !enabled || !ready
+    if (!onlineConfigured()) {
+      input.disabled = true
+      ownCode.textContent = IntlModule.translate("social.offline")
+    }
   }
   const open = (): void => {
     window.dispatchEvent(new CustomEvent("digital-pet:navigate", { detail: "/#combat" }))
@@ -416,6 +420,7 @@ export const initBrowserBattles = async (otherBusy: () => boolean): Promise<Brow
   window.addEventListener("digital-pet:online-battle", reconnect)
   window.addEventListener("digital-pet:online-ready", reconnect)
   window.addEventListener("digital-pet:battle-recover", reconnect)
+  if (!onlineConfigured() && !pending) note(IntlModule.translate("online.unconfigured"))
   reconnect()
   update()
   if (pending && enabled) void resume()

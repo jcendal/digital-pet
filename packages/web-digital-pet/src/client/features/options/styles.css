@@ -139,7 +139,8 @@
   font-size: var(--ui-type-meta);
   letter-spacing: 1px;
 }
-.web-dialog .dialog-close {
+.web-dialog .dialog-close,
+.web-dialog .notice-dismiss {
   display: grid;
   place-items: center;
   width: var(--ui-control-height);
@@ -511,15 +512,27 @@
 }
 .pair-code-row {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 6px;
 }
 .pair-code-row input {
-  flex: 1;
+  flex: 1 1 258px;
   min-width: 0;
   width: 0;
   text-transform: uppercase;
   font-size: var(--ui-type-body);
+}
+/* Allow the widest 19-character code and caret to fit on a 320px phone. */
+#pair-target {
+  font:
+    var(--ui-type-input) ui-monospace,
+    monospace;
+  letter-spacing: 0;
+  min-height: var(--ui-control-height);
+}
+#pair-request {
+  margin-left: auto;
 }
 .pair-code-row output {
   flex: 1;
@@ -740,7 +753,7 @@
   margin: 0;
   padding-inline: 4px;
 }
-.backup-result .dialog-close {
+.backup-result .notice-dismiss {
   flex: 0 0 var(--ui-control-height);
   justify-content: center;
   padding: 0;

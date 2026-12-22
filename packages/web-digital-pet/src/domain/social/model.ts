@@ -1,6 +1,6 @@
 import { DIGIMON_CATALOG } from "@jcendal/digital-pet-core/data/catalog.ts"
 import type { LocalPartnerState } from "../pet/progress.ts"
-import { parsePetTransfer, TRANSFER_VERSION } from "../transfer/protocol.ts"
+import { parsePetTransfer, parseTradePartner, TRANSFER_VERSION } from "../transfer/protocol.ts"
 
 export const normalizeCode = (value: string): string => value.toUpperCase().replace(/[\s-]/g, "")
 export const validCode = (value: unknown): value is string =>
@@ -10,7 +10,12 @@ export const validAlias = (value: unknown): value is string =>
   typeof value === "string" && /^[a-zA-Z0-9]{3,16}$/.test(value)
 export type Profile = { alias: string; nodeId: string | null; revision: number; arenaNodeId?: string }
 export type Friend = { code: string; profile: Profile; confirmed: boolean; requestId?: string }
-export type Offer = { slot: "principal" | "reserve"; revision: number; partner: LocalPartnerState }
+export type Offer = {
+  slot: "principal" | "reserve"
+  revision: number
+  partner: LocalPartnerState
+  progress?: Pick<import("../pet/web-experience.ts").WebPartner, "rules" | "revision" | "xp">
+}
 export type Event =
   | { kind: "invite" }
   | { kind: "decision"; requestId: string; accepted: boolean }
@@ -102,6 +107,22 @@ export const parseOffer = (x: unknown): Offer => {
     throw new Error("Invalid offer")
   const partner = parsePetTransfer({ version: TRANSFER_VERSION, state: x.partner }).state
   if (!DIGIMON_CATALOG.byId.get(partner.currentNodeId)?.stage) throw new Error("Invalid offer")
+  if (x.progress !== undefined) {
+    if (!record(x.progress)) throw new Error("Invalid offer")
+    if (x.progress.rules !== 2) throw new Error("Invalid offer")
+    const { rules, revision, xp } = parseTradePartner({ ...partner, revision: x.progress.revision, xp: x.progress.xp })
+    const progress = { rules, revision, xp }
+    if (
+      progress.xp.completion ||
+      progress.xp.excess ||
+      progress.xp.held ||
+      progress.xp.combatVictories !== (partner.combatVictories ?? 0) ||
+      progress.xp.gauge !== partner.gauge ||
+      progress.xp.lastTickAt !== partner.lastTickAt
+    )
+      throw new Error("Invalid offer")
+    return { slot: x.slot, revision: Number(x.revision), partner, progress }
+  }
   return { slot: x.slot, revision: Number(x.revision), partner }
 }
 export const parseEnvelope = (x: unknown): Envelope => {

@@ -64,9 +64,11 @@ export class SocialSession {
       })
     window.addEventListener("digital-pet:account-changed", () => {
       this.profileAccount = ""
+      this.code = ""
       this.context = undefined
       this.pairs.clear()
       this.published = ""
+      this.changed()
       void this.reconnect().catch(this.error)
     })
     const reconcile = () => {

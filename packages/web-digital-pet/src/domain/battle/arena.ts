@@ -1,6 +1,6 @@
 import { DIGIMON_CATALOG } from "@jcendal/digital-pet-core/data/catalog.ts"
 import { type AdventureState, adventureBusy } from "@jcendal/digital-pet-core/domain/adventure.ts"
-import type { LocalPartnerState, LocalPetState } from "../pet/progress.ts"
+import { experienceThresholds, type LocalPartnerState, type LocalPetState } from "../pet/progress.ts"
 import { partnerState } from "../pet/team.ts"
 import { type BattleRewardTarget, rewardBattleWinner } from "./reward.ts"
 
@@ -11,12 +11,23 @@ export const arenaPartner = (state: LocalPetState, selected?: string): LocalPart
 export const arenaEligible = (partner: LocalPartnerState & { readonly adventure?: AdventureState }): boolean =>
   Boolean(DIGIMON_CATALOG.byId.get(partner.currentNodeId)?.stage) &&
   !partner.pendingEvolution &&
+  !partner.onRoute &&
+  !["queued", "retry"].includes(partner.webXP?.xp.completion?.trial ?? "") &&
   !adventureBusy(partner.adventure)
 
 export const arenaSnapshot = (state: LocalPetState, partner: LocalPartnerState): LocalPetState => ({
   ...partnerState(partner),
   ...(state.experienceLevel ? { experienceLevel: state.experienceLevel } : {}),
 })
+
+/** Only the fighter's committed gauge change belongs in the victory message. */
+export const creditedBattleFraction = (before: LocalPetState, after: LocalPetState, partnerId: string): number => {
+  const fighter = arenaPartner(before, partnerId)
+  const stage = DIGIMON_CATALOG.byId.get(fighter.currentNodeId)?.stage
+  if (!stage || fighter.partnerId !== partnerId) return 0
+  const gain = arenaPartner(after, partnerId).gauge - fighter.gauge
+  return Math.max(0, gain) / experienceThresholds(before.experienceLevel)[stage]
+}
 
 /** A reserve fighter earns its own prize while passive timers remain paused. */
 export const rewardArenaWinner = (

@@ -258,6 +258,30 @@ test("an unknown recipient retains one retryable invitation after reload without
     .toBe(0)
 })
 
+test("editing a friend code or leaving Friends cancels the previous lookup", async ({ page }) => {
+  await linkSocialPeers([page])
+  await page.goto("http://127.0.0.1:4177")
+  await chooseAlias(page, "Alice")
+  await page.locator("#profile-friends").click()
+  await page.locator("#social-add").click()
+  const field = page.locator("#social-target")
+  const add = page.locator("#social-connect")
+  const status = page.locator("#social-add-status")
+  await field.fill("Y8KC4TNB7RWA2VDF")
+  await add.click()
+  await expect(status).not.toBeEmpty()
+  await field.fill("Y8KC4TNB7RWA2VDG")
+  await expect(add).toBeEnabled({ timeout: 3000 })
+  await expect(status).toBeEmpty()
+  await add.click()
+  await expect(status).not.toBeEmpty()
+  await page.locator("#map-button").click()
+  await expect(add).toBeEnabled({ timeout: 3000 })
+  await expect(status).toBeEmpty()
+  await expect(page.locator("#world-map-view")).toBeVisible()
+  expect(Object.values((await readSocialState(page)).outbox)).toHaveLength(0)
+})
+
 test("inline friend lookup verifies the connected identity before sending a request", async ({ browser }, info) => {
   const a = await browser.newContext({ ...themeContextOptions, locale: "es-ES", viewport: { width: 320, height: 740 } })
   const b = await browser.newContext({ ...themeContextOptions, locale: "es-ES" })
@@ -280,6 +304,9 @@ test("inline friend lookup verifies the connected identity before sending a requ
     const buttonBounds = await alice.locator("#social-connect").boundingBox()
     expect(inputBounds?.width).toBeGreaterThan(buttonBounds?.width ?? 0)
     await alice.locator("#social-target").fill(code)
+    for (const selector of ["#social-target", "#social-tab-activity"]) {
+      expect(await alice.locator(selector).evaluate((node) => node.scrollWidth <= node.clientWidth)).toBe(true)
+    }
     await alice.screenshot({ path: info.outputPath("inline-friend-form-320.png") })
     expect(
       await alice.locator(".social-scroll").evaluate((element) => element.scrollWidth <= element.clientWidth),

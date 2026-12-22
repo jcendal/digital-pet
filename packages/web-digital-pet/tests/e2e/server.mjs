@@ -2,18 +2,19 @@ import { readFile } from "node:fs/promises"
 import { resolve } from "node:path"
 import { preview } from "vite"
 
+const port = Number(process.env.PORT ?? 4175)
 let workerVersion = 0
 let shellStatus = 200
 let failInstallation = false
 let requests = []
 await preview({
-  preview: { host: "127.0.0.1", port: 4175, strictPort: true },
+  preview: { host: "127.0.0.1", port, strictPort: true },
   plugins: [
     {
       name: "test-network-observer",
       configurePreviewServer(server) {
         server.middlewares.use(async (request, response, next) => {
-          const url = new URL(request.url, "http://127.0.0.1:4175")
+          const url = new URL(request.url, "http://127.0.0.1:" + port)
           if (url.pathname === "/__test") {
             if (url.searchParams.has("reset")) {
               requests = []

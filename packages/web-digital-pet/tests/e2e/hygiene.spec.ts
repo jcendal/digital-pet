@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test"
 
-test("browser piles persist offline, show sadness, and cleaning grants one 5% reward", async ({
+test("browser piles persist offline, show sadness, and cleaning grants one 3 XP reward", async ({
   page,
   context,
 }, testInfo) => {
@@ -14,7 +14,7 @@ test("browser piles persist offline, show sadness, and cleaning grants one 5% re
     const now = Date.now()
     const createdAt = new Date(now).toISOString()
     const database = await new Promise<IDBDatabase>((resolve, reject) => {
-      const request = indexedDB.open("web-digital-pet", 2)
+      const request = indexedDB.open("web-digital-pet")
       request.onsuccess = () => resolve(request.result)
       request.onerror = () => reject(request.error)
     })
@@ -69,14 +69,14 @@ test("browser piles persist offline, show sadness, and cleaning grants one 5% re
   await sidebar.locator(".pet-poop").first().click()
   await expect(sidebar.locator(".pet-poop")).toHaveCount(2)
   await expect(sidebar.locator("#phase")).toHaveText("HAPPY")
-  await expect(sidebar.locator("#percent")).toHaveText("5%")
+  await expect(sidebar.locator("#percent")).toHaveText("1%")
   await expect(sidebar.locator("#phase")).toHaveText("SAD", { timeout: 6_000 })
   await page.reload()
   await expect(sidebar.locator(".pet-poop")).toHaveCount(2)
-  await expect(sidebar.locator("#percent")).toHaveText("5%")
+  await expect(sidebar.locator("#percent")).toHaveText("1%")
   await sidebar.locator(".pet-poop").first().click()
   await expect(sidebar.locator(".pet-poop")).toHaveCount(1)
-  await expect(sidebar.locator("#percent")).toHaveText("10%")
+  await expect(sidebar.locator("#percent")).toHaveText("2%")
   await expect(sidebar.locator("#phase")).toHaveText("HAPPY")
   await expect(sidebar.locator("#phase")).toHaveText("ACTIVE", { timeout: 6_000 })
   expect(errors).toEqual([])

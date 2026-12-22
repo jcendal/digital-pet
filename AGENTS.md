@@ -19,3 +19,8 @@ commands for contributors and coding agents.
 - Run `npm run check` and the relevant workspace tests. Run `npm run build` for
   rendering, asset-loading, or packaging changes. Use `npm run validate` for a
   change affecting multiple packages.
+
+For web adventure and XP work, start or resume after context compaction with
+the [implementation brief](docs/design/web-adventure/implementation-brief.md)
+and [review log](docs/design/web-adventure/review.md). Reconcile the available
+conversation, current specification and working tree before changing the game.

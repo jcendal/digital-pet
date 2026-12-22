@@ -1,15 +1,53 @@
-import { expect, type Page, test } from "@playwright/test"
+import { expect, type Locator, type Page, test } from "@playwright/test"
 import { openOptions } from "./helpers/navigation.ts"
 import { themeContextOptions } from "./helpers/theme.ts"
 
+const openDestinations = async (page: Page, zone: Locator) => {
+  await expect(zone).toBeEnabled()
+  if (!(await zone.evaluate((element) => element.hasAttribute("data-preview")))) await zone.click()
+  await expect(zone).toHaveAttribute("data-preview", "")
+  await page.locator("#map-choose").click()
+}
+
 const travel = async (page: Page, locationId: string, zoneId = locationId) => {
-  await page.locator(`[data-map-zone="${zoneId}"]`).click()
+  await openDestinations(page, page.locator(`[data-map-zone="${zoneId}"]`))
   await expect(page.locator("#map-location-picker")).toBeVisible()
   await page.locator(`#map-location-picker [data-map-location="${locationId}"]`).click()
   await expect(page.locator("#map-location-picker")).toBeHidden()
   await expect(page.locator(`[data-map-location="${locationId}"]`)).toHaveAttribute("aria-pressed", "true")
   await expect(page.locator("#world-map-view")).toHaveAttribute("aria-busy", "false")
 }
+
+test("region preview survives a save refresh and browser Back without traveling", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 568 })
+  await page.goto("/")
+  await page.locator("#map-button").click()
+  await page.locator("#map-regions-tab").click()
+  await page.locator('[data-region="digital-city"]').click()
+  await page.locator('.world-locations [data-location="factorial-town"]').click()
+  await page.locator('.world-locations [data-location="factorial-town"]').focus()
+  const panel = page.locator("#world-regions")
+  const offset = await panel.evaluate((node) => node.scrollTop)
+  expect(offset).toBeGreaterThan(0)
+  await page.evaluate(() => window.dispatchEvent(new Event("digital-pet:save-updated")))
+  await expect(page.locator("#world-map-view")).toHaveAttribute("aria-busy", "false")
+  await expect(page.locator("#world-travel")).toHaveAttribute("data-location", "factorial-town")
+  await expect(page.locator('.world-locations [data-location="factorial-town"]')).toBeFocused()
+  expect(await panel.evaluate((node) => node.scrollTop)).toBe(offset)
+  await page.locator('a[data-page="dex"]').click()
+  await expect(page.locator("#dex-team-panel")).toBeVisible()
+  await page.goBack()
+  await expect(panel).toBeVisible()
+  await expect(page.locator("#world-map-view")).toHaveAttribute("aria-busy", "false")
+  await expect(page.locator("#world-travel")).toHaveAttribute("data-location", "factorial-town")
+  await expect(page.locator(".web-nav [aria-current=page]")).toHaveId("map-button")
+  await page.goForward()
+  await expect(page.locator("#dex-team-panel")).toBeVisible()
+  await page.locator('a[data-page="sidebar"]').click()
+  await expect(page.frameLocator('iframe[data-page="sidebar"]').locator("#world-location")).toHaveText(
+    "Dragon Eye Lake →",
+  )
+})
 
 test("the LCD map travels to every destination and keeps the save offline", async ({ page, context }, testInfo) => {
   const errors: string[] = []
@@ -64,10 +102,10 @@ test("the LCD map travels to every destination and keeps the save offline", asyn
   await page.setViewportSize({ width: 390, height: 800 })
   const visited = new Set<string>()
   for (const zone of await destinations.all()) {
-    const previousName = await map.locator("#map-location-name").textContent()
-    await zone.click()
+    const previous = await map.locator('[data-map-zone][aria-pressed="true"]').getAttribute("data-map-zone")
+    await openDestinations(page, zone)
     await expect(page.locator("#map-location-picker")).toBeVisible()
-    await expect(map.locator("#map-location-name")).toHaveText(previousName!)
+    await expect(map.locator('[data-map-zone][aria-pressed="true"]')).toHaveAttribute("data-map-zone", previous!)
     const options = page.locator(".map-location-option:not([hidden])")
     await expect(options).toHaveCount(2)
     const choices = await options.evaluateAll((elements) =>
@@ -144,8 +182,10 @@ test("map destinations translate and keyboard travel respects reduced motion", a
   await expect(village).toBeEnabled()
   await village.focus()
   await village.press("Enter")
+  await expect(village).toHaveAttribute("data-preview", "")
+  await village.press("Enter")
   await expect(page.locator("#map-location-picker")).toBeVisible()
-  await expect(page.locator("#map-location-name")).toHaveText("Playa Coela")
+  await expect(page.locator("#map-location-name")).toHaveText("Ciudad del Comienzo")
   const sanctuary = page.locator('[data-map-location="ice-sanctuary"]')
   await sanctuary.focus()
   await sanctuary.press("Enter")
@@ -161,8 +201,8 @@ test("map destinations translate and keyboard travel respects reduced motion", a
       return document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2)?.closest(".map-place") === element
     })
     expect(hit).toBe(true)
-    await button.click()
-    await expect(button).toHaveAttribute("aria-expanded", "true")
+    await openDestinations(page, button)
+    await expect(page.locator("#map-location-picker")).toBeVisible()
     await page.locator("#map-picker-close").click()
   }
   await page.screenshot({ path: testInfo.outputPath("world-map-landscape.png") })
@@ -199,7 +239,12 @@ test("computer map preferences stay separate from the browser save and show boss
   await page.reload()
   await page.locator("#map-button").click()
   await expect(page.locator("#map-location-name")).toHaveText("Dragon Eye Lake")
+  await expect(page.locator("#map-count")).toHaveText("1 / 10")
+  await expect(page.locator("#map-cleared")).toBeVisible()
+  await expect(page.locator(".map-boss-star:visible")).toHaveCount(0)
+  await page.locator("#map-progress").click()
   await expect(page.locator('[data-map-zone="digital-ocean"] .map-boss-star')).toBeVisible()
+  await expect(page.locator('[data-map-zone="digital-ocean"] .map-pin path:last-child')).toBeHidden()
   await expect(page.locator(".map-boss-star:visible")).toHaveCount(1)
   await page.screenshot({ path: testInfo.outputPath("world-map-boss-star.png") })
   await travel(page, "digital-city")
@@ -261,7 +306,7 @@ test("new habitat destinations load their scenery and preserve travel offline", 
   await expect(pet.locator(".world-scenery-track img").first()).not.toHaveJSProperty("naturalWidth", 0)
 })
 
-test("zone dropdowns fit mobile screens and dismiss without changing the saved destination", async ({
+test("zone dialogs fit mobile screens and dismiss without changing the saved destination", async ({
   browser,
 }, testInfo) => {
   const context = await browser.newContext({
@@ -277,13 +322,13 @@ test("zone dropdowns fit mobile screens and dismiss without changing the saved d
   const picker = page.locator("#map-location-picker")
   const zones = page.locator("[data-map-zone]")
   for (const zone of await zones.all()) {
-    await zone.click()
+    await openDestinations(page, zone)
     await expect(picker).toBeVisible()
     await expect(picker.locator(".map-location-option:not([hidden])")).toHaveCount(2)
     for (const preview of await picker.locator(".map-location-option:not([hidden]) img").all())
       await expect(preview).not.toHaveJSProperty("naturalWidth", 0)
     const box = await picker.boundingBox()
-    const bounds = await page.locator(".map-viewport").boundingBox()
+    const bounds = await page.locator("#world-map-view").boundingBox()
     if (!box || !bounds) throw new Error("Map picker missing")
     expect(box.x).toBeGreaterThanOrEqual(bounds.x)
     expect(box.y).toBeGreaterThanOrEqual(bounds.y)
@@ -291,22 +336,24 @@ test("zone dropdowns fit mobile screens and dismiss without changing the saved d
     expect(box.y + box.height).toBeLessThanOrEqual(bounds.y + bounds.height)
     await page.keyboard.press("Escape")
     await expect(picker).toBeHidden()
-    await expect(zone).toBeFocused()
+    await expect(page.locator("#map-choose")).toBeFocused()
+    await page.keyboard.press("Escape")
     await expect(page.locator("#map-location-name")).toHaveText("Lago Ojo de Dragón")
   }
-  await page.locator('[data-map-zone="gear-savannah"]').click()
+  await openDestinations(page, page.locator('[data-map-zone="gear-savannah"]'))
   await page.screenshot({ path: testInfo.outputPath("map-dropdown-320.png") })
-  await page.locator("#map-location-name").click()
+  await page.mouse.click(10, 10)
   await expect(picker).toBeHidden()
   await page.setViewportSize({ width: 390, height: 844 })
   await page.reload()
   await expect(pet.locator("#world-location")).toHaveText("Lago Ojo de Dragón →")
   await page.locator("#map-button").click()
-  await page.locator('[data-map-zone="digital-ocean"]').click()
+  await openDestinations(page, page.locator('[data-map-zone="digital-ocean"]'))
   await page.screenshot({ path: testInfo.outputPath("map-dropdown-390.png") })
   await page.locator('[data-map-location="digital-ocean"]').click()
   await expect(page.locator("#map-location-name")).toHaveText("Playa Coela")
-  await page.locator('[data-map-zone="gear-savannah"]').click()
+  await openDestinations(page, page.locator('[data-map-zone="gear-savannah"]'))
+  await page.locator("#map-picker-close").click()
   await page.locator('a[data-page="sidebar"]').click()
   await expect(picker).toBeHidden()
   await expect(pet.locator("#world-location")).toHaveText("Playa Coela →")
@@ -337,8 +384,9 @@ test("Map and Regions share the visor and region travel persists offline", async
   const regions = page.locator("#world-regions")
   await expect(atlasTab).toHaveAttribute("aria-selected", "true")
   await expect(regions).toBeHidden()
-  await page.locator('[data-map-zone="digital-city"]').click()
+  await openDestinations(page, page.locator('[data-map-zone="digital-city"]'))
   await expect(page.locator("#map-location-picker")).toBeVisible()
+  await page.keyboard.press("Escape")
   await atlasTab.focus()
   await atlasTab.press("ArrowRight")
   await expect(regionsTab).toBeFocused()

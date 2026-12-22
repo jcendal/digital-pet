@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" shape-rendering="crispEdges">
+  <title>Apple</title>
+  <path fill="#241c35" d="M9 0h5v1h-5zM6 1h2v1h-2zM9 1h1v1h-1zM13 1h1v1h-1zM6 2h1v1h-1zM8 2h1v1h-1zM12 2h1v1h-1zM3 3h3v1h-3zM7 3h1v1h-1zM9 3h3v1h-3zM2 4h1v1h-1zM5 4h4v1h-4zM11 4h2v1h-2zM1 5h1v1h-1zM13 5h1v1h-1zM1 6h1v1h-1zM13 6h1v1h-1zM0 7h1v1h-1zM14 7h1v1h-1zM0 8h1v1h-1zM14 8h1v1h-1zM0 9h1v1h-1zM14 9h1v1h-1zM1 10h1v1h-1zM13 10h1v1h-1zM1 11h1v1h-1zM13 11h1v1h-1zM2 12h1v1h-1zM12 12h1v1h-1zM2 13h1v1h-1zM7 13h2v1h-2zM12 13h1v1h-1zM3 14h4v1h-4zM9 14h3v1h-3z"/>
+  <path fill="#fff7d6" d="M3 5h2v1h-2zM3 6h1v1h-1z"/>
+  <path fill="#80d643" d="M10 1h2v1h-2zM9 2h1v1h-1z"/>
+  <path fill="#30934a" d="M12 1h1v1h-1zM10 2h2v1h-2z"/>
+  <path fill="#ee3948" d="M9 4h2v1h-2zM6 5h2v1h-2zM9 5h3v1h-3zM2 6h1v1h-1zM5 6h7v1h-7zM1 7h1v1h-1zM3 7h9v1h-9zM1 8h11v1h-11zM1 9h11v1h-11zM2 10h9v1h-9zM2 11h1v1h-1zM4 11h6v1h-6zM3 12h5v1h-5zM6 13h1v1h-1z"/>
+  <path fill="#ae203f" d="M12 5h1v1h-1zM12 6h1v1h-1zM12 7h2v1h-2zM12 8h2v1h-2zM12 9h2v1h-2zM11 10h2v1h-2zM10 11h3v1h-3zM8 12h4v1h-4zM3 13h3v1h-3zM9 13h3v1h-3z"/>
+  <path fill="#ff8b67" d="M3 4h2v1h-2zM2 5h1v1h-1zM5 5h1v1h-1zM8 5h1v1h-1zM4 6h1v1h-1zM2 7h1v1h-1zM3 11h1v1h-1z"/>
+  <path fill="#9a502a" d="M7 2h1v1h-1zM8 3h1v1h-1z"/>
+</svg>

@@ -16,6 +16,14 @@ export const ADVENTURE_POLICY = Object.freeze({
   difficultStatBonus: 15,
 })
 
+export const adventureOpponentStats = (current: DigimonNode, opponent: DigimonNode) => {
+  const bonus = opponent.stage > current.stage ? ADVENTURE_POLICY.difficultStatBonus : 0
+  return {
+    strength: Math.min(100, opponent.combatStats.strength + bonus),
+    evasion: Math.min(100, opponent.combatStats.evasion + bonus),
+  }
+}
+
 export type AdventureLootKind = "food" | "fragment"
 export type AdventureEvent =
   | { readonly kind: "offer"; readonly id: number; readonly opponentNodeId: string }
@@ -195,23 +203,15 @@ export const changeAdventure = (
     const encounterChoice =
       draw.kind === "battle" ? chooseAdventureEncounter(current, residents, bosses, random) : undefined
     const opponent = encounterChoice?.opponent
-    const difficulty = opponent && opponent.stage > current.stage ? ADVENTURE_POLICY.difficultStatBonus : 0
     const encounter: AdventureEvent = opponent
       ? {
           kind: "battle",
           id,
           opponentNodeId: opponent.id,
           rank: encounterChoice?.rank ?? "same",
-          difficult: encounterChoice?.rank === "boss" || Boolean(difficulty),
+          difficult: encounterChoice?.rank === "boss" || opponent.stage > current.stage,
           completedShots: 0,
-          plan: planCombat(
-            current.combatStats,
-            {
-              strength: Math.min(100, opponent.combatStats.strength + difficulty),
-              evasion: Math.min(100, opponent.combatStats.evasion + difficulty),
-            },
-            random,
-          ),
+          plan: planCombat(current.combatStats, adventureOpponentStats(current, opponent), random),
         }
       : { kind: "loot", id, item: draw.kind === "food" ? "food" : "fragment", appearedAt: elapsedMs }
     next = {

@@ -3,6 +3,7 @@ import { renderPositionedArtwork } from "@jcendal/digital-pet-animation/render/p
 import { snapshotAnimation } from "@jcendal/digital-pet-animation/themes/artwork-snapshot.ts"
 import type { SidebarSnapshot } from "@jcendal/digital-pet-core/application/ports/sidebar-snapshot.ts"
 import { DIGIMON_CATALOG } from "@jcendal/digital-pet-core/data/catalog.ts"
+import { hasNormalBranch } from "@jcendal/digital-pet-core/domain/experience.ts"
 import { hygieneMood } from "@jcendal/digital-pet-core/domain/hygiene.ts"
 import { buildDexPanelModel } from "@jcendal/digital-pet-webviews/panels/dex/dex-model.ts"
 import { buildHistoryPanelModel } from "@jcendal/digital-pet-webviews/panels/history/history-model.ts"
@@ -11,6 +12,7 @@ import { buildWorldPanelModel } from "@jcendal/digital-pet-webviews/panels/world
 import { buildSidebarPresentation } from "@jcendal/digital-pet-webviews/sidebar/sidebar-presenter.ts"
 import { archiveFor, settingsFor } from "../../domain/pet/models.ts"
 import { localTeam } from "../../domain/pet/team.ts"
+import { formOf } from "../../domain/pet/web-experience.ts"
 import { IntlModule } from "../../shared/i18n.ts"
 import { isPresentingEvolution } from "../features/partner/presentation.ts"
 import {
@@ -23,6 +25,7 @@ import {
 export { presentPendingEvolution } from "../features/partner/evolution.ts"
 export { updateFoodButton } from "../features/partner/food.ts"
 export { cancelEvolutionPresentation, isPresentingEvolution } from "../features/partner/presentation.ts"
+export { requestTrialRetry } from "../persistence/progress-store.ts"
 
 import { sceneMotionFor } from "../../shared/scene-motion.ts"
 import { adventureEncounterPending, adventureTraveling, isPresentingAdventure } from "../features/partner/adventure.ts"
@@ -30,6 +33,24 @@ import { animation } from "../features/partner/animation.ts"
 
 let currentPartner = ""
 export const isKnownNode = (id: string): boolean => DIGIMON_CATALOG.byId.has(id)
+
+const requirementLabel = (partner: Parameters<typeof formOf>[0]) => {
+  const wins = partner.xp.combatVictories
+  const piles = partner.hygiene?.poops.length ?? 0
+  const needed = formOf(partner)
+    .evolutionRoutes?.filter((r) => r.kind === "normal")
+    .flatMap((r) => r.requirements ?? [])
+    .filter(
+      (rule) =>
+        (rule.careMask & (1 << piles)) !== 0 &&
+        rule.minVictories > wins &&
+        (rule.maxVictories === null || rule.minVictories <= rule.maxVictories),
+    )
+    .map((rule) => rule.minVictories)
+  return needed?.length
+    ? IntlModule.translate("route.wins") + " " + wins + "/" + Math.min(...needed)
+    : IntlModule.translate("route.ready")
+}
 
 export const sidebar = async (requestedWidth: number) => {
   const state = await readLocalState()
@@ -46,6 +67,18 @@ export const sidebar = async (requestedWidth: number) => {
     battleOpponentNodeId: state.pendingEvolution?.opponentNodeId ?? null,
   }
   const presentation = buildSidebarPresentation(snapshot, settingsFor(state))
+  const xp = state.webXP
+  const retry = xp?.xp.completion?.trial === "retry"
+  const growthLabel =
+    !xp || xp.currentNodeId !== state.currentNodeId
+      ? "XP"
+      : retry
+        ? IntlModule.translate("route.draw")
+        : !hasNormalBranch(formOf(xp))
+          ? IntlModule.translate("route.mastery") + " " + xp.xp.mastery
+          : xp.xp.completion && !state.pendingEvolution
+            ? requirementLabel(xp)
+            : "XP"
   const mood = hygieneMood(state.hygiene, Date.now())
   const identity = presentation.partner
   const partnerKey = identity ? `${identity.sprite}:${identity.isDigitama}` : ""
@@ -59,15 +92,18 @@ export const sidebar = async (requestedWidth: number) => {
   const frame = isPresentingEvolution() ? animation.output() : animation.dispatch({ kind: "tick" })
   const adventuring = adventureTraveling() || adventureEncounterPending()
   return {
-    pending: Boolean(state.pendingEvolution) && !battle,
+    pending: Boolean(state.pendingEvolution) && !battle && !retry,
+    retry: retry && xp && !battle ? { partnerId: xp.partnerId, revision: xp.revision } : undefined,
     food: {
       partnerId: state.partnerId,
       available: state.food?.kind === "available" && !adventuring,
       canEat: !state.pendingEvolution && !battle && !adventuring,
       givesExperience: !state.isTerminal,
+      points: Boolean(state.webXP),
     },
     model: {
       ...presentation.payload,
+      ...(xp ? { growthLabel } : {}),
       team: buildTeamPanelModel(
         localTeam(state),
         settingsFor(state),
@@ -82,6 +118,7 @@ export const sidebar = async (requestedWidth: number) => {
         partnerId: state.partnerId,
         poops: state.hygiene?.poops ?? [],
         mood,
+        points: Boolean(state.webXP),
         canClean: !state.pendingEvolution && !battle && !adventuring,
       },
       canPet:
@@ -170,5 +207,9 @@ export const history = async () => {
 
 export const world = async (regionId: string) => {
   const state = await readLocalState()
-  return buildWorldPanelModel(regionId, archiveFor(state), DIGIMON_CATALOG, settingsFor(state), state.bossVictories)
+  return {
+    ...buildWorldPanelModel(regionId, archiveFor(state), DIGIMON_CATALOG, settingsFor(state), state.bossVictories),
+    primaryNodeId: state.currentNodeId,
+    webXP: Boolean(state.webXP),
+  }
 }

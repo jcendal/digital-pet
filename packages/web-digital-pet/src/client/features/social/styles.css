@@ -80,8 +80,9 @@
   color: var(--lcd);
 }
 .social-device .dex-tabs button {
+  flex: 1 0 auto;
   border: 0;
-  padding: 8px;
+  padding: 8px 3px;
   font-size: var(--ui-type-label);
 }
 .social-device .dex-tabs button[aria-selected="true"] {
@@ -523,14 +524,15 @@
   margin-top: 8px;
 }
 .social-input-row {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 8px;
 }
 .social-input-row input {
-  flex: 1;
+  flex: 1 1 254px;
   min-width: 0;
+  margin-bottom: 0;
 }
 #social-add-form {
   padding-bottom: 12px;
@@ -695,9 +697,9 @@
   text-align: center;
 }
 .social-device #social-connect {
+  margin-left: auto;
   width: auto;
   min-width: 78px;
-  margin: 10px 0;
 }
 #social-dialog .social-dialog-person {
   border-bottom: 2px dotted var(--line);

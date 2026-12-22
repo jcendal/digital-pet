@@ -26,8 +26,9 @@ test("AWS channels transfer a multi-frame save only after consent and keep the p
         retiredAt: pet.createdAt,
         events,
       }))
-      await store.replaceLocalState({ ...pet, retiredPartners })
-      return JSON.stringify(await store.readLocalState()).length
+      const file = await store.exportSave()
+      await store.replaceLocalState({ ...file, state: { ...file.state, retiredPartners } })
+      return JSON.stringify(await store.exportSave()).length
     })
     expect(bytes).toBeGreaterThan(24 * 1024)
     for (const page of [alice, bob]) {
@@ -35,8 +36,11 @@ test("AWS channels transfer a multi-frame save only after consent and keep the p
       await page.locator("#pair-button").click()
     }
     await expect(alice.locator("#pair-own-code")).toHaveText(/^[A-HJ-NP-Z2-9-]{19}$/)
-    const code = (await alice.locator("#pair-own-code").innerText()).replaceAll("-", "")
-    await bob.locator("#pair-target").fill(code)
+    await bob.setViewportSize({ width: 320, height: 568 })
+    await bob.locator("#pair-target").fill("WWWW-WWWW-WWWW-WWWW")
+    expect(await bob.locator("#pair-target").evaluate((node) => node.scrollWidth <= node.clientWidth)).toBe(true)
+    await bob.locator("#pair-target").fill(await alice.locator("#pair-own-code").innerText())
+    expect(await bob.locator("#pair-target").evaluate((node) => node.scrollWidth <= node.clientWidth)).toBe(true)
     await bob.locator("#pair-request").click()
     await expect(alice.locator("#pair-incoming")).toBeVisible()
     expect((await readPet(bob)).partnerId).toBe("receiver")

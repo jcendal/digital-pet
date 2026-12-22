@@ -78,85 +78,65 @@
 #world-status:empty {
   display: none;
 }
-.world-regions .world-intro {
-  margin-bottom: 16px;
-  color: var(--muted);
-  font-size: 11px;
-}
-.world-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-}
+
 .world-regions .region-card {
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 58px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
   text-align: left;
-  padding: 0 0 12px;
-  border: 2px solid var(--muted);
+  padding: 10px 0;
+  border: 0;
+  border-bottom: 2px solid var(--line);
 }
-.region-card-thumbnail {
-  position: relative;
+.region-card-thumbnail img {
   display: block;
   width: 100%;
-}
-.region-card-thumbnail > .world-boss-star {
-  position: absolute;
-  top: 8px;
-  right: 8px;
-  margin: 0;
-  color: var(--muted);
-  opacity: 0.8;
-}
-.region-card-thumbnail > .world-boss-star svg {
-  width: 16px;
-  height: 16px;
-}
-.region-card img {
-  display: block;
-  width: 100%;
-  height: 100px;
-  object-fit: cover;
+  height: auto;
   image-rendering: pixelated;
-  border-bottom: 2px solid var(--muted);
-}
-.region-card-meta {
-  display: flex;
-  justify-content: space-between;
-  width: 100%;
-  box-sizing: border-box;
-  padding: 9px 10px 0;
-  font-size: 9px;
+  border: 2px solid var(--ink);
 }
 .world-here {
   background: var(--ink);
   color: var(--lcd);
-  padding: 1px 3px;
-  font-size: 8px;
+  padding: 3px 4px;
+}
+.region-summary {
+  display: grid;
+  gap: 4px;
+  overflow-wrap: anywhere;
 }
 .region-card strong {
-  width: 100%;
-  font-size: 12px;
   font-weight: 400;
-  line-height: 1.5;
-  padding: 5px 10px;
+  line-height: 1.35;
 }
-.region-card strong,
-.region-card small,
+.region-card-meta,
+.region-cleared {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.region-card-meta {
+  flex-wrap: wrap;
+  column-gap: 12px;
+}
+.region-count {
+  color: var(--muted);
+}
+@media (max-width: 350px) {
+  .world-regions .region-card {
+    grid-template-columns: 46px minmax(0, 1fr) auto;
+    gap: 7px;
+  }
+}
 .resident-row strong,
-.resident-row small,
-.world-locations button {
+.resident-row small {
   min-width: 0;
   max-width: 100%;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-}
-.region-card small {
-  margin-top: auto;
-  padding: 0 10px;
-  font-size: 8px;
 }
 .world-regions .world-back {
   text-align: left;
@@ -196,6 +176,10 @@
 }
 .world-locations button {
   flex: 1;
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
   font-size: 10px;
 }
 .world-regions .world-locations button[aria-pressed="true"] {
@@ -304,6 +288,13 @@
   width: 20px;
   height: 20px;
   fill: currentColor;
+}
+.region-cleared .world-boss-star svg {
+  width: 16px;
+  height: 16px;
+  fill: var(--map-star, currentColor);
+  stroke: currentColor;
+  stroke-width: 1.5;
 }
 .world-bosses {
   margin-top: 20px;

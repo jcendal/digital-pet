@@ -13,7 +13,13 @@ import {
 import { adventureView } from "@jcendal/digital-pet-webviews/sidebar/adventure-view.ts"
 import { buildSidebarPresentation } from "@jcendal/digital-pet-webviews/sidebar/sidebar-presenter.ts"
 import { settingsFor } from "../../../domain/pet/models.ts"
-import { browserAdventureStore, peekLocalState, readPendingBattle } from "../../persistence/pet-store.ts"
+import { currentJourney } from "../../persistence/journey-store.ts"
+import {
+  browserAdventureStore,
+  peekLocalState,
+  readLocalState,
+  readPendingBattle,
+} from "../../persistence/pet-store.ts"
 import { animation } from "./animation.ts"
 import {
   beginPresentation,
@@ -22,6 +28,7 @@ import {
   presentationCurrent,
   presentationVersion,
 } from "./presentation.ts"
+import { closeRoute, openRoute, reconcileRoute, routePlaying } from "./route-controller.ts"
 
 const service = createAdventureService(
   browserAdventureStore,
@@ -34,12 +41,32 @@ const service = createAdventureService(
 let state: AdventureState | undefined
 let initialized = false
 let playing = false
+let routeBusy = false
 export const adventureTraveling = (): boolean => state?.status === "travel" && state.running
 export const adventureEncounterPending = (): boolean =>
-  state?.status === "travel" && (state.event?.kind === "battle" || state.event?.kind === "offer")
-export const isPresentingAdventure = (): boolean => playing
+  routeBusy || (state?.status === "travel" && (state.event?.kind === "battle" || state.event?.kind === "offer"))
+export const isPresentingAdventure = (): boolean => playing || routePlaying()
 
 export const refreshAdventure = async () => {
+  const local = await readLocalState()
+  if (local.webXP) {
+    state = undefined
+    const save = await currentJourney()
+    reconcileRoute(save)
+    routeBusy = Boolean(save?.trip && (!save.trip.paused || save.trip.phase.kind !== "choice"))
+    const available = Boolean(
+      DIGIMON_CATALOG.byId.get(local.currentNodeId)?.stage && !local.pendingEvolution && !(await readPendingBattle()),
+    )
+    return {
+      type: "adventure-state",
+      view: {
+        ...adventureView(available, undefined, DIGIMON_CATALOG, save?.trip ? 0 : local.adventureReadyAt),
+        resumeRoute: Boolean(save?.trip),
+      },
+    }
+  }
+  routeBusy = false
+  closeRoute()
   if (!initialized) {
     await service.act({ kind: "pause" }, Date.now())
     initialized = true
@@ -48,7 +75,11 @@ export const refreshAdventure = async () => {
   const pet = await peekLocalState()
   const battle = await readPendingBattle()
   const available = Boolean(
-    pet && DIGIMON_CATALOG.byId.get(pet.currentNodeId)?.stage && !pet.pendingEvolution && !battle,
+    state?.status === "travel" &&
+      pet &&
+      DIGIMON_CATALOG.byId.get(pet.currentNodeId)?.stage &&
+      !pet.pendingEvolution &&
+      !battle,
   )
   animation.dispatch({ kind: "adventure_changed", active: adventureTraveling() && state?.event?.kind !== "battle" })
   return {
@@ -65,6 +96,10 @@ export const actAdventure = async (
   changed: () => void,
 ): Promise<void> => {
   if ((!playing && isPresentingEvolution()) || (playing && command.kind !== "pause")) return
+  if (command.kind === "start" && (await peekLocalState())?.webXP) {
+    await openRoute({ width, active, deliver, changed })
+    return
+  }
   const effective = !active()
     ? { kind: "pause" as const, ...(command.adventureId ? { adventureId: command.adventureId } : {}) }
     : command

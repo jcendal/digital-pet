@@ -32,10 +32,12 @@ import { initBrowserTeam } from "../features/team/controller.ts"
   }
   const show = (path, preserveSelection = false) => {
     moreMenu.close()
-    mapView.hidden = true
+    const url = new URL(path, location.origin)
+    const map = url.pathname === "/" && url.hash === "#map"
+    mapView.hidden = !map
     mapButton.removeAttribute("aria-current")
     const page = pageFromPath(path)
-    const hash = new URL(path, location.origin).hash.slice(1).split("?")[0]
+    const hash = url.hash.slice(1).split("?")[0]
     const social = ["combat", "friends", "activity", "profile", "invite"].includes(hash)
     const socialPage = ["friends", "activity", "profile"].includes(hash) ? hash : "arena"
     if (socialView.hidden || socialView.dataset.page !== socialPage)
@@ -70,7 +72,7 @@ import { initBrowserTeam } from "../features/team/controller.ts"
       tab.tabIndex = selected ? 0 : -1
     }
     for (const frame of frames) {
-      const active = !social && frame.dataset.page === page
+      const active = !map && !social && frame.dataset.page === page
       frame.classList.toggle("active", active)
       if (active) frame.removeAttribute("aria-hidden")
       else frame.setAttribute("aria-hidden", "true")
@@ -78,11 +80,17 @@ import { initBrowserTeam } from "../features/team/controller.ts"
     document.getElementById("dex-team-panel").hidden = page !== "team"
     for (const link of links) {
       if (
+        !map &&
         !social &&
         (link.dataset.page === page || (link.dataset.page === "dex" && ["history", "team"].includes(page)))
       )
         link.setAttribute("aria-current", "page")
       else link.removeAttribute("aria-current")
+    }
+    if (map) {
+      mapButton.setAttribute("aria-current", "page")
+      window.dispatchEvent(new Event("digital-pet:map-open"))
+      return
     }
     const frame = frames.find((frame) => frame.dataset.page === page)
     const deliver = () => {
@@ -137,15 +145,7 @@ import { initBrowserTeam } from "../features/team/controller.ts"
   }
   const showMap = () => {
     if (!mapView.hidden) return
-    navigate("/")
-    for (const frame of frames) {
-      frame.classList.remove("active")
-      frame.setAttribute("aria-hidden", "true")
-    }
-    for (const link of links) link.removeAttribute("aria-current")
-    mapButton.setAttribute("aria-current", "page")
-    mapView.hidden = false
-    window.dispatchEvent(new Event("digital-pet:map-open"))
+    navigate("/#map")
   }
   mapButton.addEventListener("click", showMap)
   for (const link of links)
@@ -178,7 +178,9 @@ import { initBrowserTeam } from "../features/team/controller.ts"
       navigate(path)
   })
   import("../features/world/controller.ts").then((module) => module.initBrowserWorld()).catch(() => {})
-  window.addEventListener("hashchange", () => show(location.pathname + location.search + location.hash))
+  window.addEventListener("hashchange", () => {
+    if (location.hash !== "#map" || mapView.hidden) show(location.pathname + location.search + location.hash)
+  })
   window.addEventListener("popstate", () => show(location.pathname + location.search + location.hash))
   show(location.pathname + location.search + location.hash)
   initBrowserTeam().catch((error) => {

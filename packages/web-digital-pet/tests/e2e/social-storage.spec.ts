@@ -129,7 +129,8 @@ test("an account-bound exchange preserves its lock across reload until the canon
       },
       profile,
     )
-    await pet.replaceLocalState({ ...local, gauge: 123 })
+    const file = await pet.exportSave()
+    await pet.replaceLocalState({ ...file, state: { ...file.state, xp: { ...file.state.xp, gauge: 123 } } })
     return { blocked, context: await readOnlineContext() }
   }, prepared)
   expect(after.blocked).toBe(true)

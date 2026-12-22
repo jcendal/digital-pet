@@ -12,7 +12,7 @@ test("owned companions include past generations, filters survive refreshing, and
     const now = Date.now()
     const createdAt = new Date(now).toISOString()
     const database = await new Promise<IDBDatabase>((resolve, reject) => {
-      const request = indexedDB.open("web-digital-pet", 2)
+      const request = indexedDB.open("web-digital-pet")
       request.onsuccess = () => resolve(request.result)
       request.onerror = () => reject(request.error)
     })
@@ -48,6 +48,7 @@ test("owned companions include past generations, filters survive refreshing, and
   })
   await page.reload()
   await page.locator('.web-nav a[data-page="dex"]').click()
+  await page.locator("#dex-dex-tab").click()
   const dex = page.frameLocator('iframe[data-page="dex"]')
   await dex.locator("#filters summary").click()
   await expect(dex.locator('#discovery option[value="registered"]')).toHaveText("Solo los que has tenido")

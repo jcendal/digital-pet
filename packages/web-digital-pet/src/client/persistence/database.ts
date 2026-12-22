@@ -1,19 +1,41 @@
 import { IntlModule } from "../../shared/i18n.ts"
+import { DATABASE_VERSION, upgradeDatabase } from "./migrations/index.ts"
 
 const DB_NAME = "web-digital-pet"
-const STORE_NAME = "pet"
 export const openDatabase = (): Promise<IDBDatabase> =>
   new Promise((resolve, reject) => {
-    const request = indexedDB.open(DB_NAME, 2)
-    request.onupgradeneeded = () => {
-      if (!request.result.objectStoreNames.contains(STORE_NAME)) request.result.createObjectStore(STORE_NAME)
+    const request = indexedDB.open(DB_NAME, DATABASE_VERSION)
+    let blocked = false
+    let upgradeError: unknown
+    request.onupgradeneeded = ({ oldVersion }) => {
+      const transaction = request.transaction
+      if (!transaction) throw new Error("Missing upgrade transaction")
+      if (blocked) return transaction.abort()
+      upgradeDatabase(transaction, oldVersion, (error) => {
+        upgradeError = error
+        transaction.abort()
+      })
     }
     request.onsuccess = () => {
-      request.result.onversionchange = () => request.result.close()
-      resolve(request.result)
+      const db = request.result
+      if (blocked) return db.close()
+      db.onversionchange = () => db.close()
+      resolve(db)
     }
-    request.onerror = () => reject(request.error)
-    request.onblocked = () => reject(new Error(IntlModule.translate("petStore.browserPetStorageIsBlocked")))
+    request.onerror = () =>
+      reject(
+        upgradeError ??
+          new Error(
+            IntlModule.translate(
+              request.error?.name === "VersionError" ? "petStore.newerVersion" : "petStore.upgradeFailed",
+            ),
+            { cause: request.error },
+          ),
+      )
+    request.onblocked = () => {
+      blocked = true
+      reject(new Error(IntlModule.translate("petStore.browserPetStorageIsBlocked")))
+    }
   })
 
 export const completed = (transaction: IDBTransaction): Promise<void> =>
