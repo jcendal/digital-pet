@@ -4,6 +4,13 @@ Changes to the browser site are recorded here. OpenCode and Cursor releases have
 
 ## [Unreleased]
 
+## [0.20.0] - 2026-12-23
+
+### Changed
+
+- feat(web): add interactive adventure battles and improve route choices
+
+
 ## [0.19.0] - 2026-12-22
 
 ### Changed
