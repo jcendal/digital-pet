@@ -14,7 +14,8 @@ it("distinguishes dangerous encounters from risky bosses and exempts eggs", () =
     expect(weak["digital-ocean"]).toBeUndefined()
   }
   expect(regionRisks("3-001", 1)["digital-city"]).toBeUndefined()
-  expect(regionRisks("3-001", 2)["digital-city"]).toBe("bosses")
+  expect(regionRisks("3-001", 2)["digital-city"]).toBeUndefined()
+  expect(regionRisks("2-001", 2)["digital-city"]).toBe("bosses")
 })
 
 it("a weak partner can still face the selected boss on a full local route", () => {

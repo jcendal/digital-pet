@@ -86,3 +86,21 @@ Replace bars with a human face, a bone skull and a red horned skull. Keep the se
 > Me gusta como lo dejaste todo, implementa!
 
 Use the approved blue pin design with a progress toggle. A cleared destination shows a star in place of its pin in progress mode. Keep the difficulty faces in the selection, destination dialog and regional guide. Previewing a zone must leave the saved visit untouched.
+
+## Post-release adventure feedback
+
+> primero arregla la dvoluciln en el mapa de aventura y el pamel que muestra la experiencia ganada y perdida y la psoibilidad de victoria
+
+Play through a real browser route. Fix movement and decision readability before
+researching optional attack and defense decisions. Preserve three hits, saved
+plans and existing odds until a new combat design has been evaluated.
+
+## Three-command combat · user decision after balance review
+
+> me gudta si, el nuevo sistema es mejor, simplemente incorpora tu recomendacion de los 2 bloqueos por combqte msximo.
+>
+> Ahora mueve a spec y ponte a creat los diseños de alta fidelidad
+
+Read [the three-command contract](combat-commands.md) before changing adventure combat. The approved direction retains three impacts and adds normal, guard (+8 points per use until the next attack, twice per fighter per duel) and a piercing heavy at 80% accuracy. This supersedes the earlier one-command study. The user subsequently requested implementation. New web journeys now opt into command combat. Preserve the shared planner for other hosts and existing saved plans.
+
+The user wants the outcome to remain a surprise. Keep the duel commands to an icon and a name, with accuracy values and bonuses internal. The shield icons beside the fighters show remaining uses. This applies only to web adventures. Leave Cursor, OpenCode and their shared combat defaults unchanged.

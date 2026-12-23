@@ -1,8 +1,10 @@
 import { migrationPath } from "../../../domain/migrations.ts"
 import { checkSavedProgress } from "../../../domain/pet/saved-progress.ts"
+import { IntlModule } from "../../../shared/i18n.ts"
 import { migrateCompanionClocks } from "./v3-companion-clocks.ts"
+import { migrateJourneyCombat } from "./v5-journey-combat.ts"
 
-export const DATABASE_VERSION = 4
+export const DATABASE_VERSION = 5
 
 type Upgrade = {
   readonly from: number
@@ -38,6 +40,12 @@ const upgrades: readonly Upgrade[] = [
       next()
     },
   },
+  {
+    from: 4,
+    run(tx, next) {
+      migrateJourneyCombat(tx.objectStore("pet"), next)
+    },
+  },
 ]
 
 export const upgradeDatabase = (transaction: IDBTransaction, oldVersion: number, fail: (error: unknown) => void) => {
@@ -53,13 +61,20 @@ export const upgradeDatabase = (transaction: IDBTransaction, oldVersion: number,
       next()
     })
   }
-  // Check both records before scheduling the first write, including a direct v3 → v4 open.
+  // Check active and rollback slots before scheduling the first write.
   if (!oldVersion || !transaction.db.objectStoreNames.contains("pet")) return next()
   const store = transaction.objectStore("pet")
   const active = store.get("current")
   const previous = store.get("previous-save")
-  previous.onsuccess = () => {
+  const activeTrip = store.get("adventure")
+  const backupTrip = store.get("previous-adventure")
+  backupTrip.onsuccess = () => {
     try {
+      for (const saved of [activeTrip.result, backupTrip.result]) {
+        const trip = saved?.state
+        if (trip && (("rules" in trip && trip.rules !== 2) || "combat" in trip))
+          throw new Error(IntlModule.translate("petStore.newerVersion"))
+      }
       for (const owner of [active.result, previous.result]) {
         if (owner !== undefined) checkSavedProgress(owner)
       }

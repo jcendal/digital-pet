@@ -18,7 +18,7 @@ const audit = (input: RouteInput, plan: RoutePlan) => {
   const expected = { easy: 5, medium: 7, hard: 9 }[input.difficulty]
   if (stops.length !== expected * 2 + 2 || stops.filter((s) => s.options.length >= 2).length !== expected)
     throw new Error("Fork count")
-  const odds = (id: string) => combatOdds(input.partner.combatStats, node(id).combatStats)
+  const odds = (id: string) => (input.odds ?? combatOdds)(input.partner.combatStats, node(id).combatStats)
   let previous = new Set<string>()
   let cap = 1
   const final = stops.at(-1)?.options[0]
@@ -90,7 +90,7 @@ it("F01, F02, F15, X16 keeps every regional slot playable with three seeds", () 
     }
     expect(tested).toBe(12980)
     expect(guardians).toBeGreaterThan(0)
-    expect(localFallback).toBe(198)
+    expect(localFallback).toBe(192)
   }
 }, 30000)
 

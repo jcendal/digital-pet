@@ -6,6 +6,8 @@ These are proposed screens rendered with the web device styling and existing spr
 
 ## V1 · What changed
 
+The [three-command duel](combat-commands.md#screen-contract) is the current design for new adventure battles. Its controls and examples supersede earlier automatic-only fight mockups. The journey receipt and evolution still follow the existing sequence.
+
 | Initial framing | High contrast experiment | Proposed |
 | --- | --- | --- |
 | ![First pass](../../../assets/design/web-adventure/camp-pass-1.png) | ![Second pass](../../../assets/design/web-adventure/camp-pass-2.png) | ![Third pass](../../../assets/design/web-adventure/camp-pass-3.png) |

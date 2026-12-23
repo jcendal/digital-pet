@@ -6,6 +6,8 @@ Status words distinguish **agreed** behavior from **proposed** tuning. The [plan
 
 ## R1 · Journey generation
 
+New web journeys with `combat: 2` apply [three-command combat](combat-commands.md) to fights and use its versioned Auto odds throughout selection and pricing. Earlier journey versions keep the original odds.
+
 **Agreed** — longer scrollable paths with more real decisions in harder zones, increasingly difficult opponents, a known boss and a three-hit duel. **Proposed** — use the existing regional tier and the following indexed recipes. One fork is one decision regardless of the number of enabled buttons. Confirmation, a single encounter, pause, return, panning and skipping a reveal never count.
 
 | Recipe | Ordered stops, numbered from one | Forks | Resource forks | Nominal duels including finale |

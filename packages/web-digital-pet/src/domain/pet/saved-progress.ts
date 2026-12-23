@@ -85,6 +85,7 @@ export const checkSavedProgress = (owner: unknown) => {
     if (reserve.trip !== undefined) {
       if (!record(reserve.trip)) return invalid()
       checkRules(reserve.trip)
+      if ("combat" in reserve.trip && reserve.trip.combat !== 1 && reserve.trip.combat !== 2) invalid()
       if (reserve.trip.rules !== 2) return invalid()
     }
   } else {

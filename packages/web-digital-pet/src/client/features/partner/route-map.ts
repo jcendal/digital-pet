@@ -1,6 +1,6 @@
 import { DIGIMON_CATALOG } from "@jcendal/digital-pet-core/data/catalog.ts"
 import { MONSTER_FRAME_CATALOG } from "@jcendal/digital-pet-core/data/monster-frame-catalog.ts"
-import type { RouteOption, RoutePlan } from "@jcendal/digital-pet-core/domain/adventure-route.ts"
+import { availableOptions, type RouteOption, type RoutePlan } from "@jcendal/digital-pet-core/domain/adventure-route.ts"
 import { getLocation } from "@jcendal/digital-pet-fields/application/world.ts"
 import { artworkToCenteredPixelArt } from "@jcendal/digital-pet-webviews/shared/pixel-artwork.ts"
 import { choices, type Journey } from "../../../domain/adventure/journey.ts"
@@ -41,7 +41,7 @@ const portrait = (id: string) => {
   svg.setAttribute("aria-hidden", "true")
   return svg
 }
-const stopName = (option: RouteOption) => (option.kind === "fight" ? nameOf(option.nodeId) : label(option.kind))
+export const stopName = (option: RouteOption) => (option.kind === "fight" ? nameOf(option.nodeId) : label(option.kind))
 const icon = (option: RouteOption) => {
   if (option.kind === "fight") return portrait(option.nodeId)
   const item = element("span", option.kind === "data" ? "◆" : "", "route-item")
@@ -64,22 +64,106 @@ const icon = (option: RouteOption) => {
   item.setAttribute("aria-hidden", "true")
   return item
 }
-const pathBetween = (sources: number, targets: number) => {
+type Row = { lanes: number[]; selected?: number }
+const pathBetween = (upper: Row, lower: Row) => {
   const path = document.createElementNS("http://www.w3.org/2000/svg", "svg")
   path.setAttribute("viewBox", "0 0 100 30")
   path.setAttribute("preserveAspectRatio", "none")
   path.setAttribute("aria-hidden", "true")
-  const positions = (n: number) => (n === 2 ? [25, 75] : [50])
-  for (const x of positions(sources))
-    for (const y of positions(targets)) {
+  // The paths rejoin at each fork. Draw each leg once, including the actual trail.
+  for (const [row, y] of [
+    [upper, 0],
+    [lower, 30],
+  ] as const) {
+    for (const x of row.lanes) {
       const line = document.createElementNS(path.namespaceURI, "path")
-      line.setAttribute("d", "M" + x + " 0L" + y + " 30")
+      line.setAttribute("d", "M" + x + " " + y + "L50 15")
       line.setAttribute("vector-effect", "non-scaling-stroke")
+      if (row.selected !== undefined) line.setAttribute("class", row.selected === x ? "traveled" : "bypassed")
       path.append(line)
     }
+  }
   return path
 }
+
 export const signed = (n: number) => (n > 0 ? "+" : "") + n + " XP"
+
+export const positionRoute = (panel: HTMLElement, destination?: RouteOption) => {
+  const map = panel.querySelector<HTMLElement>(".route-map")
+  const marker = map?.querySelector<HTMLElement>("[data-here]")
+  if (!map || !marker) return
+  const track = map.querySelector<HTMLElement>(".route-track")
+  const previous = track?.querySelector<HTMLElement>("[data-previous]")
+  const recenter = action("center", "◎", () => center())
+  recenter.classList.add("route-center")
+  recenter.setAttribute("aria-label", label("center"))
+  recenter.hidden = true
+  map.after(recenter)
+  // Center the occupied and upcoming rows as one unit. The first and last
+  // pairs clamp to the scroll limits, so the camera can travel less than a row.
+  const camera = (tile: HTMLElement) => {
+    const row = tile.closest<HTMLElement>(".route-row")
+    if (!row) return 0
+    const above = track?.querySelector<HTMLElement>('[data-step="' + (Number(row.dataset.step) + 1) + '"]')
+    const top = above?.offsetTop ?? row.offsetTop
+    const bottom = row.offsetTop + row.offsetHeight
+    const desired = (bottom + top - map.clientHeight) / 2
+    return Math.round(Math.max(0, Math.min(map.scrollHeight - map.clientHeight, desired)))
+  }
+  let target = 0
+  const center = () => {
+    target = camera(marker)
+    map.scrollTop = target
+    recenter.hidden = true
+  }
+  center()
+  map.addEventListener("scroll", () => {
+    recenter.hidden = Math.abs(map.scrollTop - target) < 24
+  })
+  const resize = new ResizeObserver(center)
+  resize.observe(map)
+  if (destination && previous && track && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const from = previous.getBoundingClientRect()
+    const to = marker.getBoundingClientRect()
+    const dx = from.left + from.width / 2 - to.left - to.width / 2
+    const dy = from.top - to.top
+    const timing = { duration: 420, easing: "cubic-bezier(.42,0,.25,1)" }
+    const landing = element("div", "", "route-tile route-landing")
+    landing.setAttribute("aria-hidden", "true")
+    landing.append(icon(destination), element("span", stopName(destination).split(" (")[0]))
+    landing.style.left = to.left - map.getBoundingClientRect().left + to.width / 2 + "px"
+    landing.style.top = to.top - track.getBoundingClientRect().top + "px"
+    track.append(landing)
+    landing.animate([{ opacity: 1, offset: 0.5 }, { opacity: 0 }], { ...timing, fill: "forwards" })
+    const distance = camera(previous) - target
+    // A second tap on the same spot must not choose a newly arriving fork.
+    const actions = panel.querySelectorAll<HTMLButtonElement>(".route-row button, .route-choice")
+    const lock = (value: boolean) =>
+      actions.forEach((button) => {
+        button.inert = value
+      })
+    lock(true)
+    const travel = track.animate([{ transform: "translateY(" + -distance + "px)" }, { transform: "none" }], timing)
+    const unlock = () => {
+      landing.remove()
+      lock(false)
+    }
+    previous.animate([{ opacity: 0 }, { opacity: 0.88 }], timing)
+    travel.oncancel = unlock
+    travel.onfinish = unlock
+    const junction = map.clientWidth / 2 - (to.left - map.getBoundingClientRect().left + to.width / 2)
+    marker.animate(
+      [
+        { transform: "translate(" + dx + "px," + dy + "px)" },
+        { transform: "translate(" + junction + "px," + dy / 2 + "px)" },
+        { transform: "none" },
+      ],
+      timing,
+    )
+  }
+  return () => resize.disconnect()
+}
+
 export const routeMap = (
   panel: HTMLElement,
   owner: JourneyOwner,
@@ -88,22 +172,35 @@ export const routeMap = (
   select: (i: number) => void,
 ) => {
   const place = getLocation(owner.worldVisit.locationId)
-  const step = trip?.step ?? 1
   const last = trip?.history.at(-1)
   const before = last?.changes[0]
   const concealed = trip && (trip.phase.kind === "result" || trip.phase.kind === "reveal") && before
   const id = concealed ? before.from : owner.currentNodeId
   const goal = concealed ? before.goal : WEB_EXPERIENCE.goals[formOf(owner).stage]
   const gauge = concealed ? goal : owner.xp.gauge
+  const stops = plan.stops.map((stop, index) => ({ stop, index })).filter(({ stop }) => stop.kind !== "view")
+  const completed = trip?.history.length ?? 0
   const top = element("header")
-  top.append(
-    element("strong", label("title")),
-    element("span", Math.min(step, plan.stops.length) + " / " + plan.stops.length),
-  )
-  const location = element("div", place.name, "route-location")
+  top.append(element("strong", place.name), element("span", completed + " / " + (stops.length - 1), "route-count"))
+  const finale = plan.stops.at(-1)?.options[0]
+  const location = element("div", "", "route-location")
+  if (finale?.kind === "fight") {
+    const objective = element(
+      "span",
+      (finale.role === "boss" ? "★ " : "") + label(finale.role) + " · " + nameOf(finale.nodeId),
+    )
+    objective.title = objective.textContent ?? ""
+    location.append(objective)
+  }
   const effects = trip?.effects
-  if (effects?.shield) location.append(element("b", label("shield")))
-  if (effects?.boostRemaining) location.append(element("b", " ×1.5 · " + effects.boostRemaining))
+  if (effects?.shield) {
+    const guard = element("b", "", "route-guard")
+    guard.setAttribute("role", "img")
+    guard.setAttribute("aria-label", label("guard"))
+    guard.title = label("guard")
+    location.append(guard)
+  }
+  if (effects?.boostRemaining) location.append(element("b", label("multiplier") + " · " + effects.boostRemaining))
   const status = element("div", "", "route-status")
   status.append(element("strong", nameOf(id)), element("span", gauge + " / " + goal + " XP"))
   const meter = element("meter")
@@ -117,43 +214,59 @@ export const routeMap = (
   background.alt = ""
   background.src = webAsset("/regions/" + place.id + "/scene.svg")
   const viewport = element("div", "", "route-viewport")
+  const track = element("div", "", "route-track")
+  map.append(track)
   viewport.append(background, map)
-  const stops = plan.stops.map((stop, index) => ({ stop, index })).filter(({ stop }) => stop.kind !== "view")
   const available = trip ? choices({ partner: owner, trip }, Date.now()) : []
-  const current = stops.findLast(({ index }) => index < step)?.index ?? 0
-  let previous = 0
-  for (const { stop, index } of stops.reverse()) {
+  let lower: Row | undefined
+  // Replay consumed effects from receipts so a substituted supply does not
+  // revert to the plan's default pair on resume or after using a shield.
+  let shield = false
+  let boostRemaining: 0 | 1 | 2 = 0
+  for (const [position, { stop, index }] of stops.entries()) {
     const row = element("div", "", "route-row")
-    const active = index === step && available.length > 0
-    const past = index < current
-    const visited = trip?.history.find((r) => r.step === index)
-    const options = active ? available.map((c) => c.option) : visited ? [visited.option] : stop.options.slice(0, 2)
-    const count = index === current ? 1 : options.length || 1
-    if (previous) map.append(pathBetween(previous, count))
-    previous = count
-    if (index === current) {
-      row.dataset.here = "true"
-      const marker = element("div", "", "route-tile")
-      marker.append(portrait(id), element("span", nameOf(id)))
-      row.append(marker)
-    } else if (!options.length) row.append(element("div", label("start"), "route-tile"))
-    else
-      for (const [i, option] of options.entries()) {
-        const tile = active ? action("node-" + i, "", () => select(i)) : element("div")
-        tile.classList.add("route-tile")
-        if (past) tile.classList.add("visited")
-        tile.append(icon(option), element("span", stopName(option)))
-        row.append(tile)
+    const active = index === trip?.step && available.length > 0
+    const visited = trip?.history[position - 1]
+    const options = active ? available.map((c) => c.option) : availableOptions(stop, { shield, boostRemaining })
+    const lanes = options.length === 2 ? [25, 75] : [50]
+    const chosen = visited
+      ? options.findIndex(
+          (o) =>
+            o.kind === visited.option.kind &&
+            (o.kind !== "fight" || (visited.option.kind === "fight" && visited.option.nodeId === o.nodeId)),
+        )
+      : 0
+    const here: Row = { lanes, ...(position <= completed ? { selected: lanes[chosen] } : {}) }
+    if (lower) track.prepend(pathBetween(here, lower))
+    lower = here
+    row.dataset.step = String(position)
+    if (stop.kind === "final") row.classList.add("route-final")
+    for (const i of lanes.keys()) {
+      const option = options[i]
+      const tile = active ? action("node-" + i, "", () => select(i)) : element("div")
+      tile.classList.add("route-tile")
+      if (i === chosen && position === completed) {
+        tile.dataset.here = "true"
+        tile.append(portrait(id), element("span", nameOf(id)))
+      } else {
+        if (position <= completed) tile.classList.add(i === chosen ? "visited" : "bypassed")
+        if (i === chosen && position === completed - 1) tile.dataset.previous = "true"
+        if (option) {
+          const fullName = stopName(option)
+          tile.append(icon(option), element("span", fullName.split(" (")[0]))
+          tile.title = fullName
+        } else tile.append(element("span", label("origin")))
       }
-    map.append(row)
+      row.append(tile)
+    }
+    track.prepend(row)
+    if (visited) {
+      if (visited.option.kind === "shield") shield = true
+      if (visited.shieldUsed) shield = false
+      if (visited.option.kind === "boost") boostRemaining = 2
+      if (visited.boostUsed) boostRemaining = boostRemaining === 2 ? 1 : 0
+    }
   }
   panel.append(top, location, status, meter, viewport)
-  const focus = map.querySelector<HTMLElement>("[data-here]")
-  if (focus) {
-    const center = () => {
-      map.scrollTop = focus.offsetTop - map.clientHeight * 0.65 + focus.clientHeight * 0.5
-    }
-    requestAnimationFrame(center)
-  }
   return available
 }

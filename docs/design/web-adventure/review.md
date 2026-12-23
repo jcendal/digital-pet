@@ -219,3 +219,123 @@ The [revised contract](save-migrations.md) supersedes the earlier physical v3 st
 Validation uses disposable profiles, generated saves and local service adapters. Injected exceptions exercise transaction handling, not real disk exhaustion or power loss. A failed migration can retry. An already damaged save remains untouched for a compatible reader or deliberate repair. Do not silently restore a potentially unrelated snapshot. Before release confirm that the deployed readers support format 5 and use a rollback build compatible with database 4.
 
 Final local checks passed. Root validation included 140 web and 67 backend unit tests. Static export succeeded. The same 38 integration cases passed in Chromium and WebKit, including 18 migration cases in each engine.
+
+## 2026-12-22 · Post-release route usability
+
+### Pass 1 · Reproduction on the v0.19.0 code
+
+Played two deterministic lake trips through the finale in disposable Chromium profiles.
+At 390 × 844 the viewport jumped from 459 to 382 px after the second result.
+The counter skipped from 4 to 6 because it counted a hidden view. Both fork
+tiles collapsed into a single centered portrait, and crossed lines implied paths
+that did not represent the previous choice. At 320 × 568 the top of the supply
+row was clipped. The pause label disappeared on hover. Odds and XP wrapped
+mid-value and zero-cost losses looked the same as protection. The result and
+summary required repeated confirmation even when nothing else happened.
+
+### Pass 2 · Route and reward panel
+
+Use the receipt count over playable stops, excluding start and view markers.
+The marker occupies the selected lane. Reconstruct previous supply pairs from
+consumed effects and use the domain quote for the current choice. An ordinary
+result now advances through the existing acknowledgment command automatically.
+Show its signed XP alongside the next choice, offer or summary. A result with
+a pending reveal still requires confirmation. No changes to the save schema,
+combat rules, boss requirements or XP pricing.
+
+### Pass 3 · Motion and regression
+
+Checked the transition at 0, 60, 130, 220, 340 and 420 ms. Keep the destination
+visible until arrival, clamp camera travel at both ends and prevent taps on
+moving choices. The two 320 × 568 lake snapshots now keep the player and both
+active options visible. A 15-stop guardian trip kept a 151 px viewport during
+all decisions at that size. The random lake run went from 68 to 90 XP with
+three wins and four losses, including a shielded defeat. Reviewed color and
+LCD, plus pause, reload, retreat, evolution, carry and boss reward. Root check
+and build, 140 web unit tests and 10 Chromium integration tests passed. Repeated
+both route tests on Chromium and WebKit after the final movement adjustments.
+The runs used disposable profiles, including controlled rolls and skipped
+animations for branch coverage. No production deployment.
+
+### Combat exploration · proposal only
+
+Examined [visible enemy intent](https://subsetgames.com/itb.html),
+[patterns](https://game.capcom.com/manual/MHST_Multi/en/steam/page/6/2) and
+[timed guards](https://www.nintendo.com/en-ca/whatsnew/pack-a-papery-punch-with-these-tips/).
+A one-shot accuracy modifier is too similar to its defensive equivalent.
+With the current 3 hits, 24 shots, both opening orders and 5–95% clamps,
+enumerating the same live hit states as combatOdds with a 25 percentage point
+bonus on the first player shot or penalty on the first rival shot gives these
+win probabilities for Agumon.
+
+| Rival | Current | Attack | Guard |
+| --- | ---: | ---: | ---: |
+| Hiyarimon | 79.48% | 83.84% | 85.04% |
+| Betamon | 52.41% | 59.25% | 59.34% |
+| MegaSeadramon | 26.65% | 33.15% | 32.69% |
+
+Instead, prototype one optional command against elites and bosses. Show intent
+before the exchange. Attack attempts an early interrupt, while guarding absorbs
+one hit but forfeits the counterattack. Keep automatic resolution as the
+default. Test whether either option dominates across score states before using
+it. A real decision needs a persisted decision point before rolling the rest
+of the fight, explicit auto odds, skip/resume parity and separate balance
+checks. Existing precomputed encounters and other game modes must keep their
+original results.
+
+### Three actions · offline balance study only
+
+The user proposed stacking accuracy from guarding until the next attack and a
+less accurate, guard-piercing shot. The following limits are experimental.
+Local Bun study against cad187b used the catalog, hitProbability, combatOdds
+and planCombat. The normal-only control matched outcome and shot count for
+all 10,000 validation draws. Two orders are hidden until both are chosen.
+The original random opener resolves first each round. Stop on three hits or
+24 attacks, counting blocked attacks. One guard stops a normal shot, and
+any attack spends all accumulated precision, even on a miss.
+
+- With unlimited guards, opposite phases of guard/normal stalled in every
+  test case at the 24-round safety cutoff. Two guards per fighter per duel
+  reduced this to 0.41% draws. After both are spent, guard is unavailable.
+- Calibration seed 174373, validation seed 811559. Each sample has 10,000
+  pair draws, 40% same stage, 40% adjacent, 20% further apart. Swap roles
+  and reuse rolls. Both samples cover all 649 eligible forms. Opponent
+  guard/heavy rates in percent are 10/15, 40/20, 25/10, 15/5, 35/10,
+  20/15, 30/15 and 20/10. Unavailable guards resolve as normal attacks.
+- Of 56 settings, two guards at +8 percentage points each, capped at 95%
+  before multiplying heavy accuracy by 0.8 (5% minimum), gave the smallest
+  spread across six simple strategies. The 20,000 validation duels averaged
+  6.04 rounds versus 4.16 paired exchanges for normal-only. Draws rose from
+  0.11% to 0.22%. The 90th percentile was nine rounds.
+- Always normal, always heavy and alternating guard/normal won 49.99%,
+  50.02% and 49.88% against the mixed pool. Heavy until the rival uses both
+  guards, then normal, won 52.37% against that pool but just 37.54% against
+  normal. No proof of optimality or measured human preferences.
+
+No runtime changes. Before implementation, playtest duration and opponent
+readability, particularly at early stages. Recalculate route odds, risk and
+XP for an explicit auto policy and design deterministic resume/skip support.
+
+### Three commands · high-fidelity review
+
+The user approved two guards per fighter per encounter. [Decision and design](combat-commands.md) now take precedence over the earlier single-intervention study.
+
+1. Reused the current partner shell, actual species frames, locations, font and palettes. The exhausted control was hard to read at 320 px and initiative was missing.
+2. Added an explicit initiative label, retained zero with a dashed outline, expanded Auto's touch area and kept the control row fixed. Independent first-round fixtures originally showed inconsistent initiative.
+3. Used controlled rolls to replay two real guard inputs from the same opening state, verified the displayed 53/61/69 and 42/49/55 progressions, and captured separate piercing, tied and win fixtures. The isolated Spanish prototype passed Chromium and WebKit checks in both palettes at four mobile sizes. Checked double guard, exhaustion, blocked and missed boosted shots, heavy penetration, initiative, the 24th attack draw and stopping Auto. The screenshots are design evidence only. Production odds, migrations, gameplay pacing, translations and save/resume remain implementation gates.
+
+### Web-only refinement · hidden accuracy
+
+Replaced the earlier numeric HUD examples with compact icon-and-name commands. The two shields by each fighter remain visible. Attack percentages, pending bonus and duplicate guard counts stay out of the action row. The same guard sequence still yields the tested normal and heavy accuracy internally. Verified the isolated prototype in Chromium and WebKit at four mobile sizes in Color and LCD. Cursor and OpenCode have no runtime changes in this diff. Their suites passed 133 and 322 tests respectively.
+
+### Animation study · native pixel scale
+
+Inspected the two live renderers at cad187b. Of 649 eligible forms, Color resolves 60 assigned forms and 589 generic, while LCD resolves 526 assigned forms and 123 generic. The offline prototype used the renderers to export a fixed-width sample atlas for local playback. This atlas is design tooling only. Production should reuse the existing presentation inputs.
+
+The prototype compared 334 distinct directed projectile sequences across the two themes, 24 frames and both hit and miss branches (16,032 cases). Checks covered shared shot frame identity, guard outcomes and zero overdraw of the heavy projectile by the foreground effects on the guarded branch. Reviewed individual fist, arrow, bubble and generic examples. The sample defender is Agumon or MegaSeadramon. It does not validate every pairing or live frame cadence. The LCD renderer returned empty attack poses for Minomon and Megadramon. Resolve or supply missing source poses separately before rollout.
+
+### Command combat implementation · web journeys
+
+1. **Rules and continuity.** New routes use policy 1 with two guards, three scoring hits and a maximum of 24 attempted attacks. Compared the exact Auto price model against 30,000 seeded duels across three stat pairs. The route audit covers all 12,980 form, region and slot combinations with three route seeds. Extreme local fallbacks changed from 198 to 192. Agumon crosses the Digital City warning threshold. Legacy planners and their checkpoint tests remain in place.
+2. **Presentation.** Reused the existing attack, impact, banner, boss and outcome sequences. Separate SVG pixels follow the active renderer. Browser captures at 320 px exposed a crowded impact caption. Compact screens now reclaim the disabled location row. LCD attacks can have up to three empty leading columns. Adjusted guard contact and verified all 649 eligible forms in both directions and palettes against Agumon. Empty LCD cells use an available pose of the same form. Minomon lacks an LCD sheet and uses a monochrome conversion of its own color poses in these battles only.
+3. **Storage and verification.** IndexedDB v5 fences old writers. The v4 migration retains pending plans in active and rollback slots. Tests cover a paused legacy JSON route, new route history, duplicate submissions, skip, two tabs, a reload during a heavy, Auto interruption, evolution and a final star. The focused Chromium run passed 29 cases, and the seven new duel cases also passed in WebKit. All four locales and four mobile viewport sizes are represented. Full npm validation passed. These checks use local browser engines and synthetic saves, without a production deployment or physical-device performance measurement.

@@ -1,5 +1,6 @@
 import { DIGIMON_CATALOG } from "@jcendal/digital-pet-core/data/catalog.ts"
 import { ADVENTURE_POLICY } from "@jcendal/digital-pet-core/domain/adventure.ts"
+import { finishDuel, type Order, playRound, startDuel } from "@jcendal/digital-pet-core/domain/adventure-duel.ts"
 import { ADVENTURE_PACING } from "@jcendal/digital-pet-core/domain/adventure-pacing.ts"
 import {
   battlePrice,
@@ -16,26 +17,26 @@ import {
 } from "@jcendal/digital-pet-core/domain/adventure-route.ts"
 import type { BossVictory } from "@jcendal/digital-pet-core/domain/boss-victory.ts"
 import { type BattleOutcome, type BattlePlan, planCombat } from "@jcendal/digital-pet-core/domain/combat.ts"
-import { combatOdds } from "@jcendal/digital-pet-core/domain/combat-odds.ts"
 import { type FormChange, spendableXP } from "@jcendal/digital-pet-core/domain/experience.ts"
 import { defeatedBossSlot } from "@jcendal/digital-pet-fields/data/bosses.ts"
 import type { WorldVisit } from "@jcendal/digital-pet-fields/domain/world.ts"
 import type { JourneyOwner } from "../pet/experience-upgrade.ts"
 import { applyPartnerAction, formOf, tickPartner, type WebPartner } from "../pet/web-experience.ts"
-import type { TripPreview } from "./preview.ts"
+import { type CombatVersion, journeyOdds, type TripPreview } from "./preview.ts"
+import type { RoundState } from "./round-state.ts"
 
-type Battle = Readonly<{
+type Encounter = Readonly<{
   kind: "battle"
   id: string
   fight: Fight
-  plan: BattlePlan
   intro: boolean
-  completedShots: number
   quote: EncounterQuote
   balance: number
   spendable: number
   passive: number
 }>
+export type InteractiveBattle = Encounter & Readonly<{ duel: RoundState }>
+type Battle = InteractiveBattle | (Encounter & Readonly<{ plan: BattlePlan; completedShots: number }>)
 type Phase =
   | { kind: "choice" }
   | Battle
@@ -63,6 +64,7 @@ export type StopReceipt = Readonly<{
 }>
 export type Journey = Readonly<{
   rules: 2
+  combat?: CombatVersion
   id: string
   partnerId: string
   nodeId: string
@@ -85,6 +87,9 @@ export type JourneyCommand =
   | { kind: "choose"; option: number; price: Pick<EncounterQuote, "win" | "loss"> | null }
   | { kind: "intro" | "finish" | "skip" | "ack" | "decline"; id: string }
   | { kind: "frame"; id: string; tick: number }
+  | { kind: "order"; id: string; round: number; order: Order | "auto" }
+  | { kind: "auto"; id: string; enabled: boolean }
+  | { kind: "played"; id: string; round: number; cursor: number }
   | { kind: "checkpoint"; id: string; shots: number }
   | { kind: "pause" | "resume" | "retreat" }
 
@@ -100,6 +105,7 @@ export const beginJourney = (
 ): JourneyStart | null => {
   if (
     !id ||
+    (preview.combat !== 1 && preview.combat !== 2) ||
     initial.revision !== preview.revision ||
     initial.partnerId !== preview.partnerId ||
     initial.currentNodeId !== preview.nodeId ||
@@ -120,6 +126,7 @@ export const beginJourney = (
     partner,
     trip: {
       rules: 2,
+      combat: preview.combat,
       id,
       partnerId: partner.partnerId,
       nodeId: partner.currentNodeId,
@@ -151,15 +158,15 @@ export const choices = ({ trip, partner }: JourneyStart, now: number) => {
   if (!stop || trip.phase.kind !== "choice" || trip.paused) return []
   const settled = tickPartner(partner, now)
   return availableOptions(stop, trip.effects).map((option) => {
-    if (option.kind !== "fight") return { option, price: null, odds: null }
-    const odds = combatOdds(formOf(settled).combatStats, enemy(option).combatStats)
+    if (option.kind !== "fight") return { option, price: null, odds: null, automatic: false }
+    const odds = journeyOdds(trip.combat ?? 1)(formOf(settled).combatStats, enemy(option).combatStats)
     const price = quoteEncounter(battlePrice(odds, option.role === "boss"), trip.effects, {
       startingXP: trip.startingXP,
       spentGoals: trip.spentGoals,
       balance: balance(settled),
       spendable: spendableXP(settled.xp),
     })
-    return { option, price, odds }
+    return { option, price, odds, automatic: trip.combat === 2 }
   })
 }
 
@@ -168,11 +175,11 @@ const settle = (
   option: RouteOption,
   now: number,
   random: () => number,
-  battle?: Battle,
+  battle?: Encounter & { outcome: BattleOutcome },
 ): TravelState => {
   const { trip, partner } = state
-  const outcome = battle?.plan.outcome
-  const resolved = battle ? resolveEncounter(battle.quote, trip.effects, battle.plan.outcome) : undefined
+  const outcome = battle?.outcome
+  const resolved = battle ? resolveEncounter(battle.quote, trip.effects, battle.outcome) : undefined
   const effects = resolved?.effects ?? {
     shield: trip.effects.shield || option.kind === "shield",
     boostRemaining: option.kind === "boost" ? 2 : trip.effects.boostRemaining,
@@ -199,7 +206,7 @@ const settle = (
     step: trip.step,
     option,
     nodeId: trip.nodeId,
-    ...(battle ? { outcome: battle.plan.outcome, quote: battle.quote } : {}),
+    ...(battle ? { outcome: battle.outcome, quote: battle.quote } : {}),
     applied: delta,
     balance: battle?.balance ?? balance(partner) + passive,
     spendable: battle?.spendable ?? spendableXP(partner.xp) + passive,
@@ -334,7 +341,12 @@ export const advanceJourney = (
       return null
     if (selected.option.kind !== "fight") return settle(state, selected.option, now, random)
     if (!selected.price) return null
-    const plan = planCombat(formOf(partner).combatStats, enemy(selected.option).combatStats, random)
+    const player = formOf(partner).combatStats
+    const rival = enemy(selected.option).combatStats
+    const playback =
+      trip.combat === 2
+        ? { duel: { state: startDuel(player, rival, Math.floor(random() * 4294967296)), history: [], auto: false } }
+        : { plan: planCombat(player, rival, random), completedShots: 0 }
     const settled = tickPartner(partner, now)
     return {
       ...update({
@@ -342,12 +354,11 @@ export const advanceJourney = (
           kind: "battle",
           id: `${trip.id}.${trip.step}`,
           fight: selected.option,
-          plan,
+          ...playback,
           quote: selected.price,
           balance: balance(settled),
           spendable: spendableXP(settled.xp),
           passive: settled.xp.gauge - partner.xp.gauge,
-          completedShots: 0,
           intro: false,
         },
       }),
@@ -357,13 +368,43 @@ export const advanceJourney = (
   if (!("id" in command) || phase.kind === "choice" || phase.id !== command.id) return null
   if (phase.kind === "battle") {
     if (command.kind === "intro") return phase.intro ? state : update({ phase: { ...phase, intro: true } })
+    if ("duel" in phase) {
+      const { duel } = phase
+      const { state: before, pending } = duel
+      const save = (change: Partial<RoundState>) => update({ phase: { ...phase, duel: { ...duel, ...change } } })
+      const finish = (outcome: BattleOutcome) => settle(state, phase.fight, now, random, { ...phase, outcome })
+      if (command.kind === "skip") return finish(finishDuel(pending?.exchange.next ?? before))
+      if (!phase.intro) return null
+      if (command.kind === "auto") return typeof command.enabled === "boolean" ? save({ auto: command.enabled }) : null
+      if (
+        command.kind === "order" &&
+        !pending &&
+        command.round === before.round &&
+        duel.auto === (command.order === "auto")
+      ) {
+        const exchange = playRound(before, command.order)
+        return exchange ? save({ pending: { exchange, cursor: 0 } }) : null
+      }
+      if (command.kind === "played" && pending && command.round === before.round && command.cursor === pending.cursor) {
+        const { exchange, cursor } = pending
+        if (cursor + 1 < exchange.strikes.length) return save({ pending: { exchange, cursor: cursor + 1 } })
+        if (exchange.next.outcome) return finish(exchange.next.outcome)
+        return save({
+          state: exchange.next,
+          history: [...duel.history, exchange.orders.player],
+          pending: undefined,
+          last: exchange,
+        })
+      }
+      return null
+    }
     if (command.kind === "checkpoint" && phase.intro) {
       if (command.shots === phase.completedShots) return state
       if (command.shots !== phase.completedShots + 1 || command.shots > phase.plan.shots.length) return null
       return update({ phase: { ...phase, completedShots: command.shots } })
     }
     if (command.kind === "skip" || (command.kind === "finish" && phase.completedShots === phase.plan.shots.length))
-      return settle(state, phase.fight, now, random, phase)
+      return settle(state, phase.fight, now, random, { ...phase, outcome: phase.plan.outcome })
     return null
   }
   if (

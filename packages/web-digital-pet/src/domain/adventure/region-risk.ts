@@ -1,5 +1,6 @@
 import { DIGIMON_CATALOG } from "@jcendal/digital-pet-core/data/catalog.ts"
 import { adventureOpponentStats } from "@jcendal/digital-pet-core/domain/adventure.ts"
+import { duelOdds } from "@jcendal/digital-pet-core/domain/adventure-duel-odds.ts"
 import { adventureEncounterPool, ENCOUNTER_BANDS } from "@jcendal/digital-pet-core/domain/adventure-encounter.ts"
 import { mandatoryFights, ROUTE_WIN_FLOOR } from "@jcendal/digital-pet-core/domain/adventure-route.ts"
 import { combatOdds } from "@jcendal/digital-pet-core/domain/combat-odds.ts"
@@ -19,7 +20,9 @@ export const regionRisks = (nodeId: string, rules: 1 | 2): RegionRisks => {
     const residents = getRegionResidents(region.id, DIGIMON_CATALOG)
     const bosses = getRegionBosses(region.id, DIGIMON_CATALOG)
     const odds = (enemy: typeof partner) =>
-      combatOdds(partner.combatStats, rules === 1 ? adventureOpponentStats(partner, enemy) : enemy.combatStats)
+      rules === 1
+        ? combatOdds(partner.combatStats, adventureOpponentStats(partner, enemy))
+        : duelOdds(partner.combatStats, enemy.combatStats)
     const bossRisk =
       bosses.length > 0 && bosses.every((enemy) => odds(enemy).win < (rules === 1 ? 0.05 : ROUTE_WIN_FLOOR))
     if (rules === 1) {

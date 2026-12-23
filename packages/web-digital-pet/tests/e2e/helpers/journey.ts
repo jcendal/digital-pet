@@ -13,7 +13,7 @@ const pet = {
   retiredPartners: [],
   socialCredits: [],
 }
-const draft = previewTrip(pet, pet.worldVisit, 0, "recommended", seeded(17))
+const draft = previewTrip(pet, pet.worldVisit, 0, "recommended", seeded(17), 1)
 const request = { saveId: "timeline", teamRevision: 4 }
 const open = () =>
   new Promise<IDBDatabase>((resolve, reject) => {
@@ -64,7 +64,7 @@ export const choose = async () => {
 }
 export const checkpoint = async () => {
   const { trip } = await inspect()
-  if (trip?.phase.kind !== "battle") return false
+  if (trip?.phase.kind !== "battle" || "duel" in trip.phase) return false
   const { id, intro, completedShots } = trip.phase
   return run({
     ...request,

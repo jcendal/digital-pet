@@ -260,7 +260,7 @@ export const renderEvolutionBattleArtwork = (
   return rows.map((row) => `${" ".repeat(padding)}${row}`).join("\n")
 }
 
-const postScene = async (
+export const postScene = async (
   catalog: MonsterFrameCatalog,
   playerSprite: string,
   opponentSprite: string,
@@ -291,7 +291,7 @@ const postScene = async (
   )
 }
 
-const animateBattleIntro = async (viewportWidth: number, onFrame: BattleFrameListener): Promise<void> => {
+export const animateBattleIntro = async (viewportWidth: number, onFrame: BattleFrameListener): Promise<void> => {
   const steps = Math.max(1, Math.ceil(EVOLUTION_BATTLE_INTRO_MS / EVOLUTION_BATTLE_TICK_MS))
   for (let step = 0; step <= steps; step += 1) {
     const progress = step / steps
@@ -300,7 +300,7 @@ const animateBattleIntro = async (viewportWidth: number, onFrame: BattleFrameLis
   }
 }
 
-const animateShot = async (
+export const animateShot = async (
   catalog: MonsterFrameCatalog,
   playerSprite: string,
   opponentSprite: string,
@@ -332,7 +332,7 @@ const animateShot = async (
   }
 }
 
-const animateImpact = async (
+export const animateImpact = async (
   catalog: MonsterFrameCatalog,
   playerSprite: string,
   opponentSprite: string,
@@ -394,7 +394,7 @@ const animatePause = async (
   await sleep(EVOLUTION_BATTLE_PAUSE_MS)
 }
 
-const animateOutcome = async (
+export const animateOutcome = async (
   catalog: MonsterFrameCatalog,
   playerSprite: string,
   opponentSprite: string,
