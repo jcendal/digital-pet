@@ -1,4 +1,4 @@
-import { battlePrice, type TripEffects } from "./adventure-rewards.ts"
+import { afterFight, battlePrice, initialEffects, type TripEffects, takeSupply } from "./adventure-rewards.ts"
 import { combatOdds } from "./combat-odds.ts"
 import type { DigimonNode } from "./digimon-node.ts"
 
@@ -17,6 +17,7 @@ export type RoutePlan = Readonly<{
 }>
 type Candidate = Readonly<{ id: string; p: number; win: number; mean: number }>
 export type RouteInput = Readonly<{
+  withLives?: boolean
   odds?: typeof combatOdds
   partner: DigimonNode
   bosses: readonly DigimonNode[]
@@ -24,6 +25,9 @@ export type RouteInput = Readonly<{
   residents: readonly DigimonNode[]
   difficulty: keyof typeof RECIPES
 }>
+
+export const fullShelter = (option: RouteOption, effects: TripEffects) =>
+  option.kind === "shield" && effects.lives === 2
 
 export const availableOptions = (stop: RouteStop, effects: TripEffects) =>
   stop.options
@@ -174,27 +178,28 @@ export const proposeRoute = (
       }
     }
   }
-  if (!hasUsableForks(stops)) return { kind: "unavailable", reason: "fork" }
+  if (!hasUsableForks(stops, input.withLives)) return { kind: "unavailable", reason: "fork" }
   return { kind: "ready", plan: { stops, finale, extreme, draws } }
 }
 
-// There are only six possible combinations. A loss can clear a shield, a draw still uses a boost.
-export const hasUsableForks = (stops: readonly RouteStop[]) => {
-  let states: TripEffects[] = [{ shield: false, boostRemaining: 0 }]
+// A full shelter stays visible but cannot be chosen. Test every reachable pair of effects.
+export const hasUsableForks = (stops: readonly RouteStop[], withLives = false) => {
+  let states = [initialEffects(withLives)]
   for (const stop of stops) {
     if (stop.kind === "view" || stop.kind === "start") continue
     const next = new Map<number, TripEffects>()
-    const add = (shield: boolean, boostRemaining: TripEffects["boostRemaining"]) =>
-      next.set(Number(shield) * 3 + boostRemaining, { shield, boostRemaining })
+    const add = (effects: TripEffects) =>
+      next.set((effects.lives ?? Number(effects.shield)) * 3 + effects.boostRemaining, effects)
     for (const state of states) {
       const options = availableOptions(stop, state)
       if (options.length !== (stop.kind === "fixed" || stop.kind === "final" ? 1 : 2)) return false
+      if (options.every((option) => fullShelter(option, state))) return false
       for (const option of options) {
+        if (fullShelter(option, state)) continue
         if (option.kind === "fight") {
-          const boost = state.boostRemaining === 2 ? 1 : 0
-          add(false, boost)
-          add(state.shield, boost)
-        } else add(state.shield || option.kind === "shield", option.kind === "boost" ? 2 : state.boostRemaining)
+          if (state.lives !== 0) add(afterFight(state, true))
+          add(afterFight(state, false))
+        } else add(takeSupply(state, option.kind))
       }
     }
     states = [...next.values()]

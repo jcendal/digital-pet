@@ -44,7 +44,12 @@ export const care = async (
   const next = { ...owner, ...partner }
   if (trip) {
     const log = trip.care ?? []
-    const entry = { beforeStep: trip.step, spentGoals: receipt.spentGoals, changes: receipt.changes }
+    const entry = {
+      beforeStep: trip.step,
+      ...(trip.effects.lives !== undefined ? { beforeReceipt: trip.history.length } : {}),
+      spentGoals: receipt.spentGoals,
+      changes: receipt.changes,
+    }
     const rest = receipt.spentGoals ? [...log, entry] : log
     writeJourneySave(store, {
       owner: next,

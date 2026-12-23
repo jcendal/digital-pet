@@ -94,7 +94,7 @@ for (const version of [1, 2])
     await expect(page.frameLocator('iframe[data-page="sidebar"]').locator("#name")).not.toBeEmpty()
     const after = await inspect(page)
     expect(after).toMatchObject({
-      version: 5,
+      version: 6,
       active: {
         partnerId: "legacy",
         rules: 2,
@@ -133,7 +133,7 @@ test("a v3 player keeps the previous save and a single pre-conversion snapshot",
   await expect(name).toHaveText("Agumon")
   const after = await inspect(page)
   expect(after).toMatchObject({
-    version: 5,
+    version: 6,
     active: {
       partnerId: "legacy",
       rules: 2,
@@ -207,6 +207,9 @@ for (const [version, fixture] of [
   [4, "futureTrip"],
   [4, "negative"],
   [4, "missing"],
+  [5, "undo"],
+  [5, "undoTrip"],
+  [5, "futureTrip"],
 ] as const)
   test(`v${version} preserves every slot on invalid progress (${fixture})`, async ({ page }) => {
     await seed(page, version, fixture)
@@ -220,7 +223,7 @@ for (const [version, fixture] of [
 
 for (const fixture of ["undo", "undoTrip"] as const)
   test(`undo rejects future data before rotating the save identity (${fixture})`, async ({ page }) => {
-    await seed(page, 5, fixture, true)
+    await seed(page, 6, fixture, true)
     const before = await inspect(page)
     const result = await page.evaluate(async () => {
       const pet = "/src/client/persistence/pet-store.ts"
@@ -240,7 +243,7 @@ for (const fixture of ["undo", "undoTrip"] as const)
 test("a failed conversion rolls back the snapshot and clock, retries once and preserves both XP fractions", async ({
   page,
 }) => {
-  await seed(page, 5, "half", true)
+  await seed(page, 6, "half", true)
   const before = await inspect(page)
   const failures = await page.evaluate(async () => {
     const pet = "/src/client/persistence/pet-store.ts"
@@ -284,7 +287,7 @@ test("a failed conversion rolls back the snapshot and clock, retries once and pr
   expect(await inspect(page)).toEqual(after)
 })
 
-test("two tabs crossing v2 to v5 retain one original and one converted team", async ({ page, context }) => {
+test("two tabs crossing v2 to v6 retain one original and one converted team", async ({ page, context }) => {
   await seed(page, 2, "half")
   const before = await inspect(page)
   const other = await context.newPage()
@@ -301,7 +304,7 @@ test("two tabs crossing v2 to v5 retain one original and one converted team", as
 })
 
 test("every supported legacy file upgrades once on export and undo keeps the original timer", async ({ page }) => {
-  await seed(page, 5, "half", true)
+  await seed(page, 6, "half", true)
   const before = await inspect(page)
   const results = await page.evaluate(async () => {
     const url = "/src/client/persistence/pet-store.ts"
@@ -374,7 +377,39 @@ test("v4 active and rollback encounters retain their exact plans and checkpoints
     upgraded.close()
   }, state)
   const after = await inspect(page)
-  expect(after.version).toBe(5)
+  expect(after.version).toBe(6)
   for (const trip of [after.adventure, after.previousAdventure])
     expect(trip).toEqual({ partnerId: "legacy", state: { ...state, combat: 1 } })
+})
+
+test("v5 interactive routes keep single shields, partial rounds and rollback slots on a v6 upgrade", async ({
+  page,
+}) => {
+  await seed(page, 5, undefined, true)
+  const state = {
+    rules: 2,
+    combat: 2,
+    effects: { shield: true, boostRemaining: 1 },
+    phase: { kind: "battle", duel: { pending: { cursor: 1 } } },
+  }
+  const saved = { partnerId: "legacy", state }
+  await page.evaluate(async (stored) => {
+    const db = await new Promise<IDBDatabase>((resolve) => {
+      const req = indexedDB.open("web-digital-pet", 5)
+      req.onsuccess = () => resolve(req.result)
+    })
+    const tx = db.transaction("pet", "readwrite")
+    for (const key of ["adventure", "previous-adventure"]) tx.objectStore("pet").put(stored, key)
+    await new Promise<void>((resolve) => {
+      tx.oncomplete = () => resolve()
+    })
+    db.close()
+    const module = "/src/client/persistence/database.ts"
+    const upgraded = await (await import(module)).openDatabase()
+    upgraded.close()
+  }, saved)
+  const after = await inspect(page)
+  expect(after.version).toBe(6)
+  expect(after.adventure).toEqual(saved)
+  expect(after.previousAdventure).toEqual(saved)
 })

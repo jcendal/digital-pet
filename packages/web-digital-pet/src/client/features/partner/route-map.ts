@@ -1,13 +1,20 @@
 import { DIGIMON_CATALOG } from "@jcendal/digital-pet-core/data/catalog.ts"
 import { MONSTER_FRAME_CATALOG } from "@jcendal/digital-pet-core/data/monster-frame-catalog.ts"
-import { availableOptions, type RouteOption, type RoutePlan } from "@jcendal/digital-pet-core/domain/adventure-route.ts"
+import { afterFight, initialEffects, takeSupply } from "@jcendal/digital-pet-core/domain/adventure-rewards.ts"
+import {
+  availableOptions,
+  fullShelter,
+  type RouteOption,
+  type RoutePlan,
+} from "@jcendal/digital-pet-core/domain/adventure-route.ts"
 import { getLocation } from "@jcendal/digital-pet-fields/application/world.ts"
 import { artworkToCenteredPixelArt } from "@jcendal/digital-pet-webviews/shared/pixel-artwork.ts"
-import { choices, type Journey } from "../../../domain/adventure/journey.ts"
+import { choices, completedStops, type Journey } from "../../../domain/adventure/journey.ts"
 import type { JourneyOwner } from "../../../domain/pet/experience-upgrade.ts"
 import { formOf, WEB_EXPERIENCE } from "../../../domain/pet/web-experience.ts"
 import { IntlModule } from "../../../shared/i18n.ts"
 import { webAsset } from "../../platform/assets.ts"
+import { lifeMeter } from "./route-lives.ts"
 import "./route.css"
 
 export const label = (key: string) => IntlModule.translate("route." + key)
@@ -179,7 +186,8 @@ export const routeMap = (
   const goal = concealed ? before.goal : WEB_EXPERIENCE.goals[formOf(owner).stage]
   const gauge = concealed ? goal : owner.xp.gauge
   const stops = plan.stops.map((stop, index) => ({ stop, index })).filter(({ stop }) => stop.kind !== "view")
-  const completed = trip?.history.length ?? 0
+  const reached = trip ? completedStops(trip) : []
+  const completed = reached.length
   const top = element("header")
   top.append(element("strong", place.name), element("span", completed + " / " + (stops.length - 1), "route-count"))
   const finale = plan.stops.at(-1)?.options[0]
@@ -192,7 +200,7 @@ export const routeMap = (
     objective.title = objective.textContent ?? ""
     location.append(objective)
   }
-  const effects = trip?.effects
+  const effects = trip ? trip.effects : initialEffects(true)
   if (effects?.shield) {
     const guard = element("b", "", "route-guard")
     guard.setAttribute("role", "img")
@@ -201,6 +209,7 @@ export const routeMap = (
     location.append(guard)
   }
   if (effects?.boostRemaining) location.append(element("b", label("multiplier") + " · " + effects.boostRemaining))
+  if (effects.lives !== undefined) location.append(lifeMeter(effects.lives))
   const status = element("div", "", "route-status")
   status.append(element("strong", nameOf(id)), element("span", gauge + " / " + goal + " XP"))
   const meter = element("meter")
@@ -221,13 +230,12 @@ export const routeMap = (
   let lower: Row | undefined
   // Replay consumed effects from receipts so a substituted supply does not
   // revert to the plan's default pair on resume or after using a shield.
-  let shield = false
-  let boostRemaining: 0 | 1 | 2 = 0
+  let replay = initialEffects(effects.lives !== undefined)
   for (const [position, { stop, index }] of stops.entries()) {
     const row = element("div", "", "route-row")
     const active = index === trip?.step && available.length > 0
-    const visited = trip?.history[position - 1]
-    const options = active ? available.map((c) => c.option) : availableOptions(stop, { shield, boostRemaining })
+    const visited = reached[position - 1]
+    const options = active ? available.map((c) => c.option) : availableOptions(stop, replay)
     const lanes = options.length === 2 ? [25, 75] : [50]
     const chosen = visited
       ? options.findIndex(
@@ -245,6 +253,16 @@ export const routeMap = (
       const option = options[i]
       const tile = active ? action("node-" + i, "", () => select(i)) : element("div")
       tile.classList.add("route-tile")
+      if (tile instanceof HTMLButtonElement && option && fullShelter(option, effects)) tile.disabled = true
+      if (
+        trip?.phase.kind === "summary" &&
+        trip.phase.reason === "defeat" &&
+        index === trip.step &&
+        option?.kind === "fight" &&
+        last?.option.kind === "fight"
+      ) {
+        tile.classList.add(option.nodeId === last.option.nodeId ? "route-defeated" : "bypassed")
+      }
       if (i === chosen && position === completed) {
         tile.dataset.here = "true"
         tile.append(portrait(id), element("span", nameOf(id)))
@@ -261,10 +279,10 @@ export const routeMap = (
     }
     track.prepend(row)
     if (visited) {
-      if (visited.option.kind === "shield") shield = true
-      if (visited.shieldUsed) shield = false
-      if (visited.option.kind === "boost") boostRemaining = 2
-      if (visited.boostUsed) boostRemaining = boostRemaining === 2 ? 1 : 0
+      replay =
+        visited.option.kind === "fight"
+          ? afterFight(replay, visited.outcome === "opponent")
+          : takeSupply(replay, visited.option.kind)
     }
   }
   panel.append(top, location, status, meter, viewport)

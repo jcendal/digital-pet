@@ -1,4 +1,7 @@
+import { protectedFromLoss, type TripEffects } from "@jcendal/digital-pet-core/domain/adventure-rewards.ts"
+import { fullShelter } from "@jcendal/digital-pet-core/domain/adventure-route.ts"
 import type { choices, StopReceipt } from "../../../domain/adventure/journey.ts"
+import { heart } from "./route-lives.ts"
 import { action, element, label, signed, stopName } from "./route-map.ts"
 
 type Choice = ReturnType<typeof choices>[number]
@@ -6,7 +9,7 @@ export const choiceButton = (
   { option, odds, price, automatic }: Choice,
   i: number,
   run: () => void,
-  protectedXP: boolean,
+  effects: TripEffects,
 ) => {
   const button = action("choose-" + i, "", run)
   button.classList.add("route-choice")
@@ -21,8 +24,11 @@ export const choiceButton = (
     const bar = element("span", "", "route-odds-bar")
     bar.style.setProperty("--chance", percent + "%")
     const xp = element("span", "", "route-price")
-    const loss = protectedXP ? label("protected") : signed(-price.loss)
-    xp.append(element("b", signed(price.win), "route-gain"), element("b", loss, price.loss ? "route-loss" : ""))
+    const lifeCost = effects.lives !== undefined && effects.lives > 0
+    const loss = lifeCost ? label("lifeCost") : protectedFromLoss(effects) ? label("protected") : signed(-price.loss)
+    const cost = element("b", lifeCost ? "−1" : loss, lifeCost || price.loss ? "route-loss" : "")
+    if (lifeCost) cost.append(heart(true))
+    xp.append(element("b", signed(price.win), "route-gain"), cost)
     button.append(chance, bar, xp)
     button.setAttribute(
       "aria-label",
@@ -35,13 +41,24 @@ export const choiceButton = (
     )
   } else if (option.kind === "data") {
     button.append(element("b", signed(option.amount), "route-gain"), element("span", label("instant")))
+  } else if (option.kind === "shield" && effects.lives !== undefined) {
+    button.disabled = fullShelter(option, effects)
+    if (button.disabled) button.append(element("span", label("lifeFull")))
+    else button.append(element("b", label("lifeGain"), "route-gain"), element("span", label("lifeCap")))
   } else button.append(element("span", label(option.kind === "boost" ? "charge" : "protect")))
   if (!odds) button.setAttribute("aria-label", Array.from(button.children, (child) => child.textContent).join(", "))
   return button
 }
 
-export const receipt = (last: StopReceipt) => {
+export const receipt = (last: StopReceipt, withLives: boolean) => {
   const result = element("div", "", "route-receipt")
+  if (withLives && (last.shieldUsed || last.option.kind === "shield")) {
+    result.append(
+      element("span", label(last.shieldUsed ? "lost" : "shield")),
+      element("b", label(last.shieldUsed ? "lifeCost" : "lifeGain"), last.shieldUsed ? "route-loss" : "route-gain"),
+    )
+    return result
+  }
   const title = last.shieldUsed
     ? "used"
     : last.outcome === "player"

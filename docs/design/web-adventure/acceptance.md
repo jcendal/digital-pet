@@ -16,12 +16,12 @@ These are future implementation tests, not claims about production. The [review 
 | X06 | 356/360, time due and a +3 apple, then another active action | Settle time first, 359 after eating, no trial. The actual crossing action sets the gate | feeding, hygiene |
 | X07 | Consume one gifted apple twice or clean the same pile twice | One +3 per valid consumption or pile. Gift receipt alone gives zero | social-storage, hygiene |
 | X08 | Agumon 348/360, win +32 vs Agunimon, deterministic eligible Greymon target | One win before evaluation, one archive transition, 20/480, new allowance zero, unchanged partner and route | adventure, evolution-care |
-| X09 | Same win with boost and a shield | +48, carry 36, one boost charge consumed, shield intact. No second multiplier on surplus | new route-rewards unit suite |
+| X09 | Same win with boost and a life | +48, carry 36, one boost charge consumed, life intact. No second multiplier on surplus | new route-rewards unit suite |
 | X10 | New Greymon vs same MegaSeadramon | Odds 39.89%, +44/−8 instead of 26.65%, +77/−9. No new boss or price change for a committed fight | combat-odds, adventure |
 | X11 | Gekomon, three piles, four wins, full bar | No normal branch. Fifth victory allows 5-101 (Okuwamon). Cleaning one pile instead opens 5-121. One transition only | evolution-care |
 | X12 | Eligible form needs exactly the remaining amount. Then another form reaches a goal on a later stop | First carry 0, second evolution allowed, both form records ordered and route identity unchanged | adventure, team |
 | X13 | 160 starting XP, two costs of 9, then gain 20 and lose 9 | 151, 148, 168, 159. No reset of floor on reload. At new form zero, no devolution | route-rewards |
-| X14 | Shelter, win, draw, defeat, defeat | First defeat consumes the shield for zero, second charges the quote down to floor. At the boss the shield never grants a star | route-rewards |
+| X14 | Start, shelter, win, draw, three defeats | Two protected losses, then a terminal loss at capped cost. A protected boss loss offers a retry without a star | route-rewards |
 | X15 | Boost, data, win worth 77, draw, win | Data unchanged, boss win rounds to 116 in isolated payout test. Draw spends a use, final ordinary award unboosted. Test boss as terminal in integration | route-rewards |
 | X16 | Every two-fight fork with neither caps nor effects | Harder rival pays strictly more and has higher mean. Both choices preview actual modified outcomes near the floor | route generator and odds |
 
@@ -36,14 +36,14 @@ These are future implementation tests, not claims about production. The [review 
 | F05 | Last shot completed, close before finish, retry finish twice and then skip | Single victory, single offer roll and single star. No payout if cursor is incomplete without deliberate skip |
 | F06 | First visit after a long absence, an iframe refresh, a dialog and a visibility event | Time cannot activate a new duel. Resume an old pending trial once without overlapping journey and idle frames |
 | F07 | Evolution, recruitment and boss success at same stop | Settle outgoing price once, reveal, ask before replacement, then summarize. Declining retains the evolved partner and star |
-| F08 | Golden branch, loss, shield, return, pause, activation, cooldown | Same stop on resume, effects persist only during trip, cooldown is original absolute instant, no replacement of active itinerary |
+| F08 | Golden branch, loss, shelter, return, pause, activation, cooldown | Same stop on resume, effects persist only during trip, cooldown is original absolute instant, no replacement of active itinerary |
 | F09 | Both shooters, source fist and fallback shot, contact and miss frames | Verify facing at launch and contact, one assigned projectile, no flame overlay, miss clears shot, scores match stored hits |
 | F10 | Theme change, resize, 200% zoom, keyboard, reduced motion, long strings and a narrow phone | No content trapped behind nav, reading and focus order match, current choice visible, recenter works, no repeated announcements or duplicate music |
 | F11 | Trial is armed by last credited PvP point, previous 99% from care. Reverse the source order | One local trial only in the first case. Defeat at 360 leaves 324. Draw allows manual retry. Re-reading never changes result |
 | F12 | Reserve receives a winning award that crosses, current principal stays active | Only reserve ledger changes, clock remains suspended. Team can activate reserve. One trial after activation |
 | F13 | Last requirement missing, threshold reached via Social, trial won, later win in adventure | Latch successful trial, wait with excess, evolve without another test. Restore preserves the latch |
 | F14 | All normal paths impossible vs temporarily impossible | Evaluate all care and win predicates. Show distinct mastery or missing condition. No endless retry, no automatic stat advantage |
-| F15 | Two resource effects held, revisit an unconsumed cache, or optional elite unavailable | Two usable distinct options or reject preview. No duplicate shield or boost, no phantom fork count |
+| F15 | Two resource effects held, revisit an unconsumed cache, or optional elite unavailable | Keep data usable and dim a full shelter. Never stack boosts or allow a third life |
 | F16 | Decline or return after each choice and in-flight fight | Stable return keeps earnings. In-flight return cannot discard the already rolled outcome. Terminal draw ends without reward |
 
 ## T3 · Save, release and compatibility

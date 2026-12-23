@@ -2,6 +2,7 @@ import { DIGIMON_CATALOG } from "@jcendal/digital-pet-core/data/catalog.ts"
 import {
   acceptRecruit,
   advanceJourney,
+  attemptId,
   beginJourney,
   type Journey,
   type JourneyCommand,
@@ -30,6 +31,10 @@ export const assertJourneyOwner = (owner: JourneyOwner, trip: Journey) => {
   if (
     !usesJourneyRules(trip) ||
     ("combat" in trip && trip.combat !== 1 && trip.combat !== 2) ||
+    !trip.effects ||
+    (trip.effects.lives !== undefined &&
+      (trip.combat !== 2 || ![0, 1, 2].includes(trip.effects.lives) || "shield" in trip.effects)) ||
+    (trip.effects.lives === undefined && typeof trip.effects.shield !== "boolean") ||
     trip.partnerId !== owner.partnerId ||
     trip.nodeId !== owner.currentNodeId ||
     trip.visit.locationId !== owner.worldVisit.locationId ||
@@ -49,7 +54,7 @@ export const assertJourneyOwner = (owner: JourneyOwner, trip: Journey) => {
       trip.combat !== 2 ||
       !player ||
       !enemy ||
-      phase.id !== trip.id + "." + trip.step ||
+      phase.id !== attemptId(trip.id, trip.step, trip.history) ||
       typeof phase.intro !== "boolean" ||
       "plan" in phase
     )
@@ -78,7 +83,7 @@ export const applyJourneyRequest = async (
 ): Promise<TravelState | "closed" | null> => {
   if (
     store.transaction.db.version < 4 ||
-    (store.transaction.db.version < 5 && request.kind === "start" && request.preview.combat === 2) ||
+    (store.transaction.db.version < 6 && request.kind === "start" && request.preview.combat === 2) ||
     (await resultOf(store.get("web-reveal"))) ||
     (await localMutationLocked(store)) ||
     (await resultOf(store.get(EFFECT_LOCK_KEY))) ||

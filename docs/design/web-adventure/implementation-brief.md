@@ -104,3 +104,9 @@ plans and existing odds until a new combat design has been evaluated.
 Read [the three-command contract](combat-commands.md) before changing adventure combat. The approved direction retains three impacts and adds normal, guard (+8 points per use until the next attack, twice per fighter per duel) and a piercing heavy at 80% accuracy. This supersedes the earlier one-command study. The user subsequently requested implementation. New web journeys now opt into command combat. Preserve the shared planner for other hosts and existing saved plans.
 
 The user wants the outcome to remain a surprise. Keep the duel commands to an icon and a name, with accuracy values and bonuses internal. The shield icons beside the fighters show remaining uses. This applies only to web adventures. Leave Cursor, OpenCode and their shared combat defaults unchanged.
+
+## Adventure lives · design and diagnosis after web 0.20.0
+
+> Cuando empiezas la aventura tienes que tener una vida, una posibilidad de que si pierdes puedes continuar. Y tiene que indicarse en algún sitio. Como máximo puedes tener dos. Y cuando vas a un refugio consigues otro de esos corazones de aventura.
+
+See [adventure lives](adventure-lives.md) before changing defeat, shelter, journey history or end conditions. The user subsequently requested implementation. New web trips start with one life, cap at two and end on an unprotected loss. Preserve legacy trips, the IndexedDB v6 writer boundary and the portable v5 reader.

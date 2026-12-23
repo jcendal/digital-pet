@@ -2,6 +2,8 @@
 
 [Brief](implementation-brief.md) · [Code contracts](architecture.md) · [Test catalog](acceptance.md)
 
+The [adventure lives contract](adventure-lives.md) applies to new web routes. In-flight routes created through 0.20.0 retain a single optional shield and advance after ordinary defeats.
+
 Status words distinguish **agreed** behavior from **proposed** tuning. The [plan](../../web-adventure-experience-plan.md) contains goal, time, price and example tables. Use its integer values, not the historical simulation below them. All rules are local per save. Nothing requires login to play an adventure.
 
 ## R1 · Journey generation
@@ -39,16 +41,16 @@ S is preview and departure, F a mandatory fight, C two opponents, R a resource f
 | Event | Award | Changes after resolution |
 | --- | --- | --- |
 | Data | +4 at first cache, +10 at last, interpolate and round between. Shortcut +3 | Can cross a threshold. No effect usage |
-| Shelter | One shield | Next defeat consumes it and costs zero. Victory and draw retain it. It also covers a boss loss |
+| Shelter | +1 life, up to two | Start with one. Victory, draw and evolution preserve lives |
 | Booster | Two remaining battles | Each resolved adventure duel consumes one, including draws, losses and bosses. Multiply a win by 3/2 once, rounding halves up after base clamp |
 | Victory | Base formula in plan, then boost | +1 current-form victory before eligibility, potential offer and boss slot award |
-| Defeat | Base negative cost, subject to shield and trip floor | Continue unless finale. No victory, recruit or star |
+| Defeat | Spend one life instead of XP when available | With a life, advance or retry a final fight. Without one, apply the capped XP cost and end at the last reached tile. No victory, recruit or star |
 | Draw | 0 | Continue unless finale. Finale ends without star. No free new roll |
 | Retreat | 0 | Close, keep committed balance, no new star, clear route effects, keep cooldown |
 
-One shield and one booster can coexist. Each effect is non-stacking. Store the preference order for each cache, then show its first two usable options. Exclude owned effects. When both are held, offer a deterministic direct reward vs optional resident with a verified payout instead of a dead control. Reserve the resident during generation, or space caches so at least two duels consume any previous boost. E fallback follows the same rule. No effect applies to food, passives, PvP or a trial. Exiting before a committed fight settles is prohibited. A skip action can checkpoint the entire precommitted plan, never abort it.
+Lives and a booster can coexist. Hide a duplicate booster. At two lives keep the shelter visible but disable it in both the map and choice panel. Data remains available. No effect applies to food, passives, PvP or a trial. Exiting before a committed fight settles is prohibited. A skip action can checkpoint the entire precommitted plan, never abort it.
 
-**Settlement transaction** — reject a stale identity, command or phase first. Use one supplied timestamp. Settle whole due time units for the outgoing form. Apply the committed battle outcome and effects, update victory and star, record the recruitment roll exactly once, then apply active XP, branch and carry. Advance the saved stop and owner form together. Persist a receipt and any reveal. Render only after commit. If threshold, star, offer and end coincide, present result → reveal(s) → offer → summary. A declined offer leaves the next stop intact. Accepting a replacement is a separately confirmed end of the current trip and archives the original partner. Keep existing 15% proposal after wins, with no silent slot replacement.
+**Settlement transaction** — reject a stale identity, command or phase first. Use one supplied timestamp. Settle whole due time units for the outgoing form. Apply the committed battle outcome and effects, update victory and star, record the recruitment roll exactly once, then apply active XP, branch and carry. Commit position, effects and owner form together. Retries and terminal losses leave position unchanged. Persist a receipt and any reveal. Render only after commit. If threshold, star, offer and end coincide, present result → reveal(s) → offer → summary. A declined offer leaves the next stop intact. Accepting a replacement is a separately confirmed end of the current trip and archives the original partner. Keep existing 15% proposal after wins, with no silent slot replacement.
 
 ## R3 · Progress ledger
 
@@ -57,7 +59,7 @@ For each partner, store integer gauge, current form, passiveUsed, lastTickAt, cu
 - **Agreed.** At most floor(goal / 5) time XP ever per form and never above floor(goal × 99 / 100) by time. Earned time credit survives later losses. Already higher balances remain unchanged. Consume all elapsed whole ticks including blocked ticks, preserve fractional time, never grant negative or duplicate time on clock rollback. Bound multiplication by remaining allowance. If locked, defer the read to the next safe mutation. A reserve accrues no ticks. Resume with its clock shifted by rested time. An actual form change starts its clock at settlement. A declined branch, archive read, failed trial, transfer or mastery loop does not reset allowance.
 - **Proposed.** +1 per accepted egg stroke, +3 per consumed food or pile. Use the existing identity checks, food schedule and hygiene cadence. A social food delivery makes food available, never grants a second award. Keep the existing cooldown on the partner. Separate the passive receipt from an active reward even when both mature together.
 - A loss is limited to the available balance in the current form. Also cap by the remaining distance to the trip's original net-loss floor. Use journey coordinates J = sum of goals consumed since departure + gauge + retained excess. Floor = max(0, startingXP − 12). A loss debits at most min(quotedLoss, max(0, J − floor), spendableBalance). For a locked full bar only unprotected excess is spendable. Never debit a completed threshold or previous form. Do not set a fresh −12 allowance at each evolution. Passive or care XP earned during the trip is reported separately from the adventure net. Do not subtract projected gains twice.
-- Preview always shows the actual loss with shield/floor applied and the full positive award including carry. Keep base amount, applied change, split between bars and source in the receipt. Moving 348 → 360 → 20 is +32, never −328. If a user acts with a stale quote after an external mutation, refresh it without starting the duel.
+- Preview always shows the actual loss as one heart or the capped XP cost and the full positive award including carry. Keep base amount, applied change, split between bars and source in the receipt. Moving 348 → 360 → 20 is +32, never −328. If a user acts with a stale quote after an external mutation, refresh it without starting the duel.
 
 ## R4 · Threshold transitions
 

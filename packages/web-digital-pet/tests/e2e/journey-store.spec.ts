@@ -58,3 +58,23 @@ test("two tabs commit one route, resume confirmed shots and roll back failed set
   expect(settled.trip?.phase.kind).toBe("result")
   expect(settled.owner.adventureReadyAt).toBe(before.owner.adventureReadyAt)
 })
+
+test("two tabs and a failed transaction spend the same adventure life only once", async ({ page, context }) => {
+  const other = await context.newPage()
+  await Promise.all([load(page), load(other)])
+  expect(await page.evaluate(() => lake.startLives())).toBe(true)
+  expect(await page.evaluate(() => lake.choose())).toBe(true)
+  const before = await page.evaluate(() => lake.inspect())
+  const key = before.trip
+  if (!key) throw new Error("Missing battle")
+  expect(key.effects.lives).toBe(1)
+  await expect(page.evaluate((key) => lake.skip(key, true), key)).rejects.toThrow()
+  expect(await other.evaluate(() => lake.inspect())).toEqual(before)
+  const writes = await Promise.all([page, other].map((tab) => tab.evaluate((key) => lake.skip(key), key)))
+  expect(writes.sort()).toEqual([false, true])
+  const after = await page.evaluate(() => lake.inspect())
+  expect(after.trip?.effects.lives).toBe(0)
+  expect(after.trip?.history).toHaveLength(1)
+  expect(after.trip?.phase.kind).toBe("result")
+  expect(after.owner.xp).toEqual(before.owner.xp)
+})

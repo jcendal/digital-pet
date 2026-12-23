@@ -1,10 +1,11 @@
 import { runAdventureBattleSession } from "@jcendal/digital-pet-animation/sessions/adventure-battle-session.ts"
 import { DIGIMON_CATALOG } from "@jcendal/digital-pet-core/data/catalog.ts"
 import { MONSTER_FRAME_CATALOG } from "@jcendal/digital-pet-core/data/monster-frame-catalog.ts"
-import type { Journey, JourneyCommand } from "../../../domain/adventure/journey.ts"
+import { completedStops, type Journey, type JourneyCommand } from "../../../domain/adventure/journey.ts"
 import { previewTrip, regionalSlots, type TripPreview } from "../../../domain/adventure/preview.ts"
 import type { JourneySave } from "../../../domain/pet/experience-upgrade.ts"
 import { teamView } from "../../../domain/pet/web-team.ts"
+import { IntlModule } from "../../../shared/i18n.ts"
 import { currentJourney, requestJourney } from "../../persistence/journey-store.ts"
 import { readOnlineContext } from "../../persistence/online-store.ts"
 import { playDuel } from "./duel-controller.ts"
@@ -78,7 +79,7 @@ export const openRoute = async (host: Host) => {
     if (!next || next === "closed") throw new Error("Route changed")
     return next.trip
   }
-  let lastPosition = save.trip?.history.length ?? 0
+  let lastPosition = save.trip ? completedStops(save.trip).length : 0
   const play = async (input: JourneySave, trip: Journey) => {
     const phase = trip.phase
     if (!host.active() || !beginPresentation()) {
@@ -197,9 +198,11 @@ export const openRoute = async (host: Host) => {
     const phase = trip.phase
     if (phase.kind === "battle" || phase.kind === "reveal") return play(state, trip)
     const last = trip.history.at(-1)
+    const lives = trip.effects.lives
+    const spentLife = lives !== undefined && last?.shieldUsed
     // Keep the durable result boundary. Ordinary receipts travel with the next
     // decision instead of asking the player to confirm every single stop.
-    if (phase.kind === "result" && last && !last.changes.length) {
+    if (phase.kind === "result" && last && !last.changes.length && !spentLife) {
       await move(trip, { kind: "ack", id: phase.id })
       return render()
     }
@@ -228,14 +231,14 @@ export const openRoute = async (host: Host) => {
     root.append(dock)
     if (phase.kind === "choice") {
       note.append(element("span", label(choices.length === 1 ? "fight" : "route")))
-      if (last) note.append(receipt(last))
+      if (last && !spentLife) note.append(receipt(last, lives !== undefined))
       const nodes = root.querySelectorAll<HTMLButtonElement>(".route-row button")
       choices.forEach((choice, i) => {
         const button = choiceButton(
           choice,
           i,
           () => send({ kind: "choose", option: i, price: choice.price }),
-          trip.effects.shield,
+          trip.effects,
         )
         nodes[i]?.setAttribute("aria-label", button.getAttribute("aria-label") ?? button.textContent ?? "")
         buttons.append(button)
@@ -259,10 +262,11 @@ export const openRoute = async (host: Host) => {
       )
       dock.append(foot)
     } else if (phase.kind === "result" && last) {
-      note.append(receipt(last))
+      note.append(receipt(last, lives !== undefined))
+      if (spentLife) note.append(element("span", label(last.retry ? "retryFinal" : lives === 0 ? "lastLife" : "saved")))
       buttons.append(action("ack", label("next"), () => send({ kind: "ack", id: phase.id }), true))
     } else if (phase.kind === "offer") {
-      if (last) note.append(receipt(last))
+      if (last) note.append(receipt(last, lives !== undefined))
       note.append(element("span", nameOf(phase.nodeId) + " · " + label("replace")))
       buttons.append(
         action("decline", label("next"), () => send({ kind: "decline", id: phase.id }), true),
@@ -276,17 +280,26 @@ export const openRoute = async (host: Host) => {
         ),
       )
     } else if (phase.kind === "summary") {
-      if (last && trip.step === trip.plan.stops.length) note.append(receipt(last))
-      else note.append(element("span", label("retired")))
-      const wins = trip.history.filter((row) => row.outcome === "player").length
-      const losses = trip.history.filter((row) => row.outcome === "opponent").length
-      note.append(element("span", label("wins") + " " + wins + " · " + label("losses") + " " + losses))
-      const total = trip.history.reduce((sum, row) => sum + row.applied, 0)
-      note.append(element("strong", label("end") + " · " + signed(total)))
+      const defeated = phase.reason === "defeat"
+      if (defeated && last?.option.kind === "fight") {
+        note.append(
+          element("strong", label("over"), "route-loss"),
+          element("span", IntlModule.translate("route.outOfLives", { name: nameOf(last.option.nodeId) })),
+        )
+        if (last.applied) note.append(element("b", signed(last.applied), "route-loss"))
+      } else {
+        if (last && trip.step === trip.plan.stops.length) note.append(receipt(last, lives !== undefined))
+        else note.append(element("span", label("retired")))
+        const wins = trip.history.filter((row) => row.outcome === "player").length
+        const losses = trip.history.filter((row) => row.outcome === "opponent").length
+        note.append(element("span", label("wins") + " " + wins + " · " + label("losses") + " " + losses))
+        const total = trip.history.reduce((sum, row) => sum + row.applied, 0)
+        note.append(element("strong", label("end") + " · " + signed(total)))
+      }
       buttons.append(
         action(
           "home",
-          label("home"),
+          label(defeated ? "returnHome" : "home"),
           () =>
             run(async () => {
               if (!(await requestJourney({ ...scope, kind: "close", key: trip, summaryId: phase.id })))
@@ -298,8 +311,9 @@ export const openRoute = async (host: Host) => {
         ),
       )
     }
-    releaseMap = positionRoute(root, trip.history.length > lastPosition ? last?.option : undefined)
-    lastPosition = trip.history.length
+    const position = completedStops(trip).length
+    releaseMap = positionRoute(root, position > lastPosition ? last?.option : undefined)
+    lastPosition = position
     note.focus({ preventScroll: true })
   }
   const preview = (slot: 0 | 1, mode: "boss" | "recommended") => {
@@ -328,7 +342,9 @@ export const openRoute = async (host: Host) => {
       action("back", label("back"), closeRoute),
       action("start", label("start"), () => run(() => start(draft)), true),
     )
-    root.append(element("p", label("cooldown"), "route-note"), buttons)
+    const note = element("p", label("lifeHint"), "route-note")
+    note.append(element("br"), label("cooldown"))
+    root.append(note, buttons)
     releaseMap = positionRoute(root)
   }
   const start = async (draft: TripPreview) => {

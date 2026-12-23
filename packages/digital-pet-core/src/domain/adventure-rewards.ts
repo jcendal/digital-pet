@@ -1,7 +1,36 @@
 import type { BattleOutcome } from "./combat.ts"
 import type { CombatOdds } from "./combat-odds.ts"
 
-export type TripEffects = Readonly<{ shield: boolean; boostRemaining: 0 | 1 | 2 }>
+export type Lives = 0 | 1 | 2
+export type TripEffects = Readonly<
+  { boostRemaining: 0 | 1 | 2 } & ({ shield: boolean; lives?: never } | { lives: Lives; shield?: never })
+>
+
+// A saved single shield identifies a pre-lives adventure. Its defeats always advance.
+export const defeatResult = (effects: TripEffects, finale: boolean) => {
+  if (effects.lives === undefined) return "advance"
+  if (effects.lives === 0) return "defeat"
+  return finale ? "retry" : "advance"
+}
+
+export const initialEffects = (withLives: boolean): TripEffects =>
+  withLives ? { lives: 1, boostRemaining: 0 } : { shield: false, boostRemaining: 0 }
+
+export const protectedFromLoss = (effects: TripEffects) =>
+  effects.lives === undefined ? effects.shield : effects.lives > 0
+
+export const takeSupply = (effects: TripEffects, kind: "data" | "shield" | "boost"): TripEffects => {
+  if (kind === "data") return effects
+  if (kind === "boost") return { ...effects, boostRemaining: 2 }
+  if (effects.lives === undefined) return { ...effects, shield: true }
+  return { ...effects, lives: effects.lives === 0 ? 1 : 2 }
+}
+
+export const afterFight = (effects: TripEffects, lost: boolean): TripEffects => {
+  const boostRemaining = effects.boostRemaining === 2 ? 1 : 0
+  if (effects.lives === undefined) return { shield: effects.shield && !lost, boostRemaining }
+  return { lives: lost ? (effects.lives === 2 ? 1 : 0) : effects.lives, boostRemaining }
+}
 export type TripBalance = Readonly<{ startingXP: number; spentGoals: number; balance: number; spendable: number }>
 export type BattlePrice = Readonly<{ win: number; loss: number; mean: number }>
 
@@ -19,16 +48,13 @@ export const quoteEncounter = (base: BattlePrice, effects: TripEffects, progress
   return {
     base,
     win: effects.boostRemaining ? Math.round(base.win * 1.5) : base.win,
-    loss: effects.shield ? 0 : Math.min(base.loss, available, progress.spendable),
+    loss: protectedFromLoss(effects) ? 0 : Math.min(base.loss, available, progress.spendable),
   }
 }
 export type EncounterQuote = ReturnType<typeof quoteEncounter>
 export const resolveEncounter = (quote: EncounterQuote, effects: TripEffects, outcome: BattleOutcome) => {
-  const consumedShield = effects.shield && outcome === "opponent"
-  const remaining: TripEffects = {
-    shield: effects.shield && !consumedShield,
-    boostRemaining: effects.boostRemaining === 2 ? 1 : 0,
-  }
+  const consumedShield = protectedFromLoss(effects) && outcome === "opponent"
+  const remaining = afterFight(effects, outcome === "opponent")
   const delta = outcome === "player" ? quote.win : outcome === "opponent" && quote.loss ? -quote.loss : 0
   return { delta, effects: remaining, consumedShield }
 }
