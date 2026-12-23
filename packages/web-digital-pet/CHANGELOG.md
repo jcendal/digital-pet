@@ -4,6 +4,13 @@ Changes to the browser site are recorded here. OpenCode and Cursor releases have
 
 ## [Unreleased]
 
+## [0.20.1] - 2026-12-23
+
+### Changed
+
+- fix(web): end adventures on defeat when no lives remain
+
+
 ## [0.20.0] - 2026-12-23
 
 ### Changed
