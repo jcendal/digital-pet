@@ -55,7 +55,7 @@ export const playDuel = async (trip: Journey, opening: InteractiveBattle, host: 
     await writes
     if (failure) throw failure
   }
-  const view = createDuelView(player.id, opponent.id, (order) => {
+  const view = createDuelView(player.id, opponent.id, trip.effects.lives, (order) => {
     if (!host.active() || skip) return
     if (order === "skip") skip = true
     else if (order === "auto") {

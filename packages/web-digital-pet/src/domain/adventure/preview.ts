@@ -24,6 +24,7 @@ export const regionInput = (
   slot: 0 | 1,
   version: CombatVersion = 2,
 ): RouteInput => ({
+  withLives: version === 2,
   odds: journeyOdds(version),
   partner: formOf(partner),
   slot,

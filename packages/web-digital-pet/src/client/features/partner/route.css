@@ -477,3 +477,50 @@
 .route-location > span {
   margin-right: auto;
 }
+
+.route-lives,
+.route-price .route-loss {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+.route-lives {
+  color: var(--ink);
+  font-size: var(--ui-type-meta);
+  flex: none;
+}
+.route-heart {
+  --heart-fill: var(--lcd);
+  width: 22px;
+  height: 20px;
+  color: var(--muted);
+  shape-rendering: crispEdges;
+}
+.route-heart.filled {
+  --heart-fill: var(--ink);
+  color: var(--ink);
+}
+[data-theme="color"] .route-heart.filled {
+  --heart-fill: #ee4458;
+  --heart-shadow: #aa2237;
+}
+.route-price .route-heart {
+  width: 16.5px;
+  height: 15px;
+}
+.route-row .route-defeated {
+  border: 2px dashed var(--ink);
+}
+[data-theme="color"] .route-row .route-defeated {
+  border: 2px solid #aa2237;
+  background: #ffe6e3;
+}
+.route-panel .route-choice:disabled,
+.route-row button.route-tile:disabled {
+  opacity: 0.6;
+  cursor: default;
+  background: var(--lcd);
+  border-color: var(--muted);
+  box-shadow: none;
+}

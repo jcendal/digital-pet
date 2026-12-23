@@ -178,3 +178,25 @@
   clip-path: inset(50%);
   overflow: hidden;
 }
+
+.duel-location {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex: none;
+  gap: 6px;
+}
+.dueling .duel-location #world-location {
+  display: block;
+  flex: 1;
+}
+@media (max-height: 620px) {
+  .dueling .duel-location #world-location {
+    height: 22px;
+    font-size: var(--ui-type-meta);
+  }
+  .duel-location .route-heart {
+    height: 15px;
+    width: 16.5px;
+  }
+}

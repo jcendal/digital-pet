@@ -4,14 +4,18 @@ import { finishDuel, type Order, playRound, startDuel } from "@jcendal/digital-p
 import { ADVENTURE_PACING } from "@jcendal/digital-pet-core/domain/adventure-pacing.ts"
 import {
   battlePrice,
+  defeatResult,
   type EncounterQuote,
+  initialEffects,
   quoteEncounter,
   resolveEncounter,
   type TripEffects,
+  takeSupply,
 } from "@jcendal/digital-pet-core/domain/adventure-rewards.ts"
 import {
   availableOptions,
   type Fight,
+  fullShelter,
   type RouteOption,
   type RoutePlan,
 } from "@jcendal/digital-pet-core/domain/adventure-route.ts"
@@ -43,7 +47,7 @@ type Phase =
   | { kind: "result"; id: string }
   | { kind: "reveal"; id: string; index: number; tick?: number }
   | { kind: "offer"; id: string; nodeId: string }
-  | { kind: "summary"; id: string }
+  | { kind: "summary"; id: string; reason?: "defeat" }
 export type StopReceipt = Readonly<{
   id: string
   step: number
@@ -57,6 +61,7 @@ export type StopReceipt = Readonly<{
   passive: number
   changes: readonly FormChange[]
   spentGoals: number
+  retry?: true
   shieldUsed: boolean
   boostUsed: boolean
   star: boolean
@@ -79,7 +84,7 @@ export type Journey = Readonly<{
   departureNodeId: string
   spentGoals: number
   effects: TripEffects
-  care?: readonly { beforeStep: number; spentGoals: number; changes: readonly FormChange[] }[]
+  care?: readonly { beforeStep: number; beforeReceipt?: number; spentGoals: number; changes: readonly FormChange[] }[]
   history: readonly StopReceipt[]
 }>
 export type TravelState = Readonly<{ partner: WebPartner; trip: Journey; victories: readonly BossVictory[] }>
@@ -94,7 +99,12 @@ export type JourneyCommand =
   | { kind: "pause" | "resume" | "retreat" }
 
 const balance = ({ xp }: WebPartner) => xp.gauge + xp.excess + xp.held
-const empty: TripEffects = { shield: false, boostRemaining: 0 }
+// Rematches share a tile, but stale commands must never match another attempt.
+export const attemptId = (id: string, step: number, history: Journey["history"]) => {
+  const base = id + "." + step
+  return history.at(-1)?.step === step ? base + "." + history.length : base
+}
+export const completedStops = (trip: Journey) => trip.history.filter((item) => item.step < trip.step && !item.retry)
 
 export const beginJourney = (
   initial: WebPartner,
@@ -140,7 +150,7 @@ export const beginJourney = (
       startingXP: balance(partner),
       departureNodeId: partner.currentNodeId,
       spentGoals: 0,
-      effects: empty,
+      effects: initialEffects(preview.combat === 2),
       history: [],
     },
   }
@@ -180,10 +190,9 @@ const settle = (
   const { trip, partner } = state
   const outcome = battle?.outcome
   const resolved = battle ? resolveEncounter(battle.quote, trip.effects, battle.outcome) : undefined
-  const effects = resolved?.effects ?? {
-    shield: trip.effects.shield || option.kind === "shield",
-    boostRemaining: option.kind === "boost" ? 2 : trip.effects.boostRemaining,
-  }
+  const effects = resolved?.effects ?? (option.kind === "fight" ? trip.effects : takeSupply(trip.effects, option.kind))
+  const progress =
+    outcome === "opponent" ? defeatResult(trip.effects, trip.plan.stops[trip.step]?.kind === "final") : "advance"
   const delta = resolved?.delta ?? (option.kind === "data" ? option.amount : 0)
   const star =
     option.kind === "fight" &&
@@ -197,9 +206,9 @@ const settle = (
       : { kind: battle ? ("adventure" as const) : ("data" as const), amount: delta }
   const result = applyPartnerAction(partner, partner, action, now, random)
   if (!result) throw new Error("Invalid settlement")
-  let step = trip.step + 1
+  let step = progress === "advance" ? trip.step + 1 : trip.step
   while (trip.plan.stops[step]?.kind === "view") step++
-  const id = `${trip.id}.${trip.step}`
+  const id = attemptId(trip.id, trip.step, trip.history)
   const { changes, passive, spentGoals } = result.receipt
   const receipt: StopReceipt = {
     id,
@@ -213,6 +222,7 @@ const settle = (
     passive: passive + (battle?.passive ?? 0),
     changes,
     spentGoals,
+    ...(progress === "retry" ? { retry: true as const } : {}),
     shieldUsed: resolved?.consumedShield ?? false,
     boostUsed: Boolean(battle && trip.effects.boostRemaining),
     star,
@@ -234,8 +244,11 @@ const settle = (
       step,
       revision: trip.revision + 1,
       history: [...trip.history, receipt],
-      phase: { kind: "result", id: `${id}.result` },
-      effects: step === trip.plan.stops.length ? empty : effects,
+      phase:
+        progress === "defeat"
+          ? { kind: "summary", id: `${id}.defeat`, reason: "defeat" }
+          : { kind: "result", id: `${id}.result` },
+      effects: step === trip.plan.stops.length && effects.lives === undefined ? initialEffects(false) : effects,
     },
   }
 }
@@ -333,11 +346,19 @@ export const advanceJourney = (
   if (command.kind === "pause") return update({ paused: true })
   if (command.kind === "retreat")
     return phase.kind === "choice"
-      ? update({ phase: { kind: "summary", id: `${trip.id}.return` }, effects: empty })
+      ? update({
+          phase: { kind: "summary", id: `${trip.id}.return` },
+          effects: trip.effects.lives === undefined ? initialEffects(false) : trip.effects,
+        })
       : null
   if (command.kind === "choose") {
     const selected = choices(state, now)[command.option]
-    if (!selected || selected.price?.win !== command.price?.win || selected.price?.loss !== command.price?.loss)
+    if (
+      !selected ||
+      fullShelter(selected.option, trip.effects) ||
+      selected.price?.win !== command.price?.win ||
+      selected.price?.loss !== command.price?.loss
+    )
       return null
     if (selected.option.kind !== "fight") return settle(state, selected.option, now, random)
     if (!selected.price) return null
@@ -352,7 +373,7 @@ export const advanceJourney = (
       ...update({
         phase: {
           kind: "battle",
-          id: `${trip.id}.${trip.step}`,
+          id: attemptId(trip.id, trip.step, trip.history),
           fight: selected.option,
           ...playback,
           quote: selected.price,

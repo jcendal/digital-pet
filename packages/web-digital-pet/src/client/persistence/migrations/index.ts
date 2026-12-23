@@ -4,7 +4,7 @@ import { IntlModule } from "../../../shared/i18n.ts"
 import { migrateCompanionClocks } from "./v3-companion-clocks.ts"
 import { migrateJourneyCombat } from "./v5-journey-combat.ts"
 
-export const DATABASE_VERSION = 5
+export const DATABASE_VERSION = 6
 
 type Upgrade = {
   readonly from: number
@@ -46,6 +46,13 @@ const upgrades: readonly Upgrade[] = [
       migrateJourneyCombat(tx.objectStore("pet"), next)
     },
   },
+  // Fence v5 writers. In-flight, reserve and rollback trips keep their original shield rules.
+  {
+    from: 5,
+    run(_tx, next) {
+      next()
+    },
+  },
 ]
 
 export const upgradeDatabase = (transaction: IDBTransaction, oldVersion: number, fail: (error: unknown) => void) => {
@@ -72,7 +79,12 @@ export const upgradeDatabase = (transaction: IDBTransaction, oldVersion: number,
     try {
       for (const saved of [activeTrip.result, backupTrip.result]) {
         const trip = saved?.state
-        if (trip && (("rules" in trip && trip.rules !== 2) || "combat" in trip))
+        if (
+          trip &&
+          (("rules" in trip && trip.rules !== 2) ||
+            ("combat" in trip && (oldVersion < 5 || (trip.combat !== 1 && trip.combat !== 2))) ||
+            trip.effects?.lives !== undefined)
+        )
           throw new Error(IntlModule.translate("petStore.newerVersion"))
       }
       for (const owner of [active.result, previous.result]) {

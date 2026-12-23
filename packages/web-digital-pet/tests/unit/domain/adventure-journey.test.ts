@@ -124,7 +124,7 @@ it("F08 plays every lake choice, evolving in place without rerolling or changing
   expect(state.victories).toHaveLength(1)
 })
 
-it("F16 ordinary defeat advances, protected boss defeat and draw end without a star", () => {
+it("Legacy F16 ordinary defeat advances, protected boss defeat and draw end without a star", () => {
   const state = start()
   const loss = () => {
     let index = 0

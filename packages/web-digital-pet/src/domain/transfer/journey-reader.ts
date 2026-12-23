@@ -1,16 +1,19 @@
 import { DIGIMON_CATALOG } from "@jcendal/digital-pet-core/data/catalog.ts"
 import {
   battlePrice,
+  defeatResult,
+  initialEffects,
   quoteEncounter,
   resolveEncounter,
   type TripEffects,
+  takeSupply,
 } from "@jcendal/digital-pet-core/domain/adventure-rewards.ts"
-import { availableOptions, proposeRoute } from "@jcendal/digital-pet-core/domain/adventure-route.ts"
+import { availableOptions, fullShelter, proposeRoute } from "@jcendal/digital-pet-core/domain/adventure-route.ts"
 
 import { type ExperienceLedger, hasNormalBranch } from "@jcendal/digital-pet-core/domain/experience.ts"
 import { isWorldVisit } from "@jcendal/digital-pet-fields/application/world.ts"
 import { IntlModule } from "../../shared/i18n.ts"
-import type { Journey } from "../adventure/journey.ts"
+import { attemptId, type Journey } from "../adventure/journey.ts"
 import { journeyOdds, regionInput } from "../adventure/preview.ts"
 import type { JourneyOwner, JourneySave } from "../pet/experience-upgrade.ts"
 import type { LocalPetState } from "../pet/progress.ts"
@@ -94,13 +97,15 @@ const readTrip = (value: unknown, partner: WebPartner): Journey => {
   )
   const combat = Object.hasOwn(raw, "combat") ? raw.combat : 1
   check(combat === 1 || combat === 2)
+  const withLives = Object.hasOwn(record(raw.effects), "lives")
+  check(!withLives || combat === 2)
   const departure = form(raw.departureNodeId)
   const projected = { ...partner, currentNodeId: departure.id }
   const { draws, finale } = record(raw.plan)
   check(Array.isArray(draws) && draws.length <= 32)
   let index = 0
   const result = proposeRoute(
-    regionInput(projected, visit.regionId, slot, combat),
+    { ...regionInput(projected, visit.regionId, slot, combat), withLives },
     () => integer(draws[index++], 5) / 6,
     finale === "boss" ? "boss" : "recommended",
   )
@@ -108,9 +113,14 @@ const readTrip = (value: unknown, partner: WebPartner): Journey => {
   const plan = result.plan
   const step = integer(raw.step, plan.stops.length - 1)
   const startingXP = integer(raw.startingXP, 600001000)
-  check(step > 0 && plan.stops[step]?.options.length && Array.isArray(history) && history.length < step)
+  check(
+    step > 0 &&
+      plan.stops[step]?.options.length &&
+      Array.isArray(history) &&
+      history.length < step + (withLives ? 2 : 0),
+  )
   check(partner.xp.completion?.trial !== "queued" && partner.xp.completion?.trial !== "retry")
-  let effects: TripEffects = { shield: false, boostRemaining: 0 }
+  let effects: TripEffects = initialEffects(withLives)
   let spentGoals = 0,
     cursor = 1
   let current = departure
@@ -122,7 +132,7 @@ const readTrip = (value: unknown, partner: WebPartner): Journey => {
   const applyCare = () => {
     while (care.length < rawCare.length) {
       const row = record(rawCare[care.length])
-      if (row.beforeStep !== cursor) break
+      if (row.beforeStep !== cursor || (withLives && row.beforeReceipt !== receipts.length)) break
       check(Array.isArray(row.changes) && row.changes.length <= 256)
       let spent = 0
       const changes = row.changes.map((value) => {
@@ -143,7 +153,12 @@ const readTrip = (value: unknown, partner: WebPartner): Journey => {
       )
       spentGoals += cost
       minimumBalance = Math.max(0, minimumBalance - cost)
-      care.push({ beforeStep: cursor, spentGoals: cost, changes })
+      care.push({
+        beforeStep: cursor,
+        ...(withLives ? { beforeReceipt: receipts.length } : {}),
+        spentGoals: cost,
+        changes,
+      })
     }
   }
   for (const entry of history) {
@@ -152,11 +167,14 @@ const readTrip = (value: unknown, partner: WebPartner): Journey => {
     const stop = plan.stops[cursor]
     check(stop && item.step === cursor && item.nodeId === current.id)
     const option = availableOptions(stop, effects).find((o) => same(item.option, o))
-    check(option)
+    check(option && !fullShelter(option, effects))
     const passive = integer(item.passive, Math.floor(WEB_EXPERIENCE.goals[current.stage] / 5))
     const balance = integer(item.balance, 600001000)
     const spendable = integer(item.spendable, balance)
     check(balance >= minimumBalance)
+    const progress = item.outcome === "opponent" ? defeatResult(effects, stop.kind === "final") : "advance"
+    // A terminal loss can never be exported as a resumable choice.
+    check(progress !== "defeat")
     let applied = 0,
       shieldUsed = false,
       boostUsed = false
@@ -185,9 +203,10 @@ const readTrip = (value: unknown, partner: WebPartner): Journey => {
       shieldUsed = result.consumedShield
       effects = result.effects
       details = { outcome, quote: { ...quote, base: { ...base, mean } } }
-    } else if (option.kind === "data") applied = option.amount
-    else if (option.kind === "shield") effects = { ...effects, shield: true }
-    else effects = { ...effects, boostRemaining: 2 }
+    } else {
+      if (option.kind === "data") applied = option.amount
+      effects = takeSupply(effects, option.kind)
+    }
     check(typeof item.offer === "boolean" && (!item.offer || details.outcome === "player"))
     check(Array.isArray(item.changes) && item.changes.length <= 256 && (applied > 0 || !item.changes.length))
     const nodeId = current.id
@@ -221,9 +240,11 @@ const readTrip = (value: unknown, partner: WebPartner): Journey => {
     spentGoals += spent + masterySpent
     minimumBalance = balance + applied - spent - masterySpent
     check(minimumBalance + passive >= 0)
+    const retry = progress === "retry"
     receipts.push({
+      ...(retry ? { retry: true as const } : {}),
       step: cursor,
-      id: `${id}.${cursor}`,
+      id: attemptId(id, cursor, receipts),
       nodeId,
       option,
       ...details,
@@ -238,7 +259,7 @@ const readTrip = (value: unknown, partner: WebPartner): Journey => {
       changes,
       spentGoals: spent + masterySpent,
     })
-    cursor++
+    if (!retry) cursor++
     while (plan.stops[cursor]?.kind === "view") cursor++
   }
   applyCare()

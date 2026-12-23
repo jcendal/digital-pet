@@ -1,7 +1,9 @@
 import { duelEffects, type Effect } from "@jcendal/digital-pet-animation/sequences/duel-effects.ts"
 import type { Duel, Exchange, Order } from "@jcendal/digital-pet-core/domain/adventure-duel.ts"
+import type { Lives } from "@jcendal/digital-pet-core/domain/adventure-rewards.ts"
 import type { BattleSide } from "@jcendal/digital-pet-core/domain/combat.ts"
 import { currentScene } from "../theme/controller.ts"
+import { lifeMeter } from "./route-lives.ts"
 import { action, element, label, nameOf } from "./route-map.ts"
 import "./duel.css"
 
@@ -54,7 +56,12 @@ export const overlay = (artwork: string, effects: Effect[]) => {
   return touch
 }
 
-export const createDuelView = (player: string, opponent: string, submit: (order: Order | "auto" | "skip") => void) => {
+export const createDuelView = (
+  player: string,
+  opponent: string,
+  lives: Lives | undefined,
+  submit: (order: Order | "auto" | "skip") => void,
+) => {
   const root = document.querySelector<HTMLElement>(".pet-module")
   const content = root?.querySelector<HTMLElement>("#content")
   const header = root?.querySelector<HTMLElement>(".pet-header")
@@ -154,6 +161,12 @@ export const createDuelView = (player: string, opponent: string, submit: (order:
   controls.append(recap, turn, orders, announce)
   content.append(lineup, controls)
   header.append(toolbar)
+  const location = root.querySelector("#world-location")
+  const row = element("div", "", "duel-location")
+  if (location && lives !== undefined) {
+    location.before(row)
+    row.append(location, lifeMeter(lives))
+  }
   return {
     score,
     status,
@@ -162,6 +175,7 @@ export const createDuelView = (player: string, opponent: string, submit: (order:
     remove: () => {
       root.classList.remove("dueling")
       caption?.setAttribute("aria-live", "polite")
+      if (location && row.isConnected) row.replaceWith(location)
       toolbar.remove()
       lineup.remove()
       controls.remove()
