@@ -22,18 +22,40 @@ test("route preview, persisted choice, combat and return", async ({ page }, info
   await page.screenshot({ path: info.outputPath("start.png") })
   await click("choose-0")
   await click("skip")
-  await click("ack")
   await expect(frame.locator('[data-route-action="choose-1"]')).toBeVisible()
+  await expect(frame.locator(".route-count")).toHaveText("1 / 9")
+  await expect(frame.locator(".route-receipt")).toContainText("Victoria+8 XP")
+  await expect(frame.locator(".route-odds")).toHaveCount(2)
+  await expect(frame.locator(".route-price")).toHaveCount(2)
+  await expect(frame.locator('[data-route-action="node-1"]')).toHaveAccessibleName(/Probabilidad de victoria.*Derrota/)
+  await expect(frame.locator('[data-route-action="ack"]')).toHaveCount(0)
+  const map = frame.locator(".route-map")
+  await expect(frame.locator(".route-landing")).toHaveCount(0)
+  const initialScroll = await map.evaluate((el) => el.scrollTop)
+  await map.evaluate((el) => {
+    el.scrollTop = 0
+  })
+  await click("center")
+  await expect.poll(() => map.evaluate((el) => el.scrollTop)).toBe(initialScroll)
   await page.screenshot({ path: info.outputPath("fork.png") })
   await click("pause")
   await page.reload()
   await frame.locator("#adventure-toggle").click()
   await click("choose-0")
   await click("skip")
-  await click("ack")
-  await click("choose-1")
-  await click("ack")
+  await click("node-1")
+  await expect(frame.locator(".route-count")).toHaveText("3 / 9")
+  await expect(frame.locator('.route-row[data-step="3"] .route-tile:nth-child(2)')).toHaveAttribute("data-here", "true")
+  await expect(frame.locator('.route-row[data-step="2"] .visited')).toHaveCount(1)
+  await expect(frame.locator(".route-price")).toContainText("A salvo")
+  await expect(frame.locator(".route-landing")).toHaveCount(0)
+  await expect(frame.locator(".route-choice")).toHaveJSProperty("inert", false)
   await page.screenshot({ path: info.outputPath("shelter.png") })
+  await click("retreat")
+  await expect(frame.locator('[data-route-action="node-0"]')).toBeDisabled()
+  await click("back")
+  await expect(frame.locator(".route-count")).toHaveText("3 / 9")
+  await expect(frame.locator(".route-guard")).toBeVisible()
   await click("retreat")
   await click("confirm")
   await click("home")
@@ -70,8 +92,32 @@ test("a full journey evolves the partner, keeps the trip and awards the boss sta
     })
   const initial = await snapshot()
   let ended = false
+  let height = 0
   for (let i = 0; i < 20; i++) {
     await expect(action("choose-0")).toBeVisible()
+    await expect(frame.locator(".route-count")).toHaveText(i + " / 9")
+    await expect
+      .poll(() =>
+        frame.locator(".route-map").evaluate((map) => {
+          const rect = map.getBoundingClientRect()
+          return Array.from(map.querySelectorAll("button,[data-here]")).every((el) => {
+            const tile = el.getBoundingClientRect()
+            return tile.top >= rect.top && tile.bottom <= rect.bottom
+          })
+        }),
+      )
+      .toBe(true)
+    const size = await frame.locator(".route-panel").evaluate((p) => ({
+      height: p.querySelector(".route-map")?.clientHeight ?? 0,
+      overflow: p.scrollHeight - p.clientHeight,
+      wrapped: Array.from(p.querySelectorAll(".route-price, .route-odds")).some(
+        (x) => x.scrollWidth > x.clientWidth + 1,
+      ),
+    }))
+    if (!i) height = size.height
+    expect(size.overflow).toBeLessThanOrEqual(1)
+    expect(size.wrapped).toBe(false)
+    expect(Math.abs(size.height - height)).toBeLessThanOrEqual(2)
     const state = await snapshot()
     expect(state.trip.id).toBe(initial.trip.id)
     const stop = state.trip.plan.stops[state.trip.step]
@@ -79,9 +125,9 @@ test("a full journey evolves the partner, keeps the trip and awards the boss sta
     if (stop.options[0].kind === "fight") {
       await click("skip")
     }
-    await expect(action("ack")).toBeVisible()
-    await click("ack")
     if (!i) {
+      await expect(action("ack")).toBeVisible()
+      await click("ack")
       await expect(frame.locator("#artwork[data-reveal]")).toBeVisible()
       await page.screenshot({ path: info.outputPath("route-evolution.png") })
       await expect(action("decline")).toBeVisible()
@@ -93,6 +139,8 @@ test("a full journey evolves the partner, keeps the trip and awards the boss sta
     if (await action("decline").isVisible()) await click("decline")
     await expect(action("choose-0").or(action("home"))).toBeVisible()
     if (await action("home").isVisible()) {
+      await expect(frame.locator(".route-count")).toHaveText("9 / 9")
+      await expect(frame.locator(".route-receipt")).toContainText("★")
       await page.screenshot({ path: info.outputPath("end.png") })
       await click("home")
       ended = true

@@ -17,6 +17,7 @@ export type RoutePlan = Readonly<{
 }>
 type Candidate = Readonly<{ id: string; p: number; win: number; mean: number }>
 export type RouteInput = Readonly<{
+  odds?: typeof combatOdds
   partner: DigimonNode
   bosses: readonly DigimonNode[]
   slot: 0 | 1
@@ -63,7 +64,7 @@ export const proposeRoute = (
   random: () => number,
   choice: "recommended" | "boss" = "recommended",
 ): RouteProposal => {
-  const { partner, bosses, slot, difficulty, residents } = input
+  const { partner, bosses, slot, difficulty, residents, odds: estimate = combatOdds } = input
   const boss = bosses[slot]
   if (!boss || boss.stage === 0) throw new Error("Unknown finale")
   if (!partner.stage) return { kind: "unavailable", reason: "egg" }
@@ -76,10 +77,10 @@ export const proposeRoute = (
   for (const node of residents) {
     if (!node.stage || excluded.has(node.id)) continue
     excluded.add(node.id)
-    const odds = combatOdds(partner.combatStats, node.combatStats)
+    const odds = estimate(partner.combatStats, node.combatStats)
     candidates.push({ id: node.id, p: odds.win, ...battlePrice(odds) })
   }
-  const bossOdds = combatOdds(partner.combatStats, boss.combatStats).win
+  const bossOdds = estimate(partner.combatStats, boss.combatStats).win
   const extreme = bossOdds < ROUTE_WIN_FLOOR
   const preferred = candidates.filter((c) => c.p >= ROUTE_WIN_FLOOR)
   const guardian =

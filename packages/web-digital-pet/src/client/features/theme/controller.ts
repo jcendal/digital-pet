@@ -13,6 +13,8 @@ export const THEME_KEY = "digital-pet:theme"
 let current: VisualThemeId = "lcd"
 let colors: typeof import("@jcendal/digital-pet-animation/themes/color-scene.ts") | undefined
 let loading: Promise<typeof colors> | undefined
+const scenes = new WeakMap<SVGElement, Parameters<typeof visualScenePaths>[0]>()
+export const currentScene = (svg: SVGElement) => scenes.get(svg)
 const svgNS = "http://www.w3.org/2000/svg"
 const portraits = new WeakMap<SVGElement, { key: string; viewBox: string }>()
 const images = new Map<string, { lcd: string; color: string }>()
@@ -122,6 +124,7 @@ export const initVisualTheme = () => {
         state: Record<string, string>,
         model: { team?: { principal?: { nodeId?: string } } } | null,
       ) {
+        scenes.delete(svg)
         const revealing = snapshot?.kind === "web-reveal" && (state.phase === "evolving" || state.phase === "evolved")
         svg.toggleAttribute("data-reveal", revealing)
         if (snapshot?.kind === "web-reveal") {
@@ -138,6 +141,7 @@ export const initVisualTheme = () => {
         const scene = colors.colorArtworkScene(snapshot, ids)
         svg.replaceChildren()
         svg.setAttribute("viewBox", `0 0 ${scene.width} ${scene.height}`)
+        scenes.set(svg, scene)
         paths(svg, scene)
         return true
       },

@@ -17,9 +17,9 @@ import {
 } from "../../../src/domain/transfer/protocol.ts"
 import { now, partner, seeded } from "./lake-fixture.ts"
 
-const travel = (id: string, gauge: number) => {
+const travel = (id: string, gauge: number, version: 1 | 2 = 2) => {
   const pet = { ...partner(gauge), partnerId: id }
-  const draft = previewTrip(pet, lake, 0, "recommended", seeded(93))
+  const draft = previewTrip(pet, lake, 0, "recommended", seeded(93), version)
   if (draft.kind !== "ready") throw new Error("Missing lake")
   const started = beginJourney(pet, lake, draft, id, now)
   if (!started) throw new Error("Rejected")
@@ -72,6 +72,8 @@ it("P04 rejects forged journeys, mixed units, leaked context and over-limit snap
   const trip = save.principalAdventure
   if (!trip) throw new Error("Missing active route")
   for (const patch of [
+    { combat: 3 },
+    { combat: 1 },
     { partnerId: "reserve" },
     { departureNodeId: "4-054" },
     { step: 2 },
@@ -120,4 +122,22 @@ it("P04 rejects forged journeys, mixed units, leaked context and over-limit snap
     expect(size()).toBe(limit + 1)
     expect(() => parsePortableSave(archived, limit)).toThrow()
   }
+})
+
+it("unversioned portable journeys retain the old opponent plan and prices", () => {
+  const old = travel("active", 359, 1)
+  const { combat, ...trip } = old.trip
+  expect(combat).toBe(1)
+  const save = journeySnapshot({
+    owner: {
+      ...old.partner,
+      teamRevision: 3,
+      worldVisit: lake,
+      retiredPartners: [],
+      socialCredits: [],
+      bossVictories: [],
+    },
+    trip,
+  })
+  expect(parsePortableSave(JSON.parse(JSON.stringify(save)))).toEqual(save)
 })

@@ -1,3 +1,4 @@
+import { DIGIMON_CATALOG } from "@jcendal/digital-pet-core/data/catalog.ts"
 import {
   acceptRecruit,
   advanceJourney,
@@ -9,6 +10,7 @@ import {
   type TravelState,
 } from "../../domain/adventure/journey.ts"
 import type { TripPreview } from "../../domain/adventure/preview.ts"
+import { checkRoundState } from "../../domain/adventure/round-state.ts"
 import { readCombatPlan } from "../../domain/battle/saved-battle.ts"
 import { type JourneyOwner, type JourneySave, usesJourneyRules } from "../../domain/pet/experience-upgrade.ts"
 import { localMutationLocked, resultOf } from "./database.ts"
@@ -27,6 +29,7 @@ export type JourneyRequest = Readonly<{ saveId: string; teamRevision: number }> 
 export const assertJourneyOwner = (owner: JourneyOwner, trip: Journey) => {
   if (
     !usesJourneyRules(trip) ||
+    ("combat" in trip && trip.combat !== 1 && trip.combat !== 2) ||
     trip.partnerId !== owner.partnerId ||
     trip.nodeId !== owner.currentNodeId ||
     trip.visit.locationId !== owner.worldVisit.locationId ||
@@ -37,6 +40,32 @@ export const assertJourneyOwner = (owner: JourneyOwner, trip: Journey) => {
     !trip.phase
   )
     throw new Error("Invalid stored journey")
+  const { phase } = trip
+  if (phase.kind !== "battle") return
+  if ("duel" in phase) {
+    const player = DIGIMON_CATALOG.byId.get(trip.nodeId)
+    const enemy = DIGIMON_CATALOG.byId.get(phase.fight.nodeId)
+    if (
+      trip.combat !== 2 ||
+      !player ||
+      !enemy ||
+      phase.id !== trip.id + "." + trip.step ||
+      typeof phase.intro !== "boolean" ||
+      "plan" in phase
+    )
+      throw new Error("Invalid encounter")
+    checkRoundState(phase.duel, player.combatStats, enemy.combatStats)
+  } else {
+    const { plan, completedShots } = phase
+    readCombatPlan(plan)
+    if (
+      trip.combat === 2 ||
+      !Number.isSafeInteger(completedShots) ||
+      completedShots < 0 ||
+      completedShots > plan.shots.length
+    )
+      throw new Error("Invalid checkpoint")
+  }
 }
 
 /** Host-only transaction body. The caller owns commit, abort and post-commit invalidation.
@@ -49,6 +78,7 @@ export const applyJourneyRequest = async (
 ): Promise<TravelState | "closed" | null> => {
   if (
     store.transaction.db.version < 4 ||
+    (store.transaction.db.version < 5 && request.kind === "start" && request.preview.combat === 2) ||
     (await resultOf(store.get("web-reveal"))) ||
     (await localMutationLocked(store)) ||
     (await resultOf(store.get(EFFECT_LOCK_KEY))) ||
@@ -105,12 +135,6 @@ export const readJourneySave = async (
   if (saved === undefined) return { owner }
   if (saved.partnerId !== owner.partnerId) throw new Error("Invalid route owner")
   assertJourneyOwner(owner, saved.state)
-  if (saved.state.phase.kind === "battle") {
-    const { plan, completedShots } = saved.state.phase
-    readCombatPlan(plan)
-    if (!Number.isSafeInteger(completedShots) || completedShots < 0 || completedShots > plan.shots.length)
-      throw new Error("Invalid checkpoint")
-  }
   return { owner, trip: saved.state }
 }
 export const writeJourneySave = (store: IDBObjectStore, save: JourneySave) => {

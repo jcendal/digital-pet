@@ -13,7 +13,7 @@ import { now, partner, seeded } from "./lake-fixture.ts"
 
 const start = (gauge = 160): TravelState => {
   const pet = partner(gauge)
-  const draft = previewTrip(pet, lake, 0, "recommended", seeded(17))
+  const draft = previewTrip(pet, lake, 0, "recommended", seeded(17), 1)
   if (draft.kind !== "ready") throw new Error("Missing lake preview")
   const state = beginJourney(pet, lake, draft, "trip", now)
   if (!state) throw new Error("Start failed")
@@ -149,4 +149,36 @@ it("F16 ordinary defeat advances, protected boss defeat and draw end without a s
     expect(result.partner.xp.gauge).toBe(160)
     expect(run(result, { kind: "ack", id: event(result) }).trip.phase.kind).toBe("summary")
   }
+})
+
+it("commits once before playback and resumes or skips to the same receipt", () => {
+  const pet = partner(359)
+  const draft = previewTrip(pet, lake, 0, "recommended", seeded(17))
+  if (draft.kind !== "ready") throw new Error("Missing preview")
+  const initial = beginJourney(pet, lake, draft, "manual", now)
+  if (!initial) throw new Error("Missing journey")
+  const fight = select({ ...initial, victories: [] })
+  const id = event(fight)
+  const ready = run(fight, { kind: "intro", id })
+  const auto = run(ready, { kind: "auto", id, enabled: true })
+  const command = { kind: "order", round: 1, id, order: "auto" } as const
+  const committed = run(auto, command)
+  expect(committed.trip.history).toHaveLength(0)
+  expect(advanceJourney(committed, auto.trip, command, now, Math.random)).toBeNull()
+  expect(advanceJourney(committed, committed.trip, command, now, Math.random)).toBeNull()
+  const skip = run(committed, { kind: "skip", id })
+  let state = structuredClone(committed)
+  for (let i = 0; i < 42; i++) {
+    const phase = state.trip.phase
+    if (phase.kind !== "battle" || !("duel" in phase)) break
+    const {
+      pending,
+      state: { round },
+    } = phase.duel
+    state = run(state, pending ? { kind: "played", round, id, cursor: pending.cursor } : { ...command, round })
+  }
+  expect(state.trip.phase.kind).toBe("result")
+  expect(state.trip.history).toEqual(skip.trip.history)
+  expect(state.partner).toEqual(skip.partner)
+  expect(state.trip.history).toHaveLength(1)
 })

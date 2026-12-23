@@ -7,16 +7,21 @@ import type { JourneySave } from "../../../domain/pet/experience-upgrade.ts"
 import { teamView } from "../../../domain/pet/web-team.ts"
 import { currentJourney, requestJourney } from "../../persistence/journey-store.ts"
 import { readOnlineContext } from "../../persistence/online-store.ts"
+import { playDuel } from "./duel-controller.ts"
 import { beginPresentation, endPresentation, presentationCurrent, presentationVersion } from "./presentation.ts"
-import { action, element, label, nameOf, routeMap, signed } from "./route-map.ts"
+import { action, element, label, nameOf, positionRoute, routeMap, signed } from "./route-map.ts"
+import { choiceButton, receipt } from "./route-panel.ts"
 import { type Deliver, playReveal, showFighter } from "./web-scenes.ts"
 
 type Host = { width: number; active: () => boolean; deliver: Deliver; changed: () => void }
 let panel: HTMLElement | undefined
+let releaseMap: (() => void) | undefined
 let playing = false
 let pending = false
 export const routePlaying = () => playing
 export const closeRoute = () => {
+  releaseMap?.()
+  releaseMap = undefined
   panel?.remove()
   panel = undefined
 }
@@ -73,6 +78,7 @@ export const openRoute = async (host: Host) => {
     if (!next || next === "closed") throw new Error("Route changed")
     return next.trip
   }
+  let lastPosition = save.trip?.history.length ?? 0
   const play = async (input: JourneySave, trip: Journey) => {
     const phase = trip.phase
     if (!host.active() || !beginPresentation()) {
@@ -95,6 +101,7 @@ export const openRoute = async (host: Host) => {
       if (phase.kind === "battle") {
         const { id, fight } = phase
         showFighter(pet, trip.nodeId, host.deliver, fight.nodeId)
+        if ("duel" in phase) return playDuel(trip, phase, { ...host, active, move })
         document.querySelector(".arena")?.append(skipButton)
         if (!phase.intro) latest = await move(latest, { kind: "intro", id })
         const completed = await runAdventureBattleSession(
@@ -189,7 +196,15 @@ export const openRoute = async (host: Host) => {
     }
     const phase = trip.phase
     if (phase.kind === "battle" || phase.kind === "reveal") return play(state, trip)
+    const last = trip.history.at(-1)
+    // Keep the durable result boundary. Ordinary receipts travel with the next
+    // decision instead of asking the player to confirm every single stop.
+    if (phase.kind === "result" && last && !last.changes.length) {
+      await move(trip, { kind: "ack", id: phase.id })
+      return render()
+    }
     const root = show(state)
+    root.dataset.phase = phase.kind
     const send = (command: JourneyCommand) =>
       run(async () => {
         await move(trip, command)
@@ -204,27 +219,25 @@ export const openRoute = async (host: Host) => {
       const choice = choices[i]
       if (choice) void send({ kind: "choose", option: i, price: choice.price })
     })
-    const note = element("p", "", "route-note")
+    const note = element("div", "", "route-note")
     const buttons = element("div", "", "route-buttons")
-    root.append(note, buttons)
-    const last = trip.history.at(-1)
+    const dock = element("div", "", "route-dock")
+    note.setAttribute("role", "status")
+    note.tabIndex = -1
+    dock.append(note, buttons)
+    root.append(dock)
     if (phase.kind === "choice") {
-      note.textContent = choices.length === 1 ? label("fight") : label("route")
-      choices.forEach(({ option, odds, price }, i) => {
-        const title = option.kind === "fight" ? nameOf(option.nodeId) : label(option.kind)
-        const button = action(
-          "choose-" + i,
-          title,
-          () => send({ kind: "choose", option: i, price }),
-          choices.length === 1,
+      note.append(element("span", label(choices.length === 1 ? "fight" : "route")))
+      if (last) note.append(receipt(last))
+      const nodes = root.querySelectorAll<HTMLButtonElement>(".route-row button")
+      choices.forEach((choice, i) => {
+        const button = choiceButton(
+          choice,
+          i,
+          () => send({ kind: "choose", option: i, price: choice.price }),
+          trip.effects.shield,
         )
-        const detail =
-          price && odds
-            ? Math.round(odds.win * 100) + "%  +" + price.win + " / " + (price.loss ? "−" + price.loss : "0") + " XP"
-            : option.kind === "data"
-              ? signed(option.amount)
-              : label(option.kind === "boost" ? "charge" : "protect")
-        button.append(element("small", detail))
+        nodes[i]?.setAttribute("aria-label", button.getAttribute("aria-label") ?? button.textContent ?? "")
         buttons.append(button)
       })
       const foot = element("footer")
@@ -237,28 +250,20 @@ export const openRoute = async (host: Host) => {
             action("confirm", label("exit"), () => send({ kind: "retreat" })),
           )
           foot.remove()
+          dock.classList.add("confirm-retreat")
+          buttons.querySelector("button")?.focus({ preventScroll: true })
           root.querySelectorAll<HTMLButtonElement>(".route-tile").forEach((button) => {
             button.disabled = true
           })
         }),
       )
-      root.append(foot)
+      dock.append(foot)
     } else if (phase.kind === "result" && last) {
-      const title = last.shieldUsed
-        ? "used"
-        : last.outcome === "player"
-          ? "won"
-          : last.outcome === "opponent"
-            ? "lost"
-            : last.outcome === "draw"
-              ? "draw"
-              : last.option.kind
-      note.textContent = [label(title), signed(last.applied), last.star ? "★ " + label("star") : ""]
-        .filter(Boolean)
-        .join(" · ")
+      note.append(receipt(last))
       buttons.append(action("ack", label("next"), () => send({ kind: "ack", id: phase.id }), true))
     } else if (phase.kind === "offer") {
-      note.textContent = nameOf(phase.nodeId) + " · " + label("replace")
+      if (last) note.append(receipt(last))
+      note.append(element("span", nameOf(phase.nodeId) + " · " + label("replace")))
       buttons.append(
         action("decline", label("next"), () => send({ kind: "decline", id: phase.id }), true),
         action("recruit", label("offer"), () =>
@@ -271,11 +276,13 @@ export const openRoute = async (host: Host) => {
         ),
       )
     } else if (phase.kind === "summary") {
-      note.textContent =
-        label("end") +
-        " · " +
-        signed(trip.history.reduce((total, row) => total + row.applied, 0)) +
-        (trip.history.some((row) => row.star) ? " ★" : "")
+      if (last && trip.step === trip.plan.stops.length) note.append(receipt(last))
+      else note.append(element("span", label("retired")))
+      const wins = trip.history.filter((row) => row.outcome === "player").length
+      const losses = trip.history.filter((row) => row.outcome === "opponent").length
+      note.append(element("span", label("wins") + " " + wins + " · " + label("losses") + " " + losses))
+      const total = trip.history.reduce((sum, row) => sum + row.applied, 0)
+      note.append(element("strong", label("end") + " · " + signed(total)))
       buttons.append(
         action(
           "home",
@@ -291,6 +298,9 @@ export const openRoute = async (host: Host) => {
         ),
       )
     }
+    releaseMap = positionRoute(root, trip.history.length > lastPosition ? last?.option : undefined)
+    lastPosition = trip.history.length
+    note.focus({ preventScroll: true })
   }
   const preview = (slot: 0 | 1, mode: "boss" | "recommended") => {
     const draft = previewTrip(owner, owner.worldVisit, slot, mode, Math.random)
@@ -309,9 +319,9 @@ export const openRoute = async (host: Host) => {
     }
     const finale = draft.plan.stops.at(-1)?.options[0]
     if (finale?.kind !== "fight") return error()
-    const summary = [label(finale.role), nameOf(finale.nodeId)]
-    if (draft.plan.extreme && draft.plan.finale === "boss") summary.unshift("⚠ " + label("danger"))
-    root.append(slots, element("p", summary.join(" · "), "route-note"))
+    root.append(slots)
+    if (draft.plan.extreme && draft.plan.finale === "boss")
+      root.append(element("p", "⚠ " + label("danger"), "route-note"))
     if (draft.plan.finale === "guardian") root.append(action("boss", label("champion"), () => preview(slot, "boss")))
     const buttons = element("div", "", "route-buttons")
     buttons.append(
@@ -319,6 +329,7 @@ export const openRoute = async (host: Host) => {
       action("start", label("start"), () => run(() => start(draft)), true),
     )
     root.append(element("p", label("cooldown"), "route-note"), buttons)
+    releaseMap = positionRoute(root)
   }
   const start = async (draft: TripPreview) => {
     if (!(await requestJourney({ ...scope, kind: "start", preview: draft }))) throw new Error("Stale preview")

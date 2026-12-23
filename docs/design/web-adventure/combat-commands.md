@@ -1,0 +1,88 @@
+# Adventure duel · three commands
+
+[Brief](implementation-brief.md) · [Screens](screens.md) · [Balance study](review.md#three-actions--offline-balance-study-only) · [Existing save rules](compatibility.md)
+
+**Decision.** The player chose layout A, two guards per side per fight, and the three-command system below. This replaces the earlier optional single intervention and energy proposals for new web adventures. New web journeys use combat version 2 and policy 1. Unversioned and version 1 routes finish with the original planner. The illustrated examples were prototypes. See the review log for runtime coverage.
+
+## One encounter
+
+Use both catalog forms' existing strength and evasion. Start at zero hits, two available guards and zero pending accuracy boosts on each side. Draw one fair initiative coin and keep it throughout the fight. Every round each side chooses one order without seeing the current opposing choice. Both guards take effect before either shot. Attackers act in initiative order. A third hit ends the duel immediately, even on attempt 24. Otherwise 24 attacks without a winner draw. Each hit scores one. Misses and stopped attacks count as attempts. Guarding never counts as an attempt. A double guard advances the round with zero shots. At most four individual guards can be spent in a fight, so 14 rounds suffice for termination.
+
+| Order | Effect on this round | Effect on the next attack |
+| --- | --- | --- |
+| Atacar | Roll normal accuracy unless blocked. A guard cancels it. | Consume all pending accuracy even on a miss or a block. |
+| Defender | Spend one available guard and forgo shooting. Stop a normal strike. | Add eight percentage points even on a double guard or a penetrating hit. |
+| Potente | Ignore a guard and roll at 80% of boosted normal accuracy. | Consume all pending accuracy even on a miss. |
+
+The cap is **two uses total per combatant per fight**. Attacking clears the pending bonus, never restores a guard. A third guard is invalid. The choice remains visible but disabled. A stale input must not turn into a different move. A penetrating hit does not destroy any additional guard. A missed heavy against a guard is a miss. Neither action interacts with the separate journey shelter, which protects XP only on defeat.
+
+Use the existing unrounded `hitProbability(attacker, defender)` as p. With g guards since the last attempted attack, normal accuracy is `min(0.95, p + 0.08 * g)`. Heavy accuracy is `max(0.05, 0.8 * normal)`. Apply the cap before the multiplier. Resolve using full precision and a roll strictly below the threshold. Accuracy and pending bonuses stay internal. Keep the chance to win the entire fight on the route screen.
+
+## Screen contract
+
+![Two consecutive guards, same initiative and actual commands](../../../assets/design/web-adventure/commands-rounds.png)
+
+Agumon faces MegaSeadramon. The shield icons beside each fighter show remaining guards. After two blocks, Defender stays in place and becomes unavailable. These three frames show the same initiative, sprites and action positions before and after each guard.
+
+![Independent examples of guard penetration, a tied score and victory](../../../assets/design/web-adventure/commands-outcomes.png)
+
+- Keep the partner case, location, role, theme, type and navigation. Show the acting order above the field. Align each name with three hit squares and two guard icons. Filled squares count successful hits scored, not lives lost. Group and name both counters for screen readers.
+- Put Atacar, Defender and Potente in one fixed row below the field. Each button contains only its pixel icon and verb. Keep the round above the row. Omit probabilities, bonus values and secondary figures from the commands, hints and accessible labels. Expose remaining defenses once with the fighter's score. Use a dashed disabled control after the last guard. Keep shape, text and contrast in LCD. Never encode state by hue alone.
+- Show a shield beside the guarding sprite, then one result at a time. On piercing hits remove the shield, play the normal injury pose, announce the broken guard and credit exactly one hit. Keep the last exchange's two short labels until the next command. Avoid repeated modals. Preserve sprite orientation, assigned projectile and clear space for feedback. Announce both moves and score once, with a reduced-motion equivalent. Disable repeated input during playback.
+- Auto is an explicit hands-free toggle. Turning it off finishes a committed round before returning control. Manual play has no countdown or background decisions. Keep focus on an available command, touch targets at least 44 px, and the same scene height on every round and result. Localize all copy using the existing four locales. Test long translated labels before shipping.
+- The prototype's scene selector, sample pairings, restart and repeat are for review only. In production, continue to the existing route receipt, XP and evolution flow. Do not expose a reroll. Navigation remains subject to journey locks.
+
+## Runtime integration
+
+```mermaid
+stateDiagram-v2
+    [*] --> Choice
+    Choice --> Ready: freeze quote, stats, initiative and seed
+    Ready --> Committed: lock both orders and resolve once
+    Committed --> Playback: persist result before drawing
+    Playback --> Ready: nonterminal round acknowledged
+    Playback --> Receipt: final playback acknowledged
+    Ready --> Receipt: skip remaining rounds using Auto
+    Playback --> Receipt: reuse committed round then skip remainder
+    Receipt --> [*]: existing settlement and acknowledgment
+```
+
+1. **Rules.** Add a separate pure adventure round reducer beside `digital-pet-core/src/domain/combat.ts`. Preserve the existing `planCombat` and `combatOdds` contracts for legacy duels and all other callers. Expose a legal-order projection, aim calculation and ordered playback events. Never let the opponent policy read the submitted command or its roll. Use independent deterministic draws keyed by encounter seed, round, side and purpose. Preselect the opponent from the prior state. Both actors must use identical rules.
+2. **Policy.** For policy 1 both sides in Auto use a guard on the first 25% of draws if available, heavy on the next 19% if the target has guards left, otherwise normal. Draws for unavailable actions become normal. The study's mixed validation population differs from this prototype policy. Version any future tuning separately. Check repeated openings, adversarial play and whether six rounds feel slow. No added timers, socket changes or remote progression.
+3. **Odds.** Calculate both sides' Auto outcomes with the same transition rules before enabling new journeys. Sum over initiative, actions and hit branches. Memoize by policy, combat stats, hits, remaining guards, pending boosts, initiative and attempts. Each transition decreases remaining attempts plus guards. Validate latency and distribution before selecting an exact or precomputed implementation. Use a single versioned quote in route generation, region risk, choice display, XP and transfer verification. Label it as Auto odds. Lock the price when the fight is accepted. Never reprice after a manual choice. The original 20,000 duels are balance evidence, not a lookup table.
+4. **Web state.** In `web-digital-pet/src/domain/adventure/journey.ts`, add a discriminated interactive battle branch. Keep current `battle.plan` and checkpoint logic for legacy fights. Freeze the same form, balance, passive XP, spendable amount and quote as today. Record trip and encounter IDs, rules and policy versions, seed, side to open, round, attempts, both scores, guards and boosts, current subphase and any committed orders, events and playback cursor. Use matching owner, revision, encounter and round as a write condition. Reject duplicate, stale and illegal commands. A single transaction commits the round before animation. Resume missing events, never reroll. Guard-only rounds need a round cursor independent of shot count. Supply one terminal outcome to the existing settlement path. Ensure only one receipt and one effect consumption.
+5. **Presentation.** Keep state in the web journey controller, projection in the partner view and animation in `digital-pet-animation`. The renderer reads events without resolving them. Skip completes any committed round and uses the same deterministic Auto choices for the rest. Reload, backgrounding and double-tapping cannot change outcomes. Stop Auto when hidden and resume according to the saved setting only on the active owner. The design prototype deliberately has no persistence.
+6. **Compatibility.** Version at journey creation. Assign unversioned journeys to the old planner via the ordered save migrator. Preserve their pending fights, route, quote, XP, star and receipt semantics until completion. Keep choice-only snapshot restrictions in `domain/transfer/journey-reader.ts`. Validate each history entry with the matching version's odds. Reject invalid or future data without overwriting local progress. Do not enable new writers until storage, import, cloud restore and rollback can read the new version. Social, evolution trials, Cursor and OpenCode keep their existing rules.
+
+## Acceptance gates
+
+| Case | Expected behavior |
+| --- | --- |
+| Commands in both themes | Icon and action name only, including after both blocks. Verify internal accuracy with the reducer. Never derive it from a visible percentage. |
+| Two guards then a third input | Both defenses spent. +16 points before cap. Third command rejected without consuming a roll. |
+| Guard → attack → guard | Two separate +8 boosts. Neither attack restores a defense. |
+| Guard against guard, normal or heavy | Both spend on double guard, normal is stopped, heavy can miss or pierce. Only a hit scores. |
+| Base 88%, two guards | 95% normal and 76% heavy. Both clear the bonus, including on a failed attack. |
+| 2–2, both would hit | Initiative decides. Cancel the second shot. At attempt 24 check victory first. |
+| Auto, skip, hidden tab, reload and second tab | Identical policy and seed yield the same remaining results. Award once, including shelter, boost, boss star and evolution. |
+| Old journey or unknown version | Complete old saved plans exactly. Refuse unknown versions without resetting the save. |
+| Responsive layout | Check 320×568, 360×640, 390×844, 430×932, both themes, keyboard, reduced motion and four locales. No clipping or HUD movement. |
+
+
+## Animation fidelity · web design revision
+
+Keep the existing normal animation, pose changes, timing, projectile and impact logic. The heavy command uses the **same shot** in the same direction. User direction supersedes the earlier large, finely detailed shield mockups. Do not select a fire effect in response to a heavy command.
+
+- Use the active theme's resolved attack. Color uses `colorArtworkScene` and LCD uses `renderEvolutionBattleArtwork` with the sidebar HUD exclusions. A species may have different artwork in each theme. Preserve the existing generic fallback where it applies. Never derive one theme from the other's projectile.
+- Draw the guard on the fighter grid. The reference uses a nine-column silhouette about one fighter tall, with a solid rim, translucent fill and a reduced star. Keep the guard near the defender's leading side. Validate anchors for different poses and body shapes. The reference uses a 55-column stage. In production derive the origin from the live viewport, the two 16-column fighter slots and the 12-column gap.
+- Introduce the heavy windup before travel. The prototype uses eight 70 ms ticks aligned with the previous pause for comparison. Add small highlights outside the occupied projectile pixels. Preserve the original shot's shape, palette, speed, mirroring and size. Use a separate presentation layer and keep it outside the base sprite atlas.
+- Detect contact from the visible leading edge rather than a single fixed tick. On a stopped shot, remove it after contact and leave the defender uninjured. On a successful heavy, split an active guard, play the normal contact reaction and award one hit. Without a guard omit break effects. A miss never shatters the guard or scores. Keep simulation and presentation clocks separate.
+- Compare normal and heavy per direction, theme and frame, including sparse and generic shots. Check the effect mask against the base projectile. A blocked normal may terminate early. Honor reduced motion and skip. The live web presenter now adds these effects to the current frame. The recorded prototype remains a separate reference.
+
+## Storage and playback
+
+IndexedDB v5 tags existing route records with combat version 1 in the active, reserve and rollback slots. A portable v5 file without a combat field retains the original planner on import. The portable reader reconstructs the route and validates its receipts with the matching version. Only a choice can be exported. A client pinned to IndexedDB v4 will reject the upgraded database. Any deployment rollback must retain the v5 reader.
+
+The interactive battle stores the current state, seed, fixed initiative, policy, base accuracies, player order history, Auto setting and optional committed exchange. The exchange contains both orders, ordered strikes, the next state and the index of the first unacknowledged strike. A double guard has one presentation acknowledgment. Reload can replay the interrupted strike from its start. The final acknowledgment and settlement share one transaction. Skipping first takes the committed next state, then resolves the remaining rounds with the same Auto policy.
+
+The Auto estimator compiles the legal guard and aim transitions once. It propagates the nine live score pairs through the graph and absorbs a win, loss or draw at the correct attempt. Initiative is symmetric until a simultaneous win or the single remaining attempt. Cache entries are keyed by both opposed stat differences. The route price remains fixed after choosing a fight, including when a player switches Auto on or off.

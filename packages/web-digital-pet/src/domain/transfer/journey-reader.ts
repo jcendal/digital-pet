@@ -6,12 +6,12 @@ import {
   type TripEffects,
 } from "@jcendal/digital-pet-core/domain/adventure-rewards.ts"
 import { availableOptions, proposeRoute } from "@jcendal/digital-pet-core/domain/adventure-route.ts"
-import { combatOdds } from "@jcendal/digital-pet-core/domain/combat-odds.ts"
+
 import { type ExperienceLedger, hasNormalBranch } from "@jcendal/digital-pet-core/domain/experience.ts"
 import { isWorldVisit } from "@jcendal/digital-pet-fields/application/world.ts"
 import { IntlModule } from "../../shared/i18n.ts"
 import type { Journey } from "../adventure/journey.ts"
-import { regionInput } from "../adventure/preview.ts"
+import { journeyOdds, regionInput } from "../adventure/preview.ts"
 import type { JourneyOwner, JourneySave } from "../pet/experience-upgrade.ts"
 import type { LocalPetState } from "../pet/progress.ts"
 import { WEB_EXPERIENCE, type WebPartner } from "../pet/web-experience.ts"
@@ -92,13 +92,15 @@ const readTrip = (value: unknown, partner: WebPartner): Journey => {
   check(
     typeof id === "string" && /^[a-zA-Z0-9_-]{1,100}$/.test(id) && isWorldVisit(visit) && (slot === 0 || slot === 1),
   )
+  const combat = Object.hasOwn(raw, "combat") ? raw.combat : 1
+  check(combat === 1 || combat === 2)
   const departure = form(raw.departureNodeId)
   const projected = { ...partner, currentNodeId: departure.id }
   const { draws, finale } = record(raw.plan)
   check(Array.isArray(draws) && draws.length <= 32)
   let index = 0
   const result = proposeRoute(
-    regionInput(projected, visit.regionId, slot),
+    regionInput(projected, visit.regionId, slot, combat),
     () => integer(draws[index++], 5) / 6,
     finale === "boss" ? "boss" : "recommended",
   )
@@ -162,7 +164,10 @@ const readTrip = (value: unknown, partner: WebPartner): Journey => {
     if (option.kind === "fight") {
       const { outcome } = item
       check(outcome === "draw" || outcome === "opponent" || outcome === "player")
-      const base = battlePrice(combatOdds(current.combatStats, form(option.nodeId).combatStats))
+      const base = battlePrice(
+        journeyOdds(combat)(current.combatStats, form(option.nodeId).combatStats),
+        option.role === "boss",
+      )
       // Reprice from the committed balance. Never trust a cost or a reward from a file.
       const quote = quoteEncounter(base, effects, {
         startingXP,
@@ -242,6 +247,7 @@ const readTrip = (value: unknown, partner: WebPartner): Journey => {
   check(partner.xp.gauge + partner.xp.held + partner.xp.excess >= minimumBalance)
   const trip: Journey = {
     rules: 2,
+    ...(Object.hasOwn(raw, "combat") ? { combat } : {}),
     id,
     partnerId: partner.partnerId,
     nodeId: current.id,

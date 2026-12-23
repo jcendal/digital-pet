@@ -1,6 +1,8 @@
 import { DIGIMON_CATALOG } from "@jcendal/digital-pet-core/data/catalog.ts"
+import { duelOdds } from "@jcendal/digital-pet-core/domain/adventure-duel-odds.ts"
 import { proposeRoute, type RouteInput } from "@jcendal/digital-pet-core/domain/adventure-route.ts"
 import type { BossVictory } from "@jcendal/digital-pet-core/domain/boss-victory.ts"
+import { combatOdds } from "@jcendal/digital-pet-core/domain/combat-odds.ts"
 import {
   getRegion,
   getRegionBosses,
@@ -10,8 +12,19 @@ import {
 import { defeatedBossSlot } from "@jcendal/digital-pet-fields/data/bosses.ts"
 import type { WorldVisit } from "@jcendal/digital-pet-fields/domain/world.ts"
 import { formOf, type WebPartner } from "../pet/web-experience.ts"
-
-export const regionInput = (partner: WebPartner, regionId: string, slot: 0 | 1): RouteInput => ({
+export type CombatVersion = 1 | 2
+export const journeyOdds = (version: CombatVersion) => {
+  if (version === 2) return duelOdds
+  if (version === 1) return combatOdds
+  throw new Error("Unsupported combat version")
+}
+export const regionInput = (
+  partner: WebPartner,
+  regionId: string,
+  slot: 0 | 1,
+  version: CombatVersion = 2,
+): RouteInput => ({
+  odds: journeyOdds(version),
   partner: formOf(partner),
   slot,
   difficulty: getRegion(regionId).difficulty,
@@ -30,12 +43,14 @@ export const previewTrip = (
   slot: 0 | 1,
   choice: "boss" | "recommended",
   random: () => number,
+  combat: CombatVersion = 2,
 ) => {
   if (!isWorldVisit(visit)) throw new Error("Invalid destination")
-  const result = proposeRoute(regionInput(partner, visit.regionId, slot), random, choice)
+  const result = proposeRoute(regionInput(partner, visit.regionId, slot, combat), random, choice)
   if (result.kind === "ready")
     return {
       ...result,
+      combat,
       visit,
       slot,
       partnerId: partner.partnerId,

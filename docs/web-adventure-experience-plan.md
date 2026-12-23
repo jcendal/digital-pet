@@ -6,6 +6,8 @@ Proposed on 2026-12-22 against `59a972a`. This study changes no live saves or co
 
 ## Player contract
 
+**New adventure design.** The [three-command specification](design/web-adventure/combat-commands.md) supersedes the automatic-only combat baseline below for newly started web journeys. It includes the two-guard limit, screen captures, odds and compatibility gates. Existing journeys retain this baseline.
+
 Keep [the existing duel](../packages/digital-pet-core/src/domain/combat.ts). A random side starts, attacks alternate, three hits win, and 24 shots without a winner draw. Reset the score at every encounter. Strength controls accuracy. Show a single-use shelter icon. Keep damage bars and XP-based stat bonuses out of expeditions. Decisions happen on the map.
 
 - Active XP completes a form. Only the credited multiplayer win that crosses the threshold triggers an evolution duel. Count current-form victories and hygiene for branch eligibility. Regional stars remain trainer-wide.
