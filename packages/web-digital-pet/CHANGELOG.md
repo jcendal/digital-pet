@@ -4,6 +4,13 @@ Changes to the browser site are recorded here. OpenCode and Cursor releases have
 
 ## [Unreleased]
 
+## [0.21.0] - 2026-12-26
+
+### Changed
+
+- feat(web): improve team stats, evolution paths, adventures and online duels
+
+
 ## [0.20.1] - 2026-12-23
 
 ### Changed
