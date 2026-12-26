@@ -2,7 +2,7 @@ import { DEFAULT_WORLD_VISIT } from "@jcendal/digital-pet-fields/application/wor
 import { completed, resultOf } from "../../../src/client/persistence/database.ts"
 import { applyJourneyRequest, type JourneyRequest } from "../../../src/client/persistence/journey-store.ts"
 import { choices, type Journey } from "../../../src/domain/adventure/journey.ts"
-import { previewTrip } from "../../../src/domain/adventure/preview.ts"
+import { drawTrip, previewTrip } from "../../../src/domain/adventure/preview.ts"
 import { now, partner, seeded } from "../../unit/domain/lake-fixture.ts"
 
 const pet = {
@@ -17,7 +17,7 @@ const draft = previewTrip(pet, pet.worldVisit, 0, "recommended", seeded(17), 1)
 const request = { saveId: "timeline", teamRevision: 4 }
 const open = () =>
   new Promise<IDBDatabase>((resolve, reject) => {
-    const db = indexedDB.open("disposable-lake", 6)
+    const db = indexedDB.open("disposable-lake", 9)
     db.onupgradeneeded = () => {
       const store = db.result.createObjectStore("pet")
       store.put(pet, "current")
@@ -41,7 +41,7 @@ const run = async (req: JourneyRequest, abort = false, seed = 0) => {
   }
 }
 export const startLives = () => {
-  const preview = previewTrip(pet, pet.worldVisit, 0, "recommended", () => 0)
+  const preview = drawTrip(pet, pet.worldVisit, [], () => 0)
   if (preview.kind !== "ready") throw new Error("Missing preview")
   return run({ ...request, kind: "start", preview })
 }
@@ -72,7 +72,7 @@ export const choose = async () => {
   return run(
     { ...request, kind: "advance", key: trip, command: { kind: "choose", option: 0, price: option.price } },
     false,
-    trip.combat === 2 ? 2 : 0,
+    trip.combat === 3 ? 17 : 0,
   )
 }
 export const checkpoint = async () => {

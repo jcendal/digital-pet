@@ -9,7 +9,9 @@ const backupCopy = (key: string) =>
   `<span data-i18n="web:backup.${key}">${escapeHtml(IntlModule.translate(`backup.${key}`))}</span>`
 const copy = (key: string) =>
   `<span data-i18n="web:online.${key}">${escapeHtml(IntlModule.translate(`online.${key}`))}</span>`
-export const accountLoginMarkup = `<p id="online-login-hint" class="section-description" hidden>${copy("loginHint")}</p><a id="online-login" class="google-action" href="/auth/login" hidden>${copy("google")}</a><div id="online-login-legal" class="account-legal" hidden><p>${legalAccountNotice}</p>${legalLinksMarkup}</div>`
+const loginAction = (settings = false) =>
+  `<a ${settings ? 'id="online-login" hidden' : ""} href="/auth/login" class="google-action"><span class="login-icon" aria-hidden="true"></span>${copy("google")}</a><p class="login-feedback" role="status" aria-live="polite" hidden></p>`
+export const accountLoginMarkup = `<p id="online-login-hint" class="section-description" hidden>${copy("loginHint")}</p>${loginAction(true)}<div id="online-login-legal" class="account-legal" hidden><p>${legalAccountNotice}</p></div>`
 export const accountSettingsMarkup = `<section id="online-account-settings" class="options-section account-settings" hidden aria-labelledby="online-account-title">
   <h3 id="online-account-title">${copy("settingsTitle")}</h3>
   <div class="account-session-row"><p id="online-session-status" class="section-description"></p>
@@ -45,12 +47,9 @@ export const accountDialogMarkup = `<dialog id="online-preview" class="web-dialo
   </header>
   <div class="dialog-body">
     <p id="online-migration-description">${copy("migration")}</p>
-    <div class="account-benefits">
-      <div><strong>${copy("playTogether")}</strong><p>${copy("playTogetherHint")}</p></div>
-    </div>
-    <a href="/auth/login" class="google-action">${copy("google")}</a>
-    <div class="account-legal"><p>${legalAccountNotice}</p>${legalLinksMarkup}</div>
+    <div class="login-action-block">${loginAction()}</div>
     <p class="account-reassurance">${copy("identityOnly")}</p>
+    <div class="account-legal"><p>${legalAccountNotice}</p>${legalLinksMarkup}</div>
     <form method="dialog"><button id="online-later" class="text-action">${copy("later")}</button></form>
   </div>
 </dialog>

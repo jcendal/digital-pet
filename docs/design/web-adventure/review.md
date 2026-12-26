@@ -353,3 +353,100 @@ The prototype compared 334 distinct directed projectile sequences across the two
 3. **Storage and regressions.** Updated migration fixtures to separate v5 preflight rejection from v6 undo and retry tests. The 33 Chromium cases for duels, routes and migration passed, as did eight focused WebKit cases. After sharing the settlement predicate, reran five Chromium cases including concurrent writes and an aborted life debit. Full npm validation passed with 147 web unit tests. No production writes, physical device checks or live S3 transfers.
 
 The zero-life choice keeps its normal heading and empty hearts. Removed the warning in all four languages and verified the zero-XP sequence in Chromium.
+
+## Evolution routes and Dex study · web 0.20.1
+
+1. **Catalog.** Compared the importer, canonical graph, XP settlement and live Dex markup. Reproduced redundant Mammon alternatives. Audited all 1,281 distinct non-egg normal pairs, including 701 with care-dependent availability.
+2. **Pacing.** Compared 31,080 baseline progressions with 7,500 targeted sensitivity runs. Count-based gates saturate. Distinct regional objectives and explicit tracking warrant a pilot. Keep stars separate from guardian victories.
+3. **Presentation.** Compared a grid, duplicate summary and compact list on the built app. Refined the list using the live font, frame, sprites and themes. Checked ten Dex states in Chromium at 390 × 844 Color and LCD, 360 × 740 Color and 320 × 568 LCD. No horizontal overflow or buttons under 44 px in the proposed Dex. Short screens scroll. [Study, examples and rollout gates](evolution-guide.md). No gameplay, save, host or deployment changes. Assignment of the full route set and user playtesting are pending.
+
+## Dex design follow-up · two reviews
+
+Compared the study with Team and History, then checked short-screen access and transitions. [Comparison and proposed behavior](evolution-guide.md#two-additional-design-reviews). Rendered 13 Spanish prototype states inside the local interface at 390 × 844 Color and LCD, 360 × 740 Color and 320 × 568 LCD. In the separate interactive prototype, checked ten views in Chromium and WebKit at both 390 Color and 320 LCD, including control height, horizontal overflow and footer visibility. Exercised tracking, switching, dropping a goal, region selection, search, cancellation and hidden results. Long lists still scroll. Simulated fixtures only. No gameplay or save changes.
+
+## Evolution routes · web implementation after the two design reviews
+
+1. **Rules and balance.** Compared route selection and XP settlement across 470 origins and 1,281 canonical normal pairs. Every evolving form keeps at least one natural result. The [implemented policy](evolution-guide.md#implemented-web-policy) lists the 71 conditional ordinary pairs and one deliberate regional unlock. Tests cover retained surplus, accepted care, a social trial, a protected defeat, finale retries after restore, shared stars and goal changes. Real player pacing remains unmeasured.
+2. **Storage and compatibility.** Verified the version 7 writer fence, previous forms, recovery slots and portable data through v6. The backup service accepts a tracked result and rejects a target from the wrong form. Corrected order-sensitive offer matching on JSON round trips. Replacing a save invalidates an open choice. Preserved the warning after a refresh. Deploy the shared backup reader before the web client. Pairing requires an updated peer.
+3. **Interface.** Compared the actual web build with the approved second revision in Color and LCD with local sample data. Checked small-screen controls down to 320 × 568, four languages, the index, concealed results, switching, confirmation and map preview. Corrected legacy CSS, stale manual refresh and WebKit message delivery. Confirmed the real active region remains unchanged after preview. [Web captures](evolution-guide.md#implemented-web-policy) use sample histories.
+
+Validation passed with npm run validate and the web static build. Earlier browser runs covered adventure completion, team, translations, offline navigation and the map. A rebuild and live file edits interfered with two local browser tests. Retested after the build finished, including the stale-save warning fix. Final focused runs passed 36 Chromium cases and 13 WebKit cases. No production rollout or live AWS exercise.
+
+## Companion switch and web Social duels
+
+1. Traced intermittent portrait drift to an LCD view box overwriting cached Color coordinates on model refresh. The sidebar retains the LCD box separately. Color centers the painted frame independently of layout. Checked the visible artwork against the button center after switching and refreshing in both themes.
+2. Replaced automatic peer battle planning with the [three commands](combat-commands.md#web-social-duels) for friends and codes. Tested changed reveals, reversed and duplicate messages, double guard, exhaustion, heavy attacks, invalid saved transcripts, restored outcomes and a single reward to the selected fighter. An initial browser run exposed stale friend actions after retreat and a close message lost on reload. Refresh after releasing the reservation and bound the wait even without the last frame.
+3. Local validation passed with npm run validate and the static export. Focused runs passed eight Chromium and three WebKit cases with the local HTTP and socket adapters. Compared both perspectives at 320 CSS pixels. The disconnection case advances the browser clock past the turn deadline and checks that neither browser retains a lock, receipt or pending result. No production deployment or live AWS test.
+
+### Web account and live duel review
+
+- The two players now see the same matchup from their own perspective. The 20-second decision clock starts after animation and submits a normal attack on expiry. A channel failure has its own cutoff and still releases the fighter. The browser must be running to send a command.
+- Gifts use the server receipt immediately. A confirmed gift can wait for collection across days without showing a retry action. A second unclaimed gift from the same friend is blocked during the relationship write. Older receipts remain individually collectible.
+- Reviewed a Chrome recording of the local static export with live anonymous AWS session checks. Opening Options after reconnecting exposed stale offline feedback. Fixed and repeated the recording in LCD and Color. With 5.3 s of network latency, login stopped before reaching Google. Increased the navigation limit to 30 seconds and observed the Google account page origin on the second attempt.
+- Local build only. The deployed client was examined separately below.
+
+### Live production observations with two signed-in Chrome windows
+
+The deployed client used automatic battles. The checks used game controls and the macOS accessibility tree. No video or credentials were collected. These observations do not validate the unreleased interactive protocol.
+
+- Accepted one invitation. Both players became friends. The inviter retained the submitted friend code and an expanded form. The local client now clears the matching code on a successful submission.
+- Hatched two eggs using the petting action. Arena enabled challenging an egg and showed a ready heading even when the local fighter could not fight. The local interface checks both stages and uses a neutral heading when unavailable.
+- Navigated the recipient away from the game and sent one gift. The sender saw both a disabled sent button and an active retry action. The recipient returned and claimed one ration without a retry. Both pending counts returned to zero. The local client excludes acknowledged outgoing gifts from pending actions.
+- Before sending a challenge both fighters were identified. Afterwards the sender saw only the title and close button, while the recipient had text and two actions without fighter cards. The local dialog shares the matchup renderer and shows progress until presentation starts.
+- Leaving during a pending challenge left a stale dialog on the sender. Returning with Back restored an empty dialog on the recipient. Both recovered after closing. Local cleanup now closes the dialog on reset, invalidates stale presence on social navigation and distinguishes repeated S3 writes with equal content. A pending outgoing friend challenge allows five seconds for a transient offline indication to clear. A missed presence notification still falls back to the invitation timeout.
+- One completed battle awarded 10 XP. Left the game during playback of another accepted battle. On return, the same winner finished with 20 XP total and a ration still available. Reloading both tabs kept those totals. Recheck with the interactive release, including idle attacks, withdrawal, duplicate gifts across midnight and network loss during command exchange.
+
+## Web journey review · linked roads, chests and last hearts
+
+Working tree based on `7a435c9`. Earlier changes for other web features were already present. This review covers local builds only.
+
+1. **Generation and settlement.** Changing the preview selected another itinerary, and one heart was spent as an extra retry. Moved generation to Start. A roll below .15 selects a regional boss with priority for missing stars. Otherwise a chest gives one fifth of the current stage goal. Losing the last heart opens the summary even when XP cannot decrease. Existing boss and evolution credit rules stay in place.
+2. **Reachability and saves.** A fork previously led to either cache. The displayed destinations, commands and restored history now share lane resolution. Preserve the announced substitute when starting the fork at full health and losing a heart. IndexedDB 8 fences older writers. Historical itineraries and charges remain readable. The catalog audit covered both slots and three seeds across all regions and eligible forms. Portable save checks reject lane changes and validate restored lives.
+3. **Browser and regression.** Found and fixed clipped loss costs at 320 px. Show the next destination on each branch button when the map above is cropped. Reviewed local Chromium captures at 320 × 568 LCD and 390 × 844 color using deterministic chest runs and skipped combat playback. Checked victory, shelter, reward and totals. Final results include 37 Chromium cases and three targeted WebKit cases, including a boss victory and the first terminal loss. The repository validation, static build and full route audit passed.
+
+Release the compatible backup reader before the web build. Measure the time to earned stars and multi-region evolution goals after release. The rarer boss roll changes their expected pace.
+
+## Departure map review
+
+1. The separate departure card hid the path and listed finale probabilities. The preview now uses the same scrollable route as play. Reopening the same draft in the current view reuses its selection. Only Start persists it.
+2. The header and the last tile both disclosed the destination. Render a square question mark with a neutral accessible name until the last decision. Early retreat, pause and reload during an active trip preserve concealment.
+3. Reviewed the opening, scrolled destination and chest reveal in Chromium at 390 × 844 Color and 320 × 568 LCD. Both route browser scenarios passed, including a complete boss journey. Separate deterministic runs reached and collected the chest in both themes.
+
+## Fork cards
+
+Removed the duplicate destination row and its spacing overrides from both themes. The map shows the next supply and the accessible name retains it. Inspected the live fork at 390 × 844 and 320 × 568. The Chromium route check verifies the map labels separately from the card text.
+
+## Opponent balance · combat 3
+
+1. **Baseline and tuning.** Earlier fixed Auto rates (25% defense and 19% heavy when available) made guaranteed breaks too rewarding. Retained the requested guaranteed hit, two guards, +8 aim, three hits to win and 24 attempts. An initial smart opponent overreacted after a heavy. Alternating heavy and guard won 62.66% against the defensive variant on the 20,000-duel calibration set. After adjusting guard and counter probabilities this fell to 50.05% on the same sample. A separate check with the new tactics and legacy piercing reduced always-heavy wins from 47.45% to 42.20% in that calibration set.
+2. **Independent simulation.** Run `npm run balance:duels --workspace @jcendal/web-digital-pet` outside CI. Seed 704291 draws 50,000 pairs with equal, adjacent or more distant stages in a 40/40/20 split. Swap sides and reuse the same encounter seed. Each of 11 player strategies plays those 100,000 matches against nine forced profiles, the actual assignment and the legacy policy, totaling 12,100,000 duels. All 649 playable forms appear. Each profile comparison holds the same matchups fixed. These are synthetic player strategies, not estimates of human win rates.
+
+| Opponent | Normal only | Heavy only | Alternate heavy and normal while guards remain | Auto |
+| --- | ---: | ---: | ---: | ---: |
+| legacy | 51.01% | 52.08% | 53.00% | 50.02% |
+| catalog | 50.25% | 47.91% | 51.95% | 49.92% |
+| simple · offensive | 53.16% | 48.99% | 50.87% | 49.94% |
+| simple · balanced | 50.79% | 55.68% | 53.81% | 49.98% |
+| simple · defensive | 49.35% | 63.06% | 57.81% | 50.21% |
+| normal · offensive | 51.52% | 44.91% | 47.79% | 49.70% |
+| normal · balanced | 50.11% | 50.06% | 50.14% | 49.80% |
+| normal · defensive | 49.11% | 55.74% | 53.12% | 49.98% |
+| smart · offensive | 51.77% | 42.47% | 49.87% | 49.71% |
+| smart · balanced | 49.92% | 44.84% | 53.27% | 49.93% |
+| smart · defensive | 49.02% | 47.50% | 56.25% | 50.16% |
+
+With catalog assignment, Auto averaged 4.91 rounds, 53.01% of fights ended 3–2 and 0.092% drew. Smart opponents limited repeated heavy use but defensive opponents remained vulnerable to alternating attacks. The three skills do not guarantee a monotonic difficulty increase for every strategy. No experience or stat multiplier was added.
+
+3. **Integration.** An independent audit drew a route for each playable form in each region (seed 529173). Playing the displayed opponents individually at departure stats gave 58.40% Auto victories across 77,390 encounters versus 58.46% predicted. Among 951 boss fights the simulated player won 29.23%. These rates include difficult destinations, ignore whether the player would reach a tile and do not count evolutions during a journey. Checked all 10,000 pairs of distinct catalog stat lines against the previous combat 2 estimator with zero difference in wins, losses and draws. The 38 Chromium checks covered reloads, interrupted commands, guaranteed breaks, last life, migration and both route flows. Four additional WebKit cases covered interrupted orders, shield break, terminal loss and boss completion. Repository validation and the 38,940-case catalog audit passed. Verify with human play before further tuning.
+
+## Chest and recruitment review · web only
+
+1. **Policy.** The former one-fifth award paid 168 XP at stage seven even on easy routes. New chest rewards in combat 3 use the regional scale in R2, capped at stages four, five and seven. Combat 2 retains its quoted amount. The 15% boss draw and the separate 15% chance after a victory remain unchanged.
+2. **Persistence and team.** The draw is recorded on opening. A pending recruit lives in the local receipt and offer phase. Portable trips remain restricted to a paused choice. The store checks save identity, trip, offer and team revision and commits team placement and adventure closure together. Cancel returns to the previous choice. Only confirmation archives an occupant. The reserve cannot be overwritten during a journey or trial.
+3. **Evidence.** With seed 481, 20 openings per form and region across 649 forms and 10 regions yielded 103,826 XP rewards and 25,974 offers. Every offer matched the active stage and excluded both team forms. The sampled reserve forced a catalog fallback in 214 of 6,490 pairs. Verified evolution and excess, legacy prices, cancellation, archived history, backup readback and a busy reserve. Chromium completed the lake route, reloaded the offer, backed out of principal replacement and confirmed secondary placement. Reviewed both themes at 390 × 844 and 320 × 568 respectively. WebKit also completed the small LCD flow. The web unit suite, workspace checks and static build passed. Reward frequency and payouts are measured, player preferences and actual XP per hour are still unmeasured.
+
+## Web release checks · team, routes and chest
+
+- Reviewed team members with a regional egg, an empty reserve, two fighters and long final-form names in both themes. The 320 × 568 view keeps numbers and both actions visible. The history strip uses past forms only. Swapping keeps the progress ledger with the correct partner.
+- The departure preview and the first decision both display 0 / 9. The chest test could inspect an absent choice, then wait on the map while the game correctly awaited a combat command. Wait for the enabled choice before inspecting its odds. Three parallel repetitions and the full Chromium run reached the chest, reloaded it, cancelled and confirmed placement in reserve.
+- The exhaustive route catalog passed across all regions and seeds. Visual capture now seeds a valid paused reserve and uses a separate signed-in local session for device pairing. These checks use local servers and isolated saves.

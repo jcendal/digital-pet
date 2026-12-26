@@ -5,6 +5,7 @@ import {
   type TeamCommand,
   type TeamCommandOutcome,
 } from "@jcendal/digital-pet-core/domain/partner-team.ts"
+import { freshRoutes } from "./evolution-routes.ts"
 import { type JourneySave, switchTravelers } from "./experience-upgrade.ts"
 import type { LocalPartnerState, LocalPetState } from "./progress.ts"
 import { localTeam } from "./team.ts"
@@ -44,6 +45,7 @@ export const teamView = ({ owner, trip }: JourneySave, reveal?: Reveal): LocalPe
   const pending = needsTrial(principal) || reveal
   return {
     ...partnerView(principal, Boolean(trip)),
+    routeLocked: Boolean(trip && (!trip.paused || trip.phase.kind !== "choice")),
     worldVisit,
     teamRevision,
     bossVictories,
@@ -99,6 +101,7 @@ export const changeTeam = (
     createdAt,
     events: [{ createdAt, currentNodeId }],
     rules: 2,
+    routes: freshRoutes(),
     revision: 0,
     adventureReadyAt: 0,
     ...(origin ? { originEggId: origin } : {}),

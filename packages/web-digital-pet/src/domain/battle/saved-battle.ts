@@ -6,11 +6,12 @@ import {
 } from "@jcendal/digital-pet-core/domain/combat.ts"
 import { IntlModule } from "../../shared/i18n.ts"
 import { isExperienceLevel } from "../pet/progress.ts"
+import { sameData } from "../transfer/same-data.ts"
+import { replayDuel, type Transcript } from "./peer-duel.ts"
 import { type Fighter, parseFighter } from "./protocol.ts"
 import type { BattleRewardTarget } from "./reward.ts"
 
-export type AgreedBattle = {
-  readonly version: 1
+export type AgreedBattle = ({ readonly version: 1 } | { readonly version: 2; readonly transcript: Transcript }) & {
   readonly battleId: string
   readonly seed: string
   readonly challenger: Fighter
@@ -34,7 +35,7 @@ const side = (value: unknown): value is BattleSide => value === "player" || valu
 export const parsePendingBattle = (value: unknown): PendingBattle => {
   if (
     !record(value) ||
-    value.version !== 1 ||
+    (value.version !== 1 && value.version !== 2) ||
     typeof value.battleId !== "string" ||
     !/^[a-f0-9-]{36}$/.test(value.battleId) ||
     typeof value.seed !== "string" ||
@@ -54,7 +55,10 @@ export const parsePendingBattle = (value: unknown): PendingBattle => {
     value.completedShots > value.plan.shots.length
   )
     throw new Error(IntlModule.translate("savedBattle.invalidSavedBattle"))
-  const { shots, outcome } = readCombatPlan(value.plan)
+  const duel = value.version === 2 ? replayDuel(value.seed, value.transcript) : undefined
+  if (duel && !sameData(value.plan, duel.plan))
+    throw new Error(IntlModule.translate("savedBattle.invalidSavedBattleResult"))
+  const { shots, outcome } = duel?.plan ?? readCombatPlan(value.plan)
   const challenger = parseFighter(value.challenger)
   const receiver = parseFighter(value.receiver)
   const local = value.localSide === "player" ? challenger : receiver
@@ -71,7 +75,7 @@ export const parsePendingBattle = (value: unknown): PendingBattle => {
     rewardTarget = { partnerId: local.partnerId, currentNodeId: local.nodeId, experienceLevel: target.experienceLevel }
   }
   return {
-    version: 1,
+    ...(duel ? { version: 2 as const, transcript: duel.transcript } : { version: 1 as const }),
     battleId: value.battleId,
     seed: value.seed,
     challenger,

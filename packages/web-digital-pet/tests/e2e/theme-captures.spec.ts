@@ -1,5 +1,7 @@
 import { expect, type Page, test } from "@playwright/test"
 import { openOptions } from "./helpers/navigation.ts"
+import { openSavedGame } from "./helpers/saved-game.ts"
+import { linkSocialPeers } from "./helpers/social-peers.ts"
 
 const setTheme = async (page: Page, theme: "lcd" | "color") => {
   await openOptions(page)
@@ -10,52 +12,42 @@ const setTheme = async (page: Page, theme: "lcd" | "color") => {
 }
 
 const seed = async (page: Page) => {
-  await page.evaluate(async () => {
-    const now = Date.now()
-    const createdAt = new Date(now).toISOString()
-    const database = await new Promise<IDBDatabase>((resolve, reject) => {
-      const request = indexedDB.open("web-digital-pet")
-      request.onsuccess = () => resolve(request.result)
-      request.onerror = () => reject(request.error)
-    })
-    await new Promise<void>((resolve, reject) => {
-      const transaction = database.transaction("pet", "readwrite")
-      const store = transaction.objectStore("pet")
-      const request = store.get("current")
-      request.onsuccess = () =>
-        store.put(
-          {
-            teamRevision: 0,
-            partnerId: "theme-review",
-            currentNodeId: "3-001",
-            createdAt,
-            lastTickAt: now,
-            gauge: 100,
-            isTerminal: false,
-            events: ["0-001", "1-001", "2-001", "3-001", "4-054", "5-086"].map((currentNodeId) => ({
-              currentNodeId,
-              createdAt,
-            })),
-            food: { kind: "scheduled", availableAt: now + 600000 },
-            reserve: {
-              partnerId: "theme-reserve",
-              currentNodeId: "4-054",
-              createdAt,
-              lastTickAt: now,
-              gauge: 0,
-              isTerminal: false,
-              events: [{ currentNodeId: "4-054", createdAt }],
-            },
-          },
-          "current",
-        )
-      transaction.oncomplete = () => resolve()
-      transaction.onerror = () => reject(transaction.error)
-    })
-    database.close()
+  const now = Date.now()
+  const createdAt = new Date(now).toISOString()
+  const partner = (partnerId: string, currentNodeId: string, history: string[]) => ({
+    partnerId,
+    currentNodeId,
+    createdAt,
+    lastTickAt: now,
+    gauge: 0,
+    isTerminal: false,
+    events: [...history, currentNodeId].map((currentNodeId) => ({ currentNodeId, createdAt })),
   })
-  await page.reload()
+  await openSavedGame(page, {
+    current: {
+      ...partner("theme-review", "3-001", ["0-001", "1-002", "2-013"]),
+      teamRevision: 0,
+      gauge: 100,
+      food: { kind: "scheduled", availableAt: now + 600000 },
+      reserve: { ...partner("theme-reserve", "4-054", []), pausedAt: now },
+    },
+  })
 }
+
+test("capture device pairing for a linked account", { tag: "@visual" }, async ({ page }, info) => {
+  await linkSocialPeers([page])
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto("http://127.0.0.1:4177/")
+  for (const theme of ["lcd", "color"] as const) {
+    await setTheme(page, theme)
+    await openOptions(page)
+    await page.locator("#pair-button").click()
+    await expect(page.locator("#pair-request")).toBeEnabled()
+    await page.screenshot({ path: info.outputPath(`04-pairing--${theme}.png`) })
+    await page.locator("#pair-dialog .dialog-close").click()
+    await page.locator("#options-dialog .dialog-close").click()
+  }
+})
 
 test(
   "capture LCD and Color interfaces and all twenty scenery destinations",
@@ -65,10 +57,9 @@ test(
     const errors: string[] = []
     page.on("pageerror", (error) => errors.push(error.message))
     await page.setViewportSize({ width: 390, height: 844 })
-    await page.goto("/")
+    await seed(page)
     const pet = page.frameLocator('iframe[data-page="sidebar"]')
     await expect(pet.locator("#name")).not.toBeEmpty()
-    await seed(page)
     for (const theme of ["lcd", "color"] as const) {
       await page.locator('a[data-page="sidebar"]').click()
       await setTheme(page, theme)
@@ -93,14 +84,11 @@ test(
       await capture("02-options")
       await page.locator("#backup-download").evaluate((element) => element.scrollIntoView({ block: "start" }))
       await capture("03-options-backup")
-      await page.locator("#pair-button").click()
-      await expect(page.locator("#pair-request")).toBeDisabled()
-      await expect(page.locator("#pair-status")).toContainText("unavailable")
-      await capture("04-pairing")
-      await page.locator("dialog[open] .dialog-close").last().click()
-      if (await page.locator("#options-dialog").isVisible()) await page.locator("#options-dialog .dialog-close").click()
-      await openOptions(page)
-      await page.locator("#new-partner").click()
+      await expect(page.locator("#pair-button")).toBeHidden()
+      await page.locator("#options-dialog .dialog-close").click()
+      await page.locator('a[data-page="dex"]').click()
+      await page.locator("#dex-team-tab").click()
+      await page.locator("#team-egg").click()
       await capture("05-egg")
       await page.locator("#egg-next").click()
       await capture("06-locked-egg")
@@ -109,10 +97,11 @@ test(
       await page.locator("#dex-dex-tab").click()
       const dex = page.frameLocator('iframe[data-page="dex"]')
       await expect(page.locator('iframe[data-page="dex"]')).toBeVisible()
+      await dex.locator("#entries .entry[data-id]").first().click()
       await expect(dex.locator(".detail-name h2")).not.toBeEmpty()
-      if ((await dex.locator("#filters").getAttribute("open")) !== null) await dex.locator("#filters summary").click()
       await capture("07-dex")
-      await dex.locator("#filters summary").click()
+      await dex.locator('[data-action="back"]').click()
+      await dex.locator('[data-action="filters"]').click()
       await capture("08-dex-filters")
       await page.locator("#dex-team-tab").click()
       await expect(page.locator("[data-team-slot]")).toHaveCount(2)

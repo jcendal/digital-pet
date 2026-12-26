@@ -53,10 +53,10 @@ const paintPortraits = () => {
   for (const svg of Array.from(document.querySelectorAll<SVGElement>("svg[data-monster-id]"))) {
     const id = svg.dataset.monsterId ?? ""
     const origin = svg.dataset.eggOrigin ?? ""
-    const key = `${id}:${origin}:${current}`
+    const key = `${id}:${origin}:${current}:${svg.dataset.lcdBox ?? ""}`
     const previous = portraits.get(svg)
     if (previous?.key === key) continue
-    const originalViewBox = previous?.viewBox ?? svg.getAttribute("viewBox") ?? "0 0 16 16"
+    const originalViewBox = svg.dataset.lcdBox ?? previous?.viewBox ?? svg.getAttribute("viewBox") ?? "0 0 16 16"
     svg.querySelector(".theme-color-art")?.remove()
     svg.removeAttribute("data-color-ready")
     if (current === "color" && colors) {
@@ -68,8 +68,30 @@ const paintPortraits = () => {
         svg.append(group)
         svg.dataset.colorReady = "true"
         const size = Number(originalViewBox.split(" ")[2]) || 16
-        svg.setAttribute("viewBox", `${8 - size / 2} ${8 - size / 2} ${size} ${size}`)
-      }
+        let x = 8,
+          y = 8
+        if (svg.dataset.lcdBox) {
+          // Hidden sidebar frames have no layout. Center the actual painted pixels.
+          let left = frame.width,
+            top = frame.height,
+            right = -1,
+            bottom = -1
+          frame.pixels.forEach((index, i) => {
+            if (!index) return
+            const col = i % frame.width,
+              row = Math.floor(i / frame.width)
+            left = Math.min(left, col)
+            right = Math.max(right, col)
+            top = Math.min(top, row)
+            bottom = Math.max(bottom, row)
+          })
+          if (right >= 0) {
+            x = (left + right + 1) / 2
+            y = (top + bottom + 1) / 2
+          }
+        }
+        svg.setAttribute("viewBox", `${x - size / 2} ${y - size / 2} ${size} ${size}`)
+      } else svg.setAttribute("viewBox", originalViewBox)
     } else svg.setAttribute("viewBox", originalViewBox)
     portraits.set(svg, { key, viewBox: originalViewBox })
   }
@@ -164,7 +186,7 @@ export const initVisualTheme = () => {
     childList: true,
     subtree: true,
     attributes: true,
-    attributeFilter: ["data-monster-id", "data-egg-origin", "src"],
+    attributeFilter: ["data-monster-id", "data-egg-origin", "data-lcd-box", "src"],
   })
   paintPortraits()
 }

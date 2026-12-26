@@ -1,6 +1,34 @@
-import { expect, test } from "@playwright/test"
+import { expect, type Page, test } from "@playwright/test"
 import { openOptions } from "./helpers/navigation.ts"
 import { linkSocialPeers } from "./helpers/social-peers.ts"
+
+const openPairing = async (page: Page) => {
+  await page.goto("http://127.0.0.1:4177")
+  await openOptions(page)
+  await page.locator("#pair-button").click()
+  await expect(page.locator("#pair-dialog")).toBeVisible()
+  await expect(page.locator("#pair-own-code")).toHaveText(/^[A-HJ-NP-Z2-9-]{19}$/)
+}
+
+test("pairing cannot swallow a click while its controller is loading", async ({ page }) => {
+  await linkSocialPeers([page])
+  const gate = Promise.withResolvers<void>()
+  await page.route("**/features/pairing/controller.ts*", async (route) => {
+    await gate.promise
+    await route.continue()
+  })
+  try {
+    await page.goto("http://127.0.0.1:4177/", { waitUntil: "domcontentloaded" })
+    await openOptions(page)
+    await expect(page.locator("#pair-button")).toBeVisible()
+    await expect(page.locator("#pair-button")).toBeDisabled()
+  } finally {
+    gate.resolve()
+  }
+  await page.locator("#pair-button").click()
+  await expect(page.locator("#pair-dialog")).toBeVisible()
+  await expect(page.locator("#pair-request")).toBeEnabled()
+})
 
 for (const failure of ["lost-open", "temporary-open", "stalled-relay"] as const) {
   test(`pairing handles ${failure} with a stable operation and bounded traffic`, async ({ browser }) => {
@@ -62,12 +90,7 @@ for (const failure of ["lost-open", "temporary-open", "stalled-relay"] as const)
       })
     })
     try {
-      for (const page of [alice, bob]) {
-        await page.goto("http://127.0.0.1:4177")
-        await openOptions(page)
-        await page.locator("#pair-button").click()
-        await expect(page.locator("#pair-own-code")).toHaveText(/^[A-HJ-NP-Z2-9-]{19}$/)
-      }
+      await Promise.all([openPairing(alice), openPairing(bob)])
       await alice.clock.install()
       const code = (await bob.locator("#pair-own-code").innerText()).replaceAll("-", "")
       await alice.locator("#pair-target").fill(code)
@@ -149,12 +172,7 @@ test("a terminal relay error releases the pairing UI and stops retransmission", 
     })
   })
   try {
-    for (const page of [alice, bob]) {
-      await page.goto("http://127.0.0.1:4177")
-      await openOptions(page)
-      await page.locator("#pair-button").click()
-      await expect(page.locator("#pair-own-code")).toHaveText(/^[A-HJ-NP-Z2-9-]{19}$/)
-    }
+    await Promise.all([openPairing(alice), openPairing(bob)])
     const code = (await bob.locator("#pair-own-code").innerText()).replaceAll("-", "")
     await alice.locator("#pair-target").fill(code)
     await alice.locator("#pair-request").click()

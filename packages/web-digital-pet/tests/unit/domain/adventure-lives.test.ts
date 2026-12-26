@@ -1,7 +1,10 @@
 import { expect, it } from "bun:test"
 import { afterFight, initialEffects, takeSupply } from "@jcendal/digital-pet-core/domain/adventure-rewards.ts"
+import { expeditionRoute } from "@jcendal/digital-pet-core/domain/adventure-route.ts"
 import { DEFAULT_WORLD_VISIT as lake } from "@jcendal/digital-pet-fields/application/world.ts"
+import { chestXP, openChest } from "../../../src/domain/adventure/chest.ts"
 import {
+  acceptRecruit,
   advanceJourney,
   beginJourney,
   choices,
@@ -9,14 +12,15 @@ import {
   type JourneyCommand,
   type TravelState,
 } from "../../../src/domain/adventure/journey.ts"
-import { previewTrip } from "../../../src/domain/adventure/preview.ts"
+import { drawTrip, previewTrip, regionInput } from "../../../src/domain/adventure/preview.ts"
+import { freshRoutes } from "../../../src/domain/pet/evolution-routes.ts"
 import { journeySnapshot } from "../../../src/domain/transfer/journey-reader.ts"
 import { parsePortableSave } from "../../../src/domain/transfer/protocol.ts"
-import { now, partner } from "./lake-fixture.ts"
+import { node, now, partner } from "./lake-fixture.ts"
 
-const start = (xp = 160): TravelState => {
+const start = (xp = 160, roll = 0): TravelState => {
   const pet = partner(xp)
-  const draft = previewTrip(pet, lake, 0, "boss", () => 0)
+  const draft = drawTrip(pet, lake, [], () => roll)
   if (draft.kind !== "ready") throw new Error("Missing route")
   const initial = beginJourney(pet, lake, draft, "life", now)
   if (!initial) throw new Error("Invalid route")
@@ -42,9 +46,9 @@ const ack = (state: TravelState) => {
   if (phase.kind !== "result") throw new Error("Missing receipt")
   return run(state, { kind: "ack", id: phase.id })
 }
-const outcome = (state: TravelState, win: boolean) => {
+const outcome = (state: TravelState, win: boolean, lane = 0) => {
   for (let seed = 0; seed < 1000; seed++) {
-    const result = finish(select(state, 0, seed))
+    const result = finish(select(state, lane, seed))
     if (result.trip.history.at(-1)?.outcome === (win ? "player" : "opponent")) return result
   }
   throw new Error("Missing outcome")
@@ -58,93 +62,208 @@ const restore = (state: TravelState) => {
   const save = backup(state)
   const parsed = parsePortableSave(JSON.parse(JSON.stringify(save)))
   expect(parsed).toEqual(save)
-  if (parsed.version !== 5 || !parsed.principalAdventure) throw new Error("Missing trip")
+  if ((parsed.version !== 5 && parsed.version !== 6) || !parsed.principalAdventure) throw new Error("Missing trip")
   return run({ partner: parsed.state, trip: parsed.principalAdventure, victories: [] }, { kind: "resume" })
 }
 
 for (const xp of [0, 160])
-  it("F16 one extra life, then defeat at " + xp + " XP stops on the last reached tile", () => {
-    const initial = start(xp)
-    expect(initial.trip.effects.lives).toBe(1)
-    const first = finish(select(initial))
-    expect(first.trip.effects.lives).toBe(0)
-    expect(first.partner.xp.gauge).toBe(xp)
-    const next = restore(ack(first))
-    expect(next.trip.step).toBe(2)
-    const battle = select(next)
+  it("losing the only life stops before the first tile at " + xp + " XP", () => {
+    const state = start(xp)
+    const battle = select(state, 0, 17)
     const end = finish(battle)
+    expect(end.trip.effects.lives).toBe(0)
     expect(end.trip.phase).toMatchObject({ kind: "summary", reason: "defeat" })
-    expect(end.trip.step).toBe(2)
-    expect(completedStops(end.trip)).toHaveLength(1)
-    expect(end.partner.adventureReadyAt).toBe(initial.partner.adventureReadyAt)
-    expect(end.partner.xp.gauge).toBe(xp ? 156 : 0)
-    expect(choices(end, now)).toHaveLength(0)
+    expect(end.trip.step).toBe(1)
+    expect(completedStops(end.trip)).toHaveLength(0)
+    expect(end.partner.xp.gauge).toBe(xp ? 157 : 0)
+    expect(end.partner.adventureReadyAt).toBe(state.partner.adventureReadyAt)
+    expect(choices(end, now)).toEqual([])
     expect(advanceJourney(end, end.trip, { kind: "choose", option: 0, price: null }, now, Math.random)).toBeNull()
-    if (battle.trip.phase.kind !== "battle") throw new Error("Missing duel")
-    expect(advanceJourney(end, battle.trip, { kind: "skip", id: battle.trip.phase.id }, now, Math.random)).toBeNull()
+    expect(advanceJourney(end, battle.trip, { kind: "skip", id: "life.1" }, now, Math.random)).toBeNull()
   })
 
-it("shelters replenish zero or one life and reject a third without spending the choice", () => {
-  for (const win of [true, false]) {
-    const fork = ack(outcome(start(), win))
-    const supplies = ack(outcome(fork, true))
-    const shelter = restore(ack(select(supplies, 1)))
-    expect(shelter.trip.effects.lives).toBe(win ? 2 : 1)
-    expect(outcome(shelter, false).trip.effects.lives).toBe(win ? 1 : 0)
-    const full = { ...supplies, trip: { ...supplies.trip, effects: takeSupply(initialEffects(true), "shield") } }
-    expect(advanceJourney(full, full.trip, { kind: "choose", option: 1, price: null }, now, Math.random)).toBeNull()
-    expect(select(full).trip.step).toBeGreaterThan(full.trip.step)
-    expect(afterFight(full.trip.effects, false).lives).toBe(2)
-  }
-})
+const reachShelter = (initial: TravelState) => {
+  const fork = ack(outcome(initial, true))
+  const right = restore(ack(outcome(fork, true, 1)))
+  expect(choices(right, now).map((c) => c.option.kind)).toEqual(["shield"])
+  return restore(ack(select(right)))
+}
 
-it("a protected boss defeat retries the same tile, including after a backup, and grants the star once", () => {
-  let state = start()
-  while (state.trip.step < state.trip.plan.stops.length - 1) {
-    const options = choices(state, now)
-    const shelter = options.findIndex((c) => c.option.kind === "shield")
-    state = ack(
-      shelter >= 0
-        ? select(state, shelter)
-        : options[0]?.option.kind === "fight"
-          ? outcome(state, true)
-          : select(state),
-    )
-  }
-  expect(state.trip.effects.lives).toBe(2)
-  const reached = completedStops(state.trip).length
-  const goal = state.trip.step
-  for (const lives of [1, 0]) {
-    const lost = outcome(state, false)
-    expect(lost.trip.history.at(-1)).toMatchObject({ retry: true, applied: 0, star: false })
-    expect(lost.trip.effects.lives).toBe(lives)
-    expect(lost.victories).toHaveLength(0)
-    state = restore(ack(lost))
-    expect(state.trip.step).toBe(goal)
-    expect(completedStops(state.trip)).toHaveLength(reached)
-  }
-  const defeated = outcome(state, false)
-  expect(defeated.trip.phase).toMatchObject({ kind: "summary", reason: "defeat" })
-  expect(defeated.victories).toHaveLength(0)
-  const won = ack(outcome(state, true))
-  expect(won.victories).toHaveLength(1)
-  expect(completedStops(won.trip)).toHaveLength(reached + 1)
-  expect(new Set(won.trip.history.map((item) => item.id)).size).toBe(won.trip.history.length)
-  expect(won.trip.phase.kind).toBe("summary")
-})
-
-it("rejects forged lives and preserves old interactive journeys with a single shield", () => {
-  const paused = ack(finish(select(start())))
-  const save = backup(paused)
-  for (const lives of [1, 2, 3, -1]) {
+it("the easier fork cannot reach the shelter or switch lanes through a backup", () => {
+  const fork = ack(outcome(start(), true))
+  const left = restore(ack(outcome(fork, true)))
+  expect(choices(left, now).map((c) => c.option.kind)).toEqual(["data"])
+  expect(advanceJourney(left, left.trip, { kind: "choose", option: 1, price: null }, now, Math.random)).toBeNull()
+  const right = reachShelter(start())
+  const save = backup(right)
+  const history = [...right.trip.history]
+  const alternate = left.trip.history[1]
+  if (!alternate) throw new Error("Missing left fork")
+  history[1] = alternate
+  expect(() => parsePortableSave({ ...save, principalAdventure: { ...save.principalAdventure, history } })).toThrow()
+  for (const lives of [0, 1, 3, -1]) {
     const trip = { ...save.principalAdventure, effects: { lives, boostRemaining: 0 } }
     expect(() => parsePortableSave({ ...save, principalAdventure: trip })).toThrow()
   }
-  const initial = start()
+})
+
+it("two lives absorb only the first loss and never count a loss as a win", () => {
+  const state = start()
+  const initial = { ...state, partner: { ...state.partner, routes: freshRoutes() } }
+  expect(outcome(initial, false).partner.routes).toEqual(freshRoutes())
+  const full = reachShelter(initial)
+  expect(full.trip.effects.lives).toBe(2)
+  expect(takeSupply(full.trip.effects, "shield").lives).toBe(2)
+  expect(afterFight(full.trip.effects, false).lives).toBe(2)
+  const survivor = restore(ack(outcome(full, false)))
+  expect(survivor.trip.effects.lives).toBe(1)
+  expect(survivor.partner.xp.gauge).toBe(full.partner.xp.gauge)
+  expect(survivor.partner.routes).toMatchObject({ wins: [lake.regionId], finales: [] })
+  const end = outcome(survivor, false)
+  expect(end.trip.phase).toMatchObject({ kind: "summary", reason: "defeat" })
+  expect(end.trip.effects.lives).toBe(0)
+})
+
+const toFinal = (input: TravelState) => {
+  let next = input
+  while (next.trip.step < next.trip.plan.stops.length - 1) {
+    next = ack(choices(next, now)[0]?.option.kind === "fight" ? outcome(next, true) : select(next))
+    while (next.trip.phase.kind === "reveal") next = run(next, { kind: "ack", id: next.trip.phase.id })
+  }
+  return restore(next)
+}
+
+it("a boss defeat with two hearts grants exactly one retry after restore and a win awards the star", () => {
+  const state = start()
+  const full = toFinal(reachShelter({ ...state, partner: { ...state.partner, routes: freshRoutes() } }))
+  const lost = outcome(full, false)
+  expect(lost.trip.history.at(-1)).toMatchObject({ retry: true, applied: 0, star: false })
+  const retry = restore(ack(lost))
+  expect(retry.trip.effects.lives).toBe(1)
+  expect(retry.trip.step).toBe(full.trip.step)
+  expect(completedStops(retry.trip)).toEqual(completedStops(full.trip))
+  const defeated = outcome(retry, false)
+  expect(defeated.trip.phase).toMatchObject({ kind: "summary", reason: "defeat" })
+  expect(defeated.victories).toHaveLength(0)
+  const won = ack(outcome(retry, true))
+  expect(won.partner.routes).toMatchObject({ finales: [lake.regionId] })
+  expect(won.victories).toHaveLength(1)
+  expect(won.trip.phase.kind).toBe("summary")
+  expect(new Set(won.trip.history.map((r) => r.id)).size).toBe(won.trip.history.length)
+})
+
+it("the chest grants regional XP once, without a star or boost, and can evolve", () => {
+  const state = toFinal(start(0, 0.75))
+  const current = { ...state, partner: { ...state.partner, xp: { ...state.partner.xp, gauge: 350 } } }
+  expect(choices(current, now)[0]?.bonus).toBeUndefined()
+  const won = select(current)
+  expect(won.trip.history.at(-1)).toMatchObject({ applied: 24, star: false, offer: false })
+  expect(won.partner.xp.gauge).toBe(14)
+  expect(won.partner.currentNodeId).not.toBe(current.partner.currentNodeId)
+  expect(ack(won).trip.phase.kind).toBe("reveal")
+  expect(advanceJourney(won, current.trip, { kind: "choose", option: 0, price: null }, now, Math.random)).toBeNull()
+  expect(won.victories).toHaveLength(0)
+  const evolved = toFinal(start(359, 0.75))
+  expect(evolved.partner.currentNodeId).not.toBe("3-001")
+  expect(select(evolved).trip.history.at(-1)?.applied).toBe(27)
+  expect(ack(select(evolved)).trip.phase.kind).toBe("summary")
+  const old = { ...state, trip: { ...state.trip, combat: 2 as const } }
+  expect(choices(old, now)[0]?.bonus).toBe(72)
+  expect(select(old, 0, 0xffffffff).trip.history.at(-1)).toMatchObject({ applied: 72, offer: false })
+})
+
+it("preserves pre-lives shield adventures and closes old zero-life saves without another penalty", () => {
+  const pet = partner(160)
+  const draft = previewTrip(pet, lake, 0, "boss", () => 0)
+  if (draft.kind !== "ready") throw new Error("Missing route")
+  const initial = { ...start(), trip: { ...start().trip, combat: draft.combat, plan: draft.plan } }
   const old = restore({ ...initial, trip: { ...initial.trip, effects: initialEffects(false) } })
   const first = ack(finish(select(old)))
   expect(first.partner.xp.gauge).toBe(157)
   const second = restore(ack(finish(select(first))))
   expect(second.trip.step).toBe(3)
   expect(second.trip.effects).toEqual({ shield: false, boostRemaining: 0 })
+  const lost = outcome(initial, false)
+  const receipt = lost.trip.history[0]
+  if (!receipt?.quote) throw new Error("Missing receipt")
+  const historical = { ...receipt, applied: 0, shieldUsed: true, quote: { ...receipt.quote, loss: 0 } }
+  const ended = restore({
+    ...initial,
+    trip: { ...initial.trip, effects: lost.trip.effects, step: 2, history: [historical] },
+  })
+  expect(ended.trip.phase).toMatchObject({ kind: "summary", reason: "defeat" })
+  expect(ended.partner.xp.gauge).toBe(160)
+})
+
+it("keeps a paused combat-2 lane journey on its original policy after transfer", () => {
+  const state = start()
+  const result = expeditionRoute(regionInput(state.partner, lake.regionId, 0, 2), () => 0, "boss")
+  if (result.kind !== "ready") throw new Error("Missing original lane route")
+  const legacy = { ...state, trip: { ...state.trip, combat: 2 as const, plan: result.plan } }
+  const resumed = restore(ack(outcome(legacy, true)))
+  expect(resumed.trip.combat).toBe(2)
+  expect(select(resumed).trip.phase).toMatchObject({ kind: "battle", duel: { state: { policy: 1 } } })
+  expect(select(state).trip.phase).toMatchObject({ kind: "battle", duel: { state: { policy: 2 } } })
+})
+
+it("prices chests by region and caps overlevelled rewards", () => {
+  for (const [regionId, low, high] of [
+    ["digital-ocean", 18, 27],
+    ["digital-forest", 36, 60],
+    ["wasteland", 54, 108],
+  ] as const) {
+    expect(chestXP(regionId, 1)).toBe(low)
+    expect(chestXP(regionId, 7)).toBe(high)
+  }
+  expect(chestXP("digital-ocean", 4)).toBe(chestXP("digital-ocean", 7))
+  expect(chestXP("digital-forest", 5)).toBe(chestXP("digital-forest", 7))
+  expect(openChest(lake.regionId, node("3-001"), () => 0.799999)).toEqual({ amount: 24 })
+  expect(openChest(lake.regionId, node("3-001"), () => 0.8)).toMatchObject({ amount: 0, recruit: expect.any(String) })
+})
+
+it("commits a same-stage chest offer once, allows either slot and protects a busy reserve", () => {
+  const initial = toFinal(start(0, 0.75))
+  const second = { ...partner(50, "3-002"), partnerId: "second" }
+  const chest = select({ ...initial, reserveNodeId: second.currentNodeId }, 0, 0xffffffff)
+  expect(chest.trip.history.at(-1)).toMatchObject({ applied: 0, offer: true, star: false })
+  expect(chest.partner.xp).toEqual(initial.partner.xp)
+  const offer = ack(structuredClone(chest))
+  const phase = offer.trip.phase
+  if (phase.kind !== "offer") throw new Error("Missing offer")
+  expect(node(phase.nodeId).stage).toBe(3)
+  expect([second.currentNodeId, initial.partner.currentNodeId]).not.toContain(phase.nodeId)
+  const owner = {
+    ...offer.partner,
+    worldVisit: lake,
+    socialCredits: [],
+    teamRevision: 2,
+    bossVictories: [],
+    retiredPartners: [],
+    reserve: { partner: second, pausedAt: now },
+  }
+  const next = acceptRecruit(owner, offer.trip, phase.id, "reserve", "new", now)
+  expect(next).toMatchObject({
+    teamRevision: 3,
+    partnerId: owner.partnerId,
+    xp: owner.xp,
+    reserve: { partner: { partnerId: "new", currentNodeId: phase.nodeId } },
+    retiredPartners: [{ partnerId: "second" }],
+  })
+  if (!next) throw new Error("No recruit")
+  const file = journeySnapshot({ owner: next })
+  expect(parsePortableSave(JSON.parse(JSON.stringify(file)))).toEqual(file)
+  const busy = { ...owner, reserve: { ...owner.reserve, trip: { ...initial.trip, partnerId: "second", paused: true } } }
+  expect(acceptRecruit(busy, offer.trip, phase.id, "reserve", "new", now)).toBeNull()
+  expect(acceptRecruit(busy, offer.trip, phase.id, "principal", "new", now)).toMatchObject({
+    reserve: busy.reserve,
+    partnerId: "new",
+    retiredPartners: [{ partnerId: owner.partnerId }],
+  })
+  expect(
+    acceptRecruit(owner, { ...offer.trip, phase: { ...phase, nodeId: "3-001" } }, phase.id, "reserve", "new", now),
+  ).toBeNull()
+  const declined = run(offer, { kind: "decline", id: phase.id })
+  expect(declined.trip.phase.kind).toBe("summary")
+  expect(declined.partner).toEqual(offer.partner)
+  expect(acceptRecruit(owner, declined.trip, phase.id, "reserve", "new", now)).toBeNull()
 })

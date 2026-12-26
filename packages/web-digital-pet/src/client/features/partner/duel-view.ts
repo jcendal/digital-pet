@@ -61,6 +61,7 @@ export const createDuelView = (
   opponent: string,
   lives: Lives | undefined,
   submit: (order: Order | "auto" | "skip") => void,
+  exit?: () => void,
 ) => {
   const root = document.querySelector<HTMLElement>(".pet-module")
   const content = root?.querySelector<HTMLElement>("#content")
@@ -69,10 +70,13 @@ export const createDuelView = (
   const toolbar = element("div", "", "duel-tools")
   const auto = action("auto", label("auto"), () => submit("auto"))
   auto.prepend(icon("auto"))
-  toolbar.append(
-    auto,
-    action("skip", label("skip"), () => submit("skip")),
-  )
+  toolbar.append(auto)
+  let exitTimer: number | undefined
+  const leave = exit ? action("exit", label("exit"), exit) : undefined
+  if (leave) {
+    leave.hidden = true
+    toolbar.append(leave)
+  } else toolbar.append(action("skip", label("skip"), () => submit("skip")))
   const lineup = element("div", "", "duel-lineup")
   const controls = element("div", "", "duel-console")
   const orders = element("div", "", "duel-orders")
@@ -128,6 +132,8 @@ export const createDuelView = (
     return shot ? label(order) + " · " + label(shot.result) : ""
   }
   const status = (duel: Duel, exchange?: Exchange) => {
+    window.clearTimeout(exitTimer)
+    if (leave) leave.hidden = true
     turn.replaceChildren(
       element("span", label("round") + " " + duel.round),
       element("span", label(duel.first === "player" ? "first" : "rivalFirst")),
@@ -172,7 +178,33 @@ export const createDuelView = (
     status,
     enable,
     setAuto,
+    settling: () => {
+      window.clearTimeout(exitTimer)
+      if (leave) leave.hidden = true
+      auto.disabled = true
+      if (turn.lastElementChild) turn.lastElementChild.textContent = label("settling")
+    },
+    countdown: (seconds: number) => {
+      let time = turn.querySelector("time")
+      if (!time) {
+        time = element("time")
+        turn.prepend(time)
+      }
+      const text = String(seconds) + " s"
+      if (time.textContent !== text) time.textContent = text
+      time.classList.toggle("urgent", seconds <= 5)
+    },
+    waiting: () => {
+      turn.querySelector("time")?.remove()
+      if (leave)
+        exitTimer = window.setTimeout(() => {
+          leave.hidden = false
+        }, 1500)
+      if (turn.lastElementChild) turn.lastElementChild.textContent = label("waiting")
+      announce.textContent = label("waiting")
+    },
     remove: () => {
+      window.clearTimeout(exitTimer)
       root.classList.remove("dueling")
       caption?.setAttribute("aria-live", "polite")
       if (location && row.isConnected) row.replaceWith(location)

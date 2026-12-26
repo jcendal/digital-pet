@@ -75,6 +75,6 @@ test("two tabs and a failed transaction spend the same adventure life only once"
   const after = await page.evaluate(() => lake.inspect())
   expect(after.trip?.effects.lives).toBe(0)
   expect(after.trip?.history).toHaveLength(1)
-  expect(after.trip?.phase.kind).toBe("result")
-  expect(after.owner.xp).toEqual(before.owner.xp)
+  expect(after.trip?.phase).toMatchObject({ kind: "summary", reason: "defeat" })
+  expect(after.owner.xp.gauge).toBe(before.owner.xp.gauge - (key.phase.kind === "battle" ? key.phase.quote.loss : 0))
 })

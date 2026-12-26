@@ -1,0 +1,87 @@
+:is(.guide .block, .team-member) .combat-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  padding-block: 4px 7px;
+}
+:is(.guide .block, .team-member) .combat-stats > div {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 6px;
+}
+:is(.guide .block, .team-member) .combat-stats .symbol {
+  --sz: 24px;
+}
+:is(.guide .block, .team-member) .combat-stats dd {
+  display: contents;
+}
+:is(.guide .block, .team-member) .stat-value {
+  text-align: right;
+  font-size: var(--ui-type-heading);
+  color: var(--blue);
+}
+:is(.guide .block, .team-member) .stat-meter {
+  grid-column: 1 / -1;
+  display: block;
+  height: 10px;
+  background: var(--line);
+  mask: repeating-linear-gradient(90deg, black 0 calc(10% - 2px), transparent calc(10% - 2px) 10%);
+}
+:is(.guide .block, .team-member) .stat-meter > span {
+  height: 100%;
+  display: block;
+  background: var(--blue);
+}
+[data-theme="color"] :is(.guide .block, .team-member) .stat-evasion .stat-meter > span {
+  background: #b65b12;
+}
+[data-theme="color"] :is(.guide .block, .team-member) .combat-stats .symbol path {
+  display: none;
+}
+[data-theme="color"] :is(.guide .block, .team-member) .strength {
+  background: url("../../../../assets/theme/dumbbell.svg") center / contain no-repeat;
+}
+[data-theme="color"] :is(.guide .block, .team-member) .evasion {
+  background: url("../../../../assets/theme/wing.svg") center / contain no-repeat;
+}
+@media (max-width: 330px) {
+  :is(.guide .block, .team-member) .combat-stats {
+    gap: 10px;
+  }
+  :is(.guide .block, .team-member) .combat-stats .token {
+    gap: 4px;
+    font-size: var(--ui-type-label);
+  }
+  :is(.guide .block, .team-member) .combat-stats .symbol {
+    --sz: 20px;
+  }
+  :is(.guide .block, .team-member) .stat-value {
+    font-size: var(--ui-type-name);
+  }
+}
+:is(.guide .block, .team-member) .identity .portrait {
+  color: var(--ask);
+  background: var(--tint);
+  border: 2px solid var(--line);
+  position: relative;
+}
+:is(.guide .block, .team-member) .identity .portrait:not(.mystery) .portrait-art {
+  color: var(--ink);
+  width: 90%;
+  height: 90%;
+}
+:is(.guide .block, .team-member) .identity .portrait::after,
+:is(.guide .block, .team-member) .identity .portrait::before {
+  content: "";
+  position: absolute;
+  inset: -2px auto auto -2px;
+  width: 9px;
+  height: 9px;
+  border-top: 3px solid var(--blue);
+  border-left: 3px solid var(--blue);
+}
+:is(.guide .block, .team-member) .identity .portrait::after {
+  inset: auto -2px -2px auto;
+  transform: rotate(180deg);
+}

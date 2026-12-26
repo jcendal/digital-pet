@@ -24,6 +24,7 @@ import {
   onlineContext,
 } from "../../platform/online-api.ts"
 import { browserSaveSelected, refreshBrowserViews } from "../../platform/save-source.ts"
+import { initSignIn } from "./sign-in.ts"
 
 type Upload = { id: string; bytes: number; checksum: string; label: string; json: string; accountId: string }
 const t = (key: string) => IntlModule.translate(`online.${key}`)
@@ -36,6 +37,7 @@ const allowedUrl = (value: string): string => {
 }
 export const initOnlineAccount = async (otherBusy: () => boolean): Promise<void> => {
   if (!onlineConfigured()) return
+  const signIn = initSignIn()
   el("online-account").hidden = false
   const restoreDialog = el<HTMLDialogElement>("online-preview")
   let working = false
@@ -70,7 +72,9 @@ export const initOnlineAccount = async (otherBusy: () => boolean): Promise<void>
       setCopiesOpen(false)
       el("online-backups").replaceChildren()
     }
+    el("pair-button").closest("section")!.hidden = !bound
     el("online-login").hidden = Boolean(session)
+    if (session) signIn.connected()
     el("online-login-hint").hidden = Boolean(session)
     el("online-login-legal").hidden = Boolean(session)
     el("online-account-settings").hidden = !session
@@ -256,6 +260,7 @@ export const initOnlineAccount = async (otherBusy: () => boolean): Promise<void>
         await refresh()
         return
       }
+      signIn.connected()
       const context = await readOnlineContext()
       if (context.accountId !== active.accountId) {
         if (await adoptAccount(active.accountId, { automatic: true, expected: context })) {
@@ -403,12 +408,12 @@ export const initOnlineAccount = async (otherBusy: () => boolean): Promise<void>
   })
   el("online-migration").addEventListener("close", () => localStorage.setItem("online:migration-dismissed", "1"))
   await readOnlineContext()
+  await refresh()
   try {
     const active = await loadOnlineSession()
     await settleSession()
-    if (!active && !localStorage.getItem("online:migration-dismissed"))
-      el<HTMLDialogElement>("online-migration").showModal()
+    if (!active) signIn.signedOut()
   } catch {
-    status(t("offline"))
+    signIn.failed()
   }
 }

@@ -1,19 +1,23 @@
 import { DIGIMON_CATALOG } from "@jcendal/digital-pet-core/data/catalog.ts"
 import { eggNodeForOrigin } from "@jcendal/digital-pet-core/data/egg-families.ts"
 import { battlePrice } from "@jcendal/digital-pet-core/domain/adventure-rewards.ts"
+import type { BossVictory } from "@jcendal/digital-pet-core/domain/boss-victory.ts"
 import type { BattleOutcome } from "@jcendal/digital-pet-core/domain/combat.ts"
 import { combatOdds } from "@jcendal/digital-pet-core/domain/combat-odds.ts"
+import type { DigimonNode } from "@jcendal/digital-pet-core/domain/digimon-node.ts"
 import {
   creditXP,
   debitXP,
   type ExperienceLedger,
   type ExperiencePolicy,
   type ProgressResult,
+  resolveCompletedXP,
   resolveTrial,
   settleClock,
 } from "@jcendal/digital-pet-core/domain/experience.ts"
 import { advanceFood, scheduleFood } from "@jcendal/digital-pet-core/domain/feeding.ts"
 import { advanceHygiene, cleanHygiene, createHygiene } from "@jcendal/digital-pet-core/domain/hygiene.ts"
+import { evolutionRoutes, freshRoutes, type RouteProgress, recordVictory, routeTargets } from "./evolution-routes.ts"
 import { BROWSER_FEEDING_POLICY, EXPERIENCE_INTERVAL_MS, type LocalPartnerState } from "./progress.ts"
 
 export const WEB_EXPERIENCE = Object.freeze({
@@ -29,6 +33,7 @@ export type WebPartner = Omit<
 > &
   Readonly<{
     rules: 2
+    routes?: RouteProgress
     xp: ExperienceLedger
     revision: number
   }>
@@ -50,10 +55,20 @@ export const tickPartner = (partner: WebPartner, now: number): WebPartner => {
 }
 
 type Care = { kind: "stroke" | "food" } | { kind: "clean"; pile: number }
-type Award = { kind: "adventure" | "data" | "social"; amount: number }
-type Action = Care | Award | { kind: "trial"; outcome: BattleOutcome } | { kind: "penalty"; amount: number }
+type Award = { kind: "adventure" | "data" | "social"; amount: number; victory?: { region: string; final: boolean } }
+export type RouteAction = { kind: "follow" | "evolve"; target: string } | { kind: "stop" }
+type Action =
+  | RouteAction
+  | Care
+  | Award
+  | { kind: "trial"; outcome: BattleOutcome }
+  | { kind: "penalty"; amount: number }
 type Expected = Pick<WebPartner, "partnerId" | "revision">
-const contextFor = (partner: WebPartner, now: number, random: () => number) => ({
+const contextFor = (partner: WebPartner, now: number, random: () => number, stars: readonly BossVictory[]) => ({
+  eligibleTargets: (node: DigimonNode, first: boolean) => {
+    if (node.stage === 0 || (first && !partner.routes)) return undefined
+    return routeTargets(node, first && partner.routes ? partner.routes : freshRoutes(), stars)
+  },
   now,
   random,
   policy: WEB_EXPERIENCE,
@@ -71,6 +86,7 @@ const project = (partner: WebPartner, result: ProgressResult, now: number): WebP
   return {
     ...next,
     currentNodeId: last.to,
+    routes: freshRoutes(),
     food: scheduleFood(now, BROWSER_FEEDING_POLICY),
     ...(formOf(partner).stage === 0 ? { hygiene: createHygiene(now) } : {}),
     events: [...partner.events, ...result.changes.map((change) => ({ createdAt, currentNodeId: change.to }))],
@@ -84,6 +100,7 @@ export const applyPartnerAction = (
   action: Action,
   now: number,
   random: () => number,
+  stars: readonly BossVictory[] = [],
 ) => {
   if (expected.partnerId !== initial.partnerId || expected.revision !== initial.revision) return null
   const trial = initial.xp.completion?.trial
@@ -94,8 +111,25 @@ export const applyPartnerAction = (
   const passive = partner.xp.gauge - initial.xp.gauge
   let amount: number
   let result: ProgressResult
-  if (action.kind === "trial") {
-    result = resolveTrial(partner.xp, node, action.outcome, contextFor(partner, now, random))
+  if (action.kind === "follow" || action.kind === "stop" || action.kind === "evolve") {
+    const { target: oldTarget, ...progress } = partner.routes ?? freshRoutes()
+    const routes = evolutionRoutes(node, progress, stars)
+    const full = Boolean(partner.xp.completion)
+    if (action.kind === "stop") {
+      if (!oldTarget || full) return null
+      partner = { ...partner, routes: progress }
+    } else {
+      const route = routes.find((item) => item.id === action.target)
+      if (!route || (!full && oldTarget === action.target) || (action.kind === "evolve" ? !full || !route.ready : full))
+        return null
+      partner = { ...partner, routes: { ...progress, target: route.id } }
+    }
+    result = full
+      ? resolveCompletedXP(partner.xp, node, contextFor(partner, now, random, stars))
+      : { ledger: partner.xp, changes: [], spentGoals: 0 }
+    amount = 0
+  } else if (action.kind === "trial") {
+    result = resolveTrial(partner.xp, node, action.outcome, contextFor(partner, now, random, stars))
     amount = action.outcome === "opponent" ? result.ledger.gauge - partner.xp.gauge : 0
   } else if (action.kind === "penalty") {
     amount = action.amount ? -action.amount : 0
@@ -110,8 +144,16 @@ export const applyPartnerAction = (
       if (hygiene === partner.hygiene) return null
       partner = { ...partner, hygiene }
     }
+    if (partner.routes) {
+      const progress = partner.routes
+      if (action.kind === "food" || action.kind === "clean") {
+        partner = { ...partner, routes: { ...progress, care: Math.min(8, progress.care + 1) } }
+      } else if (action.kind === "adventure" && action.victory && action.amount > 0) {
+        partner = { ...partner, routes: recordVictory(progress, action.victory.region, action.victory.final) }
+      }
+    }
     amount = "amount" in action ? action.amount : action.kind === "stroke" ? 1 : 3
-    result = creditXP(partner.xp, node, action.kind, amount, contextFor(partner, now, random))
+    result = creditXP(partner.xp, node, action.kind, amount, contextFor(partner, now, random, stars))
   }
   const updated = project(partner, result, now)
   return {

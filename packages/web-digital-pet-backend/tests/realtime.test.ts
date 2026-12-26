@@ -560,7 +560,7 @@ test("friend battles resolve the authenticated recipient and stop when friendshi
   await expect(service.open("a", "transfer", "", "wrong-namespace", "bob")).rejects.toThrow("invalid-endpoint")
   await expect(service.open("a", "battle", "", "wrong-recipient", "mallory")).rejects.toThrow("not-friends")
   const channel = await service.open("a", "battle", "", "friend-request", "bob")
-  expect(sent.at(-1)).toMatchObject({ connection: "b", value: { kind: "incoming", channel } })
+  expect(sent.at(-1)).toMatchObject({ connection: "b", value: { kind: "incoming", channel, friend: "alice" } })
   const replies: unknown[] = []
   await socketAction(
     service,
@@ -583,6 +583,8 @@ test("friend battles resolve the authenticated recipient and stop when friendshi
   await expect(service.relay("a", frame)).rejects.toThrow("not-friends")
   const next = await service.open("a", "battle", "", "next-request", "bob")
   advance(120_001)
+  await service.relay("b", { ...frame, channel: next })
+  advance(13 * 60_000)
   await expect(service.relay("b", { ...frame, channel: next })).rejects.toThrow("room-expired")
   await service.disconnect("b")
   await expect(service.open("a", "battle", "", "disconnected", "bob")).rejects.toThrow()
@@ -632,7 +634,7 @@ test("a committed friend battle recovers after failed publication, channel expir
   await expect(service.battleDecision("bob", channel, b, "a".repeat(64))).rejects.toThrow("Injected")
   data.failAt = Infinity
   await social.remove("alice", id, 1)
-  advance(300_000)
+  advance(16 * 60_000)
   expect((await service.battleDecision("alice", channel, a)).state).toBe("committed")
   expect((await service.battleDecision("bob", channel, b)).state).toBe("committed")
 })

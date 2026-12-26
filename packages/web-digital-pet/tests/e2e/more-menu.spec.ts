@@ -3,7 +3,7 @@ import { openHistory, openOptions } from "./helpers/navigation.ts"
 
 test.use({ locale: "es-ES" })
 
-test("More opens Options and closes on selection, outside taps and Escape", async ({ page }, testInfo) => {
+test("More opens Options and closes on selection, outside taps and Escape", async ({ page }) => {
   await page.goto("/")
   await expect(page.frameLocator('iframe[data-page="sidebar"]').locator("#name")).not.toHaveText("")
   const more = page.locator("#more-button")
@@ -16,7 +16,6 @@ test("More opens Options and closes on selection, outside taps and Escape", asyn
 
   for (const width of [320, 390]) {
     await page.setViewportSize({ width, height: 800 })
-    await page.screenshot({ path: testInfo.outputPath(`more-closed-${width}.png`) })
     await more.click()
     await expect(more).toHaveAttribute("aria-expanded", "true")
     await expect(menu).toBeVisible()
@@ -30,7 +29,6 @@ test("More opens Options and closes on selection, outside taps and Escape", asyn
       if (!itemBox) throw new Error("Missing dropdown item")
       expect(itemBox.height).toBeGreaterThanOrEqual(44)
     }
-    await page.screenshot({ path: testInfo.outputPath(`more-open-${width}.png`) })
     await more.click()
     await expect(menu).not.toBeVisible()
   }
@@ -45,7 +43,6 @@ test("More opens Options and closes on selection, outside taps and Escape", asyn
   await expect(menu).not.toBeVisible()
   await expect(page.locator('a[data-page="dex"]')).toHaveAttribute("aria-current", "page")
   await expect(more).not.toHaveAttribute("aria-current", "page")
-  await page.screenshot({ path: testInfo.outputPath("dex-history.png") })
 
   await more.click()
   await page.locator("#map-button").click()

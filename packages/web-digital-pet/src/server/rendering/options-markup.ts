@@ -8,7 +8,6 @@ const backupCopy = (key: string) =>
   `<span data-i18n="web:backup.${key}">${escapeHtml(IntlModule.translate(`backup.${key}`))}</span>`
 
 const deviceIcon = /* html */ `<svg class="option-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M2 2h8v2H2zm0 2h2v12H2zm6 0h2v12H8zm-6 12h8v2H2zm2-3h4v2H4zm10-7h8v2h-8zm0 2h2v12h-2zm6 0h2v12h-2zm-6 12h8v2h-8zm2-3h4v2h-4zM10 8h4v2h-4zm0 4h4v2h-4z"/></svg>`
-const eggIcon = /* html */ `<svg class="option-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M10 2h4v2h-4zM8 4h2v4H8zm6 0h2v4h-2zM6 8h2v4H6zm10 0h2v4h-2zM4 12h2v6H4zm14 0h2v6h-2zM6 18h2v2H6zm10 0h2v2h-2zM8 20h8v2H8zM8 10h4v4H8zm4 6h4v2h-4z"/></svg>`
 
 export const optionsMarkup = /* html */ `
 <dialog id="options-dialog" class="web-dialog" aria-labelledby="options-title">
@@ -26,11 +25,6 @@ export const optionsMarkup = /* html */ `
       <div class="select-control"><select id="theme-select"><option value="lcd" data-i18n="web:theme.lcd">LCD</option><option value="color" data-i18n="web:theme.color">${escapeHtml(IntlModule.translate("theme.color"))}</option></select></div>
     </section>
 
-    <fieldset id="new-partner-options"><legend class="sr-only" data-i18n="web:optionsMarkup.browserCompanionOptions">${escapeHtml(IntlModule.translate("optionsMarkup.browserCompanionOptions"))}</legend>
-      <section class="new-partner-section"><div class="action-heading">${eggIcon}<div><h3 data-i18n="web:optionsMarkup.aNewJourney">${escapeHtml(IntlModule.translate("optionsMarkup.aNewJourney"))}</h3><p class="section-description" data-i18n="web:optionsMarkup.startFreshKeepYourPastCompanions">${escapeHtml(IntlModule.translate("optionsMarkup.startFreshKeepYourPastCompanions"))}</p></div></div>
-        <button id="new-partner" class="wide-action" type="button">${actionIcon("add")}<span data-i18n="web:optionsMarkup.startANewEgg">${escapeHtml(IntlModule.translate("optionsMarkup.startANewEgg"))}</span></button>
-      </section>
-    </fieldset>
     ${accountSettingsMarkup}
     <section class="save-backups" aria-labelledby="save-backups-title">
       <h3 id="save-backups-title" data-i18n="web:online.account">${escapeHtml(IntlModule.translate("online.account"))}</h3>
@@ -75,9 +69,9 @@ export const optionsMarkup = /* html */ `
         </div>
         <p id="experience-description" class="setting-caption"></p>
       </section>
-      <section class="devices-section"><div class="action-heading">${deviceIcon}<div><h3 data-i18n="web:optionsMarkup.connectDevices">${escapeHtml(IntlModule.translate("optionsMarkup.connectDevices"))}</h3></div></div>
+      <section class="devices-section" hidden><div class="action-heading">${deviceIcon}<div><h3 data-i18n="web:optionsMarkup.connectDevices">${escapeHtml(IntlModule.translate("optionsMarkup.connectDevices"))}</h3></div></div>
         <div id="paired-device" class="paired-card" hidden><span class="card-label" data-i18n="web:optionsMarkup.pairedDevice">${escapeHtml(IntlModule.translate("optionsMarkup.pairedDevice"))}</span><p id="pair-linked"></p><button id="pair-sync" class="primary-action" type="button" disabled><span data-i18n="web:optionsMarkup.syncCompanion">${escapeHtml(IntlModule.translate("optionsMarkup.syncCompanion"))}</span><span aria-hidden="true">↓</span></button><p class="setting-caption" data-i18n="web:optionsMarkup.bringsTheOtherDeviceSSaveHereWith">${escapeHtml(IntlModule.translate("optionsMarkup.bringsTheOtherDeviceSSaveHereWith"))}</p></div>
-        <button id="pair-button" class="wide-action" type="button"><span id="pair-button-label" data-i18n="web:controller.pairDevices">${escapeHtml(IntlModule.translate("controller.pairDevices"))}</span><span aria-hidden="true">→</span></button>
+        <button id="pair-button" class="wide-action" type="button" aria-haspopup="dialog" aria-controls="pair-dialog" disabled><span id="pair-button-label" data-i18n="web:controller.pairDevices">${escapeHtml(IntlModule.translate("controller.pairDevices"))}</span><span aria-hidden="true">→</span></button>
         <button id="pair-forget" class="text-action" type="button" hidden data-i18n="web:optionsMarkup.forgetPairedDevice">${escapeHtml(IntlModule.translate("optionsMarkup.forgetPairedDevice"))}</button>
         <p id="pair-summary" class="connection-status" role="status" aria-live="polite"></p>
       </section>

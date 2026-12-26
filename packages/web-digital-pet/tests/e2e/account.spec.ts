@@ -4,7 +4,7 @@ import { linkSocialPeers, readPet, seedSocialPet } from "./helpers/social-peers.
 
 test("adoption preserves the existing local game, uploads only on request and restores with a previous copy", async ({
   page,
-}, testInfo) => {
+}) => {
   await page.setViewportSize({ width: 390, height: 844 })
   const errors: string[] = []
   page.on("pageerror", (error) => errors.push(error.message))
@@ -72,12 +72,9 @@ test("adoption preserves the existing local game, uploads only on request and re
   await page.locator("#online-save").click()
   await expect(page.locator(".online-backup-row")).toHaveCount(1)
   await expect(page.locator("#online-list")).toHaveText(/close/i)
-  await page.locator(".online-backup-row").scrollIntoViewIfNeeded()
-  await page.screenshot({ path: testInfo.outputPath("account-backups-mobile.png") })
   await seedSocialPet(page, "new-local-pet", "4-001")
   await page.locator(".online-backup-row button").first().click()
   await expect(page.locator("#online-preview")).toBeVisible()
-  await page.screenshot({ path: testInfo.outputPath("account-restore-mobile.png") })
   expect((await readPet(page)).partnerId).toBe("new-local-pet")
   await page.locator("#online-restore").click()
   await expect.poll(async () => (await readPet(page)).partnerId).toBe("legacy-pet")
@@ -146,7 +143,7 @@ test("an old backup preview cannot overwrite the game after switching accounts",
   expect((await readPet(page)).partnerId).toBe("current-b")
 })
 
-test("Google welcome fits narrow screens and dismissing it keeps the local game", async ({ page }, testInfo) => {
+test("Google welcome fits narrow screens and dismissing it keeps the local game", async ({ page }) => {
   await linkSocialPeers([page], false)
   await page.route("**/auth/session", (route) =>
     route.fulfill({ status: 401, contentType: "application/json", body: '{"error":"unauthorized"}' }),
@@ -164,7 +161,6 @@ test("Google welcome fits narrow screens and dismissing it keeps the local game"
     expect(box.x).toBeGreaterThanOrEqual(0)
     expect(box.x + box.width).toBeLessThanOrEqual(width)
     expect(await dialog.evaluate((element) => element.scrollWidth <= element.clientWidth)).toBe(true)
-    await page.screenshot({ path: testInfo.outputPath(`google-welcome-${width}.png`) })
   }
   await page.keyboard.press("Escape")
   await expect(dialog).toBeHidden()

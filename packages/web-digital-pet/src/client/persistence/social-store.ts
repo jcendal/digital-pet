@@ -6,6 +6,7 @@ import {
   type Event,
   emptySocial,
   type Profile,
+  pendingGift,
   pendingTrade,
   type SocialState,
   type Trade,
@@ -63,6 +64,7 @@ export const queueSocial = (
   event: Event,
   id: string = crypto.randomUUID(),
   expected?: OnlineContext,
+  recipient?: Profile,
 ): Promise<string> =>
   updateSocial(async (s, store) => {
     if (expected) await assertContext(store, expected)
@@ -90,14 +92,15 @@ export const queueSocial = (
     }
     if (Object.values(s.outbox).filter((r) => r.state === "pending").length >= 256) throw new Error("social.full")
     if (event.kind === "gift") {
+      if (pendingGift(s, code)) throw new Error("social.giftPending")
       if (s.giftDays[code] === event.day) throw new Error("social.giftLimit")
-      s.giftDays[code] = event.day
+      // The server determines the day and acknowledges the gift before we use the daily allowance.
     }
     s.outbox[id] = {
       id,
       code,
       event,
-      profile: s.friends[code]?.profile ?? { alias: "PLAYER", nodeId: null, revision: 0 },
+      profile: s.friends[code]?.profile ?? recipient ?? { alias: "PLAYER", nodeId: null, revision: 0 },
       createdAt: Date.now(),
       state: "pending",
       delivery: "unavailable",

@@ -5,7 +5,7 @@ import { onlineWire, type WireListener } from "./online-wire.ts"
 
 type Listeners = {
   ready: (code: string) => void
-  incoming: (connection: OnlineConnection) => void
+  incoming: (connection: OnlineConnection, friend?: string) => void
   disconnected: () => void
   error: (message: string) => void
 }
@@ -125,7 +125,7 @@ export class OnlineEndpoint implements WireListener {
       if (this.links.has(value.channel)) return
       const link = this.connection(value.peer)
       this.links.set(value.channel, link)
-      this.listeners.incoming(link)
+      this.listeners.incoming(link, typeof value.friend === "string" ? value.friend : undefined)
       link.activate(value.channel)
     } else if (value.kind === "frame") {
       const frame = parseFrame(value.frame)

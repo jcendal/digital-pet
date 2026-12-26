@@ -24,7 +24,7 @@ import {
 import { initOnlineAccount } from "../account/controller.ts"
 import type { BrowserBattleControls } from "../battle/controller.ts"
 import type { BrowserPairingControls } from "../pairing/controller.ts"
-import { openNewEgg, registerTeamBusyGuard } from "../team/controller.ts"
+import { registerTeamBusyGuard } from "../team/controller.ts"
 import { setVisualTheme, visualTheme } from "../theme/controller.ts"
 
 const byId = <T extends HTMLElement>(id: string): T => document.getElementById(id) as T
@@ -75,7 +75,6 @@ export const initBrowserOptions = async (): Promise<void> => {
   const computer = byId<HTMLInputElement>("source-computer")
   const browser = byId<HTMLInputElement>("source-browser")
   const fieldset = byId<HTMLFieldSetElement>("browser-options")
-  const newPartnerOptions = byId<HTMLFieldSetElement>("new-partner-options")
   const slider = byId<HTMLInputElement>("experience-level")
   const description = byId<HTMLElement>("experience-description")
   const status = byId<HTMLElement>("options-status")
@@ -165,7 +164,7 @@ export const initBrowserOptions = async (): Promise<void> => {
   const refreshSettings = async (): Promise<void> => {
     if (source !== "browser") return
     const pet = await readLocalState()
-    byId("growth-help").hidden = !pet.webXP
+    byId("growth-help").hidden = document.documentElement.dataset.saveHost === "browser" || !pet.webXP
     byId("experience-control").closest("section")!.hidden = Boolean(pet.webXP)
     const level = pet.experienceLevel ?? "high"
     slider.value = String(levels.indexOf(level))
@@ -178,7 +177,6 @@ export const initBrowserOptions = async (): Promise<void> => {
     browser.checked = source === "browser"
     fieldset.disabled = source !== "browser"
     byId<HTMLFieldSetElement>("browser-backup-options").disabled = source !== "browser"
-    newPartnerOptions.disabled = source !== "browser"
     byId("browser-options-hint").hidden = source === "browser"
     backupConfirm.hidden = true
     pendingBackup = null
@@ -411,15 +409,6 @@ export const initBrowserOptions = async (): Promise<void> => {
     }
   })
   registerTeamBusyGuard(() => Boolean(pairing?.busy || battles?.busy || social?.busy))
-  byId("new-partner").addEventListener("click", () => {
-    if (source !== "browser") return
-    if (pairing?.busy || battles?.busy || social?.busy) {
-      status.textContent = IntlModule.translate("controller.finishTheCurrentTransferOrBattleFirst")
-      return
-    }
-    dialog.close()
-    openNewEgg()
-  })
   window.addEventListener("digital-pet:save-updated", () => {
     void refreshSettings()
   })
@@ -448,10 +437,11 @@ export const initBrowserOptions = async (): Promise<void> => {
     const module = await import("../social/controller.ts")
     social = await module.initBrowserSocial(
       () => Boolean(pairing?.busy || battles?.busy),
-      (accountId) => {
+      (accountId, local, remote) => {
         if (!battles) throw new Error("social.offline")
-        battles.challengeFriend(accountId)
+        battles.challengeFriend(accountId, local, remote)
       },
+      (online, friends) => battles?.updatePresence(online, friends),
     )
     social.setBrowserEnabled(source === "browser")
   } catch {

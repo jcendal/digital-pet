@@ -7,8 +7,15 @@ import {
 } from "../../../shared/scene-motion.ts"
 import { webAsset } from "../../platform/assets.ts"
 
-export const initPartnerScenery = () => {
+export const initPartnerScenery = (stepDuration: number) => {
   const arena = document.querySelector<HTMLElement>(".arena")!
+  const artwork = document.querySelector<SVGSVGElement>("#artwork")!
+  const pet = document.getElementById("pet-partner")!
+  let step: Animation[] = []
+  const stopStep = () => {
+    for (const animation of step) animation.cancel()
+    step = []
+  }
   const scenery = document.createElement("div")
   scenery.className = "world-scenery"
   scenery.setAttribute("aria-hidden", "true")
@@ -44,6 +51,7 @@ export const initPartnerScenery = () => {
     track.style.transform = `translateX(${offset}px)`
   }
   new ResizeObserver(() => {
+    stopStep()
     const nextWidth = arena.clientWidth
     if (width > 0 && nextWidth > 0) offset *= nextWidth / width
     width = nextWidth
@@ -61,6 +69,7 @@ export const initPartnerScenery = () => {
   }
   const setLocation = (next: string) => {
     if (locationId === next) return
+    stopStep()
     locationId = next
     offset = 0
     previous = undefined
@@ -72,14 +81,27 @@ export const initPartnerScenery = () => {
 
   return {
     setLocation,
+    stopStep,
     update(motion: SceneMotion | undefined) {
       if (!motion) {
+        stopStep()
         previous = undefined
         direction = 0
         return
       }
       adventureSpeed = motion.adventuring === true
       direction = landscapeDirection(previous, motion)
+      // The renderer has already placed the new pose. Slide it and its hit area
+      // from the previous column without advancing the simulation or polling storage.
+      if (direction && previous && !adventureSpeed && !reducedMotion.matches && visible()) {
+        const delta = previous.offset - motion.offset
+        const scale = artwork.getScreenCTM()?.a
+        if (scale && Math.abs(delta) === 1) {
+          step = [artwork, pet].map((element) =>
+            element.animate([{ translate: `${delta * scale}px 0` }, { translate: "0px 0" }], stepDuration),
+          )
+        }
+      }
       previous = motion
       lastMotionAt = performance.now()
       if (direction && requested === undefined && enabled() && visible()) {

@@ -1,8 +1,15 @@
 import { DIGIMON_CATALOG } from "@jcendal/digital-pet-core/data/catalog.ts"
 import { duelOdds } from "@jcendal/digital-pet-core/domain/adventure-duel-odds.ts"
-import { proposeRoute, type RouteInput } from "@jcendal/digital-pet-core/domain/adventure-route.ts"
+import {
+  expeditionRoute,
+  proposeRoute,
+  type RouteInput,
+  type RouteProposal,
+} from "@jcendal/digital-pet-core/domain/adventure-route.ts"
+import { tacticsFor } from "@jcendal/digital-pet-core/domain/adventure-tactics.ts"
 import type { BossVictory } from "@jcendal/digital-pet-core/domain/boss-victory.ts"
 import { combatOdds } from "@jcendal/digital-pet-core/domain/combat-odds.ts"
+import type { DigimonNode } from "@jcendal/digital-pet-core/domain/digimon-node.ts"
 import {
   getRegion,
   getRegionBosses,
@@ -12,19 +19,23 @@ import {
 import { defeatedBossSlot } from "@jcendal/digital-pet-fields/data/bosses.ts"
 import type { WorldVisit } from "@jcendal/digital-pet-fields/domain/world.ts"
 import { formOf, type WebPartner } from "../pet/web-experience.ts"
-export type CombatVersion = 1 | 2
-export const journeyOdds = (version: CombatVersion) => {
-  if (version === 2) return duelOdds
-  if (version === 1) return combatOdds
+export type CombatVersion = 1 | 2 | 3
+export const isCombatVersion = (version: unknown): version is CombatVersion =>
+  version === 1 || version === 2 || version === 3
+export const interactive = (version: unknown) => version === 2 || version === 3
+export const journeyOdds = (version: CombatVersion) => (player: DigimonNode, opponent: DigimonNode) => {
+  if (interactive(version))
+    return duelOdds(player.combatStats, opponent.combatStats, version === 3 ? tacticsFor(opponent) : undefined)
+  if (version === 1) return combatOdds(player.combatStats, opponent.combatStats)
   throw new Error("Unsupported combat version")
 }
 export const regionInput = (
   partner: WebPartner,
   regionId: string,
   slot: 0 | 1,
-  version: CombatVersion = 2,
+  version: CombatVersion = 3,
 ): RouteInput => ({
-  withLives: version === 2,
+  withLives: interactive(version),
   odds: journeyOdds(version),
   partner: formOf(partner),
   slot,
@@ -38,16 +49,13 @@ export const regionalSlots = (regionId: string, victories: readonly BossVictory[
     .map((slot) => ({ slot, earned: defeatedBossSlot(regionId, slot, victories) }))
     .sort((a, b) => Number(a.earned) - Number(b.earned))
 
-export const previewTrip = (
+const describeTrip = (
   partner: WebPartner,
   visit: WorldVisit,
   slot: 0 | 1,
-  choice: "boss" | "recommended",
-  random: () => number,
-  combat: CombatVersion = 2,
+  combat: CombatVersion,
+  result: RouteProposal,
 ) => {
-  if (!isWorldVisit(visit)) throw new Error("Invalid destination")
-  const result = proposeRoute(regionInput(partner, visit.regionId, slot, combat), random, choice)
   if (result.kind === "ready")
     return {
       ...result,
@@ -60,4 +68,36 @@ export const previewTrip = (
     }
   return result
 }
-export type TripPreview = Extract<ReturnType<typeof previewTrip>, { kind: "ready" }>
+export type TripPreview = Extract<ReturnType<typeof describeTrip>, { kind: "ready" }>
+
+// Reproduce pre-lane journeys for compatibility fixtures.
+export const previewTrip = (
+  partner: WebPartner,
+  visit: WorldVisit,
+  slot: 0 | 1,
+  choice: "boss" | "recommended",
+  random: () => number,
+  combat: 1 | 2 = 2,
+) => {
+  if (!isWorldVisit(visit)) throw new Error("Invalid destination")
+  const input = regionInput(partner, visit.regionId, slot, combat)
+  return describeTrip(partner, visit, slot, combat, proposeRoute(input, random, choice))
+}
+
+export const BOSS_CHANCE = 0.15
+export const drawTrip = (
+  partner: WebPartner,
+  visit: WorldVisit,
+  victories: readonly BossVictory[],
+  random: () => number,
+) => {
+  if (!isWorldVisit(visit)) throw new Error("Invalid destination")
+  const boss = random() < BOSS_CHANCE
+  const slots = regionalSlots(visit.regionId, victories)
+  const pool = slots.filter((item) => !item.earned)
+  const candidates = pool.length ? pool : slots
+  const chosen = candidates[Math.floor(random() * candidates.length)]
+  if (!chosen) throw new Error("Invalid boss roll")
+  const input = regionInput(partner, visit.regionId, chosen.slot)
+  return describeTrip(partner, visit, chosen.slot, 3, expeditionRoute(input, random, boss ? "boss" : "reward"))
+}

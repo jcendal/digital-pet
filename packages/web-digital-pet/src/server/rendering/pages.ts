@@ -4,7 +4,7 @@ import { buildIntlBrowserScript } from "@jcendal/digital-pet-intl/browser-script
 import { catalogs as webviewCatalogs } from "@jcendal/digital-pet-webviews/i18n"
 import { buildDexWebviewHtml } from "@jcendal/digital-pet-webviews/panels/dex/dex-render.ts"
 import { buildHistoryWebviewHtml } from "@jcendal/digital-pet-webviews/panels/history/history-render.ts"
-import { TEAM_SCRIPT, TEAM_STYLES } from "@jcendal/digital-pet-webviews/panels/team/team-render.ts"
+import { TEAM_STYLES } from "@jcendal/digital-pet-webviews/panels/team/team-render.ts"
 import { worldMapMarkup, worldMapScript } from "@jcendal/digital-pet-webviews/panels/world/map-render.ts"
 import { escapeHtml } from "@jcendal/digital-pet-webviews/shared/escape-html.ts"
 import { PANEL_THEME } from "@jcendal/digital-pet-webviews/shared/theme.ts"
@@ -13,7 +13,7 @@ import { IntlModule, catalogs as webCatalogs } from "../../shared/i18n.ts"
 import { accountDialogMarkup } from "./account-markup.ts"
 import { assetUrl, type WebResources } from "./build-resources.ts"
 import { dexMarkup } from "./dex-markup.ts"
-import { dexModel, historyModel } from "./host-models.ts"
+import { historyModel, initialDexModel } from "./host-models.ts"
 import { navigationMarkup } from "./navigation-markup.ts"
 import { optionsMarkup } from "./options-markup.ts"
 import { socialMarkup } from "./social-markup.ts"
@@ -39,7 +39,7 @@ export const renderPage = (page: "sidebar" | "dex" | "history", web: WebResource
     page === "sidebar"
       ? buildSidebarWebviewHtml(nonce, resources)
       : page === "dex"
-        ? buildDexWebviewHtml(dexModel(), resources)
+        ? buildDexWebviewHtml(initialDexModel(), resources)
         : buildHistoryWebviewHtml(historyModel(), resources)
   const withWorld =
     page === "sidebar"
@@ -55,7 +55,7 @@ export const renderPage = (page: "sidebar" | "dex" | "history", web: WebResource
     .replace("script-src 'nonce-", "script-src 'self' 'nonce-")
     .replace("style-src 'unsafe-inline'", "style-src 'self' 'unsafe-inline'")
     .replace("</head>", `${noTranslationMeta}${web.entryTags("frame")}</head>`)
-    .replace("<body>", `<body data-page="${page}">`)
+    .replace("<body>", `<body data-page="${page}"${page === "dex" ? " data-dex-loading" : ""}>`)
 }
 
 export const renderShell = (page: "sidebar" | "dex" | "history", web: WebResources): string => {
@@ -67,5 +67,5 @@ export const renderShell = (page: "sidebar" | "dex" | "history", web: WebResourc
     assetUrl(web, "/maps/file-island.svg"),
     (id) => assetUrl(web, `/regions/${id}/scene.svg`),
     LOCATIONS.filter((place) => web.assets[`/regions/${place.id}/background.png`]).map((place) => place.id),
-  )}${socialMarkup()}</div>${navigationMarkup(page)}${optionsMarkup}${accountDialogMarkup}<style>${TEAM_STYLES}</style><script nonce="${nonce}">${buildIntlBrowserScript({ web: webCatalogs, webviews: webviewCatalogs }, true)}</script><script nonce="${nonce}">${worldMapScript}</script><script nonce="${nonce}">${TEAM_SCRIPT}</script>${web.entryTags("shell")}</body></html>`
+  )}${socialMarkup()}</div>${navigationMarkup(page)}${optionsMarkup}${accountDialogMarkup}<style>${TEAM_STYLES}</style><script nonce="${nonce}">${buildIntlBrowserScript({ web: webCatalogs, webviews: webviewCatalogs }, true)}</script><script nonce="${nonce}">${worldMapScript}</script>${web.entryTags("shell")}</body></html>`
 }

@@ -10,6 +10,7 @@ import { buildHistoryPanelModel } from "@jcendal/digital-pet-webviews/panels/his
 import { buildTeamPanelModel } from "@jcendal/digital-pet-webviews/panels/team/team-model.ts"
 import { buildWorldPanelModel } from "@jcendal/digital-pet-webviews/panels/world/world-model.ts"
 import { buildSidebarPresentation } from "@jcendal/digital-pet-webviews/sidebar/sidebar-presenter.ts"
+import { evolutionRoutes } from "../../domain/pet/evolution-routes.ts"
 import { archiveFor, settingsFor } from "../../domain/pet/models.ts"
 import { localTeam } from "../../domain/pet/team.ts"
 import { formOf } from "../../domain/pet/web-experience.ts"
@@ -18,6 +19,7 @@ import { isPresentingEvolution } from "../features/partner/presentation.ts"
 import {
   cleanPoop as persistCleanPoop,
   petEgg as persistPetEgg,
+  readDexState,
   readLocalState,
   readPendingBattle,
 } from "../persistence/pet-store.ts"
@@ -35,6 +37,7 @@ let currentPartner = ""
 export const isKnownNode = (id: string): boolean => DIGIMON_CATALOG.byId.has(id)
 
 const requirementLabel = (partner: Parameters<typeof formOf>[0]) => {
+  if (partner.routes?.target) return IntlModule.translate("guide.pending")
   const wins = partner.xp.combatVictories
   const piles = partner.hygiene?.poops.length ?? 0
   const needed = formOf(partner)
@@ -69,6 +72,11 @@ export const sidebar = async (requestedWidth: number) => {
   const presentation = buildSidebarPresentation(snapshot, settingsFor(state))
   const xp = state.webXP
   const retry = xp?.xp.completion?.trial === "retry"
+  const tracking =
+    xp?.routes?.target && xp.currentNodeId === state.currentNodeId && !state.pendingEvolution
+      ? evolutionRoutes(formOf(xp), xp.routes, state.bossVictories).find((item) => item.id === xp.routes?.target)
+      : undefined
+  const task = tracking?.conditions.find((c) => c.count < c.required)
   const growthLabel =
     !xp || xp.currentNodeId !== state.currentNodeId
       ? "XP"
@@ -76,9 +84,17 @@ export const sidebar = async (requestedWidth: number) => {
         ? IntlModule.translate("route.draw")
         : !hasNormalBranch(formOf(xp))
           ? IntlModule.translate("route.mastery") + " " + xp.xp.mastery
-          : xp.xp.completion && !state.pendingEvolution
-            ? requirementLabel(xp)
-            : "XP"
+          : task
+            ? IntlModule.translate("guide." + (task.kind === "wins" ? "explore" : task.kind)) +
+              " · " +
+              task.count +
+              " / " +
+              task.required
+            : tracking
+              ? IntlModule.translate("guide." + (tracking.goal === "natural" ? "following" : "completed"))
+              : xp.xp.completion && !state.pendingEvolution
+                ? requirementLabel(xp)
+                : "XP"
   const mood = hygieneMood(state.hygiene, Date.now())
   const identity = presentation.partner
   const partnerKey = identity ? `${identity.sprite}:${identity.isDigitama}` : ""
@@ -92,6 +108,10 @@ export const sidebar = async (requestedWidth: number) => {
   const frame = isPresentingEvolution() ? animation.output() : animation.dispatch({ kind: "tick" })
   const adventuring = adventureTraveling() || adventureEncounterPending()
   return {
+    canViewRoutes: Boolean(
+      xp && !battle && !adventuring && !state.pendingEvolution && formOf(xp).stage && hasNormalBranch(formOf(xp)),
+    ),
+    tracking: Boolean(tracking),
     pending: Boolean(state.pendingEvolution) && !battle && !retry,
     retry: retry && xp && !battle ? { partnerId: xp.partnerId, revision: xp.revision } : undefined,
     food: {
@@ -190,10 +210,12 @@ export const petPartner = async (width: number, active: () => boolean) => {
 }
 
 export const dex = async () => {
-  const state = await readLocalState()
+  const { saveId, state } = await readDexState()
   const model = buildDexPanelModel(archiveFor(state), DIGIMON_CATALOG, settingsFor(state))
   return {
     ...model,
+    saveId,
+    state,
     currentNodeId: state.currentNodeId,
     message: IntlModule.translate("browserSession.discoveriesAreSavedInThisBrowser"),
     messageKey: "web:browserSession.discoveriesAreSavedInThisBrowser",

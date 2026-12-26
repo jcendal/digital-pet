@@ -4,12 +4,10 @@ import { themeContextOptions } from "./helpers/theme.ts"
 
 test("Arena selection persists separately from the principal and battles reward the selected reserve", async ({
   browser,
-}, info) => {
+}) => {
   test.setTimeout(90000)
-  const contexts = await Promise.all([
-    browser.newContext({ ...themeContextOptions, locale: "es-ES" }),
-    browser.newContext({ ...themeContextOptions, locale: "es-ES" }),
-  ])
+  const options = { ...themeContextOptions, locale: "es-ES", reducedMotion: "reduce" } as const
+  const contexts = await Promise.all([browser.newContext(options), browser.newContext(options)])
   const alice = await contexts[0].newPage()
   const bob = await contexts[1].newPage()
   await linkSocialPeers([alice, bob])
@@ -52,7 +50,6 @@ test("Arena selection persists separately from the principal and battles reward 
     await alice.locator("#social-choose-team").click()
     await expect(alice.locator("#social-dialog")).toBeVisible()
     await expect(alice).toHaveURL(/#combat$/)
-    await alice.screenshot({ path: info.outputPath("arena-chooser.png") })
     await alice.locator('[data-social-action="choose-fighter"][data-id="alice-reserve"]').click()
     await expect(alice.locator("#social-current")).toContainText("Tentomon")
     expect((await readPet(alice)).partnerId).toBe("alice")
@@ -66,11 +63,12 @@ test("Arena selection persists separately from the principal and battles reward 
     await alice.locator("#social-code-battle summary").click()
     await expect(bob.locator("#battle-own-code")).toHaveText(/^\d{6}$/)
     const opponentCode = (await bob.locator("#battle-own-code").textContent()) ?? ""
-    expect(opponentCode).toMatch(/^\d{6}$/)
     await alice.locator("#battle-target").fill(opponentCode)
     await alice.locator("#battle-request").click()
     await expect(bob.locator("#battle-incoming-text")).toContainText("Tentomon")
     await bob.locator("#battle-accept").click()
+    for (const page of [alice, bob])
+      await page.frameLocator('iframe[data-page="sidebar"]').locator('[data-route-action="auto"]').click()
     const pending = () =>
       alice.evaluate(async () => {
         const url = "/src/client/persistence/pet-store.ts"
@@ -78,16 +76,25 @@ test("Arena selection persists separately from the principal and battles reward 
           import("../../src/domain/battle/saved-battle.ts").PendingBattle | undefined
         >
       })
-    await expect.poll(async () => (await pending())?.rewardTarget?.partnerId).toBe("alice-reserve")
-    const battle = await pending()
-    expect(battle?.challenger.nodeId).toBe("3-073")
+    // Reduced motion shortens the last exchange. Read the outcome and target in the same transaction.
+    let won = false
+    await expect
+      .poll(
+        async () => {
+          const battle = await pending()
+          if (battle) won = battle.plan.outcome === battle.localSide
+          return battle
+        },
+        { timeout: 60000, intervals: [100] },
+      )
+      .toMatchObject({ rewardTarget: { partnerId: "alice-reserve" }, challenger: { nodeId: "3-073" } })
     await expect.poll(pending, { timeout: 60000 }).toBeUndefined()
     const after = await readPet(alice)
     expect(after.partnerId).toBe("alice")
     expect(after.currentNodeId).toBe("3-001")
     expect(after.gauge).toBe(100)
     expect(after.reserve?.partnerId).toBe("alice-reserve")
-    if (battle?.plan.outcome === battle?.localSide) expect(after.reserve?.gauge).toBeGreaterThan(100)
+    if (won) expect(after.reserve?.gauge).toBeGreaterThan(100)
     else expect(after.reserve?.gauge).toBe(100)
   } finally {
     await Promise.all(contexts.map((context) => context.close()))

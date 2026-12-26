@@ -5,6 +5,7 @@ import { IntlModule as ViewIntl } from "@jcendal/digital-pet-webviews/i18n.ts"
 import { buildEggCollectionModel } from "@jcendal/digital-pet-webviews/panels/team/egg-model.ts"
 import { buildTeamPanelModel } from "@jcendal/digital-pet-webviews/panels/team/team-model.ts"
 import { settingsFor } from "../../../domain/pet/models.ts"
+import type { LocalPartnerState } from "../../../domain/pet/progress.ts"
 import { localTeam } from "../../../domain/pet/team.ts"
 import {
   applyBrowserTeamCommand,
@@ -14,15 +15,19 @@ import {
 } from "../../persistence/pet-store.ts"
 import { browserSaveSelected, refreshBrowserViews } from "../../platform/save-source.ts"
 
+// The displayed form can lag behind settlement during an evolution reveal.
+const progress = (partner: LocalPartnerState) => {
+  const active = partner.webXP
+  if (!active) return undefined
+  return active.currentNodeId === partner.currentNodeId
+    ? { wins: active.xp.combatVictories, mastery: active.xp.mastery }
+    : {}
+}
+
 let interactionBusy = () => false
 export const registerTeamBusyGuard = (guard: () => boolean): void => {
   interactionBusy = guard
 }
-export const openNewEgg = (): void => {
-  window.dispatchEvent(new CustomEvent("digital-pet:navigate", { detail: "/dex?tab=team" }))
-  window.dispatchEvent(new Event("digital-pet:new-egg"))
-}
-
 export const initBrowserTeam = async (): Promise<void> => {
   let refreshing = false
   let submitting = false
@@ -39,15 +44,24 @@ export const initBrowserTeam = async (): Promise<void> => {
           readPendingBattle(),
         ])
         if (!browserSaveSelected()) return
+        const model = buildTeamPanelModel(
+          localTeam(state),
+          settingsFor(state),
+          true,
+          interactionBusy() || Boolean(battle) || adventureBusy(adventure),
+          { principal: state.originEggId, reserve: state.reserve?.originEggId },
+        )
         deliver({
           type: "team-model",
-          model: buildTeamPanelModel(
-            localTeam(state),
-            settingsFor(state),
-            true,
-            interactionBusy() || Boolean(battle) || adventureBusy(adventure),
-            { principal: state.originEggId, reserve: state.reserve?.originEggId },
-          ),
+          model: {
+            ...model,
+            principal: model.principal && {
+              ...model.principal,
+              progress: progress(state),
+              journey: state.reserve ? undefined : state.events.slice(-5).map((event) => event.currentNodeId),
+            },
+            reserve: model.reserve && state.reserve ? { ...model.reserve, progress: progress(state.reserve) } : null,
+          },
         })
         deliver({ type: "eggs-model", eggs: buildEggCollectionModel(discoveredEggFamilies(state.bossVictories ?? [])) })
       } else {
@@ -57,11 +71,10 @@ export const initBrowserTeam = async (): Promise<void> => {
         if (browserSaveSelected()) return
         deliver({ type: "team-model", model: data.model })
         deliver({ type: "eggs-model", eggs: data.eggs })
-        const status = document.getElementById("team-status")
-        if (status) status.textContent = ViewIntl.translate("team.computerHint")
       }
     } finally {
       refreshing = false
+      if (browser !== browserSaveSelected()) await refresh()
     }
   }
   const act = async (action: unknown, reply?: (data: unknown) => void) => {

@@ -38,9 +38,7 @@ export const artwork = renderPositionedArtwork(animation.output(), 50);
   return module.exports
 }
 
-test("Cursor adventure keeps the pet above a continuously moving landscape and pauses cleanly", async ({
-  page,
-}, testInfo) => {
+test("Cursor adventure keeps the pet above a continuously moving landscape and pauses cleanly", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" })
   const { html, artwork } = preview()
   await page.addInitScript(() => {
@@ -136,7 +134,6 @@ test("Cursor adventure keeps the pet above a continuously moving landscape and p
   await expect(scenery).toHaveCSS("transition-duration", "0s")
   await page.emulateMedia({ reducedMotion: "no-preference" })
   await expect(scenery).toHaveCSS("background-position-x", "-120px")
-  await page.screenshot({ path: testInfo.outputPath("cursor-adventure.png") })
   await page.evaluate(() => {
     window.postMessage(
       {

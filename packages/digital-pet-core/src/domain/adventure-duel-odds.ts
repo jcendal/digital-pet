@@ -1,68 +1,86 @@
 import { accuracy, GUARD_RATE, GUARDS, HEAVY_RATE } from "./adventure-duel.ts"
+import { AUTO_TACTICS, orderRates, type Tactics } from "./adventure-tactics.ts"
 import { COMBAT_POLICY, type CombatStats, hitProbability } from "./combat.ts"
 import type { CombatOdds } from "./combat-odds.ts"
 
-// Compile the acyclic guard/aim graph once. Counts of attempts and guards spent
-// imply the round. Normal and heavy share the same next state after firing.
+// The graph is acyclic. Guard counts and attempts imply the round. Only a
+// smart rival needs separate successors for the player's two types of shot.
 type Track = { guards: number; aim: number }
-type Branch = { mass: number; player: number; opponent: number; next: number; lastSingle: boolean }
+type Move = "guard" | "shot" | "attack" | "heavy"
+type Branch = { left: Move; right: Move; next: number; lastSingle: boolean }
+type State = { a: Track; b: Track; lastHeavy: boolean; branches: Branch[] }
 const size = COMBAT_POLICY.hitsToWin
 const scores = size * size
-const graph: Branch[][] = []
-const nodeIds = new Map<number, number>()
 const trackId = (t: Track) => t.guards * 3 + t.aim
-const guardRate = (t: Track) => (t.guards ? GUARD_RATE : 0)
-const shotIndex = (a: Track, b: Track, guarded: boolean) => 1 + trackId(a) * 3 + (guarded ? 2 : b.guards ? 1 : 0)
-const step = (t: Track, guard: boolean) =>
-  guard ? { guards: t.guards - 1, aim: t.aim + 1 } : { guards: t.guards, aim: 0 }
-const compile = (a: Track, b: Track, attempts: number): number => {
-  const key = attempts * 100 + trackId(a) * 10 + trackId(b)
-  const known = nodeIds.get(key)
-  if (known !== undefined) return known
-  const branches: Branch[] = []
-  for (const left of [false, true])
-    for (const right of [false, true]) {
-      const mass = (left ? guardRate(a) : 1 - guardRate(a)) * (right ? guardRate(b) : 1 - guardRate(b))
-      if (!mass) continue
-      const used = attempts + 2 - Number(left) - Number(right)
-      branches.push({
-        mass,
-        player: left ? 0 : shotIndex(a, b, right),
-        opponent: right ? 0 : shotIndex(b, a, left),
-        next: used >= COMBAT_POLICY.maxShots ? -1 : compile(step(a, left), step(b, right), used),
-        lastSingle: used > COMBAT_POLICY.maxShots,
-      })
-    }
-  const index = graph.push(branches) - 1
-  nodeIds.set(key, index)
-  return index
+const step = (t: Track, move: Move) =>
+  move === "guard" ? { guards: t.guards - 1, aim: t.aim + 1 } : { guards: t.guards, aim: 0 }
+
+const compile = (remember: boolean) => {
+  const graph: State[] = []
+  const ids = new Map<number, number>()
+  const visit = (a: Track, b: Track, attempts: number, lastHeavy: boolean): number => {
+    const key = (attempts * 100 + trackId(a) * 10 + trackId(b)) * 2 + Number(lastHeavy)
+    const known = ids.get(key)
+    if (known !== undefined) return known
+    const branches: Branch[] = []
+    const moves: Move[] = remember ? ["attack", "heavy", "guard"] : ["shot", "guard"]
+    for (const left of moves)
+      for (const right of ["shot", "guard"] as const) {
+        if ((left === "guard" && !a.guards) || (right === "guard" && !b.guards)) continue
+        const used = attempts + 2 - Number(left === "guard") - Number(right === "guard")
+        branches.push({
+          left,
+          right,
+          next: used >= COMBAT_POLICY.maxShots ? -1 : visit(step(a, left), step(b, right), used, left === "heavy"),
+          lastSingle: used > COMBAT_POLICY.maxShots,
+        })
+      }
+    const index = graph.push({ a, b, lastHeavy, branches }) - 1
+    ids.set(key, index)
+    return index
+  }
+  const fresh = { guards: GUARDS, aim: 0 }
+  const root = visit(fresh, fresh, 0, false)
+  return { graph, root, live: new Float64Array(graph.length * scores) }
 }
-const fresh = { guards: GUARDS, aim: 0 }
-const root = compile(fresh, fresh, 0)
-const probabilities = (base: number) => {
-  const p = new Float64Array(28)
-  for (let guards = 0; guards <= GUARDS; guards++)
-    for (let aim = 0; aim <= GUARDS - guards; aim++) {
-      const normal = accuracy(base, aim, false),
-        heavy = accuracy(base, aim, true)
-      const offset = 1 + trackId({ guards, aim }) * 3
-      const weight = HEAVY_RATE / (1 - (guards ? GUARD_RATE : 0))
-      p[offset] = normal
-      p[offset + 1] = normal * (1 - weight) + heavy * weight
-      p[offset + 2] = heavy * weight
-    }
-  return p
+const basic = compile(false)
+const memory = compile(true)
+
+const rates = (
+  profile: Tactics | undefined,
+  self: Track,
+  rival: Track,
+  base: number,
+  counter: number,
+  lastHeavy: boolean,
+) => {
+  const { guard, heavy } = profile
+    ? orderRates(profile, self, rival, base, counter, lastHeavy)
+    : { guard: self.guards ? GUARD_RATE : 0, heavy: rival.guards ? HEAVY_RATE : 0 }
+  const normal = accuracy(base, self.aim, false)
+  const power = accuracy(base, self.aim, true)
+  const weight = heavy / (1 - guard)
+  const piercing = profile ? 1 : power
+  return {
+    mass: { guard, heavy, attack: 1 - guard - heavy, shot: 1 - guard },
+    open: { guard: 0, attack: normal, heavy: power, shot: normal * (1 - weight) + power * weight },
+    blocked: { guard: 0, attack: 0, heavy: piercing, shot: piercing * weight },
+  }
 }
-const cache = new Map<number, CombatOdds>()
-const live = new Float64Array(graph.length * scores)
-export const duelOdds = (player: CombatStats, opponent: CombatStats): CombatOdds => {
+
+const cache = new Map<string, CombatOdds>()
+export const duelOdds = (player: CombatStats, opponent: CombatStats, tactics?: Tactics): CombatOdds => {
   const attack = hitProbability(player, opponent),
     counter = hitProbability(opponent, player)
-  const key = (player.strength - opponent.evasion) * 201 + opponent.strength - player.evasion
+  const key = [
+    player.strength - opponent.evasion,
+    opponent.strength - player.evasion,
+    tactics?.skill,
+    tactics?.style,
+  ].join("/")
   const cached = cache.get(key)
   if (cached) return cached
-  const left = probabilities(attack),
-    right = probabilities(counter)
+  const { graph, root, live } = tactics?.skill === "smart" ? memory : basic
   live.fill(0)
   live[root * scores] = 1
   let win = 0,
@@ -71,15 +89,22 @@ export const duelOdds = (player: CombatStats, opponent: CombatStats): CombatOdds
   // Initiative matters only when both would win together or one attempt
   // remains. All surviving states still have the original fair coin.
   for (let i = root; i >= 0; i--) {
-    for (const branch of graph[i] ?? []) {
-      const p = left[branch.player] ?? 0,
-        q = right[branch.opponent] ?? 0
+    const state = graph[i]
+    if (!state) continue
+    const { a: playerTrack, b: opponentTrack, lastHeavy, branches } = state
+    const left = rates(tactics && AUTO_TACTICS, playerTrack, opponentTrack, attack, counter, false)
+    const right = rates(tactics, opponentTrack, playerTrack, counter, attack, lastHeavy)
+    for (const branch of branches) {
+      const probability = left.mass[branch.left] * right.mass[branch.right]
+      if (!probability) continue
+      const p = (branch.right === "guard" ? left.blocked : left.open)[branch.left]
+      const q = (branch.left === "guard" ? right.blocked : right.open)[branch.right]
       const both = branch.lastSingle ? 0 : p * q
       const a = branch.lastSingle ? p / 2 : p - both
       const b = branch.lastSingle ? q / 2 : q - both
       const neither = 1 - a - b - both
       for (let j = 0; j < scores; j++) {
-        const mass = (live[i * scores + j] ?? 0) * branch.mass
+        const mass = (live[i * scores + j] ?? 0) * probability
         if (!mass) continue
         const x = j >= scores - size,
           y = j % size === size - 1
@@ -98,6 +123,7 @@ export const duelOdds = (player: CombatStats, opponent: CombatStats): CombatOdds
     }
   }
   const result = Object.freeze({ win, loss, draw })
+  if (cache.size >= 32768) cache.clear()
   cache.set(key, result)
   return result
 }

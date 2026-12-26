@@ -1,0 +1,579 @@
+.device.dex > .screen.guide {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 0 3px;
+  gap: 0;
+  min-height: 0;
+  --blue: var(--ink);
+  --ok: var(--ink);
+  --tint: color-mix(in srgb, var(--ink) 9%, var(--lcd));
+  --tip: var(--lcd);
+  --active: var(--ink);
+  --ask: var(--muted);
+}
+[data-theme="color"] .device.dex > .screen.guide {
+  --blue: var(--display-blue);
+  --ok: var(--success);
+  --tint: color-mix(in srgb, var(--display-blue) 9%, var(--lcd));
+  --tip: var(--signal);
+  --active: var(--console);
+  --ask: var(--muted);
+}
+.dex .guide * {
+  box-sizing: border-box;
+  font: inherit;
+  color: inherit;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+  letter-spacing: normal;
+}
+.dex .guide [hidden] {
+  display: none;
+}
+.dex .guide .block {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  font:
+    var(--ui-type-body) / 1.55 "Digital Pet Pixel",
+    monospace;
+  color: var(--ink);
+  overflow: hidden;
+  outline: none;
+}
+.guide .block > :not(.content),
+.guide .content > * {
+  flex-shrink: 0;
+}
+.guide .block .content {
+  min-height: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  overflow: auto;
+  scrollbar-width: thin;
+  padding: 12px 0 4px;
+  scrollbar-color: var(--muted) var(--line);
+  overscroll-behavior: contain;
+}
+.guide .block :is(.line, .nav, .record, .identity, .token, .dual, .btn, .link, .tile, .bar, .summary, .ok, .return) {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.guide .block :is(.nav, .line, .bar, .link, .tile) {
+  justify-content: space-between;
+}
+.guide .block button,
+.guide .block input,
+.guide .block select {
+  font-size: var(--ui-type-control);
+  border: 0;
+  background: transparent;
+  min-height: var(--ui-control-height);
+  cursor: pointer;
+  text-align: left;
+  line-height: 1.55;
+}
+.guide .block button:hover {
+  background: var(--tint);
+}
+.guide .block :is(button, input, select):focus-visible {
+  outline: 2px dotted currentColor;
+  outline-offset: -4px;
+}
+.guide .block :is(.btn, input, select) {
+  border: 2px solid var(--muted);
+  padding: var(--ui-control-padding);
+  justify-content: center;
+  text-align: center;
+}
+.guide .block .cta {
+  background: var(--active);
+  border-color: var(--active);
+  color: var(--lcd);
+}
+[data-theme="color"] .guide .block .cta {
+  box-shadow: 0 2px var(--signal);
+}
+.guide .block .cta:hover {
+  background: var(--blue);
+}
+.guide .block .cta .symbol {
+  color: var(--tip);
+}
+.guide .block .dual > * {
+  flex: 1;
+}
+.guide .block .nav {
+  border-bottom: 2px solid var(--line);
+  font-size: var(--ui-type-meta);
+  color: var(--muted);
+}
+.guide .block .nav button {
+  color: var(--blue);
+  font-size: var(--ui-type-label);
+  padding-right: 8px;
+  max-width: 65%;
+}
+.guide .block .nav > span {
+  flex-shrink: 0;
+}
+.guide .block .compact-xp {
+  display: none;
+}
+.guide .block .token {
+  gap: 7px;
+}
+.guide .block :is(.portrait-art, .symbol) {
+  width: var(--sz, 16px);
+  height: var(--sz, 16px);
+  flex: none;
+  shape-rendering: crispEdges;
+}
+.guide .block .portrait-art {
+  --sz: 32px;
+}
+.guide .block .symbol.next {
+  --sz: 12px;
+}
+.guide .block .identity {
+  padding: 0 2px;
+  gap: 14px;
+}
+.guide .block .lead {
+  display: grid;
+  gap: 2px;
+  flex: 1;
+  text-align: left;
+}
+.guide .block .lead.detail-name {
+  gap: 6px;
+  min-height: 0;
+  align-items: start;
+  justify-items: start;
+  border: none;
+  background: none;
+}
+.guide .block .identity .lead h2.name {
+  font-size: var(--ui-type-heading);
+  line-height: 1.45;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+.guide .block small {
+  display: block;
+  color: var(--muted);
+  font-size: var(--ui-type-meta);
+}
+.guide .block .bar {
+  border-bottom: 2px solid var(--muted);
+  padding: 2px 0 9px;
+  font-size: var(--ui-type-name);
+}
+.guide .block .bar small {
+  font-size: var(--ui-type-label);
+}
+.guide .block :is(.route-list, .fields, .task, .xpbox, .foot) {
+  display: grid;
+  gap: 8px;
+}
+.guide .block .route-list {
+  gap: 0;
+}
+.guide .block :is(.record, .link, .tile, .summary) {
+  width: 100%;
+  border-bottom: 2px dotted var(--line);
+  padding: 7px 5px;
+  min-height: 50px;
+}
+.guide .block .link {
+  min-height: 44px;
+  font-size: var(--ui-type-label);
+  border-bottom-style: solid;
+}
+.guide .block .link[data-action="history"] {
+  margin-top: auto;
+  border-block: 2px solid var(--line);
+  justify-content: center;
+  color: var(--blue);
+}
+.guide .block .egg-variant {
+  border-bottom: 2px dotted var(--line);
+}
+.guide .block .egg-variant summary {
+  padding: 4px 9px 4px 4px;
+  border: none;
+  text-align: left;
+}
+.guide .block .egg-variant summary .portrait-art {
+  --sz: 40px;
+}
+.guide .block .egg-variant[open] {
+  border-bottom-style: solid;
+}
+.guide .block .egg-variant[open] summary {
+  position: sticky;
+  top: -12px;
+  z-index: 1;
+  color: var(--lcd);
+  background: var(--active);
+  outline-color: var(--lcd);
+}
+.guide .block .egg-variant[open] summary::after {
+  color: var(--tip);
+}
+.guide .block .egg-variant[open] summary .portrait-art {
+  background: var(--lcd);
+  color: var(--ink);
+}
+.guide .block .egg-variant ul {
+  background: var(--tint);
+  border-left: 4px solid var(--blue);
+}
+.guide .block .hatchling {
+  scroll-margin-block-end: 6px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 5px 10px 5px 24px;
+  color: var(--blue);
+}
+.guide .block .hatchling + .hatchling {
+  border-top: 2px dotted var(--line);
+}
+.guide .block .hatchling .portrait-art {
+  --sz: 40px;
+}
+.guide .block .hatchling small {
+  margin-left: auto;
+  white-space: nowrap;
+}
+@media (max-width: 330px) {
+  .guide .block .egg-variant summary {
+    gap: 6px;
+    padding: 2px 6px;
+  }
+  .guide .block .hatchling {
+    padding-left: 10px;
+  }
+}
+.guide .block .lead .entry-name {
+  font-size: var(--ui-type-body);
+  white-space: normal;
+}
+.guide .block .count {
+  font-size: var(--ui-type-label);
+  white-space: nowrap;
+  color: var(--blue);
+  margin-left: auto;
+}
+.guide .block :is(.tracked, .principal .record, .summary:last-child:not(:only-child)) {
+  border-color: transparent;
+  background: var(--tint);
+  box-shadow: inset 4px 0 var(--blue);
+  color: var(--blue);
+  padding-inline-start: 9px;
+}
+.guide .block .link .token {
+  font-size: var(--ui-type-meta);
+  color: var(--muted);
+}
+.guide .block .gauge {
+  height: 12px;
+  background: var(--tint);
+  border: 1px solid var(--blue);
+  padding: 2px;
+}
+.guide .block .gauge > div {
+  background: repeating-linear-gradient(90deg, var(--blue) 0 8px, transparent 8px 10px);
+  height: 100%;
+}
+.guide .block .xpbox {
+  font-size: var(--ui-type-label);
+  padding: 4px 0 8px;
+}
+.guide .block .task {
+  border-bottom: 2px dotted var(--line);
+  padding: 14px 2px;
+}
+.guide .block .line > span:last-child {
+  white-space: nowrap;
+}
+.guide .block .ok {
+  color: var(--ok);
+  gap: 6px;
+}
+.guide .block .zone {
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--muted);
+  image-rendering: pixelated;
+}
+.guide .block .tile {
+  min-height: 60px;
+  font-size: var(--ui-type-label);
+}
+.guide .block .pending {
+  width: 40px;
+  height: 40px;
+  border: 2px dashed var(--line);
+  display: grid;
+  place-items: center;
+}
+.guide .block .foot {
+  border-top: 2px solid var(--line);
+  padding: 10px 0 5px;
+  gap: 10px;
+}
+.guide .block .note {
+  font-size: var(--ui-type-label);
+  color: var(--muted);
+  line-height: 1.7;
+}
+.guide .block :is(.tile, .summary) + .note {
+  padding-top: 10px;
+}
+.guide .block .benefit {
+  margin-top: auto;
+  padding: 7px 0 10px;
+}
+.guide .block .portrait {
+  width: 80px;
+  height: 80px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+}
+.guide .block .portrait .portrait-art {
+  --sz: 80px;
+}
+.guide .block .mystery .portrait-art {
+  --sz: 48px;
+}
+.guide .block .badge {
+  color: var(--blue);
+  border: none;
+  background: none;
+  display: block;
+}
+.guide .block .badge .symbol {
+  --sz: 13px;
+}
+.guide .block .record.unknown .portrait-art {
+  --sz: 24px;
+  margin-inline: 4px;
+  color: var(--ask);
+}
+.guide .block .sr {
+  clip-path: inset(100%);
+  height: 1px;
+  width: 1px;
+  position: absolute;
+  overflow: hidden;
+}
+.guide .block:is([data-view="main"], [data-view="history"]) .identity .portrait {
+  width: 76px;
+  height: 76px;
+}
+.guide .block:is([data-view="main"], [data-view="index"]) .content {
+  gap: 9px;
+}
+.guide .block:where([data-view="main"]) .record {
+  padding-block: 6px;
+}
+.guide .block .identity .lead > small {
+  white-space: normal;
+}
+.guide .block .record .lead small {
+  line-height: 1.5;
+}
+.guide .block .fields input {
+  font-size: 16px;
+  text-transform: none;
+  text-align: left;
+}
+.guide .block #entries .entry {
+  flex-direction: row;
+}
+.guide .block #entries .entry-name {
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.guide .block #entries.grid {
+  grid-template-columns: repeat(auto-fill, minmax(75px, 1fr));
+  gap: 4px;
+}
+.guide .block #entries.grid .entry {
+  display: grid;
+  align-content: center;
+  min-height: 94px;
+  padding: 6px 3px;
+  justify-items: center;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 3px;
+  border: 1px solid var(--line);
+}
+.guide .block #entries.grid .entry:not(.unknown) {
+  background: var(--tint);
+  border-color: var(--blue);
+}
+.guide .block #entries.grid .entry:not(.unknown) .portrait-art {
+  --sz: 40px;
+}
+.guide .block #entries.grid .unknown .lead {
+  display: none;
+}
+.guide .block #entries.grid .entry:hover {
+  background: var(--line);
+}
+.guide .block #entries.grid .lead {
+  width: 100%;
+  text-align: center;
+}
+.guide .block #entries.grid :is(.symbol, .lead small) {
+  display: none;
+}
+.guide .block #entries.grid .count {
+  margin: auto;
+}
+[data-theme="color"] .guide .block .heart {
+  color: var(--danger);
+}
+[data-theme="color"] .guide .block .cup {
+  color: var(--warning);
+}
+@media (max-height: 520px) {
+  .guide .block .content {
+    gap: 9px;
+    padding-top: 8px;
+  }
+  .guide .block .egg-variant[open] summary {
+    top: -8px;
+  }
+  .guide .block:is([data-view="main"], [data-view="history"]) .identity .portrait {
+    width: 60px;
+    height: 60px;
+  }
+  .guide .block .identity :is(.portrait, .portrait-art) {
+    width: 48px;
+    height: 48px;
+  }
+  .guide .block .identity .mystery .portrait-art {
+    width: 32px;
+    height: 32px;
+  }
+  .guide .block .identity .lead.detail-name {
+    gap: 2px;
+  }
+  .guide .block .identity .lead h2.name {
+    font-size: 14px;
+  }
+  .guide .block .identity {
+    gap: 10px;
+  }
+  .guide .block .task {
+    padding: 7px 1px;
+    gap: 4px;
+  }
+  .guide .block .bar {
+    padding-bottom: 5px;
+    font-size: 12px;
+  }
+  .guide .block .tile {
+    min-height: 44px;
+    padding: 4px 2px;
+  }
+  .guide .block .tile .token {
+    font-size: 10px;
+    gap: 6px;
+  }
+  .guide .block .tile :is(.zone, .pending) {
+    width: 30px;
+    height: 30px;
+  }
+  .guide .block .foot {
+    gap: 8px;
+    padding: 7px 0 4px;
+  }
+  .guide .block .foot:has(> button + button) {
+    grid-template-columns: 1fr 1fr;
+  }
+  .guide .block .foot:has(> button + button) button {
+    font-size: 10px;
+    padding: 6px 4px;
+    gap: 4px;
+  }
+  .guide .block .foot:has(> button + button) .token {
+    gap: 4px;
+  }
+  .guide .block .note,
+  .guide .block .record .count {
+    font-size: 10px;
+  }
+  .guide .block .xpbox {
+    gap: 4px;
+    padding-block: 1px;
+  }
+  .guide .block .record .lead .entry-name {
+    font-size: 11px;
+  }
+  .guide .block .record {
+    gap: 6px;
+  }
+}
+@media (max-height: 400px) {
+  .guide .block .nav:has(.compact-xp) > span:not(.compact-xp),
+  .guide .block .xpbox {
+    display: none;
+  }
+  .guide .block .nav .compact-xp {
+    display: block;
+    color: var(--blue);
+    font-size: 11px;
+  }
+  .guide .block .content {
+    gap: 6px;
+    padding-top: 5px;
+  }
+  .guide .block .benefit {
+    padding: 0;
+  }
+  .guide .block .summary {
+    padding-block: 5px;
+  }
+  .guide .block .note {
+    line-height: 1.55;
+  }
+  .guide .block .tile + .note {
+    padding-top: 4px;
+  }
+}
+
+.guide .block button.to-record {
+  min-height: var(--ui-control-height);
+  width: 100%;
+}
+@media (max-height: 400px) {
+  .guide .block[data-goal="explore"] .tile {
+    min-height: 22px;
+    padding: 2px;
+  }
+  .guide .block[data-goal="explore"] .tile img {
+    display: none;
+  }
+  .guide .block[data-goal="explore"] .tile .token {
+    font-size: 10px;
+  }
+  .guide .block[data-goal="explore"] .content {
+    gap: 4px;
+  }
+}

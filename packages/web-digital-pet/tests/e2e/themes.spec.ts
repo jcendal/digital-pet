@@ -1,5 +1,5 @@
 import { expect, type Page, test } from "@playwright/test"
-import { openOptions } from "./helpers/navigation.ts"
+import { openOptions, waitForServiceWorker } from "./helpers/navigation.ts"
 
 const setTheme = async (page: Page, theme: "lcd" | "color") => {
   await openOptions(page)
@@ -18,13 +18,7 @@ test("theme switches persist offline and do not change the companion or restart 
   await expect(pet.locator("#name")).not.toBeEmpty()
   await setTheme(page, "lcd")
   const name = (await pet.locator("#name").textContent())!
-  await page.evaluate(async () => {
-    await navigator.serviceWorker.ready
-    if (!navigator.serviceWorker.controller)
-      await new Promise<void>((resolve) =>
-        navigator.serviceWorker.addEventListener("controllerchange", () => resolve(), { once: true }),
-      )
-  })
+  await waitForServiceWorker(page)
   await context.setOffline(true)
   await setTheme(page, "color")
   await expect(pet.locator('#artwork path[fill^="#"]')).not.toHaveCount(0)

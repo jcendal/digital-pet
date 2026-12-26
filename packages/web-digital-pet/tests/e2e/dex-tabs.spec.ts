@@ -1,9 +1,10 @@
 import { expect, test } from "@playwright/test"
 import { openOptions } from "./helpers/navigation.ts"
+import { openSavedGame } from "./helpers/saved-game.ts"
 
 test("Team opens first and tabs preserve filters, support keyboard navigation, history routes and browser Back", async ({
   page,
-}, testInfo) => {
+}) => {
   await page.goto("/")
   await page.locator('a[data-page="dex"]').click()
   const dexTab = page.locator("#dex-dex-tab")
@@ -17,12 +18,31 @@ test("Team opens first and tabs preserve filters, support keyboard navigation, h
   await expect(page.locator('a[data-page="dex"]')).toHaveAccessibleName("TEAM")
   await expect(teamPanel).toBeVisible()
   await dexTab.click()
-  await expect(dex.locator("#entries")).not.toBeEmpty()
+  await expect(dex.locator(".guide .content")).not.toBeEmpty()
   await expect(dexTab).toHaveAttribute("aria-selected", "true")
   await expect(teamTab).toHaveAttribute("tabindex", "-1")
   await expect(historyTab).toHaveAttribute("tabindex", "-1")
   await expect(page.getByRole("tab")).toHaveCount(3)
-  await dex.locator("#filters summary").click()
+  const entries = dex.locator("#entries.grid .entry")
+  await expect(entries).toHaveCount(650)
+  const registered = dex.locator("#entries .entry[data-id]")
+  const before = await registered.count()
+  await dex.locator('#entries [data-id="0-001"]').click()
+  const variants = dex.locator(".egg-variant")
+  await expect(variants).toHaveCount(10)
+  await expect(dex.locator(".egg-variant[open]")).toHaveCount(0)
+  await variants.first().locator("summary").click()
+  await expect(variants.first().getByRole("listitem")).toContainText("Botamon")
+  await variants.nth(1).locator("summary").press("Enter")
+  await expect(variants.nth(1).getByRole("listitem")).toContainText("Punimon")
+  await variants.first().locator("summary").click()
+  await expect(variants.first().locator(".hatchling")).toBeHidden()
+  await expect(variants.nth(1).locator(".hatchling")).toBeVisible()
+  await expect(dex.locator(".hatchling").filter({ hasText: "???" })).toHaveCount(0)
+  await expect(dex.locator(".combat-stats")).toHaveCount(0)
+  await dex.locator('[data-action="back"]').click()
+  await expect(registered).toHaveCount(before)
+  await dex.locator('[data-action="filters"]').click()
   await dex.locator("#search").fill("Agumon")
   await dex.locator("#stage").selectOption("3")
   await dexTab.focus()
@@ -46,7 +66,7 @@ test("Team opens first and tabs preserve filters, support keyboard navigation, h
   await expect(dexTab).toBeFocused()
   await expect(dex.locator("#search")).toHaveValue("Agumon")
   await expect(dex.locator("#stage")).toHaveValue("3")
-  await expect(dex.locator("#filters")).toHaveAttribute("open", "")
+  await expect(dex.locator('[data-action="filters"]')).toHaveAttribute("aria-expanded", "true")
   await dexTab.press("End")
   await expect(historyTab).toBeFocused()
   await historyTab.press("ArrowRight")
@@ -79,26 +99,44 @@ test("Team opens first and tabs preserve filters, support keyboard navigation, h
       expect(box.x).toBeGreaterThanOrEqual(0)
       expect(box.x + box.width).toBeLessThanOrEqual(width)
     }
-    await page.screenshot({ path: testInfo.outputPath(`history-tab-${width}.png`) })
   }
   await page.locator("#map-button").click()
   await expect(page.locator("#dex-view")).not.toBeVisible()
   await expect(page.locator("#world-map-view")).toBeVisible()
 })
 
-test("hosted web hides save selectors and explains capped time XP instead of changing the old multiplier", async ({
+test("the first visible egg opens the real Dex and lists classic hatchlings without registering them", async ({
   page,
-}, testInfo) => {
-  await page.goto("/")
-  await expect(page.frameLocator('iframe[data-page="sidebar"]').locator("#name")).not.toHaveText("")
-  await openOptions(page)
-  for (const width of [320, 390]) {
-    await page.setViewportSize({ width, height: 800 })
-    await expect(page.locator("#save-source-section")).toBeHidden()
-    await expect(page.locator("#experience-level")).toBeHidden()
-    await expect(page.locator("#growth-help")).toContainText("20%")
-    await page.screenshot({ path: testInfo.outputPath(`options-controls-${width}.png`) })
-  }
+}) => {
+  const createdAt = new Date().toISOString()
+  await openSavedGame(
+    page,
+    {
+      current: {
+        partnerId: "classic-egg",
+        currentNodeId: "0-001",
+        createdAt,
+        events: [{ currentNodeId: "0-001", createdAt }],
+        gauge: 0,
+        lastTickAt: Date.now(),
+        isTerminal: false,
+      },
+    },
+    "/dex",
+  )
+  const dex = page.frameLocator('iframe[data-page="dex"]')
+  await dex.locator('[data-id="0-001"]').click()
+  const classic = dex.locator(".egg-variant").filter({ hasText: "Classic egg" })
+  await classic.locator("summary").click()
+  await expect(classic.getByRole("listitem")).toHaveCount(31)
+  const last = classic.getByRole("listitem").last()
+  await expect(last).toContainText("Sunamon")
+  await last.scrollIntoViewIfNeeded()
+  await expect(classic.locator("summary")).toBeInViewport()
+  await classic.locator("summary").click()
+  await expect(classic.locator("summary")).toBeInViewport({ ratio: 0.95 })
+  await dex.locator('[data-action="back"]').click()
+  await expect(dex.locator("#entries .entry[data-id]")).toHaveCount(1)
 })
 
 test("the local companion server retains accessible save-source controls", async ({ page }) => {

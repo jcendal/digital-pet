@@ -14,7 +14,7 @@ export type Offer = {
   slot: "principal" | "reserve"
   revision: number
   partner: LocalPartnerState
-  progress?: Pick<import("../pet/web-experience.ts").WebPartner, "rules" | "revision" | "xp">
+  progress?: Pick<import("../pet/web-experience.ts").WebPartner, "rules" | "revision" | "xp" | "routes">
 }
 export type Event =
   | { kind: "invite" }
@@ -56,6 +56,8 @@ export type SocialState = {
   giftDays: Record<string, string>
   log: { kind: string; alias: string; at: number }[]
 }
+export const pendingGift = (state: SocialState, code: string) =>
+  Object.values(state.outbox).find((r) => r.code === code && r.event.kind === "gift" && r.state === "pending")
 export const emptySocial = (): SocialState => ({
   version: 1,
   friends: {},
@@ -110,8 +112,13 @@ export const parseOffer = (x: unknown): Offer => {
   if (x.progress !== undefined) {
     if (!record(x.progress)) throw new Error("Invalid offer")
     if (x.progress.rules !== 2) throw new Error("Invalid offer")
-    const { rules, revision, xp } = parseTradePartner({ ...partner, revision: x.progress.revision, xp: x.progress.xp })
-    const progress = { rules, revision, xp }
+    const { rules, revision, xp, routes } = parseTradePartner({
+      ...partner,
+      routes: x.progress.routes,
+      revision: x.progress.revision,
+      xp: x.progress.xp,
+    })
+    const progress = { rules, revision, xp, ...(routes ? { routes } : {}) }
     if (
       progress.xp.completion ||
       progress.xp.excess ||

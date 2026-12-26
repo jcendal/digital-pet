@@ -1,3 +1,4 @@
+import { availableParallelism } from "node:os"
 import { defineConfig, devices } from "@playwright/test"
 import { themeContextOptions } from "./tests/e2e/helpers/theme.ts"
 
@@ -5,8 +6,9 @@ const safari = process.env.PLAYWRIGHT_WEBKIT === "1"
 
 export default defineConfig({
   testDir: "./tests/e2e",
+  // Parallelize files only. The service worker cases in web.spec.ts share the server on port 4179.
   fullyParallel: false,
-  workers: 1,
+  workers: safari ? 1 : Math.min(4, Math.max(1, Math.floor(availableParallelism() / 2))),
   timeout: 45_000,
   expect: { timeout: 15_000 },
   reporter: process.env.CI ? [["list"], ["github"]] : "list",

@@ -8,10 +8,12 @@ import "./styles.css"
 function initWebBridge(page, locationIds) {
   initVisualTheme()
   const key = "digital-pet:" + page
+  const refreshInterval = page === "sidebar" ? 800 : 5000
   let width = 40
   let busy = false
   let refreshRequested = false
   let dexSelection = null
+  let guide
   const hostBrowser = document.documentElement.dataset.saveHost === "browser"
   let scenery
   let localPresenter
@@ -23,12 +25,13 @@ function initWebBridge(page, locationIds) {
     window.addEventListener(
       "DOMContentLoaded",
       async () => {
-        scenery = (await import("../features/world/scenery.ts")).initPartnerScenery()
+        scenery = (await import("../features/world/scenery.ts")).initPartnerScenery(refreshInterval)
       },
       { once: true },
     )
   const deliver = (data) => {
     if (page === "sidebar" && data.type === "animation-frame") {
+      scenery?.stopStep()
       // The first solo frame after the outcome still belongs to the battle phase.
       document.getElementById("artwork")?.toggleAttribute("data-banner", !data.hud && !data.visual)
       const scene = data.visual?.kind === "battle" ? data.visual.scene : null
@@ -38,7 +41,9 @@ function initWebBridge(page, locationIds) {
         if (caption.dataset.result !== result) caption.dataset.result = result
       }
     }
+    if (data.type === "presentation-state") scenery?.update(undefined)
     window.dispatchEvent(new MessageEvent("message", { data }))
+    if (data.type === "animation-frame") scenery?.update(data.motion)
     if (page === "sidebar" && data.type === "presentation-state" && window.parent !== window)
       window.parent.postMessage({ type: "digital-pet:presentation-state", phase: data.state.phase }, location.origin)
   }
@@ -51,7 +56,10 @@ function initWebBridge(page, locationIds) {
       typeof event.data.battleId !== "string"
     )
       return
-    const { battleId, message } = event.data
+    presentBattle(event.data.battleId, event.data.message)
+  }
+  const presentBattle = (battleId, message) => {
+    if (page !== "sidebar") return
     const ending = message?.type === "presentation-state" && message.state?.phase === "idle"
     if (!browserSave() && !ending) return
     if (message?.type === "sidebar-model" && message.kind === "partner") {
@@ -116,12 +124,11 @@ function initWebBridge(page, locationIds) {
         return
       }
       if (data.type === "dex-model" && dexSelection !== null) {
-        const id = dexSelection === "current" ? data.model.currentNodeId : dexSelection
+        const id = dexSelection === "index" ? data.model.currentNodeId : dexSelection
         dexSelection = null
         if (id) deliver({ type: "dex-select", id })
       }
       deliver(data)
-      if (page === "sidebar" && data.type === "animation-frame") scenery?.update(data.motion)
     }
     try {
       const path = page === "sidebar" ? "/api/sidebar?width=" + width : "/api/" + page
@@ -151,6 +158,22 @@ function initWebBridge(page, locationIds) {
           const snapshot = await local.sidebar(width)
           if (playerBattle !== null || adventurePresenter?.isPresentingAdventure()) return
           if (!local.isPresentingEvolution()) {
+            const heading = document.querySelector(".pet-header .micro")
+            if (heading) {
+              let shortcut = document.getElementById("evolution-guide")
+              if (!shortcut) {
+                shortcut = document.createElement("button")
+                shortcut.type = "button"
+                shortcut.id = "evolution-guide"
+                heading.after(shortcut)
+              }
+              shortcut.onclick = () =>
+                navigate("/dex?selected=" + encodeURIComponent(snapshot.model.team.principal.nodeId))
+              heading.hidden = snapshot.canViewRoutes
+              shortcut.hidden = !snapshot.canViewRoutes
+              shortcut.textContent = IntlModule.translate("guide.routes") + " ›"
+              document.getElementById("progress-label")?.toggleAttribute("data-tracked", snapshot.tracking)
+            }
             deliverCurrent(snapshot.model)
             deliverCurrent(snapshot.frame)
           }
@@ -198,6 +221,19 @@ function initWebBridge(page, locationIds) {
                   notice.textContent = String(error)
                 }
               })
+        } else if (page === "dex") {
+          const { createGuide } = await import("../features/dex/guide.browser.js")
+          const model = await local.dex()
+          if (!pageVisible() || !browserSave() || preferred !== localStorage.getItem("digital-pet:preferred-source"))
+            return
+          guide ??= createGuide({
+            navigate,
+            refresh,
+            active: () => pageVisible() && browserSave() && !window.top.document.querySelector("dialog[open]"),
+          })
+          guide.update(model, dexSelection)
+          document.body.removeAttribute("data-dex-loading")
+          dexSelection = null
         } else {
           deliverCurrent({ type: page + "-model", model: await local[page]() })
         }
@@ -214,12 +250,18 @@ function initWebBridge(page, locationIds) {
             () => {},
           )
         deliverCurrent({ type: "presentation-state", state: { phase: "idle" } })
+        document.getElementById("evolution-guide")?.remove()
+        document.querySelector(".pet-header .micro")?.removeAttribute("hidden")
+        document.getElementById("progress-label")?.removeAttribute("data-tracked")
+        guide?.dispose()
+        guide = undefined
         localStorage.setItem("digital-pet:source", "sqlite")
         if (page === "sidebar") {
           deliverCurrent(data.model)
           deliverCurrent(data.frame)
         } else {
           deliverCurrent({ type: page + "-model", model: data })
+          if (page === "dex") document.body.removeAttribute("data-dex-loading")
         }
       }
     } catch (error) {
@@ -237,6 +279,19 @@ function initWebBridge(page, locationIds) {
     }
   }
   window.digitalPetBridge = {
+    presentBattle,
+    async openDuel(id, player, opponent, receiver, width, submit) {
+      const { createPeerDuel } = await import("../features/partner/peer-duel.ts")
+      return createPeerDuel(
+        player,
+        opponent,
+        receiver,
+        width,
+        submit,
+        deliver,
+        () => playerBattle === id && browserSave(),
+      )
+    },
     getState: () => {
       try {
         return JSON.parse(sessionStorage.getItem(key) || "null")
@@ -276,7 +331,6 @@ function initWebBridge(page, locationIds) {
               const snapshot = await local.sidebar(width)
               deliver(snapshot.model)
               deliver(snapshot.frame)
-              scenery?.update(snapshot.frame.motion)
             }
           })
           .catch((error) => {
@@ -310,7 +364,6 @@ function initWebBridge(page, locationIds) {
           if (!active() || browser !== browserSave()) return reply()
           if (result?.reaction) {
             deliver(result.frame)
-            scenery?.update(result.frame.motion)
           }
           reply(result?.reaction)
         })().catch(() => reply())
@@ -376,22 +429,20 @@ function initWebBridge(page, locationIds) {
         return
       }
       if (message.type.endsWith("-ready")) {
-        if (page === "dex" && dexSelection === null)
-          dexSelection = new URLSearchParams(location.search).get("selected") || "current"
+        if (page === "dex") {
+          dexSelection ??= new URLSearchParams(location.search).get("selected") || "index"
+          const notice = document.getElementById("notice")
+          notice.textContent = IntlModule.translate("optionsMarkup.loading")
+          notice.hidden = false
+        }
         refresh()
-        setInterval(
-          () => {
-            if (pageVisible()) refresh()
-          },
-          page === "sidebar" ? 800 : 5000,
-        )
+        setInterval(() => {
+          if (pageVisible()) refresh()
+        }, refreshInterval)
         document.addEventListener("visibilitychange", () => {
           if (pageVisible()) refresh()
         })
-        if (page === "dex") {
-          const selected = new URLSearchParams(location.search).get("selected")
-          if (selected) setTimeout(() => deliver({ type: "dex-select", id: selected }), 0)
-        }
+
         return
       }
       if (message.type.endsWith("-refresh")) refresh()
@@ -431,7 +482,7 @@ function initWebBridge(page, locationIds) {
       event.origin === location.origin &&
       event.data?.type === "digital-pet:view-visible"
     ) {
-      if (page === "dex" && !event.data.preserveSelection) dexSelection = event.data.selected || "current"
+      if (page === "dex" && (!event.data.preserveSelection || !guide)) dexSelection = event.data.selected || "index"
       refresh()
     }
     if (

@@ -19,6 +19,8 @@ const pair = () => {
   let requests = 0
   const alice = new BattleNegotiation(true, "ab".repeat(32), {
     hash,
+    started: async () => {},
+    played: async () => {},
     send: (message) => toBob.push(message),
     requested: () => {},
     agreed: async (id, a, b, plan) => {
@@ -28,6 +30,8 @@ const pair = () => {
   })
   const bob = new BattleNegotiation(false, "cd".repeat(32), {
     hash,
+    started: async () => {},
+    played: async () => {},
     send: (message) => toAlice.push(message),
     requested: () => {
       requests++
@@ -45,7 +49,23 @@ const pair = () => {
   return { alice, bob, toAlice, toBob, results, deliver, requests: () => requests }
 }
 
-test("a request requires acceptance; both players verify the same full plan before starting once", async () => {
+const fight = async (p: ReturnType<typeof pair>) => {
+  for (let n = 0; n < 25; n++) {
+    await p.alice.choose(n < 2 ? "guard" : "attack", "ac".repeat(32))
+    expect(p.toBob[0]).not.toHaveProperty("order")
+    await p.deliver("bob")
+    expect(p.toAlice).toHaveLength(0)
+    await p.bob.choose(n === 0 ? "guard" : "heavy", "dd".repeat(32))
+    await p.deliver("alice")
+    await expect(p.alice.receive({ ...p.toAlice[0], order: "attack" })).rejects.toThrow()
+    await p.deliver("alice")
+    await p.deliver("bob")
+    if (p.toAlice[0]?.type === "ready") return
+    if (n === 1) await expect(p.alice.choose("guard", "ac".repeat(32))).rejects.toThrow()
+  }
+  throw new Error("No result")
+}
+test("each player locks an order before either reveals, then verifies the result once", async () => {
   const p = pair()
   await p.alice.start(battleId, challenger)
   await p.deliver("bob")
@@ -57,6 +77,7 @@ test("a request requires acceptance; both players verify the same full plan befo
   await p.deliver("bob") // first reveal
   await p.deliver("alice") // second reveal
   expect(p.results).toHaveLength(0)
+  await fight(p)
   const ready = p.toAlice[0]
   await p.deliver("alice") // receiver's digest
   await p.deliver("bob") // challenger's digest
@@ -75,6 +96,7 @@ test("a changed reveal, mismatched plan, wrong session and unsolicited acceptanc
   await expect(p.bob.receive({ ...p.toBob[0], secret: "ef".repeat(32) })).rejects.toThrow("randomness")
   await p.deliver("bob")
   await p.deliver("alice")
+  await fight(p)
   await expect(p.alice.receive({ ...p.toAlice[0], digest: "00".repeat(32) })).rejects.toThrow("do not match")
   await expect(p.alice.receive({ ...p.toAlice[0], battleId: "22222222-2222-4222-8222-222222222222" })).rejects.toThrow(
     "session",
@@ -95,10 +117,10 @@ test("decline cancels without combat; malformed, oversized and egg participants 
     { ...challenger, nodeId: "unknown" },
   ])
     expect(() =>
-      parseBattleMessage({ type: "request", version: 1, battleId, fighter, commitment: "ab".repeat(32) }),
+      parseBattleMessage({ type: "request", version: 2, battleId, fighter, commitment: "ab".repeat(32) }),
     ).toThrow("hatched")
-  expect(() => parseBattleMessage({ type: "cancel", version: 2, battleId })).toThrow("Unsupported")
-  expect(() => parseBattleMessage({ type: "cancel", version: 1, battleId, excess: "x".repeat(2048) })).toThrow(
+  expect(() => parseBattleMessage({ type: "cancel", version: 1, battleId })).toThrow("Unsupported")
+  expect(() => parseBattleMessage({ type: "cancel", version: 2, battleId, excess: "x".repeat(2048) })).toThrow(
     "Unsupported",
   )
 })
@@ -145,6 +167,12 @@ test("the Lambda relay ordering layer preserves the existing battle agreement un
   expect(p.requests()).toBe(1)
   await p.bob.accept(receiver)
   await pump()
+  for (let n = 0; n < 24 && !p.results.length; n++) {
+    await p.alice.choose("attack", "fe".repeat(32))
+    await pump()
+    await p.bob.choose("attack", "aa".repeat(32))
+    await pump()
+  }
   expect(reversed).toBe(true)
   expect(p.results).toHaveLength(2)
   expect(p.results[0]?.plan).toEqual(p.results[1]?.plan)

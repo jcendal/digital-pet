@@ -7,6 +7,7 @@ import { DEFAULT_WORLD_VISIT, isWorldVisit } from "@jcendal/digital-pet-fields/a
 import { discoveredEggFamilies } from "@jcendal/digital-pet-fields/data/egg-discoveries.ts"
 import type { WorldVisit } from "@jcendal/digital-pet-fields/domain/world.ts"
 import { creditedBattleFraction, rewardArenaWinner } from "../../domain/battle/arena.ts"
+import { replayDuel } from "../../domain/battle/peer-duel.ts"
 import { type AgreedBattle, type PendingBattle, parsePendingBattle } from "../../domain/battle/saved-battle.ts"
 import { upgradeExperience } from "../../domain/pet/experience-upgrade.ts"
 import {
@@ -39,6 +40,7 @@ import { readJourneySave, usesJourneyRules, writeJourneySave } from "./journey-s
 import {
   assertContext,
   EFFECT_LOCK_KEY,
+  ensureOnlineContext,
   type OnlineContext,
   onlineTransaction,
   rotateSaveIdentity,
@@ -274,7 +276,7 @@ export const settleBattle = async (
 ): Promise<PendingBattle | undefined> => {
   const prepared = parsePendingBattle({
     ...battle,
-    completedShots: 0,
+    completedShots: battle.version === 2 ? replayDuel(battle.seed, battle.transcript).before.attempts : 0,
     rewarded: false,
     agreedAt: Date.now(),
     rewardTarget: {
@@ -486,6 +488,12 @@ const readProgress = async (store: IDBObjectStore): Promise<LocalPetState> => {
   return settled
 }
 export const readLocalState = () => onlineTransaction(readProgress)
+// Read identity and progress in the same transaction so an import cannot split them.
+export const readDexState = () =>
+  onlineTransaction(async (store) => {
+    const { saveId } = await ensureOnlineContext(store)
+    return { saveId, state: await readProgress(store) }
+  })
 export const peekLocalState = () => onlineTransaction(storedView)
 export const exportSave = (limit = MAX_BACKUP_BYTES): Promise<PortableSave> =>
   onlineTransaction(async (store) => {
@@ -569,7 +577,7 @@ export const replaceLocalState = (incoming: LocalPetState | PortableSave, expect
     await checkReplace(store, expected)
     if ("version" in incoming) {
       const parsed = parsePortableSave(incoming, MAX_BACKUP_BYTES)
-      const trip = parsed.version === 5 ? parsed.principalAdventure : undefined
+      const trip = parsed.version === 5 || parsed.version === 6 ? parsed.principalAdventure : undefined
       await swapSave(store, parsed.state, trip ? { partnerId: parsed.state.partnerId, state: trip } : undefined)
     } else {
       if (incoming.webXP) throw new Error("Expected a complete save")

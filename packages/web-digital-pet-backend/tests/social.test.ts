@@ -105,6 +105,8 @@ test("gifts arrive across midnight, claim is bound to one local game, and daily 
   await service.sendGift("alice", id, 1, "gift")
   await expect(service.sendGift("alice", id, 1, "another")).rejects.toThrow("daily-gift-limit")
   advance(2 * 60 * 1000)
+  await expect(service.sendGift("alice", id, 1, "tomorrow")).rejects.toThrow("gift-pending")
+  expect((await service.sendGift("alice", id, 1, "gift")).id).toBe("gift")
   expect((await service.claimGift("bob", id, 1, "gift", phone)).state).toBe("claimed")
   expect((await service.claimGift("bob", id, 1, "gift", phone)).destination).toEqual(phone)
   await expect(service.claimGift("bob", id, 1, "gift", laptop)).rejects.toThrow("different-save")

@@ -1,0 +1,33 @@
+import { DIGIMON_CATALOG } from "@jcendal/digital-pet-core/data/catalog.ts"
+import type { DigimonNode } from "@jcendal/digital-pet-core/domain/digimon-node.ts"
+import { getRegion, getRegionResidents } from "@jcendal/digital-pet-fields/application/world.ts"
+import { REGION_BOSS_IDS } from "@jcendal/digital-pet-fields/data/bosses.ts"
+
+const bosses = new Set(Object.values(REGION_BOSS_IDS).flat())
+const chestRates = {
+  easy: { base: 18, cap: 4 },
+  medium: { base: 36, cap: 5 },
+  hard: { base: 54, cap: 7 },
+}
+
+// Each stage adds a sixth of the regional base until the local ceiling.
+export const chestXP = (regionId: string, stage: DigimonNode["stage"]) => {
+  const { base, cap } = chestRates[getRegion(regionId).difficulty]
+  return base + (base / 6) * (Math.min(stage, cap) - 1)
+}
+
+export const chestCandidates = (regionId: string, current: DigimonNode, reserveId?: string) => {
+  const eligible = (node: DigimonNode) =>
+    node.stage === current.stage && node.id !== current.id && node.id !== reserveId && !bosses.has(node.id)
+  const local = getRegionResidents(regionId, DIGIMON_CATALOG).filter(eligible)
+  return local.length ? local : DIGIMON_CATALOG.nodes.filter(eligible)
+}
+
+export const openChest = (regionId: string, current: DigimonNode, random: () => number, reserveId?: string) => {
+  if (random() >= 0.8) {
+    const pool = chestCandidates(regionId, current, reserveId)
+    const node = pool[Math.floor(random() * pool.length)]
+    if (node) return { amount: 0, recruit: node.id }
+  }
+  return { amount: chestXP(regionId, current.stage) }
+}

@@ -7,7 +7,7 @@ import {
   type JourneyCommand,
   type TravelState,
 } from "../../../src/domain/adventure/journey.ts"
-import { previewTrip } from "../../../src/domain/adventure/preview.ts"
+import { drawTrip, previewTrip } from "../../../src/domain/adventure/preview.ts"
 import { journeySnapshot } from "../../../src/domain/transfer/journey-reader.ts"
 import {
   MAX_BACKUP_BYTES,
@@ -17,9 +17,10 @@ import {
 } from "../../../src/domain/transfer/protocol.ts"
 import { now, partner, seeded } from "./lake-fixture.ts"
 
-const travel = (id: string, gauge: number, version: 1 | 2 = 2) => {
+const travel = (id: string, gauge: number, version: 1 | 3 = 3) => {
   const pet = { ...partner(gauge), partnerId: id }
-  const draft = previewTrip(pet, lake, 0, "recommended", seeded(93), version)
+  const draft =
+    version === 3 ? drawTrip(pet, lake, [], seeded(93)) : previewTrip(pet, lake, 0, "recommended", seeded(93), version)
   if (draft.kind !== "ready") throw new Error("Missing lake")
   const started = beginJourney(pet, lake, draft, id, now)
   if (!started) throw new Error("Rejected")
@@ -34,10 +35,10 @@ const travel = (id: string, gauge: number, version: 1 | 2 = 2) => {
     if (phase.kind === "choice") {
       if (state.trip.step === 11) break
       const options = choices(state, now)
-      const option = options.length - 1
+      const option = version === 3 ? 0 : options.length - 1
       const selected = options[option]
       if (!selected) throw new Error("Missing choice")
-      apply({ kind: "choose", option, price: selected.price }, () => 0)
+      apply({ kind: "choose", option, price: selected.price }, () => (version === 3 ? 1 / 4294967296 : 0))
     } else if (phase.kind === "battle") apply({ kind: "skip", id: phase.id })
     else apply({ kind: "ack", id: phase.id })
   }
@@ -72,7 +73,8 @@ it("P04 rejects forged journeys, mixed units, leaked context and over-limit snap
   const trip = save.principalAdventure
   if (!trip) throw new Error("Missing active route")
   for (const patch of [
-    { combat: 3 },
+    { combat: 4 },
+    { combat: 2 },
     { combat: 1 },
     { partnerId: "reserve" },
     { departureNodeId: "4-054" },
@@ -117,7 +119,7 @@ it("P04 rejects forged journeys, mixed units, leaked context and over-limit snap
     }
     archive.partnerId = "é" + archive.partnerId.slice(2)
     expect(size()).toBe(limit)
-    expect(parsePortableSave(archived, limit).version).toBe(5)
+    expect(parsePortableSave(archived, limit).version).toBe(6)
     archive.partnerId += "x"
     expect(size()).toBe(limit + 1)
     expect(() => parsePortableSave(archived, limit)).toThrow()

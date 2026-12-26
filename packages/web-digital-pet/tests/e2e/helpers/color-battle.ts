@@ -25,8 +25,6 @@ export const colorBattleFrames = ["4-070", "4-046", "4-002", "3-001"].flatMap((i
       return {
         id,
         name: node.nameEn,
-        shooter,
-        phase,
         snapshot,
         expected: visualScenePaths(colorArtworkScene(snapshot, [id])),
       }

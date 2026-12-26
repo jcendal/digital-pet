@@ -62,6 +62,8 @@ test("mail survives both players closing; friendship removal cancels a pending g
         ),
       )
       .toBe(true)
+    await alice.locator('[data-social-tab="activity"]').click()
+    await expect(alice.locator('[data-social-action="retry"]')).toHaveCount(0)
     await alice.goto("about:blank")
     await bob.goto("http://127.0.0.1:4177")
     await bob.locator("#battle-button").click()

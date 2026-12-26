@@ -1,36 +1,40 @@
-;(() => {
+import { IntlModule } from "../../i18n.ts"
+
+export const initTeamPanel = (renderMember) => {
   const root = document.getElementById("team-members")
   if (!root) return
+  const rendered = []
   let model
   let eggs = []
   let chosen = 0
   let expected
   let pending = false
   const byId = (id) => document.getElementById(id)
-  const copy = (key, values) => getIntlModule().scope("webviews").translate(key, values)
+  const copy = (key, values) => IntlModule.translate(key, values)
   const send = (action) => window.dispatchEvent(new CustomEvent("digital-pet:team-action", { detail: action }))
   const expectation = () => ({
     expectedRevision: model.revision,
     expectedPrincipalId: model.principal?.partnerId ?? null,
     expectedReserveId: model.reserve?.partnerId ?? null,
   })
-  const svg = (member) => {
-    const art = document.createElementNS("http://www.w3.org/2000/svg", "svg")
-    art.dataset.monsterId = member.nodeId
-    art.dataset.eggOrigin = member.originEggId ?? ""
-    art.setAttribute("viewBox", member.viewBox)
-    art.setAttribute("aria-hidden", "true")
-    const path = document.createElementNS("http://www.w3.org/2000/svg", "path")
-    path.setAttribute("d", member.artwork)
-    art.append(path)
-    return art
+  const updateActions = () => {
+    if (!model) return
+    const create = byId("team-egg")
+    const swap = byId("team-switch")
+    create.hidden = !model.writable
+    create.disabled = pending || !model.canCreate || !eggs.length
+    create.classList.toggle("primary-action", !model.reserve)
+    swap.hidden = !model.reserve || !model.writable
+    swap.disabled = pending || !model.canSwitch
+    byId("team-rest").hidden = !model.reserve
   }
   const render = () => {
-    root.replaceChildren()
-    for (const slot of ["principal", "reserve"]) {
+    for (const [index, slot] of ["principal", "reserve"].entries()) {
       const member = model[slot]
-      const row = document.createElement(member ? "a" : "article")
-      row.className = "team-member"
+      const previous = root.children[index]
+      const key = JSON.stringify([model.writable, member])
+      if (previous && rendered[index] === key) continue
+      const row = renderMember(slot, member, model.writable)
       if (member) {
         row.href = `/dex?selected=${encodeURIComponent(member.nodeId)}`
         row.dataset.teamSlot = slot
@@ -40,34 +44,13 @@
           window.dispatchEvent(new CustomEvent("digital-pet:navigate", { detail: row.getAttribute("href") }))
         })
       }
-      if (member) row.append(svg(member))
-      else {
-        const empty = document.createElement("span")
-        empty.className = "team-empty-art"
-        empty.textContent = "—"
-        empty.setAttribute("aria-hidden", "true")
-        row.append(empty)
-      }
-      const detail = document.createElement("div")
-      const role = document.createElement("p")
-      role.className = "team-caption"
-      role.textContent = copy(`team.${slot}`)
-      const title = document.createElement("h3")
-      title.textContent = member?.name ?? copy("team.empty")
-      detail.append(role, title)
-      if (member) {
-        const stage = document.createElement("p")
-        stage.className = "team-caption"
-        stage.textContent =
-          member.stageKey && getIntlModule().locale !== "en"
-            ? getIntlModule().translate(member.stageKey, {}, "core")
-            : member.stage
-        detail.append(stage)
-      }
-      row.append(detail)
-      root.append(row)
+      const focused = previous === document.activeElement
+      if (previous) previous.replaceWith(row)
+      else root.append(row)
+      if (focused) row.focus({ preventScroll: true })
+      rendered[index] = key
     }
-    byId("team-switch").disabled = pending || !model.canSwitch
+    updateActions()
   }
   const renderEgg = () => {
     const egg = eggs[chosen]
@@ -85,18 +68,18 @@
       ? copy("eggs.replaces", { name: model[slot].name })
       : copy("eggs.freeSlot")
   }
-  const openEggs = (id) => {
-    if (!model?.canCreate || !eggs.length) return
+  byId("team-egg").addEventListener("click", () => {
+    if (pending || !model?.canCreate || !eggs.length) return
     expected = expectation()
     chosen = Math.max(
       0,
-      eggs.findIndex((egg) => egg.id === id),
+      eggs.findIndex((egg) => egg.id === "starter"),
     )
     byId("egg-slot").value = model.reserve ? "principal" : "reserve"
     byId("egg-status").textContent = ""
     renderEgg()
     byId("egg-carousel").showModal()
-  }
+  })
   byId("team-switch").addEventListener("click", () => {
     if (!model?.canSwitch || pending) return
     pending = true
@@ -142,19 +125,23 @@
   byId("egg-create").addEventListener("click", () => {
     if (pending || !eggs[chosen]?.unlocked || !expected) return
     pending = true
+    updateActions()
     send({ ...expected, kind: "create-egg", familyId: eggs[chosen].id, slot: byId("egg-slot").value })
     renderEgg()
   })
-  window.addEventListener("digital-pet:new-egg", () => openEggs("starter"))
   window.addEventListener("message", (event) => {
     if (event.source !== window || event.origin !== location.origin) return
     const data = event.data
     if (data?.type === "team-model") {
+      if (model?.writable !== data.model.writable) {
+        byId("team-status").textContent = data.model.writable ? "" : copy("team.computerHint")
+      }
       model = data.model
       render()
     }
     if (data?.type === "eggs-model") {
       eggs = data.eggs
+      updateActions()
       if (byId("egg-carousel").open) renderEgg()
     }
     if (data?.type === "team-result") {
@@ -166,4 +153,4 @@
       renderEgg()
     }
   })
-})()
+}

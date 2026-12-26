@@ -217,7 +217,7 @@ test("a Social win at the XP threshold persists one trial and hides the new form
   expect(result.xp).toBe(first.points - 1)
 })
 
-test("a drawn evolution trial waits through reload until the player retries", async ({ page }, info) => {
+test("a drawn evolution trial waits through reload until the player retries", async ({ page }) => {
   await page.goto("http://127.0.0.1:4177/dex?tab=team")
   await expect(page.locator('[data-team-slot="principal"]')).toBeVisible()
   const draw = await page.evaluate(async () => {
@@ -250,7 +250,6 @@ test("a drawn evolution trial waits through reload until the player retries", as
   await page.reload()
   await expect(retry).toBeVisible()
   await expect(frame.locator("#percent")).toHaveText("100%")
-  await page.screenshot({ path: info.outputPath("draw.png") })
   await retry.click()
   await expect(retry).toHaveCount(0)
   await expect

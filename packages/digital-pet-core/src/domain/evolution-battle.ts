@@ -23,8 +23,8 @@ export const pickEvolutionTarget = (
   selector: EvolutionSelector,
   uncleanPoops = 0,
   combatVictories = 0,
+  targets: readonly string[] = availableEvolutionTargets(current, uncleanPoops, combatVictories),
 ): string => {
-  const targets = availableEvolutionTargets(current, uncleanPoops, combatVictories)
   if (targets.length === 0) {
     throw new Error(IntlModule.translate("errors.noEvolutionOptions"))
   }

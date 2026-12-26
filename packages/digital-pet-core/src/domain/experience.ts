@@ -74,6 +74,7 @@ export type ProgressContext = Readonly<{
   now: number
   poops: number
   random: () => number
+  eligibleTargets?: (node: DigimonNode, first: boolean) => readonly string[] | undefined
 }>
 export type ProgressResult = Readonly<{ ledger: ExperienceLedger; changes: readonly FormChange[]; spentGoals: number }>
 
@@ -101,8 +102,9 @@ const resolveThresholds = (
     ledger = { ...ledger, gauge: goal, excess, completion }
     if (completion.trial === "queued" || completion.trial === "retry") break
     const { poops, random, catalog } = context
-    if (!availableEvolutionTargets(node, poops, ledger.combatVictories).length) break
-    const id = pickEvolutionTarget(node, random, poops, ledger.combatVictories)
+    const targets = context.eligibleTargets?.(node, changes.length === 0)
+    if (!(targets ?? availableEvolutionTargets(node, poops, ledger.combatVictories)).length) break
+    const id = pickEvolutionTarget(node, random, poops, ledger.combatVictories, targets)
     const target = catalog.byId.get(id)
     if (!target || changes.length >= catalog.nodes.length) throw new Error("Invalid evolution chain")
     const carried = excess + ledger.held
@@ -121,6 +123,17 @@ const resolveThresholds = (
     }
   }
   return { ledger, changes, spentGoals }
+}
+
+/** Resolve an explicitly confirmed alternative without fabricating a reward or a win. */
+export const resolveCompletedXP = (ledger: ExperienceLedger, node: DigimonNode, context: ProgressContext) => {
+  if (
+    !ledger.completion ||
+    ledger.gauge !== context.policy.goals[node.stage] ||
+    ["queued", "retry"].includes(ledger.completion.trial)
+  )
+    throw new Error("Unsettled XP")
+  return resolveThresholds(ledger, node, ledger.completion.source, context)
 }
 
 export const creditXP = (

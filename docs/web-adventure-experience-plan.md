@@ -4,13 +4,15 @@
 
 Proposed on 2026-12-22 against `59a972a`. This study changes no live saves or combat rules. Scope is the web game only. Keep token-based progression in other hosts unchanged. The brief records user decisions superseding parts of [the evolution baseline](evolution-gameplay-plan.md). Numerical tuning remains provisional.
 
+The [current journey rules](design/web-adventure/rules.md) supersede the earlier design below. New web trips have linked roads, one starting life, a cap of two and a 15% regional boss chance. The other trips end with a chest offering regional XP (80%) or a same-stage companion (20%).
+
 ## Player contract
 
 **New adventure design.** The [three-command specification](design/web-adventure/combat-commands.md) supersedes the automatic-only combat baseline below for newly started web journeys. It includes the two-guard limit, screen captures, odds and compatibility gates. Existing journeys retain this baseline.
 
 Keep [the existing duel](../packages/digital-pet-core/src/domain/combat.ts). A random side starts, attacks alternate, three hits win, and 24 shots without a winner draw. Reset the score at every encounter. Strength controls accuracy. Show a single-use shelter icon. Keep damage bars and XP-based stat bonuses out of expeditions. Decisions happen on the map.
 
-- Active XP completes a form. Only the credited multiplayer win that crosses the threshold triggers an evolution duel. Count current-form victories and hygiene for branch eligibility. Regional stars remain trainer-wide.
+- Active XP completes a form. Only the credited multiplayer win that crosses the threshold triggers an evolution duel. Use [per-form evolution goals](design/web-adventure/evolution-guide.md#implemented-web-policy) in place of hygiene and total-win gates for new forms. Regional stars remain trainer-wide.
 - A lost expedition duel costs XP and advances the journey. A lost boss duel ends the trip without a star. A draw costs zero. Returning between events keeps settled progress. Never discard an outcome by closing a tab.
 - Offer an explicit choice of boss before charging the existing two-hour cooldown per partner. Keep existing regional slots, legacy aliases and egg unlocks. A local guardian is a training finish without a star.
 - Use the existing companion frame and navigation. Scroll vertically within the map, reveal the next fork, allow manual inspection and recenter after choosing. Keep actions fixed below the map. Show actual win odds and effective changes before commitment. Support keyboard, reduced motion, LCD patterns and the color palette of each location.

@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test"
-import { openHistory, openOptions } from "./helpers/navigation.ts"
+import { openHistory, openOptions, waitForServiceWorker } from "./helpers/navigation.ts"
 
 test.use({ baseURL: "http://127.0.0.1:4179" })
 
@@ -26,19 +26,8 @@ const savedPartnerId = (page: import("@playwright/test").Page) =>
         }
       }),
   )
-const controlled = async (page: import("@playwright/test").Page) => {
-  await page.evaluate(async () => {
-    await navigator.serviceWorker.ready
-    if (!navigator.serviceWorker.controller)
-      await new Promise<void>((resolve) =>
-        navigator.serviceWorker.addEventListener("controllerchange", () => resolve(), { once: true }),
-      )
-  })
-}
 
-test("static pages initialize shared clients, scenery, options and all panels without errors", async ({
-  page,
-}, testInfo) => {
+test("static pages initialize shared clients, scenery, options and all panels without errors", async ({ page }) => {
   const errors: string[] = []
   page.on("pageerror", (error) => errors.push(error.message))
   page.on("console", (message) => {
@@ -51,7 +40,7 @@ test("static pages initialize shared clients, scenery, options and all panels wi
   const navigation = page.getByRole("navigation", { name: "Digital Pet" })
   await expect(navigation.locator("svg:visible")).toHaveCount(5)
   await expect(page.locator("#options-dialog #battle-button")).toHaveCount(0)
-  await test.step("Check and capture navigation at mobile widths", async () => {
+  await test.step("Check navigation at mobile widths", async () => {
     for (const width of [320, 430]) {
       await page.setViewportSize({ width, height: 800 })
       const nav = await navigation.boundingBox()
@@ -64,7 +53,6 @@ test("static pages initialize shared clients, scenery, options and all panels wi
         expect(box.x).toBeGreaterThanOrEqual(nav.x)
         expect(box.x + box.width).toBeLessThanOrEqual(nav.x + nav.width)
       }
-      await page.screenshot({ path: testInfo.outputPath(`navigation-${width}.png`) })
     }
   })
   await test.step("Open and close Social", async () => {
@@ -87,9 +75,10 @@ test("static pages initialize shared clients, scenery, options and all panels wi
     await expect(sections.nth(0)).toHaveClass(/language-section/)
     await expect(page.locator("#options-dialog .world-section")).toHaveCount(0)
     await expect(sections.nth(1)).toHaveClass(/theme-section/)
-    await expect(sections.nth(2)).toHaveClass(/new-partner-section/)
-    await expect(page.locator("#new-partner")).toBeEnabled()
-    await page.screenshot({ path: testInfo.outputPath("options-order.png") })
+    await expect(page.locator("#options-dialog #new-partner, #options-dialog #team-egg")).toHaveCount(0)
+    await expect(page.locator("#save-source-section")).toBeHidden()
+    await expect(page.locator("#experience-level")).toBeHidden()
+    await expect(page.locator("#growth-help")).toContainText("20%")
     await page.locator("#options-dialog .dialog-close").click()
     await page.locator("#map-button").click()
     await page.locator("#map-regions-tab").click()
@@ -101,8 +90,9 @@ test("static pages initialize shared clients, scenery, options and all panels wi
   await test.step("Open the Dex and History", async () => {
     await navigation.getByRole("link", { name: "TEAM", exact: true }).click()
     await expect(page.locator("#dex-team-panel")).toBeVisible()
+    await expect(page.locator("#team-egg")).toBeEnabled()
     await page.locator("#dex-dex-tab").click()
-    await expect(page.frameLocator('iframe[data-page="dex"]').locator("#entries")).not.toBeEmpty()
+    await expect(page.frameLocator('iframe[data-page="dex"]').locator(".guide .content")).not.toBeEmpty()
     await openHistory(page)
     await expect(page.frameLocator('iframe[data-page="history"]').locator("#generation-count")).not.toHaveText("00")
   })
@@ -116,7 +106,7 @@ test("warm reloads reuse assets; offline routes and saves survive worker updates
 }) => {
   await page.goto("/")
   await ready(page)
-  await controlled(page)
+  await waitForServiceWorker(page)
   const identity = await savedPartnerId(page)
   const name = await page.frameLocator('iframe[data-page="sidebar"]').locator("#name").textContent()
   await request.get("/__test?reset")
@@ -126,9 +116,9 @@ test("warm reloads reuse assets; offline routes and saves survive worker updates
   expect(calls.filter((path) => path.startsWith("/assets/"))).toEqual([])
   await context.setOffline(true)
   await page.goto("/dex?selected=1-001")
-  await expect(page.frameLocator('iframe[data-page="dex"]').locator("#entries")).not.toBeEmpty()
-  await openOptions(page)
-  await page.locator("#new-partner").click()
+  await expect(page.frameLocator('iframe[data-page="dex"]').locator(".guide .content")).not.toBeEmpty()
+  await page.locator("#dex-team-tab").click()
+  await page.locator("#team-egg").click()
   await expect(page.locator("#egg-carousel")).toBeVisible()
   const starter = await page.locator("#egg-preview > path").getAttribute("d")
   expect(starter).toMatch(/^M/)
@@ -157,7 +147,7 @@ test("warm reloads reuse assets; offline routes and saves survive worker updates
   expect(await page.evaluate(() => caches.keys())).toContain("web-digital-pet-legacy")
   await page.goto("about:blank")
   await page.goto("/")
-  await controlled(page)
+  await waitForServiceWorker(page)
   await expect
     .poll(() => page.evaluate(async () => Boolean((await navigator.serviceWorker.getRegistration())?.waiting)))
     .toBe(false)
@@ -190,7 +180,7 @@ test("private and explicit bypass requests reach the network; future assets work
   context,
 }) => {
   await page.goto("/")
-  await controlled(page)
+  await waitForServiceWorker(page)
   await request.get("/__test?reset")
   const asset = await page.locator('script[type="module"][src]').getAttribute("src")
   await page.evaluate(async (url) => {
@@ -210,7 +200,7 @@ test("private and explicit bypass requests reach the network; future assets work
 test("failed worker installation preserves the active worker and browser save", async ({ page, request }) => {
   await page.goto("/")
   await ready(page)
-  await controlled(page)
+  await waitForServiceWorker(page)
   const identity = await savedPartnerId(page)
   await request.get("/__test?fail-install")
   const failed = await page.evaluate(async () => {

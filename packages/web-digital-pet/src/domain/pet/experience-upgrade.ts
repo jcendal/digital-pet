@@ -5,6 +5,7 @@ import { resumePartnerHygiene } from "@jcendal/digital-pet-core/domain/partner-r
 import { DEFAULT_WORLD_VISIT } from "@jcendal/digital-pet-fields/application/world.ts"
 import type { WorldVisit } from "@jcendal/digital-pet-fields/domain/world.ts"
 import type { Journey } from "../adventure/journey.ts"
+import { freshRoutes } from "./evolution-routes.ts"
 import {
   advanceLocalPet,
   experienceThresholds,
@@ -57,6 +58,7 @@ const convert = (
   return {
     ...partner,
     rules: 2,
+    ...(node.stage === 0 ? { routes: freshRoutes() } : {}),
     revision: 0,
     xp: {
       gauge: Math.min(goal - 1, Math.round((gauge * goal) / oldGoal)),
