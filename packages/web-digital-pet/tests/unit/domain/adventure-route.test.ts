@@ -3,14 +3,17 @@ import { DIGIMON_CATALOG } from "@jcendal/digital-pet-core/data/catalog.ts"
 import { battlePrice } from "@jcendal/digital-pet-core/domain/adventure-rewards.ts"
 import {
   availableOptions,
+  expeditionRoute,
+  linkedFork,
   proposeRoute,
   type RouteInput,
   type RoutePlan,
+  routeLanes,
 } from "@jcendal/digital-pet-core/domain/adventure-route.ts"
 import { combatOdds } from "@jcendal/digital-pet-core/domain/combat-odds.ts"
 import { DEFAULT_WORLD_VISIT } from "@jcendal/digital-pet-fields/application/world.ts"
 import { REGIONS } from "@jcendal/digital-pet-fields/data/regions.ts"
-import { previewTrip, regionalSlots, regionInput } from "../../../src/domain/adventure/preview.ts"
+import { drawTrip, previewTrip, regionalSlots, regionInput } from "../../../src/domain/adventure/preview.ts"
 import { node, partner, seeded } from "./lake-fixture.ts"
 
 const audit = (input: RouteInput, plan: RoutePlan) => {
@@ -18,7 +21,8 @@ const audit = (input: RouteInput, plan: RoutePlan) => {
   const expected = { easy: 5, medium: 7, hard: 9 }[input.difficulty]
   if (stops.length !== expected * 2 + 2 || stops.filter((s) => s.options.length >= 2).length !== expected)
     throw new Error("Fork count")
-  const odds = (id: string) => (input.odds ?? combatOdds)(input.partner.combatStats, node(id).combatStats)
+  const odds = (id: string) =>
+    input.odds?.(input.partner, node(id)) ?? combatOdds(input.partner.combatStats, node(id).combatStats)
   let previous = new Set<string>()
   let cap = 1
   const final = stops.at(-1)?.options[0]
@@ -64,33 +68,53 @@ const audit = (input: RouteInput, plan: RoutePlan) => {
   }
 }
 
-it("F01, F02, F15, X16 keeps every regional slot playable with three seeds", () => {
+// One partner per stage exercises both boss slots and the weak-partner fallback.
+// Run the complete catalog audit when editing routes, stats or regional data.
+const fullCatalog = process.env.WEB_ROUTE_CATALOG === "all"
+const forms = fullCatalog
+  ? DIGIMON_CATALOG.nodes.filter((form) => form.stage)
+  : ["1-016", "2-001", "3-001", "4-054", "5-082", "6-095", "7-001"].map(node)
+
+it("keeps both slots playable in every region across stages and seeds", () => {
   for (const seed of [1, 17, 93]) {
-    let tested = 0,
-      localFallback = 0,
-      guardians = 0
-    for (const form of DIGIMON_CATALOG.nodes) {
-      if (!form.stage) continue
+    let localFallback = 0
+    let guardians = 0
+    for (const form of forms) {
       const pet = partner(0, form.id)
       for (const region of REGIONS)
         for (const slot of [0, 1] as const) {
           const input = regionInput(pet, region.id, slot)
           const result = proposeRoute(input, seeded(seed))
-          tested++
           if (result.kind === "unavailable") throw new Error(`${form.id} ${region.id} ${slot} ${result.reason}`)
           audit(input, result.plan)
-          if (result.plan.finale === "guardian") guardians++
-          else if (result.plan.extreme) localFallback++
-          if (result.plan.extreme) {
+          const run = expeditionRoute(input, seeded(seed), seed === 17 ? "boss" : "reward")
+          if (run.kind !== "ready") throw new Error("Missing expedition")
+          for (const [i] of run.plan.stops.entries()) {
+            const fork = linkedFork(run.plan, i)
+            if (!fork) continue
+            for (const [lane, option] of fork.options.entries()) {
+              const paths = routeLanes(run.plan, i, { lives: 2, boostRemaining: 1 }, { option })
+              const lost = routeLanes(run.plan, i, { lives: 1, boostRemaining: 1 }, { option, shieldUsed: true })
+              if (lost[lane]?.option.kind !== paths[lane]?.option.kind) throw new Error("Supply changed after defeat")
+              if (
+                paths.filter((p) => p.reachable).length !== 1 ||
+                !paths[lane]?.reachable ||
+                paths[lane]?.option.kind === "shield"
+              )
+                throw new Error("Dead end or crossed path")
+            }
+          }
+          if (result.plan.finale === "guardian") {
+            guardians++
             const explicit = proposeRoute(input, seeded(seed), "boss")
             if (explicit.kind !== "ready" || explicit.plan.finale !== "boss") throw new Error("Missing regional boss")
             audit(input, explicit.plan)
-          }
+          } else if (result.plan.extreme) localFallback++
         }
     }
-    expect(tested).toBe(12980)
     expect(guardians).toBeGreaterThan(0)
-    expect(localFallback).toBe(192)
+    if (fullCatalog) expect(localFallback).toBe(192)
+    else expect(localFallback).toBeGreaterThan(0)
   }
 }, 30000)
 
@@ -108,5 +132,22 @@ it("prices a local lake preview without starting a cooldown, filters effects and
   ])
   for (const stop of preview.plan.stops.filter((s) => s.kind === "cache")) {
     expect(availableOptions(stop, { shield: true, boostRemaining: 0 }).map((o) => o.kind)).toEqual(["data", "boost"])
+  }
+})
+
+it("draws a single regional boss below 15%, prioritizes missing stars and otherwise ends in a chest", () => {
+  const stars = [{ regionId: DEFAULT_WORLD_VISIT.regionId, nodeId: "6-095", defeatedAt: "2026-01-01" }]
+  for (const [roll, expected] of [
+    [0, "boss"],
+    [0.149999, "boss"],
+    [0.15, "reward"],
+    [0.99, "reward"],
+  ] as const) {
+    const result = drawTrip(partner(), DEFAULT_WORLD_VISIT, stars, () => roll)
+    if (result.kind !== "ready") throw new Error("Missing route")
+    expect(result.plan.finale).toBe(expected)
+    expect(result.plan.stops.at(-1)?.options).toEqual(
+      expected === "reward" ? [{ kind: "reward" }] : [{ kind: "fight", role: "boss", nodeId: "6-017" }],
+    )
   }
 })

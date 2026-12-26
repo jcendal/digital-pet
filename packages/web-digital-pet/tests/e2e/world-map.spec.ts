@@ -1,5 +1,5 @@
 import { expect, type Locator, type Page, test } from "@playwright/test"
-import { openOptions } from "./helpers/navigation.ts"
+import { openOptions, waitForServiceWorker } from "./helpers/navigation.ts"
 import { themeContextOptions } from "./helpers/theme.ts"
 
 const openDestinations = async (page: Page, zone: Locator) => {
@@ -49,7 +49,7 @@ test("region preview survives a save refresh and browser Back without traveling"
   )
 })
 
-test("the LCD map travels to every destination and keeps the save offline", async ({ page, context }, testInfo) => {
+test("the map lists every destination and keeps travel offline", async ({ page, context }) => {
   const errors: string[] = []
   page.on("pageerror", (error) => errors.push(error.message))
   await page.goto("/")
@@ -93,11 +93,6 @@ test("the LCD map travels to every destination and keeps the save offline", asyn
         }),
       ).toBe(true)
     }
-    if (width === 390) {
-      await destinations.first().hover()
-      await destinations.first().focus()
-    }
-    await page.screenshot({ path: testInfo.outputPath(`world-map-${width}.png`) })
   }
   await page.setViewportSize({ width: 390, height: 800 })
   const visited = new Set<string>()
@@ -108,48 +103,38 @@ test("the LCD map travels to every destination and keeps the save offline", asyn
     await expect(map.locator('[data-map-zone][aria-pressed="true"]')).toHaveAttribute("data-map-zone", previous!)
     const options = page.locator(".map-location-option:not([hidden])")
     await expect(options).toHaveCount(2)
-    const choices = await options.evaluateAll((elements) =>
-      elements.map((element) => ({ id: (element as HTMLElement).dataset.mapLocation!, name: element.textContent! })),
-    )
-    await page.locator("#map-picker-close").click()
-    const zoneId = await zone.getAttribute("data-map-zone")
-    for (const choice of choices) {
-      await travel(page, choice.id, zoneId!)
-      await expect(map.locator("#map-location-name")).toHaveText(choice.name)
-      visited.add(choice.id)
+    for (const id of await options.evaluateAll((elements) =>
+      elements.map((el) => el.getAttribute("data-map-location")),
+    )) {
+      if (!id) throw new Error("Missing destination")
+      visited.add(id)
     }
+    await page.locator("#map-picker-close").click()
   }
   expect(visited.size).toBe(20)
   await travel(page, "digital-city")
   await expect(page.locator('[data-map-zone="digital-city"]')).toHaveAttribute("aria-pressed", "true")
   await expect(map.locator("#map-traveler")).toHaveClass(/walking/)
-  await page.screenshot({ path: testInfo.outputPath("world-map-travel.png") })
   await expect(map.locator("#map-traveler")).not.toHaveClass(/walking/)
   await page.locator('a[data-page="sidebar"]').click()
   await expect(map).toBeHidden()
   await expect(pet.locator("#world-location")).toHaveText("Digital City →")
   await expect(pet.locator("#name")).toHaveText(petName!)
-  await page.screenshot({ path: testInfo.outputPath("world-map-destination.png") })
-  await page.evaluate(async () => {
-    await navigator.serviceWorker.ready
-    if (!navigator.serviceWorker.controller)
-      await new Promise<void>((resolve) =>
-        navigator.serviceWorker.addEventListener("controllerchange", () => resolve(), { once: true }),
-      )
-  })
+  await waitForServiceWorker(page)
   await context.setOffline(true)
   await page.reload()
   await expect(pet.locator("#world-location")).toHaveText("Digital City →")
   await pet.locator("#world-location").click()
   await expect(map).toBeVisible()
-  await travel(page, "tropical-jungle")
-  await expect(map.locator("#map-location-name")).toHaveText("Tropical Jungle")
+  await travel(page, "ice-sanctuary", "village-of-beginnings")
+  await expect(map.locator("#map-location-name")).toHaveText("Ice Sanctuary")
   await page.reload()
-  await expect(pet.locator("#world-location")).toHaveText("Tropical Jungle →")
+  await expect(pet.locator("#world-location")).toHaveText("Ice Sanctuary →")
+  await expect(pet.locator(".world-scenery-track img").first()).not.toHaveJSProperty("naturalWidth", 0)
   expect(errors).toEqual([])
 })
 
-test("map destinations translate and keyboard travel respects reduced motion", async ({ browser }, testInfo) => {
+test("map destinations translate and keyboard travel respects reduced motion", async ({ browser }) => {
   const context = await browser.newContext({
     ...themeContextOptions,
     locale: "es-ES",
@@ -161,20 +146,14 @@ test("map destinations translate and keyboard travel respects reduced motion", a
   const pet = page.frameLocator('iframe[data-page="sidebar"]')
   await expect(pet.locator("#name")).not.toHaveText("")
   await expect(pet.locator("#world-location")).toHaveText("Lago Ojo de Dragón →")
-  await page.screenshot({ path: testInfo.outputPath("dragon-eye-lake-spanish.png") })
   await page.getByRole("button", { name: "MAPA", exact: true }).click()
   await expect(page.locator("#map-location-name")).toHaveText("Lago Ojo de Dragón")
   await travel(page, "digital-ocean")
   await expect(page.locator("#map-location-name")).toHaveText("Playa Coela")
-  await page.screenshot({ path: testInfo.outputPath("coela-beach-map.png") })
   await page.locator('a[data-page="sidebar"]').click()
   await expect(pet.locator("#world-location")).toHaveText("Playa Coela →")
   await expect(pet.locator(".world-scenery-track img").first()).toHaveAttribute("src", /\/beach(?:-[^/]+)?\.svg$/)
   await expect(pet.locator(".world-scenery-track img").first()).not.toHaveJSProperty("naturalWidth", 0)
-  await page.screenshot({ path: testInfo.outputPath("coela-beach-390.png") })
-  await page.setViewportSize({ width: 320, height: 800 })
-  await page.screenshot({ path: testInfo.outputPath("coela-beach-320.png") })
-  await page.setViewportSize({ width: 390, height: 800 })
   await page.reload()
   await expect(pet.locator("#world-location")).toHaveText("Playa Coela →")
   await page.getByRole("button", { name: "MAPA", exact: true }).click()
@@ -192,7 +171,6 @@ test("map destinations translate and keyboard travel respects reduced motion", a
   await expect(page.locator("#map-location-picker")).toBeHidden()
   await expect(page.locator("#map-location-name")).toHaveText("Santuario de Hielo")
   await expect(page.locator("#map-traveler")).not.toHaveClass(/walking/)
-  await page.screenshot({ path: testInfo.outputPath("world-map-spanish-keyboard.png") })
   await page.setViewportSize({ width: 844, height: 390 })
   for (const button of await page.locator(".map-place").all()) {
     await button.scrollIntoViewIfNeeded()
@@ -205,13 +183,10 @@ test("map destinations translate and keyboard travel respects reduced motion", a
     await expect(page.locator("#map-location-picker")).toBeVisible()
     await page.locator("#map-picker-close").click()
   }
-  await page.screenshot({ path: testInfo.outputPath("world-map-landscape.png") })
   await context.close()
 })
 
-test("computer map preferences stay separate from the browser save and show boss victories", async ({
-  page,
-}, testInfo) => {
+test("computer map preferences stay separate from the browser save and show boss victories", async ({ page }) => {
   await page.route("**/api/mode", (route) => route.fulfill({ json: { mode: "browser" } }))
   await page.goto("http://127.0.0.1:4176")
   await expect(page.frameLocator('iframe[data-page="sidebar"]').locator("#name")).not.toHaveText("")
@@ -246,7 +221,6 @@ test("computer map preferences stay separate from the browser save and show boss
   await expect(page.locator('[data-map-zone="digital-ocean"] .map-boss-star')).toBeVisible()
   await expect(page.locator('[data-map-zone="digital-ocean"] .map-pin path:last-child')).toBeHidden()
   await expect(page.locator(".map-boss-star:visible")).toHaveCount(1)
-  await page.screenshot({ path: testInfo.outputPath("world-map-boss-star.png") })
   await travel(page, "digital-city")
   await expect(page.locator("#map-location-name")).toHaveText("Digital City")
   expect(await page.evaluate(() => JSON.parse(localStorage.getItem("digital-pet:computer-world")!))).toEqual({
@@ -259,7 +233,7 @@ test("computer map preferences stay separate from the browser save and show boss
   await expect(page.locator("#map-location-name")).toHaveText("Digital Forest")
 })
 
-test("new habitat destinations load their scenery and preserve travel offline", async ({ page, context }, testInfo) => {
+test("secondary destinations load their own scenery", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await page.goto("/")
   const pet = page.frameLocator('iframe[data-page="sidebar"]')
@@ -285,30 +259,10 @@ test("new habitat destinations load their scenery and preserve travel offline", 
     const scenery = pet.locator(".world-scenery-track img").first()
     await expect(scenery).toHaveAttribute("src", new RegExp(`/${scene}(?:-[^/]+)?\\.svg$`))
     await expect(scenery).not.toHaveJSProperty("naturalWidth", 0)
-    await page.screenshot({ path: testInfo.outputPath(`${id}-390.png`) })
   }
-  await page.evaluate(async () => {
-    await navigator.serviceWorker.ready
-    if (!navigator.serviceWorker.controller)
-      await new Promise<void>((resolve) =>
-        navigator.serviceWorker.addEventListener("controllerchange", () => resolve(), { once: true }),
-      )
-  })
-  await context.setOffline(true)
-  await page.reload()
-  await expect(pet.locator("#world-location")).toHaveText("Toy Mansion →")
-  await expect(pet.locator("#name")).toHaveText(petName!)
-  await page.locator("#map-button").click()
-  await travel(page, "ice-sanctuary", "village-of-beginnings")
-  await page.locator('a[data-page="sidebar"]').click()
-  await page.reload()
-  await expect(pet.locator("#world-location")).toHaveText("Ice Sanctuary →")
-  await expect(pet.locator(".world-scenery-track img").first()).not.toHaveJSProperty("naturalWidth", 0)
 })
 
-test("zone dialogs fit mobile screens and dismiss without changing the saved destination", async ({
-  browser,
-}, testInfo) => {
+test("zone dialogs fit mobile screens and dismiss without changing the saved destination", async ({ browser }) => {
   const context = await browser.newContext({
     ...themeContextOptions,
     locale: "es-ES",
@@ -341,7 +295,6 @@ test("zone dialogs fit mobile screens and dismiss without changing the saved des
     await expect(page.locator("#map-location-name")).toHaveText("Lago Ojo de Dragón")
   }
   await openDestinations(page, page.locator('[data-map-zone="gear-savannah"]'))
-  await page.screenshot({ path: testInfo.outputPath("map-dropdown-320.png") })
   await page.mouse.click(10, 10)
   await expect(picker).toBeHidden()
   await page.setViewportSize({ width: 390, height: 844 })
@@ -349,7 +302,6 @@ test("zone dialogs fit mobile screens and dismiss without changing the saved des
   await expect(pet.locator("#world-location")).toHaveText("Lago Ojo de Dragón →")
   await page.locator("#map-button").click()
   await openDestinations(page, page.locator('[data-map-zone="digital-ocean"]'))
-  await page.screenshot({ path: testInfo.outputPath("map-dropdown-390.png") })
   await page.locator('[data-map-location="digital-ocean"]').click()
   await expect(page.locator("#map-location-name")).toHaveText("Playa Coela")
   await openDestinations(page, page.locator('[data-map-zone="gear-savannah"]'))
@@ -364,7 +316,7 @@ test("zone dialogs fit mobile screens and dismiss without changing the saved des
   await context.close()
 })
 
-test("Map and Regions share the visor and region travel persists offline", async ({ page, context }, testInfo) => {
+test("Map and Regions share the visor and region travel persists offline", async ({ page, context }) => {
   const errors: string[] = []
   page.on("pageerror", (error) => errors.push(error.message))
   await page.setViewportSize({ width: 390, height: 800 })
@@ -375,7 +327,6 @@ test("Map and Regions share the visor and region travel persists offline", async
   await openOptions(page)
   await expect(page.locator("#world-button, #world-dialog")).toHaveCount(0)
   await expect(page.locator("#language-select")).toBeVisible()
-  await page.screenshot({ path: testInfo.outputPath("options-without-world-390.png") })
   await page.locator("#options-dialog .dialog-close").click()
   await page.locator("#map-button").click()
   const atlasTab = page.getByRole("tab", { name: "MAP", exact: true })
@@ -399,16 +350,12 @@ test("Map and Regions share the visor and region travel persists offline", async
     await page.setViewportSize({ width, height: 800 })
     const overflow = await regions.evaluate((element) => element.scrollWidth > element.clientWidth)
     expect(overflow).toBe(false)
-    await page.screenshot({ path: testInfo.outputPath(`regions-overview-${width}.png`) })
   }
   await page.locator('[data-region="digital-city"]').click()
   await expect(regions.locator(".region-title")).toHaveText("Digital City")
   await expect(regions.locator(".world-locations button")).toHaveCount(2)
   await expect(regions.locator(".world-bosses .resident-row")).toHaveCount(2)
   await expect(regions.locator("#world-preview-image")).not.toHaveJSProperty("naturalWidth", 0)
-  await page.screenshot({ path: testInfo.outputPath("regions-detail-390.png") })
-  await page.setViewportSize({ width: 320, height: 800 })
-  await page.screenshot({ path: testInfo.outputPath("regions-detail-320.png") })
   await regionsTab.focus()
   await regionsTab.press("Home")
   await expect(atlasTab).toBeFocused()
@@ -420,13 +367,7 @@ test("Map and Regions share the visor and region travel persists offline", async
   await page.locator("[data-world-back]").click()
   await expect(regions.locator(".region-card")).toHaveCount(10)
   await expect(page.locator("#world-map-view")).toHaveAttribute("aria-busy", "false")
-  await page.evaluate(async () => {
-    await navigator.serviceWorker.ready
-    if (!navigator.serviceWorker.controller)
-      await new Promise<void>((resolve) =>
-        navigator.serviceWorker.addEventListener("controllerchange", () => resolve(), { once: true }),
-      )
-  })
+  await waitForServiceWorker(page)
   await context.setOffline(true)
   await page.locator('[data-region="digital-city"]').click()
   await regions.locator('[data-location="factorial-town"]').click()

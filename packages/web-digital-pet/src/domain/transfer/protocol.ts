@@ -51,9 +51,10 @@ export const parsePetTransfer = (input: unknown, maxBytes = MAX_TRANSFER_BYTES):
 }
 
 export type PortableSave = PetTransfer | JourneyTransfer
-export const PORTABLE_VERSION = 5
+export const PORTABLE_VERSION = 6
 export const parsePortableSave = (input: unknown, maxBytes = MAX_TRANSFER_BYTES): PetTransfer | JourneyTransfer => {
-  if (!isRecord(input) || input.version !== 5) return parsePetTransfer(input, maxBytes)
+  if (!isRecord(input) || (input.version !== 5 && input.version !== PORTABLE_VERSION))
+    return parsePetTransfer(input, maxBytes)
   if (new TextEncoder().encode(JSON.stringify(input)).byteLength > maxBytes)
     throw new Error(IntlModule.translate("protocol.theReceivedSaveIsTooLarge"))
   return readJourneyTransfer(input, (value) => parseCurrentTransfer(value).state)

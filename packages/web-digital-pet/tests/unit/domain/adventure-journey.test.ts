@@ -84,8 +84,8 @@ it("F07 orders a simultaneous boss victory, evolution, recruit and summary", () 
     retiredPartners: [],
     socialCredits: [],
   }
-  expect(acceptRecruit(owner, offer.trip, "stale", "new", now)).toBeNull()
-  const recruit = acceptRecruit(owner, offer.trip, event(offer), "new", now)
+  expect(acceptRecruit(owner, offer.trip, "stale", "principal", "new", now)).toBeNull()
+  const recruit = acceptRecruit(owner, offer.trip, event(offer), "principal", "new", now)
   expect(recruit).toMatchObject({
     partnerId: "new",
     currentNodeId: "5-082",
@@ -94,6 +94,10 @@ it("F07 orders a simultaneous boss victory, evolution, recruit and summary", () 
     xp: { gauge: 0 },
   })
   expect(recruit?.retiredPartners[0]?.events).toEqual(result.partner.events)
+  const alternate = acceptRecruit(owner, offer.trip, event(offer), "reserve", "new", now)
+  expect(alternate?.reserve?.partner.currentNodeId).toBe("5-082")
+  expect(alternate?.partnerId).toBe(owner.partnerId)
+  expect(alternate?.xp).toEqual(owner.xp)
   const end = run(offer, { kind: "decline", id: event(offer) })
   expect(end.trip.phase.kind).toBe("summary")
   expect(end.partner).toEqual(result.partner)

@@ -1,6 +1,6 @@
 import { expect, type Page, test } from "@playwright/test"
-import { saveAdventure } from "./helpers/adventure.ts"
-import { openOptions } from "./helpers/navigation.ts"
+import { openAdventure } from "./helpers/adventure.ts"
+import { openOptions, waitForServiceWorker } from "./helpers/navigation.ts"
 
 const revealMusic = async (page: Page): Promise<void> => {
   await page.locator("#options-dialog .dialog-body").evaluate((body) => {
@@ -14,7 +14,7 @@ const revealMusic = async (page: Page): Promise<void> => {
   await expect(page.locator(".music-section")).toBeInViewport({ ratio: 1 })
 }
 
-test("real MP3 playback waits for a gesture, loops, and remembers mute across reloads", async ({ page }, testInfo) => {
+test("real MP3 playback waits for a gesture, loops, and remembers mute across reloads", async ({ page }) => {
   const errors: string[] = []
   page.on("pageerror", (error) => errors.push(error.message))
   await page.setViewportSize({ width: 390, height: 844 })
@@ -57,10 +57,8 @@ test("real MP3 playback waits for a gesture, loops, and remembers mute across re
   await openOptions(page)
   await expect(page.locator("#music-toggle")).toHaveAttribute("aria-pressed", "true")
   await revealMusic(page)
-  await page.screenshot({ path: testInfo.outputPath("music-options-390.png") })
   await page.setViewportSize({ width: 320, height: 760 })
   await revealMusic(page)
-  await page.screenshot({ path: testInfo.outputPath("music-options-320.png") })
   await page.locator("#music-toggle").click()
   await expect(audio).toHaveJSProperty("paused", true)
   await expect(page.locator("#music-state")).toHaveText("OFF")
@@ -75,26 +73,15 @@ test("real MP3 playback waits for a gesture, loops, and remembers mute across re
   expect(errors).toEqual([])
 })
 
-test("an actual adventure battle changes music offline, then returns to the world theme", async ({
-  page,
-  context,
-}, testInfo) => {
+test("an actual adventure battle changes music offline, then returns to the world theme", async ({ page, context }) => {
   test.setTimeout(90_000)
   await page.addInitScript(() => {
     Math.random = () => 0.9
   })
-  await page.goto("/")
+  await openAdventure(page, { encounter: "battle" })
   const pet = page.frameLocator('iframe[data-page="sidebar"]')
-  await expect(pet.locator("#name")).not.toHaveText("")
-  await saveAdventure(page, true)
   await expect(pet.locator("#adventure-toggle")).toHaveAttribute("aria-label", "Continue")
-  await page.evaluate(async () => {
-    await navigator.serviceWorker.ready
-    if (!navigator.serviceWorker.controller)
-      await new Promise<void>((resolve) =>
-        navigator.serviceWorker.addEventListener("controllerchange", () => resolve(), { once: true }),
-      )
-  })
+  await waitForServiceWorker(page)
   await context.setOffline(true)
   const audio = page.locator("#background-music")
   await pet.locator("#adventure-toggle").click()
@@ -102,7 +89,6 @@ test("an actual adventure battle changes music offline, then returns to the worl
   await expect(audio).toHaveAttribute("src", /brave-heart-.*\.mp3$/)
   await expect.poll(() => audio.evaluate((element: HTMLAudioElement) => element.currentTime)).toBeGreaterThan(0.2)
   await expect(audio).toHaveJSProperty("error", null)
-  await page.screenshot({ path: testInfo.outputPath("music-battle-offline.png") })
   const source = await audio.getAttribute("src")
   const range = await page.evaluate(async (source) => {
     const response = await fetch(source!, { headers: { Range: "bytes=0-1" } })

@@ -25,9 +25,22 @@ export const battleMarkup = /* html */ `
 <details id="social-battle-rules">
   <summary data-i18n="web:social.battleRules">${escapeHtml(IntlModule.translate("social.battleRules"))}</summary>
   <div class="battle-details-body battle-rules">
-    <section><h3>${copy("battleUi.requirements")}</h3><ul><li>${copy("battleUi.keepOpen")}</li><li>${copy("battleUi.hatched")}</li></ul></section>
+    <section><h3>${copy("battleUi.requirements")}</h3><ul><li>${copy("battleUi.keepOpen")}</li><li>${copy("battleUi.hatched")}</li><li>${copy("battleUi.orders")}</li></ul></section>
     <section><h3>${copy("battleUi.victory")}</h3><p>${copy("route.social")}</p></section>
     <ul class="battle-rule-notes"><li>${copy("battleUi.draw")}</li><li>${copy("route.trial")}</li></ul>
   </div>
-</details>
-<dialog id="battle-dialog" class="web-dialog" aria-labelledby="battle-title"><header class="dialog-head"><h2 id="battle-title" data-i18n="web:battleMarkup.battleRequest">${escapeHtml(IntlModule.translate("battleMarkup.battleRequest"))}</h2><form method="dialog"><button class="dialog-close" aria-label="${escapeHtml(IntlModule.translate("battleMarkup.closeBattle"))}">✕</button></form></header><div class="dialog-body"><section id="battle-incoming" hidden><p id="battle-incoming-text"></p><div class="dialog-actions"><button id="battle-accept" class="primary-action" type="button" data-i18n="web:battleMarkup.acceptBattle">${escapeHtml(IntlModule.translate("battleMarkup.acceptBattle"))}</button><button id="battle-decline" type="button" data-i18n="web:battleMarkup.decline">${escapeHtml(IntlModule.translate("battleMarkup.decline"))}</button></div></section></div></dialog>`
+</details>`
+
+export const battleDialogMarkup = /* html */ `
+<dialog id="battle-dialog" class="web-dialog" aria-labelledby="battle-title">
+  <header class="dialog-head"><h2 id="battle-title"></h2><form method="dialog"><button class="dialog-close" data-i18n-aria-label="web:battleMarkup.closeBattle" aria-label="${escapeHtml(IntlModule.translate("battleMarkup.closeBattle"))}">✕</button></form></header>
+  <div class="dialog-body">
+    <div id="battle-matchup"></div>
+    <div class="battle-wait"><p id="battle-progress" role="status" hidden></p><p id="battle-incoming-text" hidden></p><span role="timer" id="battle-time" hidden></span></div>
+    <div id="battle-incoming" hidden><div class="dialog-actions">
+      <button id="battle-accept" class="primary-action" type="button">${copy("social.accept")}</button>
+      <button id="battle-decline" type="button">${copy("social.decline")}</button>
+    </div></div>
+    <button id="battle-cancel" type="button">${copy("social.cancel")}</button>
+  </div>
+</dialog>`

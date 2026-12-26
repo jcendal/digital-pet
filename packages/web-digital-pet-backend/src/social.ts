@@ -278,6 +278,8 @@ export class SocialService {
       this.assertActive(pair, generation)
       if (pair.gifts.some((gift) => gift.sender === actor && gift.day === day))
         throw new OnlineError("daily-gift-limit", 409)
+      if (pair.gifts.some((gift) => gift.sender === actor && gift.state === "pending" && gift.expiresAt > now))
+        throw new OnlineError("gift-pending", 409)
       if (pair.gifts.length >= MAX_RECORDS) throw new OnlineError("relationship-full", 429)
       const recipient = pair.members.find((member) => member !== actor) ?? missing()
       const gift: Gift = {

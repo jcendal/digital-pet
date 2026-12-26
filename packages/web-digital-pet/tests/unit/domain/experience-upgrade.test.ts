@@ -1,5 +1,6 @@
 import { expect, it } from "bun:test"
 import { switchTravelers, upgradeExperience } from "../../../src/domain/pet/experience-upgrade.ts"
+import { advanceLocalPet, EXPERIENCE_INTERVAL_MS } from "../../../src/domain/pet/progress.ts"
 import { applyPartnerAction } from "../../../src/domain/pet/web-experience.ts"
 import { parsePetTransfer } from "../../../src/domain/transfer/protocol.ts"
 import { now, partner } from "./lake-fixture.ts"
@@ -37,6 +38,9 @@ it("P01 converts historical units once with the same setting for both slots", ()
     if (version > 1) expect(result.save.owner.reserve?.partner.xp.gauge).toBe(359)
     expect(upgradeExperience(result.save, now + 86400000, false)).toEqual(result)
     expect(owner.gauge).toBe(goal / 2)
+    const armed = advanceLocalPet(owner, now + 25 * EXPERIENCE_INTERVAL_MS, () => 0)
+    expect(armed.pendingEvolution?.opponentNodeId).toBeString()
+    expect(parsePetTransfer({ version, state: armed }).state.pendingEvolution).toEqual(armed.pendingEvolution)
   }
 })
 

@@ -1,8 +1,14 @@
 # Adventure lives · web
 
-Design and diagnosis for web 0.20.0. The boards show proposed UI rendered in Chromium on the compiled app with temporary DOM changes. They do not demonstrate implemented survival rules.
+## Current rule
 
-## Requested behavior
+One heart is the last life. Losing with one ends the trip immediately. Losing with two consumes one, protects XP and advances or allows a retry against the final boss. A shelter restores one heart up to two. A saved journey at zero goes to the defeat summary on resume without an additional charge. See [current routes and settlement](rules.md).
+
+## Historical design
+
+The following boards and diagnosis document the earlier extra-retry mechanic for web 0.20.0. The boards show proposed UI rendered in Chromium on the compiled app with temporary DOM changes. They do not demonstrate implemented survival rules.
+
+### Original request
 
 Start each new adventure with one filled heart and one empty slot. Each heart pays for one continuation. Evaluate the count **before** the defeat.
 

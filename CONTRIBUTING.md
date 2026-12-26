@@ -122,6 +122,7 @@ Run these commands from the repository root:
 | `npm run validate` | Run checks, unit/persistence/importer tests, and builds together |
 | `npm run validate:web` | Validate the web, backend, and their workspace dependencies |
 | `npm run test:ci` | Verify affected-package selection and cache invalidation |
+| `npm run test:routes --workspace @jcendal/web-digital-pet` | Audit every playable form, region and boss with three seeds after changing routes, stats or regional data. The regular suite samples every stage. |
 | `npm run test:browser` | Build the web if needed, then run browser tests locally |
 | `npm run test:browser:visual` | Generate the exhaustive theme screenshot tour for manual review |
 | `npm run test:browser:webkit` | Run functional browser tests in WebKit with the iPhone device profile |
@@ -170,6 +171,10 @@ tests regardless of cached results.
 
 Browser tests run locally on demand with `npm run test:browser`; GitHub Actions
 does not install browsers or run Playwright in PR validation or web releases.
+Chromium runs up to four spec files in parallel, using half the available CPUs.
+Tests within a file stay sequential because the service-worker scenarios share
+server state. WebKit uses one worker. To debug a timing issue after building,
+run `npm run test:browser:run --workspace @jcendal/web-digital-pet -- --workers=1`.
 The normal command excludes the `@visual` screenshot tour. Captures are manual
 review artifacts, not image-baseline assertions. Run `npm run test:browser:visual`
 when comparing themes and layouts. The default browser is Chromium; an iPhone

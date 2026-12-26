@@ -13,6 +13,10 @@ import { readArchive, readSidebarSnapshot } from "../persistence/sqlite.ts"
 const animation = new MonsterAnimationController(MONSTER_FRAME_CATALOG)
 let currentPartner = ""
 
+// Keep the stage selector, but wait for the active save source before drawing any records.
+export const initialDexModel = () =>
+  buildDexPanelModel({ kind: "empty" }, { nodes: [], byId: new Map() }, DEFAULT_DIGITAL_PET_SETTINGS)
+
 export const dexModel = () => ({
   ...buildDexPanelModel(readArchive(), DIGIMON_CATALOG, DEFAULT_DIGITAL_PET_SETTINGS),
   currentNodeId: readSidebarSnapshot()?.currentNodeId ?? null,

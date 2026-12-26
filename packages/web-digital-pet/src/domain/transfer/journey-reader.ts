@@ -8,16 +8,23 @@ import {
   type TripEffects,
   takeSupply,
 } from "@jcendal/digital-pet-core/domain/adventure-rewards.ts"
-import { availableOptions, fullShelter, proposeRoute } from "@jcendal/digital-pet-core/domain/adventure-route.ts"
-
+import {
+  expeditionRoute,
+  fullShelter,
+  proposeRoute,
+  routeLanes,
+} from "@jcendal/digital-pet-core/domain/adventure-route.ts"
+import type { BossVictory } from "@jcendal/digital-pet-core/domain/boss-victory.ts"
 import { type ExperienceLedger, hasNormalBranch } from "@jcendal/digital-pet-core/domain/experience.ts"
 import { isWorldVisit } from "@jcendal/digital-pet-fields/application/world.ts"
 import { IntlModule } from "../../shared/i18n.ts"
 import { attemptId, type Journey } from "../adventure/journey.ts"
-import { journeyOdds, regionInput } from "../adventure/preview.ts"
+import { interactive, isCombatVersion, journeyOdds, regionInput } from "../adventure/preview.ts"
+import { evolutionRoutes, pyramidStar, validRoutes } from "../pet/evolution-routes.ts"
 import type { JourneyOwner, JourneySave } from "../pet/experience-upgrade.ts"
 import type { LocalPetState } from "../pet/progress.ts"
 import { WEB_EXPERIENCE, type WebPartner } from "../pet/web-experience.ts"
+import { sameData as same } from "./same-data.ts"
 
 type Fields = Record<string, unknown>
 const invalid = (): never => {
@@ -39,24 +46,7 @@ const form = (value: unknown) => {
   return DIGIMON_CATALOG.byId.get(value) ?? invalid()
 }
 
-// Walk only the bounded keys of a reconstructed value. Ignore JSON field order, reject extra fields.
-const same = (input: unknown, expected: unknown): boolean => {
-  if (input === expected) return true
-  if (
-    !expected ||
-    !input ||
-    typeof expected !== "object" ||
-    typeof input !== "object" ||
-    Array.isArray(expected) !== Array.isArray(input)
-  )
-    return false
-  const keys = Object.keys(expected)
-  return (
-    Object.keys(input).length === keys.length &&
-    keys.every((key) => Object.hasOwn(input, key) && same(Reflect.get(input, key), Reflect.get(expected, key)))
-  )
-}
-export type JourneyTransfer = Readonly<{ version: 5; state: JourneyOwner; principalAdventure?: Journey }>
+export type JourneyTransfer = Readonly<{ version: 5 | 6; state: JourneyOwner; principalAdventure?: Journey }>
 
 const readXP = (value: unknown, nodeId: string): ExperienceLedger => {
   const input = record(value)
@@ -89,26 +79,32 @@ const readXP = (value: unknown, nodeId: string): ExperienceLedger => {
   return { ...xp, completion: { source, trial } }
 }
 
-const readTrip = (value: unknown, partner: WebPartner): Journey => {
+const readTrip = (value: unknown, partner: WebPartner, stars: readonly BossVictory[], version: 5 | 6): Journey => {
+  const validStep = (node: ReturnType<typeof form>, to: string) => {
+    const route = evolutionRoutes(node).find((r) => r.id === to)
+    return route && (route.goal !== "star" || (version === 6 && pyramidStar(stars)))
+  }
   const raw = record(value)
   const { id, visit, slot, history } = raw
   check(
     typeof id === "string" && /^[a-zA-Z0-9_-]{1,100}$/.test(id) && isWorldVisit(visit) && (slot === 0 || slot === 1),
   )
   const combat = Object.hasOwn(raw, "combat") ? raw.combat : 1
-  check(combat === 1 || combat === 2)
+  check(isCombatVersion(combat))
   const withLives = Object.hasOwn(record(raw.effects), "lives")
-  check(!withLives || combat === 2)
+  check(!withLives || interactive(combat))
   const departure = form(raw.departureNodeId)
   const projected = { ...partner, currentNodeId: departure.id }
-  const { draws, finale } = record(raw.plan)
+  const { draws, finale, layout } = record(raw.plan)
   check(Array.isArray(draws) && draws.length <= 32)
   let index = 0
-  const result = proposeRoute(
-    { ...regionInput(projected, visit.regionId, slot, combat), withLives },
-    () => integer(draws[index++], 5) / 6,
-    finale === "boss" ? "boss" : "recommended",
-  )
+  const input = { ...regionInput(projected, visit.regionId, slot, combat), withLives }
+  const draw = () => integer(draws[index++], 5) / 6
+  const legacy = layout === undefined
+  check((legacy && combat !== 3) || (layout === "lanes" && withLives && (finale === "boss" || finale === "reward")))
+  const result = legacy
+    ? proposeRoute(input, draw, finale === "boss" ? "boss" : "recommended")
+    : expeditionRoute(input, draw, finale === "boss" ? "boss" : "reward")
   check(result.kind === "ready" && same(raw.plan, result.plan))
   const plan = result.plan
   const step = integer(raw.step, plan.stops.length - 1)
@@ -139,7 +135,7 @@ const readTrip = (value: unknown, partner: WebPartner): Journey => {
         const change = record(value)
         const target = form(change.to)
         const goal = WEB_EXPERIENCE.goals[current.stage]
-        check(current.nextEvolutions.includes(target.id))
+        check(validStep(current, target.id))
         const from = current.id
         current = target
         spent += goal
@@ -166,13 +162,15 @@ const readTrip = (value: unknown, partner: WebPartner): Journey => {
     const item = record(entry)
     const stop = plan.stops[cursor]
     check(stop && item.step === cursor && item.nodeId === current.id)
-    const option = availableOptions(stop, effects).find((o) => same(item.option, o))
+    const option = routeLanes(plan, cursor, effects, receipts.at(-1)).find(
+      ({ option, reachable }) => reachable && same(item.option, option),
+    )?.option
     check(option && !fullShelter(option, effects))
     const passive = integer(item.passive, Math.floor(WEB_EXPERIENCE.goals[current.stage] / 5))
     const balance = integer(item.balance, 600001000)
     const spendable = integer(item.spendable, balance)
     check(balance >= minimumBalance)
-    const progress = item.outcome === "opponent" ? defeatResult(effects, stop.kind === "final") : "advance"
+    const progress = item.outcome === "opponent" ? defeatResult(effects, stop.kind === "final", legacy) : "advance"
     // A terminal loss can never be exported as a resumable choice.
     check(progress !== "defeat")
     let applied = 0,
@@ -182,22 +180,24 @@ const readTrip = (value: unknown, partner: WebPartner): Journey => {
     if (option.kind === "fight") {
       const { outcome } = item
       check(outcome === "draw" || outcome === "opponent" || outcome === "player")
-      const base = battlePrice(
-        journeyOdds(combat)(current.combatStats, form(option.nodeId).combatStats),
-        option.role === "boss",
-      )
+      const base = battlePrice(journeyOdds(combat)(current, form(option.nodeId)), option.role === "boss")
       // Reprice from the committed balance. Never trust a cost or a reward from a file.
-      const quote = quoteEncounter(base, effects, {
-        startingXP,
-        spentGoals,
-        balance,
-        spendable,
-      })
+      const quote = quoteEncounter(
+        base,
+        effects,
+        {
+          startingXP,
+          spentGoals,
+          balance,
+          spendable,
+        },
+        legacy,
+      )
       // Different JS engines can differ by a few ULPs in Math.exp. The displayed mean
       // is informational. Integer charges and awards still have to match exactly.
       const mean = record(record(item.quote).base).mean
       check(typeof mean === "number" && Math.abs(mean - base.mean) < 1e-10)
-      const result = resolveEncounter(quote, effects, outcome)
+      const result = resolveEncounter(quote, effects, outcome, legacy)
       applied = result.delta
       boostUsed = effects.boostRemaining > 0
       shieldUsed = result.consumedShield
@@ -216,13 +216,7 @@ const readTrip = (value: unknown, partner: WebPartner): Journey => {
       const from = current.id
       const goal = WEB_EXPERIENCE.goals[current.stage]
       const target = form(change.to)
-      check(
-        current.evolutionRoutes
-          ? current.evolutionRoutes.some(
-              (route) => route.kind === "normal" && (route.canonicalTargetId ?? route.targetId) === target.id,
-            )
-          : current.nextEvolutions.includes(target.id),
-      )
+      check(validStep(current, target.id))
       current = target
       spent += goal
       const carried = integer(change.carried, 600001000)
@@ -307,11 +301,21 @@ export const readPartner = (input: Fields, legacy: LegacyReader) => {
     gauge: 0,
   })
   const { gauge: _g, lastTickAt: _t, isTerminal: _terminal, ...fields } = state
-  const partner: WebPartner = { ...fields, rules: 2, xp, revision: integer(input.revision) }
+  const routes = input.routes
+  check(routes === undefined || validRoutes(routes, form(input.currentNodeId)))
+  const partner: WebPartner = {
+    ...fields,
+    rules: 2,
+    xp,
+    revision: integer(input.revision),
+    ...(routes ? { routes } : {}),
+  }
   return partner
 }
 
 export const readJourneyTransfer = (input: Fields, legacy: LegacyReader): JourneyTransfer => {
+  const version = input.version
+  check(version === 5 || version === 6)
   const raw = record(input.state)
   const principal = readPartner(raw, legacy)
   const { worldVisit, bossVictories, retiredPartners, teamRevision } = legacy({
@@ -344,7 +348,11 @@ export const readJourneyTransfer = (input: Fields, legacy: LegacyReader): Journe
         pausedAt >= partner.xp.lastTickAt &&
         pausedAt >= Date.parse(partner.createdAt),
     )
-    reserve = { partner, pausedAt, ...(source.trip !== undefined ? { trip: readTrip(source.trip, partner) } : {}) }
+    reserve = {
+      partner,
+      pausedAt,
+      ...(source.trip !== undefined ? { trip: readTrip(source.trip, partner, bossVictories, version) } : {}),
+    }
   }
   const state = {
     ...principal,
@@ -355,14 +363,22 @@ export const readJourneyTransfer = (input: Fields, legacy: LegacyReader): Journe
     socialCredits,
     ...(reserve ? { reserve } : {}),
   }
-  const trip = input.principalAdventure === undefined ? undefined : readTrip(input.principalAdventure, state)
+  const trip =
+    input.principalAdventure === undefined
+      ? undefined
+      : readTrip(input.principalAdventure, state, bossVictories, version)
   if (trip) check(same(trip.visit, worldVisit) && trip.id !== reserve?.trip?.id)
-  const transfer: JourneyTransfer = { version: 5, state, ...(trip ? { principalAdventure: trip } : {}) }
+  check(version === 6 || (!principal.routes && !reserve?.partner.routes))
+  const transfer: JourneyTransfer = { version, state, ...(trip ? { principalAdventure: trip } : {}) }
   check(same(input, transfer))
   return transfer
 }
 
 export const journeySnapshot = ({ owner, trip }: JourneySave): JourneyTransfer => {
   if (trip && trip.phase.kind !== "choice") return invalid()
-  return { version: 5, state: owner, ...(trip ? { principalAdventure: { ...trip, paused: true } } : {}) }
+  return {
+    version: owner.routes || owner.reserve?.partner.routes ? 6 : 5,
+    state: owner,
+    ...(trip ? { principalAdventure: { ...trip, paused: true } } : {}),
+  }
 }

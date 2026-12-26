@@ -1,4 +1,6 @@
 import { DIGIMON_CATALOG } from "@jcendal/digital-pet-core/data/catalog.ts"
+import { tacticsFor } from "@jcendal/digital-pet-core/domain/adventure-tactics.ts"
+import type { TeamSlot } from "@jcendal/digital-pet-core/domain/partner-team.ts"
 import {
   acceptRecruit,
   advanceJourney,
@@ -10,7 +12,7 @@ import {
   matchesJourney,
   type TravelState,
 } from "../../domain/adventure/journey.ts"
-import type { TripPreview } from "../../domain/adventure/preview.ts"
+import { interactive, isCombatVersion, type TripPreview } from "../../domain/adventure/preview.ts"
 import { checkRoundState } from "../../domain/adventure/round-state.ts"
 import { readCombatPlan } from "../../domain/battle/saved-battle.ts"
 import { type JourneyOwner, type JourneySave, usesJourneyRules } from "../../domain/pet/experience-upgrade.ts"
@@ -24,16 +26,21 @@ export type JourneyRequest = Readonly<{ saveId: string; teamRevision: number }> 
     | { kind: "start"; preview: TripPreview }
     | { kind: "advance"; key: JourneyKey; command: JourneyCommand }
     | { kind: "close"; key: JourneyKey; summaryId: string }
-    | { kind: "recruit"; key: JourneyKey; offerId: string }
+    | { kind: "recruit"; key: JourneyKey; offerId: string; slot: TeamSlot }
   )
 
 export const assertJourneyOwner = (owner: JourneyOwner, trip: Journey) => {
   if (
     !usesJourneyRules(trip) ||
-    ("combat" in trip && trip.combat !== 1 && trip.combat !== 2) ||
+    ("combat" in trip && !isCombatVersion(trip.combat)) ||
+    (trip.combat === 3 && trip.plan?.layout !== "lanes") ||
     !trip.effects ||
+    (trip.plan?.layout !== undefined &&
+      (trip.plan.layout !== "lanes" ||
+        trip.effects.lives === undefined ||
+        (trip.effects.lives === 0 && (trip.phase?.kind !== "summary" || trip.phase.reason !== "defeat")))) ||
     (trip.effects.lives !== undefined &&
-      (trip.combat !== 2 || ![0, 1, 2].includes(trip.effects.lives) || "shield" in trip.effects)) ||
+      (!interactive(trip.combat) || ![0, 1, 2].includes(trip.effects.lives) || "shield" in trip.effects)) ||
     (trip.effects.lives === undefined && typeof trip.effects.shield !== "boolean") ||
     trip.partnerId !== owner.partnerId ||
     trip.nodeId !== owner.currentNodeId ||
@@ -51,7 +58,7 @@ export const assertJourneyOwner = (owner: JourneyOwner, trip: Journey) => {
     const player = DIGIMON_CATALOG.byId.get(trip.nodeId)
     const enemy = DIGIMON_CATALOG.byId.get(phase.fight.nodeId)
     if (
-      trip.combat !== 2 ||
+      !interactive(trip.combat) ||
       !player ||
       !enemy ||
       phase.id !== attemptId(trip.id, trip.step, trip.history) ||
@@ -59,12 +66,17 @@ export const assertJourneyOwner = (owner: JourneyOwner, trip: Journey) => {
       "plan" in phase
     )
       throw new Error("Invalid encounter")
-    checkRoundState(phase.duel, player.combatStats, enemy.combatStats)
+    checkRoundState(
+      phase.duel,
+      player.combatStats,
+      enemy.combatStats,
+      trip.combat === 3 ? tacticsFor(enemy) : undefined,
+    )
   } else {
     const { plan, completedShots } = phase
     readCombatPlan(plan)
     if (
-      trip.combat === 2 ||
+      interactive(trip.combat) ||
       !Number.isSafeInteger(completedShots) ||
       completedShots < 0 ||
       completedShots > plan.shots.length
@@ -83,6 +95,8 @@ export const applyJourneyRequest = async (
 ): Promise<TravelState | "closed" | null> => {
   if (
     store.transaction.db.version < 4 ||
+    (store.transaction.db.version < 9 && request.kind === "start" && request.preview.combat === 3) ||
+    (store.transaction.db.version < 8 && request.kind === "start" && request.preview.plan.layout === "lanes") ||
     (store.transaction.db.version < 6 && request.kind === "start" && request.preview.combat === 2) ||
     (await resultOf(store.get("web-reveal"))) ||
     (await localMutationLocked(store)) ||
@@ -108,7 +122,7 @@ export const applyJourneyRequest = async (
     assertJourneyOwner(owner, trip)
     if (!matchesJourney(trip, request.key)) return null
     if (request.kind === "recruit") {
-      const nextOwner = acceptRecruit(owner, trip, request.offerId, crypto.randomUUID(), now)
+      const nextOwner = acceptRecruit(owner, trip, request.offerId, request.slot, crypto.randomUUID(), now)
       if (!nextOwner) return null
       store.put(nextOwner, "current")
       store.delete("adventure")
@@ -119,7 +133,12 @@ export const applyJourneyRequest = async (
       store.delete("adventure")
       return "closed"
     }
-    const state = { partner: owner, trip, victories: owner.bossVictories }
+    const state = {
+      partner: owner,
+      trip,
+      victories: owner.bossVictories,
+      ...(owner.reserve ? { reserveNodeId: owner.reserve.partner.currentNodeId } : {}),
+    }
     const advanced = advanceJourney(state, request.key, request.command, now, random)
     if (!advanced || advanced === state) return advanced
     next = advanced

@@ -5,11 +5,11 @@ import { type FormChange, retryTrial } from "@jcendal/digital-pet-core/domain/ex
 import type { BattleRewardTarget } from "../../domain/battle/reward.ts"
 import { readCombatPlan } from "../../domain/battle/saved-battle.ts"
 import type { JourneyOwner } from "../../domain/pet/experience-upgrade.ts"
-import { applyPartnerAction, formOf, quoteSocialWin } from "../../domain/pet/web-experience.ts"
+import { applyPartnerAction, formOf, quoteSocialWin, type RouteAction } from "../../domain/pet/web-experience.ts"
 import { needsTrial, type Reveal, teamView } from "../../domain/pet/web-team.ts"
 import { localMutationLocked, resultOf } from "./database.ts"
 import { readJourneySave, usesJourneyRules, writeJourneySave } from "./journey-store.ts"
-import { EFFECT_LOCK_KEY, onlineTransaction } from "./online-store.ts"
+import { EFFECT_LOCK_KEY, ONLINE_CONTEXT_KEY, type OnlineContext, onlineTransaction } from "./online-store.ts"
 import { readOwner } from "./saved-owner.ts"
 
 const REVEAL = "web-reveal",
@@ -22,10 +22,33 @@ export const browserView = async (store: IDBObjectStore, owner: JourneyOwner) =>
 const queueReveal = (store: IDBObjectStore, partnerId: string, changes: readonly FormChange[]) => {
   if (changes.length) store.put({ partnerId, changes, index: 0, tick: 0 }, REVEAL)
 }
+export const changeEvolutionRoute = (
+  expected: { partnerId: string; currentNodeId: string; revision: number; teamRevision: number; saveId: string },
+  action: RouteAction,
+  active: () => boolean,
+) =>
+  onlineTransaction(async (store) => {
+    const owner = await readOwner(store)
+    const context = await resultOf<OnlineContext | undefined>(store.get(ONLINE_CONTEXT_KEY))
+    if (
+      !owner ||
+      !usesJourneyRules(owner) ||
+      owner.partnerId !== expected.partnerId ||
+      owner.currentNodeId !== expected.currentNodeId ||
+      owner.revision !== expected.revision ||
+      owner.teamRevision !== expected.teamRevision ||
+      context?.saveId !== expected.saveId ||
+      (await localMutationLocked(store)) ||
+      (await blockedProgress(store))
+    )
+      return false
+    return care(store, owner, action, active)
+  })
+
 export const care = async (
   store: IDBObjectStore,
   owner: JourneyOwner,
-  action: { kind: "stroke" | "food" } | { kind: "clean"; pile: number },
+  action: RouteAction | { kind: "stroke" | "food" } | { kind: "clean"; pile: number },
   active: () => boolean,
 ) => {
   if (
@@ -38,7 +61,7 @@ export const care = async (
   const { trip } = save
   if (trip && (!trip.paused || trip.phase.kind !== "choice")) return false
   if (!active()) return false
-  const result = applyPartnerAction(owner, owner, action, Date.now(), Math.random)
+  const result = applyPartnerAction(owner, owner, action, Date.now(), Math.random, owner.bossVictories)
   if (!result) return false
   const { partner, receipt } = result
   const next = { ...owner, ...partner }
@@ -85,7 +108,14 @@ export const awardSocial = async (
     return 0
   const { amount, credits } = quoteSocialWin(fighter, opponent, owner.socialCredits, now)
   if (!amount) return 0
-  const result = applyPartnerAction(fighter, fighter, { kind: "social", amount }, reserve?.pausedAt ?? now, Math.random)
+  const result = applyPartnerAction(
+    fighter,
+    fighter,
+    { kind: "social", amount },
+    reserve?.pausedAt ?? now,
+    Math.random,
+    owner.bossVictories,
+  )
   if (!result) return 0
   const update = reserve ? { reserve: { ...reserve, partner: result.partner } } : result.partner
   store.put({ ...owner, ...update, socialCredits: credits }, "current")
@@ -178,6 +208,7 @@ export const checkpointTrial = (trial: Trial, shots: number | null) =>
       { kind: "trial", outcome: saved.plan.outcome },
       Date.now(),
       Math.random,
+      owner.bossVictories,
     )
     if (!result) return false
     store.delete(TRIAL)

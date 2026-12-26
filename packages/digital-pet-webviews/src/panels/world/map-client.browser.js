@@ -89,6 +89,7 @@
   })
   const selectTab = (tab, focus = false) => {
     picker.close()
+    requestedZone = undefined
     if (current) selectZone(current)
     if (tab.getAttribute("aria-selected") === "true") {
       if (focus) tab.focus()
@@ -118,6 +119,15 @@
     })
   }
 
+  let requestedZone
+  window.addEventListener("digital-pet:preview-region", (event) => {
+    const zone = zones.find((item) => item.dataset.regionId === event.detail)
+    if (zone) {
+      selectTab(tabs[0])
+      requestedZone = zone
+      if (current) selectZone(zone)
+    }
+  })
   window.addEventListener("digital-pet:map-state", (event) => {
     const state = event.detail
     const next = options.find((option) => option.dataset.mapLocation === state.locationId)
@@ -168,11 +178,13 @@
     for (const control of controls) control.disabled = state.busy
     view.querySelector("#map-count").textContent = `${count} / ${zones.length}`
     showProgress(progress.getAttribute("aria-pressed") === "true")
-    selectZone(changed ? current : preview)
+    selectZone(requestedZone ?? (changed ? current : preview))
+    if (!state.busy) requestedZone = undefined
     view.querySelector("#map-status").textContent = state.error ?? ""
     view.setAttribute("aria-busy", String(state.busy))
   })
   window.addEventListener("digital-pet:map-open", () => {
+    requestedZone = undefined
     if (current) selectZone(current)
     showProgress(false)
   })

@@ -1,6 +1,6 @@
 import { readFile } from "node:fs/promises"
 import { expect, type Page, test } from "@playwright/test"
-import { saveAdventure } from "./helpers/adventure.ts"
+import { openAdventure } from "./helpers/adventure.ts"
 import { openOptions } from "./helpers/navigation.ts"
 import { themeContextOptions } from "./helpers/theme.ts"
 
@@ -22,8 +22,9 @@ const state = (page: Page) =>
   })
 
 const openEggPicker = async (page: Page) => {
-  await openOptions(page)
-  await page.locator("#new-partner").click()
+  if (!(await page.locator("#dex-view").isVisible())) await page.locator('a[data-page="dex"]').click()
+  if (!(await page.locator("#dex-team-panel").isVisible())) await page.locator("#dex-team-tab").click()
+  await page.getByRole("button", { name: "Crear nuevo huevo" }).click()
   await expect(page.locator("#egg-carousel")).toBeVisible()
 }
 
@@ -34,10 +35,11 @@ const expectTeamActionsAtBottom = async (page: Page) => {
   expect(panel.y + panel.height - (actions.y + actions.height)).toBeLessThanOrEqual(10)
   expect(actions.y + actions.height).toBeLessThanOrEqual(panel.y + panel.height)
   await expect(page.locator("#team-switch")).toBeInViewport()
+  await expect(page.locator("#team-egg")).toBeInViewport()
   await expect(page.locator(".team-actions .team-caption")).toBeInViewport()
 }
 
-test("new journey chooses an egg, keeps the principal and switches both ways", async ({ page }, testInfo) => {
+test("new journey chooses an egg, keeps the principal and switches both ways", async ({ page }) => {
   const errors: string[] = []
   page.on("pageerror", (error) => errors.push(error.message))
   await page.setViewportSize({ width: 390, height: 844 })
@@ -67,10 +69,8 @@ test("new journey chooses an egg, keeps the principal and switches both ways", a
     window.dispatchEvent(new Event("digital-pet:save-updated"))
   })
   const original = await state(page)
-  await openOptions(page)
-  await page.locator("#new-partner").click()
-  await expect(page.locator("#options-dialog")).not.toBeVisible()
-  await expect(page.locator("#egg-carousel")).toBeVisible()
+  await openEggPicker(page)
+  await expect(page.locator("#team-switch")).toBeHidden()
   await expect(page.locator("#egg-slot")).toHaveValue("reserve")
   await expect(page.locator("#egg-create")).toBeEnabled()
   const starterArtwork = await page.locator("#egg-preview > path").getAttribute("d")
@@ -81,7 +81,6 @@ test("new journey chooses an egg, keeps the principal and switches both ways", a
   expect((await state(page)).partnerId).toBe(original.partnerId)
   await page.locator("#dex-team-tab").click()
   await openEggPicker(page)
-  await page.screenshot({ path: testInfo.outputPath("egg-carousel-390.png") })
   await page.locator("#egg-create").click()
   await expect(page.locator("#egg-carousel")).not.toBeVisible()
   await expect(page.locator("#team-switch")).toBeEnabled()
@@ -90,13 +89,18 @@ test("new journey chooses an egg, keeps the principal and switches both ways", a
   expect(placed.partnerId).toBe(original.partnerId)
   expect(reserve.originEggId).toBe("starter")
   await expect(page.locator("[data-dex-page]")).toHaveText(["EQUIPO", "DEX", "HISTORIAL"])
-  await expect(page.locator("#dex-eggs-tab, #dex-eggs-panel, #team-egg")).toHaveCount(0)
+  await expect(page.locator("#dex-eggs-tab, #dex-eggs-panel")).toHaveCount(0)
   await expect(page.locator("#team-switch")).toHaveText("Cambiar principal")
   await expect(page.locator("#team-switch .switch-symbol")).toBeVisible()
   await expect(page.locator("#team-status")).toBeEmpty()
+  const principal = page.locator('[data-team-slot="principal"]')
+  const secondary = page.locator('[data-team-slot="reserve"]')
+  await expect(principal.locator(".stat-value")).toHaveText(["58", "44"])
+  await expect(secondary.locator(".combat-stats")).toHaveCount(0)
+  await expect(secondary.locator(".team-growth")).toContainText("Eclosión")
+  await expect(secondary.locator(".team-hatchling")).toContainText("Botamon")
   await expectTeamActionsAtBottom(page)
-  await page.screenshot({ path: testInfo.outputPath("team-390.png") })
-  await page.locator('[data-team-slot="principal"]').click()
+  await principal.click()
   await expect(page.locator("#dex-dex-tab")).toHaveAttribute("aria-selected", "true")
   await expect(page.frameLocator('iframe[data-page="dex"]').locator(".detail-name h2")).toHaveText("Agumon")
   await page.locator("#dex-team-tab").click()
@@ -114,7 +118,6 @@ test("new journey chooses an egg, keeps the principal and switches both ways", a
   expect(switchBox.height).toBeGreaterThanOrEqual(44)
   await expect(sidebar.locator("#pet-switch .switch-arrows")).toBeVisible()
   await expect(sidebar.locator(".pet-header #pet-switch")).toHaveCount(0)
-  await page.screenshot({ path: testInfo.outputPath("companion-switch-390.png") })
   await sidebar.locator("#pet-switch").click()
   await expect.poll(async () => (await state(page)).partnerId).toBe(reserve.partnerId)
   await expect(sidebar.locator("#pet-switch")).toBeEnabled()
@@ -131,25 +134,40 @@ test("new journey chooses an egg, keeps the principal and switches both ways", a
     )
     .toBeLessThan(60)
   await expect(sidebar.locator("#pet-switch")).toHaveAccessibleName("Cambiar a Agumon")
-  await page.screenshot({ path: testInfo.outputPath("companion-switch-face-390.png") })
+  const centered = () =>
+    sidebar.locator("#pet-switch").evaluate((button) => {
+      const art = button.querySelector(".theme-color-art") ?? button.querySelector(".switch-portrait path")
+      if (!art) return Infinity
+      const outer = button.getBoundingClientRect()
+      const inner = art.getBoundingClientRect()
+      return Math.max(
+        Math.abs(outer.x + outer.width / 2 - inner.x - inner.width / 2),
+        Math.abs(outer.y + outer.height / 2 - inner.y - inner.height / 2),
+      )
+    })
+  await expect.poll(centered).toBeLessThan(2)
+  await page.evaluate(() =>
+    document
+      .querySelector<HTMLIFrameElement>('iframe[data-page="sidebar"]')
+      ?.contentWindow?.postMessage({ type: "browser-save-updated" }, location.origin),
+  )
+  await expect.poll(centered).toBeLessThan(2)
   await sidebar.locator("#pet-switch").click()
   await expect.poll(async () => (await state(page)).partnerId).toBe(original.partnerId)
   await page.goto("/dex?tab=team")
   await expect(page.locator("#dex-team-tab")).toHaveAttribute("aria-selected", "true")
   await expect(page.locator("#team-switch")).toBeEnabled()
-  await page.setViewportSize({ width: 320, height: 800 })
+  await page.setViewportSize({ width: 320, height: 568 })
   await expectTeamActionsAtBottom(page)
-  await page.screenshot({ path: testInfo.outputPath("team-320.png") })
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
   await page.setViewportSize({ width: 1280, height: 900 })
   await expectTeamActionsAtBottom(page)
-  await page.screenshot({ path: testInfo.outputPath("team-desktop.png") })
   expect(errors).toEqual([])
 })
 
 test("ten distinct regional eggs unlock individually and a discovered origin survives creation and reload", async ({
   page,
-}, testInfo) => {
+}) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await page.goto("/")
   await expect(page.frameLocator('iframe[data-page="sidebar"]').locator("#name")).not.toBeEmpty()
@@ -195,7 +213,6 @@ test("ten distinct regional eggs unlock individually and a discovered origin sur
   for (let index = 0; index < 4; index++) await page.locator("#egg-next").click()
   await expect(page.locator("#egg-name")).toHaveText(/Ciudad/i)
   await expect(page.locator("#egg-create")).toBeEnabled()
-  await page.screenshot({ path: testInfo.outputPath("regional-machine-egg-390.png") })
   await page.locator("#egg-create").click()
   await expect(page.locator("#egg-carousel")).not.toBeVisible()
   expect(((await state(page)).reserve as { originEggId: string }).originEggId).toBe("machine")
@@ -231,9 +248,8 @@ test("stale commands and locked eggs cannot overwrite a team", async ({ page }) 
 })
 
 test("an active adventure rejects an otherwise current switch command", async ({ page }) => {
-  await page.goto("/dex?tab=team")
+  await openAdventure(page, { path: "/dex?tab=team" })
   await expect(page.locator('[data-team-slot="principal"]')).toBeVisible()
-  await saveAdventure(page)
   await openEggPicker(page)
   await page.locator("#egg-create").click()
   await expect(page.locator("#team-switch")).toBeEnabled()
@@ -251,7 +267,7 @@ test("an active adventure rejects an otherwise current switch command", async ({
   expect((await state(page)).teamRevision).toBe(placed.teamRevision)
 })
 
-test("regions show increasing difficulty and the corresponding real boss tiers", async ({ page }, testInfo) => {
+test("regions show increasing difficulty and the corresponding real boss tiers", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await page.goto("/")
   await expect(page.frameLocator('iframe[data-page="sidebar"]').locator("#name")).not.toBeEmpty()
@@ -269,24 +285,16 @@ test("regions show increasing difficulty and the corresponding real boss tiers",
     "Difícil",
     "Difícil",
   ])
-  await page.screenshot({ path: testInfo.outputPath("regions-difficulty-390.png") })
   await page.locator('[data-region="village-of-beginnings"]').click()
   await expect(page.locator(".world-bosses .resident-row small")).toHaveText(["Perfecto", "Supremo"])
-  await page.screenshot({ path: testInfo.outputPath("regions-navigation-390.png") })
   await page.locator(".world-next").click()
   await expect(page.locator(".region-title")).toHaveText("Sabana Orientación")
   await page.locator("[data-world-back]").click()
-  await page.locator('[data-region="village-of-beginnings"]').click()
-  await page.locator(".world-bosses").scrollIntoViewIfNeeded()
-  await page.screenshot({ path: testInfo.outputPath("bosses-easy-390.png") })
-  await page.locator("[data-world-back]").click()
   await page.locator('[data-region="wasteland"]').click()
   await expect(page.locator(".world-bosses .resident-row small")).toHaveText(["Supremo II", "Supremo II"])
-  await page.locator(".world-bosses").scrollIntoViewIfNeeded()
-  await page.screenshot({ path: testInfo.outputPath("bosses-hard-390.png") })
 })
 
-test("backup v5 exports both companions and restores them on another device", async ({ page, browser }) => {
+test("backup v6 exports both companions and restores them on another device", async ({ page, browser }) => {
   await page.goto("/dex?tab=team")
   await expect(page.locator('[data-team-slot="principal"]')).toBeVisible()
   await openEggPicker(page)
@@ -300,7 +308,7 @@ test("backup v5 exports both companions and restores them on another device", as
   const path = await download.path()
   if (!path) throw new Error("Missing backup")
   const exported = JSON.parse(await readFile(path, "utf8"))
-  expect(exported.version).toBe(5)
+  expect(exported.version).toBe(6)
   expect(exported.state.partnerId).toBe(team.partnerId)
   expect(exported.state.reserve.partner.partnerId).toBe((team.reserve as { partnerId: string }).partnerId)
   const context = await browser.newContext({ ...themeContextOptions, locale: "es-ES" })

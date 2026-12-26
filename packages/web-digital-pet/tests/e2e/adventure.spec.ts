@@ -1,5 +1,6 @@
 import { expect, type Page, test } from "@playwright/test"
-import { saveAdventure as save } from "./helpers/adventure.ts"
+import { openAdventure } from "./helpers/adventure.ts"
+import { waitForServiceWorker } from "./helpers/navigation.ts"
 
 const saved = (page: Page) =>
   page.evaluate(async () => {
@@ -30,11 +31,23 @@ const saved = (page: Page) =>
     }
   })
 
+// Step through presentation timers, stopping as soon as the last shot is committed.
+const playUntilReward = async (page: Page, gauge: number) => {
+  await expect
+    .poll(
+      async () => {
+        await page.clock.runFor(1000)
+        return (await saved(page)).gauge
+      },
+      { intervals: [0] },
+    )
+    .toBe(gauge)
+}
+
 test("a legacy adventure walks quickly, finds move past, collection earns once, and reload resumes paused", async ({
   page,
   context,
-}, testInfo) => {
-  test.setTimeout(90_000)
+}) => {
   const errors: string[] = []
   page.on("pageerror", (error) => errors.push(error.message))
   await page.setViewportSize({ width: 320, height: 760 })
@@ -42,17 +55,9 @@ test("a legacy adventure walks quickly, finds move past, collection earns once, 
     Math.random = () => 0.9
   })
   await page.clock.install()
-  await page.goto("/")
+  await openAdventure(page, { encounter: "loot" })
   const pet = page.frameLocator('iframe[data-page="sidebar"]')
-  await expect(pet.locator("#name")).not.toHaveText("")
-  await save(page, false, true)
-  await page.evaluate(async () => {
-    await navigator.serviceWorker.ready
-    if (!navigator.serviceWorker.controller)
-      await new Promise<void>((resolve) =>
-        navigator.serviceWorker.addEventListener("controllerchange", () => resolve(), { once: true }),
-      )
-  })
+  await waitForServiceWorker(page)
   await context.setOffline(true)
   await expect(pet.locator("#adventure-toggle")).toBeEnabled()
   await page.clock.pauseAt(await page.evaluate(() => Date.now() + 1000))
@@ -65,16 +70,13 @@ test("a legacy adventure walks quickly, finds move past, collection earns once, 
     poses.add(await pet.locator("#artwork").innerHTML())
   }
   expect(poses.size).toBeGreaterThan(1)
-  for (let index = 0; index < 62; index++) {
-    await page.clock.runFor(1000)
-    await page.waitForTimeout(20)
-  }
   const loot = pet.locator("#adventure-loot")
+  await expect(loot).toBeHidden()
+  await page.clock.runFor(1500)
   await expect(loot).toBeVisible()
   const before = await loot.boundingBox()
   await page.clock.runFor(1000)
   await expect.poll(async () => (await loot.boundingBox())?.x ?? Infinity).toBeLessThan(before?.x ?? 0)
-  await page.screenshot({ path: testInfo.outputPath("adventure-320.png") })
   await loot.click()
   await expect.poll(async () => (await saved(page)).gauge).toBe(800_000)
   await expect(loot).toBeHidden()
@@ -87,24 +89,16 @@ test("a legacy adventure walks quickly, finds move past, collection earns once, 
   await expect(pet.locator("#adventure-toggle")).toHaveAttribute("aria-label", "Continue")
   expect((await saved(page)).gauge).toBe(800_000)
   await pet.locator("#adventure-toggle").click()
-  for (let index = 0; index < 63; index++) {
-    await page.clock.runFor(1000)
-    await page.waitForTimeout(20)
-  }
-  await expect(loot).toBeVisible()
-  for (let index = 0; index < 9; index++) {
-    await page.clock.runFor(1000)
-    await page.waitForTimeout(20)
-  }
+  await expect(pet.locator(".pet-module")).toHaveClass(/adventuring/)
+  await page.clock.runFor(1000)
+  await expect.poll(async () => (await saved(page)).adventure.elapsedMs).toBeGreaterThan(paused.adventure.elapsedMs)
   await expect(loot).toBeHidden()
   expect((await saved(page)).adventure.collected).toBe(1)
   expect((await saved(page)).gauge).toBe(800_000)
   expect(errors).toEqual([])
 })
 
-test("a saved adventure fight plays in the pet viewer and XP waits for the last animation", async ({
-  page,
-}, testInfo) => {
+test("a saved adventure fight plays in the pet viewer and XP waits for the last animation", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   const errors: string[] = []
   page.on("pageerror", (error) => errors.push(error.stack ?? error.message))
@@ -127,10 +121,8 @@ test("a saved adventure fight plays in the pet viewer and XP waits for the last 
     })
   })
   await page.clock.install()
-  await page.goto("/")
+  await openAdventure(page, { encounter: "battle" })
   const pet = page.frameLocator('iframe[data-page="sidebar"]')
-  await expect(pet.locator("#name")).not.toHaveText("")
-  await save(page, true)
   await expect(pet.locator("#adventure-toggle")).toHaveAttribute("aria-label", "Continue")
   const original = (await saved(page)).adventure.event?.plan
   // Old saves can contain abbreviated plans. Recovery must preserve the original shots.
@@ -150,27 +142,14 @@ test("a saved adventure fight plays in the pet viewer and XP waits for the last 
     await page.clock.runFor(1000)
     await page.waitForTimeout(20)
   }
-  await page.screenshot({ path: testInfo.outputPath("adventure-battle.png") })
-  await page.setViewportSize({ width: 320, height: 844 })
-  await page.screenshot({ path: testInfo.outputPath("adventure-battle-320.png") })
-  await page.setViewportSize({ width: 390, height: 844 })
   await expect(pet.locator("#stage")).toHaveText("Betamon")
   expect((await saved(page)).gauge).toBe(0)
-  for (let index = 0; index < 20; index++) {
-    await page.clock.runFor(1000)
-    await page.waitForTimeout(20)
-  }
-  await expect.poll(async () => (await saved(page)).gauge).toBe(2_000_000)
+  await playUntilReward(page, 2_000_000)
   expect((await saved(page)).adventure.victories).toBe(1)
   expect((await saved(page)).combatVictories).toBe(1)
   const transitions = await pet.locator("html").evaluate(() => Reflect.get(window, "battleTransitions"))
-  await testInfo.attach("battle-end-transitions", {
-    body: JSON.stringify(transitions, null, 2),
-    contentType: "application/json",
-  })
   expect(transitions.length).toBeGreaterThan(0)
   expect(transitions.filter((frame: { caption: string }) => frame.caption.trim())).toEqual([])
-  await page.screenshot({ path: testInfo.outputPath("adventure-battle-finished.png") })
   await page.reload()
   await expect(pet.locator("#percent")).toHaveText("5%")
   expect((await saved(page)).gauge).toBe(2_000_000)
@@ -178,20 +157,15 @@ test("a saved adventure fight plays in the pet viewer and XP waits for the last 
   expect(errors).toEqual([])
 })
 
-test("a disabled Adventure countdown persists on reload and becomes available after two hours", async ({
-  page,
-}, testInfo) => {
+test("a disabled Adventure countdown persists on reload and becomes available after two hours", async ({ page }) => {
   await page.addInitScript(() => {
     Math.random = () => 0.5
   })
   await page.clock.install()
-  await page.goto("/")
+  await openAdventure(page)
   const pet = page.frameLocator('iframe[data-page="sidebar"]')
-  await expect(pet.locator("#name")).not.toHaveText("")
-  await save(page)
   await expect(pet.locator(".arena #adventure-toggle")).toHaveAttribute("aria-label", "Adventure")
   await page.setViewportSize({ width: 390, height: 844 })
-  await page.screenshot({ path: testInfo.outputPath("adventure-ready.png") })
   await pet.locator("#adventure-toggle").click()
   const click = (id: string) => pet.locator('[data-route-action="' + id + '"]').click()
   await click("start")
@@ -209,10 +183,7 @@ test("a disabled Adventure countdown persists on reload and becomes available af
   await expect(pet.locator("#adventure-controls")).toHaveCount(0)
   await expect(pet.locator("#adventure-toggle")).toBeDisabled()
   await expect(pet.locator("#adventure-toggle")).toHaveText("2:00")
-  await page.setViewportSize({ width: 390, height: 844 })
-  await page.screenshot({ path: testInfo.outputPath("adventure-countdown.png") })
   await page.setViewportSize({ width: 320, height: 760 })
-  await page.screenshot({ path: testInfo.outputPath("adventure-countdown-320.png") })
   await page.clock.fastForward(2 * 3600_000 - 60_000)
   await expect(pet.locator("#adventure-toggle")).toBeDisabled()
   await expect(pet.locator("#adventure-toggle")).toHaveText("0:01")
@@ -227,28 +198,20 @@ test("a disabled Adventure countdown persists on reload and becomes available af
 test.describe("battle intro artwork", () => {
   test.use({ locale: "es-ES" })
 
-  test("Spanish battles show the English pixel BATTLE banner at narrow and wide sizes", async ({ page }, testInfo) => {
+  test("Spanish battles show the pixel BATTLE banner", async ({ page }) => {
     await page.clock.install()
-    await page.goto("/")
+    await openAdventure(page, { encounter: "battle" })
     const pet = page.frameLocator('iframe[data-page="sidebar"]')
-    await expect(pet.locator("#name")).not.toHaveText("")
-    await save(page, true)
     await page.clock.pauseAt(await page.evaluate(() => Date.now() + 1000))
     await pet.locator("#adventure-toggle").click()
     await expect(pet.locator(".pet-module")).toHaveClass(/battle-intro/)
     await expect(pet.locator("#artwork")).toHaveAttribute("viewBox", / 12$/)
     expect(await pet.locator("#artwork rect").count()).toBeGreaterThan(100)
     await expect(pet.locator("#artwork")).not.toContainText("COMBATE")
-    for (const width of [320, 390, 1024]) {
-      await page.setViewportSize({ width, height: 844 })
-      await page.screenshot({ path: testInfo.outputPath(`battle-intro-${width}.png`) })
-    }
   })
 })
 
-test("recruitment survives reload and adopts a new generation with its own adventure timer", async ({
-  page,
-}, testInfo) => {
+test("recruitment survives reload and adopts a new generation with its own adventure timer", async ({ page }) => {
   const errors: string[] = []
   page.on("pageerror", (error) => errors.push(error.message))
   await page.setViewportSize({ width: 320, height: 760 })
@@ -256,24 +219,17 @@ test("recruitment survives reload and adopts a new generation with its own adven
     Math.random = () => 0
   })
   await page.clock.install()
-  await page.goto("/")
+  await openAdventure(page, { encounter: "battle" })
   const pet = page.frameLocator('iframe[data-page="sidebar"]')
-  await expect(pet.locator("#name")).not.toHaveText("")
-  await save(page, true)
   await page.clock.pauseAt(await page.evaluate(() => Date.now() + 1000))
   await pet.locator("#adventure-toggle").click()
   await expect(pet.locator(".pet-module")).toHaveClass(/battling/)
-  for (let index = 0; index < 24; index++) {
-    await page.clock.runFor(1000)
-    await page.waitForTimeout(20)
-  }
+  await playUntilReward(page, 2_000_000)
   await expect(pet.locator("#adventure-offer")).toBeVisible()
   await expect(pet.locator("#adventure-offer-title")).toContainText("Betamon")
-  expect((await saved(page)).gauge).toBe(2_000_000)
   await page.reload()
   await expect(pet.locator("#adventure-offer")).toBeVisible()
   await expect(pet.locator("#adventure-toggle")).toBeHidden()
-  await page.screenshot({ path: testInfo.outputPath("adventure-companion-offer.png") })
   await pet.locator("#adventure-accept").click()
   await expect(pet.locator("#name")).toHaveText("Betamon")
   await expect(pet.locator("#adventure-offer")).toBeHidden()
@@ -319,7 +275,7 @@ test("recruitment survives reload and adopts a new generation with its own adven
 
 test("a boss reveals itself in the viewer, awards 50% after combat and leaves a persistent map star", async ({
   page,
-}, testInfo) => {
+}) => {
   const errors: string[] = []
   page.on("pageerror", (error) => errors.push(error.message))
   await page.setViewportSize({ width: 390, height: 844 })
@@ -327,43 +283,15 @@ test("a boss reveals itself in the viewer, awards 50% after combat and leaves a 
     Math.random = () => 0.9
   })
   await page.clock.install()
-  await page.goto("/")
+  await openAdventure(page, { encounter: "boss" })
   const pet = page.frameLocator('iframe[data-page="sidebar"]')
-  await expect(pet.locator("#name")).not.toHaveText("")
-  await save(page, true)
-  await page.evaluate(async () => {
-    const database = await new Promise<IDBDatabase>((resolve) => {
-      const request = indexedDB.open("web-digital-pet")
-      request.onsuccess = () => resolve(request.result)
-    })
-    await new Promise<void>((resolve) => {
-      const transaction = database.transaction("pet", "readwrite")
-      const store = transaction.objectStore("pet")
-      const request = store.get("adventure")
-      request.onsuccess = () => {
-        const saved = request.result
-        saved.state.event.opponentNodeId = "6-095"
-        saved.state.event.rank = "boss"
-        saved.state.event.difficult = true
-        store.put(saved, "adventure")
-      }
-      transaction.oncomplete = () => resolve()
-    })
-    database.close()
-  })
-  await page.reload()
   await page.clock.pauseAt(await page.evaluate(() => Date.now() + 1000))
   await expect(pet.locator("#adventure-toggle")).toHaveAttribute("aria-label", "Continue")
   await pet.locator("#adventure-toggle").click()
   await expect(pet.locator("#boss-intro")).toBeVisible()
   await expect(pet.locator("#boss-intro-name")).toHaveText("MetalSeadramon")
   expect((await saved(page)).gauge).toBe(0)
-  await page.screenshot({ path: testInfo.outputPath("adventure-boss-intro.png") })
-  for (let index = 0; index < 28; index++) {
-    await page.clock.runFor(1000)
-    await page.waitForTimeout(20)
-  }
-  await expect.poll(async () => (await saved(page)).gauge).toBe(20_000_000)
+  await playUntilReward(page, 20_000_000)
   await expect(pet.locator("#boss-intro")).toBeHidden()
   await expect(pet.locator("#percent")).toHaveText("50%")
   await pet.locator("#adventure-stop").click()
@@ -372,7 +300,6 @@ test("a boss reveals itself in the viewer, awards 50% after combat and leaves a 
   await expect(page.locator("#map-cleared")).toBeVisible()
   await page.locator("#map-progress").click()
   await expect(star).toBeVisible()
-  await page.screenshot({ path: testInfo.outputPath("adventure-boss-map.png") })
   await page.locator("#map-regions-tab").click()
   await page.locator('[data-region="digital-ocean"]').click()
   await expect(page.locator(".world-bosses .world-boss-star")).toHaveCount(1)

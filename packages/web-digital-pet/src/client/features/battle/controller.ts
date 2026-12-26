@@ -11,7 +11,8 @@ import { readAdventureState, readLocalState, readPendingBattle } from "../../per
 import { currentOnlineSession, onlineConfigured, onlineContext } from "../../platform/online-api.ts"
 import { browserSaveSelected, refreshBrowserViews } from "../../platform/save-source.ts"
 import type { BrowserPairingControls } from "../pairing/controller.ts"
-import { prepareOnlineBattle, recoverOnlineBattle } from "./online-agreement.ts"
+import { matchup } from "../social/matchup.ts"
+import { prepareOnlineBattle, recoverOnlineBattle, releaseDuel, reserveDuel } from "./online-agreement.ts"
 import { playSavedBattle } from "./playback.ts"
 import { BattleTransport, battleCodeOf, validBattleCode } from "./transport.ts"
 import { createBattleViewer } from "./viewer.ts"
@@ -28,7 +29,10 @@ const hash = async (text: string): Promise<string> =>
     byte.toString(16).padStart(2, "0"),
   ).join("")
 
-export type BrowserBattleControls = BrowserPairingControls & { challengeFriend(accountId: string): void }
+export type BrowserBattleControls = BrowserPairingControls & {
+  updatePresence(online: ReadonlySet<string>, friends: ReadonlyMap<string, string>): void
+  challengeFriend(accountId: string, local: string, remote: string | null): void
+}
 export const initBrowserBattles = async (otherBusy: () => boolean): Promise<BrowserBattleControls> => {
   const button = element<HTMLButtonElement>("battle-button")
   const dialog = element<HTMLDialogElement>("battle-dialog")
@@ -46,18 +50,27 @@ export const initBrowserBattles = async (otherBusy: () => boolean): Promise<Brow
   let playback: Playback | undefined
   type Session = {
     connection: import("../../platform/online-connection.ts").OnlineConnection
+    viewer?: ReturnType<typeof createBattleViewer>
     negotiation: BattleNegotiation
     context?: OnlineContext
     local?: LocalPetState
     queue: Promise<void>
     timer?: number
+    friend?: string
+    offlineTimer?: number
+    reconnectTimer?: number
     release?: () => void
     agreed: boolean
     accepted: boolean
   }
   let session: Session | undefined
+  let friendNames: ReadonlyMap<string, string> = new Map()
   const note = (message: string): void => {
     element("battle-status").textContent = message
+    if (dialog.open && incoming.hidden) {
+      element("battle-progress").hidden = !message
+      element("battle-progress").textContent = message
+    }
   }
   const update = (): void => {
     const active = currentOnlineSession()
@@ -84,21 +97,61 @@ export const initBrowserBattles = async (otherBusy: () => boolean): Promise<Brow
       ownCode.textContent = IntlModule.translate("social.offline")
     }
   }
-  const open = (): void => {
-    window.dispatchEvent(new CustomEvent("digital-pet:navigate", { detail: "/#combat" }))
+  const timer = element("battle-time")
+  const cancelButton = element("battle-cancel")
+  const prompt = element("battle-incoming-text")
+  let countdown: number | undefined
+  const stopCountdown = () => {
+    window.clearInterval(countdown)
+    timer.hidden = true
+  }
+  const waitFor = (current: Session, duration: number, reason: string) => {
+    window.clearTimeout(current.timer)
+    stopCountdown()
+    const until = Date.now() + duration
+    const tick = () => {
+      const seconds = Math.max(0, Math.ceil((until - Date.now()) / 1000))
+      timer.textContent = `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`
+    }
+    current.timer = window.setTimeout(() => {
+      if (session === current) cancel(IntlModule.translate(reason))
+    }, duration)
+    tick()
+    timer.hidden = false
+    countdown = window.setInterval(tick, 1000)
+  }
+  const open = (title: string, question = false): void => {
+    element("battle-title").textContent = IntlModule.translate(title)
+    prompt.hidden = incoming.hidden = !question
+    element("battle-progress").hidden = question
+    cancelButton.hidden = question
     if (!dialog.open) dialog.showModal()
     button.setAttribute("aria-expanded", "true")
   }
   const reset = (): void => {
+    stopCountdown()
     const previous = session
     session = undefined
     window.clearTimeout(previous?.timer)
+    window.clearTimeout(previous?.offlineTimer)
+    window.clearTimeout(previous?.reconnectTimer)
+    if (dialog.open) dialog.close()
+    element("battle-matchup").replaceChildren()
+    element("battle-progress").hidden = true
     previous?.release?.()
+    previous?.viewer?.finish()
     previous?.connection.close()
     incoming.hidden = true
     accept.disabled = false
     update()
-    if (previous?.context) queueMicrotask(() => window.dispatchEvent(new Event("digital-pet:battle-recover")))
+    if (previous && !previous.context) refreshBrowserViews()
+    if (previous?.context)
+      void releaseDuel(previous.connection.channel)
+        .catch(() => {})
+        .then(() => {
+          refreshBrowserViews()
+          window.dispatchEvent(new Event("digital-pet:battle-recover"))
+        })
   }
   const stopPlayback = (): void => {
     const previous = playback
@@ -106,10 +159,37 @@ export const initBrowserBattles = async (otherBusy: () => boolean): Promise<Brow
     previous?.viewer?.finish()
     previous?.release?.()
   }
-  const cancel = (message: string): void => {
-    session?.negotiation.cancel()
+  const notice = document.createElement("div")
+  notice.id = "battle-interrupted"
+  notice.hidden = true
+  notice.setAttribute("role", "status")
+  document.body.append(notice)
+  let noticeTimer: number | undefined
+  const interrupt = (message: string) => {
+    const visible = session?.viewer?.active || dialog.open
+    if (dialog.open) dialog.close()
     reset()
     note(message)
+    if (visible) {
+      window.clearTimeout(noticeTimer)
+      notice.textContent = message
+      notice.hidden = false
+      noticeTimer = window.setTimeout(() => {
+        notice.hidden = true
+      }, 5000)
+    }
+  }
+  const notifyCancellation = (): void => {
+    if (!session?.connection.open || session.agreed) return
+    try {
+      session.negotiation.cancel()
+    } catch {
+      // The channel may already be closing. Still release local reservations.
+    }
+  }
+  const cancel = (message: string): void => {
+    notifyCancellation()
+    interrupt(message)
   }
   const enqueue = (current: Session, action: () => Promise<void>): Promise<void> => {
     current.queue = current.queue
@@ -141,7 +221,11 @@ export const initBrowserBattles = async (otherBusy: () => boolean): Promise<Brow
   const resume = async (owner = session?.agreed ? session : undefined): Promise<void> => {
     if (playback || !enabled || !browserSaveSelected() || document.hidden || (!owner && session)) return
     const current: Playback = owner?.release ? { release: owner.release } : {}
-    if (owner) delete owner.release
+    if (owner) {
+      if (owner.viewer) current.viewer = owner.viewer
+      delete owner.viewer
+      delete owner.release
+    }
     playback = current
     update()
     const checkpoint = async (): Promise<void> => {
@@ -165,8 +249,10 @@ export const initBrowserBattles = async (otherBusy: () => boolean): Promise<Brow
       if (!saved) return
       incoming.hidden = true
       if (dialog.open) dialog.close()
-      current.viewer = createBattleViewer(saved)
-      await current.viewer.show()
+      if (!current.viewer) {
+        current.viewer = createBattleViewer(saved)
+        await current.viewer.show()
+      }
       await checkpoint()
       note(
         saved.completedShots > 0
@@ -178,6 +264,7 @@ export const initBrowserBattles = async (otherBusy: () => boolean): Promise<Brow
       const result = await playSavedBattle(saved, {
         checkpoint,
         width: current.viewer.width,
+        play: current.viewer.play.bind(current.viewer),
         frame: async (artwork, hud, visual) => current.viewer?.frame(artwork, hud, visual),
       })
       // The complete outcome has been shown and its pending entry has been cleared.
@@ -204,6 +291,7 @@ export const initBrowserBattles = async (otherBusy: () => boolean): Promise<Brow
     if (await readPendingBattle()) throw new Error(IntlModule.translate("controller.finishTheSavedBattleFirst"))
     const adventure = await readAdventureState()
     if (adventureBusy(adventure)) throw new Error(IntlModule.translate("adventure.finishFirst"))
+    if (session !== current) throw new Error("social.busy")
     await reservePresentation(current)
     const team = await readLocalState()
     const state = await readArenaFighter(team)
@@ -219,37 +307,97 @@ export const initBrowserBattles = async (otherBusy: () => boolean): Promise<Brow
     return { partnerId: state.partnerId, nodeId: state.currentNodeId }
   }
 
-  function bind(connection: import("../../platform/online-connection.ts").OnlineConnection, challenger: boolean): void {
+  function bind(
+    connection: import("../../platform/online-connection.ts").OnlineConnection,
+    challenger: boolean,
+    friend?: string,
+  ): void {
     if (session || playback || pending || !enabled || otherBusy()) {
       connection.close()
       return
     }
+    const deadline = (ms: number) => {
+      window.clearTimeout(current.timer)
+      current.timer = window.setTimeout(() => {
+        if (session === current) cancel(IntlModule.translate("battleUi.turnLost"))
+      }, ms)
+    }
+    const nextTurn = async () => {
+      if (session !== current || !current.context || !current.local) throw new Error("social.busy")
+      // Startup and animation are separate from the 20 seconds available for a choice.
+      deadline(40_000)
+      await reserveDuel(connection.channel, current.context, current.local)
+      if (session !== current) throw new Error("social.busy")
+    }
     const current: Session = {
       connection,
+      ...(friend ? { friend } : {}),
       queue: Promise.resolve(),
       agreed: false,
       accepted: false,
       negotiation: new BattleNegotiation(challenger, randomSecret(), {
         hash,
         send: (message) => {
-          if (session === current) connection.send(message)
+          if (session !== current) return
+          if (message.type === "lock") deadline(33_000)
+          if (message.type === "order") deadline(13_000)
+          connection.send(message)
         },
-        requested: (fighter) => {
-          element("battle-incoming-text").textContent = IntlModule.translate("controller.challengesYourCompanion", {
-            nameEn: battleNode(fighter.nodeId).nameEn,
-            value1: battleCodeOf(connection),
-          })
-          incoming.hidden = false
-          open()
+        requested: async (fighter) => {
+          const local = await readArenaFighter()
+          if (session !== current) return
+          element("battle-matchup").innerHTML = matchup(local.currentNodeId, fighter.nodeId)
+          const alias = friend && friendNames.get(friend)
+          prompt.textContent = alias
+            ? IntlModule.translate("battleUi.from", { alias })
+            : IntlModule.translate("controller.challengesYourCompanion", {
+                nameEn: battleNode(fighter.nodeId).nameEn,
+                value1: battleCodeOf(connection),
+              })
+          open("battleUi.incoming", true)
+          accept.disabled = !ready
           note(IntlModule.translate("controller.aPlayerWantsToBattleAcceptToUse"))
           decline.focus()
         },
-        prepared: async (battleId, challengerFighter, receiver, plan, seed) => {
+        started: async (battleId, challengerFighter, receiver, state) => {
+          notice.hidden = true
+          stopCountdown()
+          current.accepted = true
+          open("battleUi.starting")
+          note(IntlModule.translate("controller.preparingTheBattle"))
+          await nextTurn()
+          incoming.hidden = true
+          const viewer = createBattleViewer({
+            battleId,
+            challenger: challengerFighter,
+            receiver,
+            localSide: challenger ? "player" : "opponent",
+          })
+          current.viewer = viewer
+          await viewer.show()
+          note(IntlModule.translate("controller.battleStarted"))
+          await viewer.begin(state, (order) => {
+            if (order === "exit") {
+              if (session === current && !current.agreed) cancel(IntlModule.translate("controller.battleCancelled2"))
+            } else void enqueue(current, () => current.negotiation.choose(order, randomSecret()))
+          })
+        },
+        played: async (before, exchange) => {
+          await nextTurn()
+          await current.viewer?.play(before, exchange)
+        },
+        prepared: async (battleId, challengerFighter, receiver, plan, seed, transcript, digest) => {
           if (!current.local || !current.context) throw new Error("social.busy")
+          current.viewer?.settling()
+          window.clearTimeout(current.timer)
+          current.timer = window.setTimeout(() => {
+            if (session === current) cancel(IntlModule.translate("connection.battleTimedOut"))
+          }, 30_000)
           await prepareOnlineBattle(
             connection.channel,
             {
-              version: 1,
+              version: 2,
+              transcript,
               battleId,
               challenger: challengerFighter,
               receiver,
@@ -259,6 +407,7 @@ export const initBrowserBattles = async (otherBusy: () => boolean): Promise<Brow
             },
             current.local,
             current.context,
+            digest,
           )
         },
         agreed: async (_battleId, _challengerFighter, _receiver, _plan, _seed) => {
@@ -278,54 +427,93 @@ export const initBrowserBattles = async (otherBusy: () => boolean): Promise<Brow
       }),
     }
     session = current
+    notice.hidden = true
     incoming.hidden = true
+    element("battle-matchup").replaceChildren()
+    element("battle-progress").hidden = true
     update()
-    current.timer = window.setTimeout(() => {
-      if (session === current) cancel(IntlModule.translate("connection.battleTimedOut"))
-    }, 20_000)
+    waitFor(current, 20_000, "connection.battleTimedOut")
+    if (challenger) {
+      open("battleUi.connecting")
+      note(IntlModule.translate("controller.contactingTheOtherPlayer"))
+    }
     connection.on("open", () => {
       if (session !== current) return
-      window.clearTimeout(current.timer)
-      current.timer = window.setTimeout(() => {
-        if (session === current) cancel(IntlModule.translate("controller.battleRequestTimedOutKeepBothAppsOpen"))
-      }, 120_000)
+      waitFor(current, 120_000, "controller.battleRequestTimedOutKeepBothAppsOpen")
       if (!challenger) return
       enqueue(current, async () => {
         const fighter = await prepare(current)
+        if (!friend) element("battle-matchup").innerHTML = matchup(fighter.nodeId, null)
         await current.negotiation.start(crypto.randomUUID(), fighter)
+        if (session !== current) return
+        open("battleUi.sent")
         note(IntlModule.translate("controller.waitingForTheOtherPlayerToAccept"))
       })
     })
     connection.on("data", (data) => enqueue(current, () => current.negotiation.receive(data)))
     connection.on("close", () => {
       if (session === current && !current.agreed) {
-        reset()
-        note(IntlModule.translate("controller.theOtherPlayerDisconnectedNoRewardAwarded"))
+        interrupt(IntlModule.translate("controller.theOtherPlayerDisconnectedNoRewardAwarded"))
       }
     })
     connection.on("error", (error) => {
       if (session === current && !current.agreed)
         cancel(
-          ["endpoint-offline", "connection-timeout"].includes(error.message)
-            ? IntlModule.translate("connection.battleTimedOut")
-            : IntlModule.translate("controller.battleConnectionFailed", { message: error.message }),
+          IntlModule.translate(
+            ["endpoint-offline", "peer-offline", "resume-timeout", "channel-expired", "not-friends"].includes(
+              error.message,
+            )
+              ? "battleUi.offline"
+              : "connection.battleTimedOut",
+          ),
         )
     })
   }
 
+  const waitForReconnect = (current: Session) =>
+    window.setTimeout(() => {
+      if (session === current && !current.accepted && !current.agreed) cancel(IntlModule.translate("battleUi.offline"))
+    }, 5000)
   const transport = new BattleTransport({
     ready: (code) => {
       ready = true
+      if (session) {
+        window.clearTimeout(session.reconnectTimer)
+        delete session.reconnectTimer
+      }
+      if (dialog.open && !incoming.hidden) {
+        accept.disabled = false
+        element("battle-progress").hidden = true
+        prompt.hidden = false
+      }
       ownCode.textContent = code
       update()
+      if (session?.accepted && dialog.open) note(IntlModule.translate("controller.preparingTheBattle"))
+      if (session && dialog.open && !session.accepted && incoming.hidden)
+        note(
+          IntlModule.translate(
+            session.connection.open
+              ? "controller.waitingForTheOtherPlayerToAccept"
+              : "controller.contactingTheOtherPlayer",
+          ),
+        )
       if (!session && !playback && !pending) note("")
     },
-    incoming: (connection) => bind(connection, false),
+    incoming: (connection, friend) => bind(connection, false, friend),
     disconnected: () => {
       ready = false
+      if (session?.friend && !session.accepted && session.reconnectTimer === undefined)
+        session.reconnectTimer = waitForReconnect(session)
+      if (dialog.open && !incoming.hidden) {
+        accept.disabled = true
+        prompt.hidden = true
+        element("battle-progress").textContent = IntlModule.translate("controller.reconnectingToTheBattleService")
+        element("battle-progress").hidden = false
+      }
       ownCode.textContent = IntlModule.translate("battleMarkup.connecting")
       update()
-      if (!session && !playback && !pending) note(IntlModule.translate("controller.reconnectingToTheBattleService"))
+      if (dialog.open || (!session && !playback && !pending))
+        note(IntlModule.translate("controller.reconnectingToTheBattleService"))
     },
     error: (message) => {
       ready = transport.connected
@@ -346,6 +534,16 @@ export const initBrowserBattles = async (otherBusy: () => boolean): Promise<Brow
   }
   window.addEventListener("digital-pet:account-changed", refreshAccount)
   window.addEventListener("digital-pet:save-updated", refreshAccount)
+  input.addEventListener("paste", (event) => {
+    const text = event.clipboardData?.getData("text").trim()
+    if (!text || validBattleCode(text)) return
+    event.preventDefault()
+    input.value = ""
+    note(IntlModule.translate("controller.enterASixDigitBattleCode"))
+  })
+  input.addEventListener("keydown", (event) => {
+    if (event.key === "Enter") request.click()
+  })
   request.addEventListener("click", () => {
     const target = input.value.trim()
     if (!validBattleCode(target)) return note(IntlModule.translate("controller.enterASixDigitBattleCode"))
@@ -353,24 +551,24 @@ export const initBrowserBattles = async (otherBusy: () => boolean): Promise<Brow
     if (otherBusy()) return note(IntlModule.translate("controller.finishTheCurrentDeviceTransferFirst"))
     try {
       bind(transport.connect(target), true)
-      note(IntlModule.translate("controller.contactingTheOtherPlayer"))
     } catch (error) {
       note(error instanceof Error ? error.message : IntlModule.translate("controller.couldNotConnect2"))
     }
   })
   accept.addEventListener("click", () => {
     const current = session
-    if (!current || accept.disabled) return
+    if (!current || accept.disabled || incoming.hidden || !ready) return
     accept.disabled = true
+    current.accepted = true
+    open("battleUi.starting")
+    note(IntlModule.translate("controller.preparingTheBattle"))
+    waitFor(current, 20_000, "connection.battleTimedOut")
     enqueue(current, async () => {
       const fighter = await prepare(current)
-      current.accepted = true
-      incoming.hidden = true
-      note(IntlModule.translate("controller.preparingTheBattle"))
-      if (dialog.open) dialog.close()
       await current.negotiation.accept(fighter)
     })
   })
+  cancelButton.addEventListener("click", () => cancel(IntlModule.translate("controller.battleCancelled2")))
   decline.addEventListener("click", () => cancel(IntlModule.translate("controller.battleDeclined")))
   element("battle-copy").addEventListener("click", () => {
     if (ready)
@@ -381,18 +579,24 @@ export const initBrowserBattles = async (otherBusy: () => boolean): Promise<Brow
   })
   dialog.addEventListener("close", () => {
     button.setAttribute("aria-expanded", "false")
-    if (session && !session.accepted && !session.agreed && !playback) {
+    if (!dialog.open && session && !session.viewer && !session.agreed && !playback) {
       cancel(IntlModule.translate("controller.battleCancelled2"))
       refreshBrowserViews()
     }
   })
-  window.addEventListener("pagehide", () => {
-    stopPlayback()
-    reset()
-    transport.stop()
-    ready = false
-    update()
-  })
+  // Notify the peer before OnlineWire's bubbling pagehide handler closes the socket.
+  window.addEventListener(
+    "pagehide",
+    () => {
+      stopPlayback()
+      notifyCancellation()
+      reset()
+      transport.stop()
+      ready = false
+      update()
+    },
+    { capture: true },
+  )
   let recovering = false
   const reconnect = (): void => {
     if (!recovering && !session) {
@@ -411,7 +615,10 @@ export const initBrowserBattles = async (otherBusy: () => boolean): Promise<Brow
     if (pending && !playback) void resume()
   }
   window.addEventListener("pageshow", (event) => {
-    if (event.persisted) reconnect()
+    if (event.persisted) {
+      if (!session && dialog.open) dialog.close()
+      reconnect()
+    }
   })
   window.addEventListener("online", reconnect)
   document.addEventListener("visibilitychange", () => {
@@ -425,11 +632,22 @@ export const initBrowserBattles = async (otherBusy: () => boolean): Promise<Brow
   update()
   if (pending && enabled) void resume()
   return {
-    challengeFriend(accountId) {
+    updatePresence(online, friends) {
+      friendNames = friends
+      const current = session
+      if (!current?.friend || current.accepted || !current.connection.open) return
+      if (online.has(current.friend)) {
+        window.clearTimeout(current.offlineTimer)
+        delete current.offlineTimer
+      } else if (current.offlineTimer === undefined) {
+        // A brief socket handover may put the recipient offline between two pushes.
+        current.offlineTimer = waitForReconnect(current)
+      }
+    },
+    challengeFriend(accountId, local, remote) {
       if (!enabled || !ready || session || playback || pending || otherBusy()) throw new Error("social.busy")
-      bind(transport.connect("", accountId), true)
-      open()
-      note(IntlModule.translate("controller.contactingTheOtherPlayer"))
+      bind(transport.connect("", accountId), true, accountId)
+      element("battle-matchup").innerHTML = matchup(local, remote)
     },
     get busy() {
       return Boolean(session || playback || pending)

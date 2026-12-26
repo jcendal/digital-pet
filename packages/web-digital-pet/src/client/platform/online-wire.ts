@@ -257,8 +257,10 @@ class OnlineWire {
       typeof value.eventId === "string" &&
       ["social", "battle"].includes(String(value.topic))
     ) {
-      if (this.notices.has(value.eventId)) return
-      this.notices.add(value.eventId)
+      // One relationship revision can invalidate both a battle and the social inbox.
+      const noticeId = `${value.topic}:${value.eventId}`
+      if (this.notices.has(noticeId)) return
+      this.notices.add(noticeId)
       if (this.notices.size > 256) this.notices.delete(this.notices.values().next().value!)
       announceOnline(value.topic === "battle" ? "online-battle" : "online-social", value.eventId)
       return

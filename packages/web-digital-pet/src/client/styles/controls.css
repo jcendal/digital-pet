@@ -128,7 +128,6 @@ dialog.egg-carousel select {
   border-style: double;
   border-width: 3px;
 }
-.device .team-management h2,
 .map-device .region-title,
 .map-device #map-location-name {
   font-size: var(--ui-type-heading);
@@ -146,9 +145,6 @@ dialog.egg-carousel select {
 .map-device .setting-caption {
   font-size: var(--ui-type-body);
   line-height: var(--ui-line-height);
-}
-.device .team-management .team-member {
-  padding-block: 16px;
 }
 .world-regions .primary-action,
 .world-regions .text-action,

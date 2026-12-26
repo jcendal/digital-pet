@@ -22,6 +22,8 @@
     "start": "node dist/server.js",
     "check": "npm run check:architecture && tsc --noEmit -p tsconfig.client.json && tsc --noEmit -p tsconfig.server.json && tsc --noEmit -p tsconfig.worker.json",
     "test": "bun test ./tests/unit",
+    "balance:duels": "bun tooling/duel-balance.ts",
+    "test:routes": "WEB_ROUTE_CATALOG=all bun test ./tests/unit/domain/adventure-route.test.ts",
     "dev": "node scripts/dev.mjs",
     "preview": "vite preview --host 127.0.0.1",
     "test:browser": "npm run build:static && npm run test:browser:run",

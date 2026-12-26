@@ -5,7 +5,7 @@ import { themeContextOptions } from "./helpers/theme.ts"
 
 test("two isolated browser saves decline, accept, agree on a winner and persist only one reward", async ({
   browser,
-}, testInfo) => {
+}) => {
   test.setTimeout(90_000)
   const contexts = await Promise.all([browser.newContext(themeContextOptions), browser.newContext(themeContextOptions)])
   const pages = await Promise.all(contexts.map((context) => context.newPage()))
@@ -73,7 +73,7 @@ test("two isolated browser saves decline, accept, agree on a winner and persist 
     await expect(bob.locator("#battle-incoming")).toBeVisible()
     await bob.locator("#battle-decline").click()
     await expect(alice.locator("#battle-status")).toContainText(/cancelled|disconnected/)
-    await bob.locator("#battle-dialog .dialog-close").click()
+    await expect(bob.locator("#battle-dialog")).toBeHidden()
     await openOptions(bob)
     await expect(bob.locator("#options-dialog")).toBeVisible()
     await alice.locator("#battle-request").click()
@@ -90,7 +90,7 @@ test("two isolated browser saves decline, accept, agree on a winner and persist 
       await expect(
         pet.locator(process.env.PLAYWRIGHT_THEME === "color" ? '#artwork path[fill^="#"]' : "#artwork rect").first(),
       ).toBeVisible()
-      await expect(pet.locator("#battle-scores")).toBeVisible()
+      await expect(pet.locator(".duel-lineup")).toBeVisible()
       const music = page.locator("#background-music")
       await expect(music).toHaveAttribute("src", /brave-heart.*\.mp3$/)
       await expect.poll(() => music.evaluate((audio: HTMLAudioElement) => audio.currentTime)).toBeGreaterThan(0.2)
@@ -98,9 +98,6 @@ test("two isolated browser saves decline, accept, agree on a winner and persist 
       await expect(pet.locator("#name")).toHaveText(page === alice ? "Agumon" : "Agnimon")
       await expect(pet.locator("#stage")).toHaveText(page === alice ? "Agunimon" : "Agumon")
       await expect(page.locator("#battle-artwork")).toHaveCount(0)
-      await page.screenshot({
-        path: testInfo.outputPath(page === alice ? "alice-battle-320.png" : "bob-battle-320.png"),
-      })
     }
     const readSave = (page: Page) =>
       page.evaluate(
@@ -132,6 +129,39 @@ test("two isolated browser saves decline, accept, agree on a winner and persist 
             open.onerror = () => reject(open.error)
           }),
       )
+    const pendingFor = (page: Page) =>
+      page.evaluate(async () => {
+        const url = "/src/client/persistence/pet-store.ts"
+        return (await import(url)).readPendingBattle()
+      })
+
+    const pet = (page: Page) => page.frameLocator('iframe[data-page="sidebar"]')
+    const command = (page: Page, order: string) => pet(page).locator('[data-route-action="' + order + '"]')
+    await expect(command(alice, "skip")).toHaveCount(0)
+    await command(alice, "guard").click()
+    await expect(command(alice, "attack")).toBeDisabled()
+    await expect(pet(alice).locator(".duel-turn")).toContainText("Waiting")
+    await expect(command(bob, "attack")).toBeEnabled()
+    await expect(command(alice, "exit")).toBeVisible()
+    expect(await pendingFor(alice)).toBeUndefined()
+    await command(bob, "guard").click()
+    await command(alice, "guard").click()
+    await command(bob, "attack").click()
+    await expect(command(alice, "heavy")).toBeEnabled()
+    await expect(command(alice, "guard")).toBeDisabled()
+    await expect(pet(alice).locator(".duel-lineup > div:first-child .spent")).toHaveCount(2)
+    await expect(pet(bob).locator(".duel-lineup > div:last-child .spent")).toHaveCount(2)
+    await command(alice, "heavy").click()
+    await command(bob, "guard").click()
+    await Promise.all(pages.map((page) => command(page, "auto").click()))
+    await Promise.all(
+      pages.map(async (page) => {
+        await expect
+          .poll(async () => (await pendingFor(page))?.completedShots ?? 0, { timeout: 60000 })
+          .toBeGreaterThan(0)
+        await openHistory(page)
+      }),
+    )
     const first = await Promise.all(pages.map(readSave))
     expect(first[0]?.battleId).toBe(first[1]?.battleId)
     expect(first.filter((save) => save.receipt.won).length).toBeLessThanOrEqual(1)
@@ -150,20 +180,8 @@ test("two isolated browser saves decline, accept, agree on a winner and persist 
       })
     }
     expect(await Promise.all(pages.map(readSave))).toEqual(first)
-    // An actual completed attack is checkpointed before a reload.
-    const pendingFor = (page: Page) =>
-      page.evaluate(async () => {
-        const url = "/src/client/persistence/pet-store.ts"
-        return (await import(url)).readPendingBattle()
-      })
-    for (const page of pages)
-      await expect
-        .poll(async () => (await pendingFor(page))?.completedShots ?? 0, { timeout: 20_000 })
-        .toBeGreaterThan(0)
-    // Navigating away pauses the pet's playback without reopening or cancelling the panel.
-    await Promise.all(pages.map(openHistory))
     const paused = await Promise.all(pages.map(pendingFor))
-    expect(await Promise.all(pages.map(readSave))).toEqual(first)
+    expect(paused[0]?.transcript).toEqual(paused[1]?.transcript)
     expect(paused[0]?.seed).toBe(paused[1]?.seed)
     expect(paused[0]?.plan).toEqual(paused[1]?.plan)
     await Promise.all(pages.map((page) => page.reload()))

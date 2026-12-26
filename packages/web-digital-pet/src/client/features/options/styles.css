@@ -18,7 +18,6 @@
 #options-dialog {
   height: min(calc(var(--viewport-height, 100vh) * 0.9), 820px);
 }
-#battle-dialog,
 #pair-dialog {
   height: min(calc(var(--viewport-height, 100vh) * 0.8), 600px);
 }
@@ -696,23 +695,56 @@
   display: grid;
   gap: 18px;
 }
-.account-benefits {
-  display: grid;
-  gap: 16px;
-  padding-block: 16px;
-  border-block: 1px solid var(--muted);
+#online-migration .account-legal {
+  margin: 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
 }
-.account-benefits strong {
-  display: block;
-  margin-bottom: 6px;
+.web-dialog .account-reassurance {
+  color: var(--muted);
   font-size: var(--ui-type-control);
 }
-.account-benefits p,
-.web-dialog .account-reassurance {
-  font-size: var(--ui-type-body);
+.web-dialog .google-action {
+  gap: 10px;
+  margin-bottom: 0;
 }
-.web-dialog .account-reassurance {
-  text-align: center;
+#options-dialog #online-login {
+  margin-bottom: 10px;
+}
+.login-icon {
+  display: none;
+}
+.google-action[aria-busy="true"] .login-icon {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin: 0 9px;
+  background: currentColor;
+  box-shadow:
+    -9px 0 currentColor,
+    9px 0 currentColor;
+  animation: login-pulse 0.7s steps(2, end) infinite alternate;
+}
+.google-action[aria-busy="true"] {
+  cursor: progress;
+}
+#online-migration .login-feedback,
+#options-dialog .login-feedback {
+  margin: 10px 0 0;
+  line-height: 1.65;
+  font-size: var(--ui-type-control);
+  border-left: 4px solid var(--ink);
+  padding-left: 10px;
+}
+@keyframes login-pulse {
+  to {
+    opacity: 0.35;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .google-action[aria-busy="true"] .login-icon {
+    animation: none;
+  }
 }
 #online-migration .text-action,
 #online-logout {

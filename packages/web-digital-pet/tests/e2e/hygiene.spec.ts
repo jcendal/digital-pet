@@ -1,50 +1,28 @@
 import { expect, test } from "@playwright/test"
+import { waitForServiceWorker } from "./helpers/navigation.ts"
+import { openSavedGame } from "./helpers/saved-game.ts"
 
-test("browser piles persist offline, show sadness, and cleaning grants one 3 XP reward", async ({
-  page,
-  context,
-}, testInfo) => {
+test("browser piles persist offline, show sadness, and cleaning grants one 3 XP reward", async ({ page, context }) => {
   const errors: string[] = []
   page.on("pageerror", (error) => errors.push(error.message))
   await page.setViewportSize({ width: 320, height: 760 })
-  await page.goto("/")
-  const sidebar = page.frameLocator('iframe[data-page="sidebar"]')
-  await expect(sidebar.locator("#name")).not.toHaveText("")
-  await page.evaluate(async () => {
-    const now = Date.now()
-    const createdAt = new Date(now).toISOString()
-    const database = await new Promise<IDBDatabase>((resolve, reject) => {
-      const request = indexedDB.open("web-digital-pet")
-      request.onsuccess = () => resolve(request.result)
-      request.onerror = () => reject(request.error)
-    })
-    await new Promise<void>((resolve, reject) => {
-      const transaction = database.transaction("pet", "readwrite")
-      transaction.objectStore("pet").put(
-        {
-          partnerId: "hygiene-test",
-          currentNodeId: "3-001",
-          createdAt,
-          lastTickAt: now,
-          gauge: 0,
-          isTerminal: false,
-          food: { kind: "available" },
-          events: [{ currentNodeId: "3-001", createdAt }],
-          hygiene: { poops: [], nextAt: now - 24 * 3_600_000, happyUntil: 0 },
-        },
-        "current",
-      )
-      transaction.oncomplete = () => resolve()
-      transaction.onerror = () => reject(transaction.error)
-    })
-    database.close()
-    await navigator.serviceWorker.ready
-    if (!navigator.serviceWorker.controller)
-      await new Promise<void>((resolve) =>
-        navigator.serviceWorker.addEventListener("controllerchange", () => resolve(), { once: true }),
-      )
+  const now = Date.now()
+  const createdAt = new Date(now).toISOString()
+  await openSavedGame(page, {
+    current: {
+      partnerId: "hygiene-test",
+      currentNodeId: "3-001",
+      createdAt,
+      lastTickAt: now,
+      gauge: 0,
+      isTerminal: false,
+      food: { kind: "available" },
+      events: [{ currentNodeId: "3-001", createdAt }],
+      hygiene: { poops: [], nextAt: now - 24 * 3_600_000, happyUntil: 0 },
+    },
   })
-  await page.reload()
+  await waitForServiceWorker(page)
+  const sidebar = page.frameLocator('iframe[data-page="sidebar"]')
   await expect(sidebar.locator(".pet-poop")).toHaveCount(3)
   await expect(sidebar.locator(".poop-fly")).toHaveCount(6)
   const fly = sidebar.locator(".poop-fly").first()
@@ -62,7 +40,6 @@ test("browser piles persist offline, show sadness, and cleaning grants one 3 XP 
     }),
   )
   expect(buttons.every((bounds) => bounds.width >= 44 && bounds.height >= 44)).toBe(true)
-  await page.screenshot({ path: testInfo.outputPath("poops-320.png") })
   await context.setOffline(true)
   await page.reload()
   await expect(sidebar.locator(".pet-poop")).toHaveCount(3)

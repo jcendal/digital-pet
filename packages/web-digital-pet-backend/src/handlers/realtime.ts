@@ -10,14 +10,19 @@ type Event = {
   queryStringParameters?: Record<string, string | undefined>
   requestContext: { connectionId: string; requestId?: string; routeKey: string; domainName: string; stage: string }
 }
-type StorageEvent = { Records: Array<{ s3: { bucket: { name: string }; object: { key: string; eTag: string } } }> }
+type StorageEvent = {
+  Records: Array<{ s3: { bucket: { name: string }; object: { key: string; eTag: string; sequencer?: string } } }>
+}
 export const handler = async (event: Event | StorageEvent) => {
   if ("Records" in event) {
     const notifications = new Notifications(dataStore, service)
     try {
       for (const record of event.Records) {
         if (record.s3.bucket.name !== dataBucket) throw new Error("Unexpected event bucket")
-        await notifications.changed(decodeURIComponent(record.s3.object.key.replace(/\+/g, " ")), record.s3.object.eTag)
+        // Empty subscriber lists have the same ETag on every disconnect. Deduplicate
+        // retries of one S3 write without suppressing the next disconnect.
+        const object = record.s3.object
+        await notifications.changed(decodeURIComponent(object.key.replace(/\+/g, " ")), object.sequencer ?? object.eTag)
       }
     } catch (error) {
       reportFailure("notification-delivery", error)

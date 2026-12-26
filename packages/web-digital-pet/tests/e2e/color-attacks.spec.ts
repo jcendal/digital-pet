@@ -4,7 +4,7 @@ import { expect, test } from "@playwright/test"
 import { buildSync } from "esbuild"
 import { openOptions } from "./helpers/navigation.ts"
 
-test("color battle frames replace every effect at launch, contact, miss and pause", async ({ page }, info) => {
+test("color battle frames replace every effect at launch, contact, miss and pause", async ({ page }) => {
   await page.goto("/")
   const pet = page.frameLocator('iframe[data-page="sidebar"]')
   await expect(pet.locator("#name")).not.toBeEmpty()
@@ -36,7 +36,7 @@ test("color battle frames replace every effect at launch, contact, miss and paus
   if (!output) throw new Error("Missing color battle fixtures")
   const module = { exports: {} as typeof import("./helpers/color-battle.ts") }
   new Script(output.text).runInNewContext({ module, exports: module.exports, atob })
-  for (const { id, name, shooter, phase, snapshot, expected } of module.exports.colorBattleFrames) {
+  for (const { id, name, snapshot, expected } of module.exports.colorBattleFrames) {
     await send({
       type: "sidebar-model",
       kind: "partner",
@@ -60,8 +60,6 @@ test("color battle frames replace every effect at launch, contact, miss and paus
         ),
       )
       .toEqual(expected)
-    if (shooter === "opponent" && ["flight", "hit"].includes(phase))
-      await pet.locator("#artwork").screenshot({ path: info.outputPath(`${id}-${shooter}-${phase}.png`) })
   }
   expect(errors).toEqual([])
 })

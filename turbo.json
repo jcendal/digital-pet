@@ -45,6 +45,11 @@
       "dependsOn": ["transit"],
       "outputs": ["dist/**", "package.nls*.json"]
     },
+    "@jcendal/web-digital-pet#test": {
+      "dependsOn": ["transit"],
+      "outputs": [],
+      "env": ["WEB_ROUTE_CATALOG"]
+    },
     "@jcendal/web-digital-pet#test:browser:run": {
       "dependsOn": ["build", "@jcendal/web-digital-pet-backend#transit"],
       "cache": false,

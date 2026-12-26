@@ -69,7 +69,7 @@
 [data-theme="color"] .partner-device #adventure-actions #adventure-toggle:enabled,
 [data-theme="color"]
   :is(.device, .web-dialog, .egg-carousel)
-  :is(button.primary-action, #map-choose, #battle-login, #battle-request, #new-partner):enabled {
+  :is(button.primary-action, #map-choose, #battle-login, #battle-request):enabled {
   background: var(--console);
   border-color: var(--console);
   box-shadow: 0 2px var(--signal);
@@ -78,10 +78,7 @@
 [data-theme="color"] .partner-device #adventure-actions #adventure-toggle:enabled:is(:hover, :focus-visible),
 [data-theme="color"]
   :is(.device, .web-dialog, .egg-carousel)
-  :is(button.primary-action, #map-choose, #battle-login, #battle-request, #new-partner):enabled:is(
-    :hover,
-    :focus-visible
-  ) {
+  :is(button.primary-action, #map-choose, #battle-login, #battle-request):enabled:is(:hover, :focus-visible) {
   background: var(--display-blue);
   outline-color: white;
 }

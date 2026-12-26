@@ -13,20 +13,25 @@ import {
   takeSupply,
 } from "@jcendal/digital-pet-core/domain/adventure-rewards.ts"
 import {
-  availableOptions,
   type Fight,
   fullShelter,
+  linkedFork,
   type RouteOption,
   type RoutePlan,
+  routeLanes,
 } from "@jcendal/digital-pet-core/domain/adventure-route.ts"
+import { tacticsFor } from "@jcendal/digital-pet-core/domain/adventure-tactics.ts"
 import type { BossVictory } from "@jcendal/digital-pet-core/domain/boss-victory.ts"
 import { type BattleOutcome, type BattlePlan, planCombat } from "@jcendal/digital-pet-core/domain/combat.ts"
 import { type FormChange, spendableXP } from "@jcendal/digital-pet-core/domain/experience.ts"
+import type { TeamSlot } from "@jcendal/digital-pet-core/domain/partner-team.ts"
 import { defeatedBossSlot } from "@jcendal/digital-pet-fields/data/bosses.ts"
 import type { WorldVisit } from "@jcendal/digital-pet-fields/domain/world.ts"
+import { freshRoutes } from "../pet/evolution-routes.ts"
 import type { JourneyOwner } from "../pet/experience-upgrade.ts"
-import { applyPartnerAction, formOf, tickPartner, type WebPartner } from "../pet/web-experience.ts"
-import { type CombatVersion, journeyOdds, type TripPreview } from "./preview.ts"
+import { applyPartnerAction, formOf, tickPartner, WEB_EXPERIENCE, type WebPartner } from "../pet/web-experience.ts"
+import { chestCandidates, openChest } from "./chest.ts"
+import { type CombatVersion, interactive, isCombatVersion, journeyOdds, type TripPreview } from "./preview.ts"
 import type { RoundState } from "./round-state.ts"
 
 type Encounter = Readonly<{
@@ -65,6 +70,7 @@ export type StopReceipt = Readonly<{
   shieldUsed: boolean
   boostUsed: boolean
   star: boolean
+  chestRecruit?: string
   offer: boolean
 }>
 export type Journey = Readonly<{
@@ -87,7 +93,12 @@ export type Journey = Readonly<{
   care?: readonly { beforeStep: number; beforeReceipt?: number; spentGoals: number; changes: readonly FormChange[] }[]
   history: readonly StopReceipt[]
 }>
-export type TravelState = Readonly<{ partner: WebPartner; trip: Journey; victories: readonly BossVictory[] }>
+export type TravelState = Readonly<{
+  partner: WebPartner
+  reserveNodeId?: string
+  trip: Journey
+  victories: readonly BossVictory[]
+}>
 export type JourneyCommand =
   | { kind: "choose"; option: number; price: Pick<EncounterQuote, "win" | "loss"> | null }
   | { kind: "intro" | "finish" | "skip" | "ack" | "decline"; id: string }
@@ -115,7 +126,8 @@ export const beginJourney = (
 ): JourneyStart | null => {
   if (
     !id ||
-    (preview.combat !== 1 && preview.combat !== 2) ||
+    !isCombatVersion(preview.combat) ||
+    (preview.combat === 3 && preview.plan.layout !== "lanes") ||
     initial.revision !== preview.revision ||
     initial.partnerId !== preview.partnerId ||
     initial.currentNodeId !== preview.nodeId ||
@@ -150,7 +162,7 @@ export const beginJourney = (
       startingXP: balance(partner),
       departureNodeId: partner.currentNodeId,
       spentGoals: 0,
-      effects: initialEffects(preview.combat === 2),
+      effects: initialEffects(interactive(preview.combat)),
       history: [],
     },
   }
@@ -163,21 +175,42 @@ const enemy = (fight: Fight) => {
   return node
 }
 
+const legacyBonus = (partner: WebPartner) => WEB_EXPERIENCE.goals[formOf(partner).stage] / 5
+
 export const choices = ({ trip, partner }: JourneyStart, now: number) => {
   const stop = trip.plan.stops[trip.step]
-  if (!stop || trip.phase.kind !== "choice" || trip.paused) return []
+  if (!stop || trip.effects.lives === 0 || trip.phase.kind !== "choice" || trip.paused) return []
   const settled = tickPartner(partner, now)
-  return availableOptions(stop, trip.effects).map((option) => {
-    if (option.kind !== "fight") return { option, price: null, odds: null, automatic: false }
-    const odds = journeyOdds(trip.combat ?? 1)(formOf(settled).combatStats, enemy(option).combatStats)
-    const price = quoteEncounter(battlePrice(odds, option.role === "boss"), trip.effects, {
-      startingXP: trip.startingXP,
-      spentGoals: trip.spentGoals,
-      balance: balance(settled),
-      spendable: spendableXP(settled.xp),
+  let next = trip.step + 1
+  while (trip.plan.stops[next]?.kind === "view") next++
+  const destinations = linkedFork(trip.plan, next) === stop ? routeLanes(trip.plan, next, trip.effects) : []
+  return routeLanes(trip.plan, trip.step, trip.effects, trip.history.at(-1))
+    .filter((lane) => lane.reachable)
+    .map(({ option }, index) => {
+      const destination = destinations[index]?.option
+      if (option.kind !== "fight")
+        return {
+          option,
+          destination,
+          price: null,
+          odds: null,
+          automatic: false,
+          bonus: option.kind === "reward" && trip.combat !== 3 ? legacyBonus(settled) : undefined,
+        }
+      const odds = journeyOdds(trip.combat ?? 1)(formOf(settled), enemy(option))
+      const price = quoteEncounter(
+        battlePrice(odds, option.role === "boss"),
+        trip.effects,
+        {
+          startingXP: trip.startingXP,
+          spentGoals: trip.spentGoals,
+          balance: balance(settled),
+          spendable: spendableXP(settled.xp),
+        },
+        trip.plan.layout === undefined,
+      )
+      return { option, destination, price, odds, automatic: interactive(trip.combat), bonus: undefined }
     })
-    return { option, price, odds, automatic: trip.combat === 2 }
-  })
 }
 
 const settle = (
@@ -193,18 +226,39 @@ const settle = (
   const effects = resolved?.effects ?? (option.kind === "fight" ? trip.effects : takeSupply(trip.effects, option.kind))
   const progress =
     outcome === "opponent" ? defeatResult(trip.effects, trip.plan.stops[trip.step]?.kind === "final") : "advance"
-  const delta = resolved?.delta ?? (option.kind === "data" ? option.amount : 0)
+  // Roll only inside the successful choice transaction. Reopening a saved offer never rolls again.
+  const chest =
+    option.kind !== "reward"
+      ? undefined
+      : trip.combat === 3
+        ? openChest(trip.visit.regionId, formOf(partner), random, state.reserveNodeId)
+        : { amount: legacyBonus(partner), recruit: undefined }
+  const delta = resolved?.delta ?? chest?.amount ?? (option.kind === "data" ? option.amount : 0)
   const star =
     option.kind === "fight" &&
     option.role === "boss" &&
     outcome === "player" &&
     !defeatedBossSlot(trip.visit.regionId, trip.slot, state.victories)
-  const offer = outcome === "player" && random() < ADVENTURE_POLICY.recruitmentChance
+  const offer = Boolean(chest?.recruit) || (outcome === "player" && random() < ADVENTURE_POLICY.recruitmentChance)
   const action =
     delta <= 0
       ? { kind: "penalty" as const, amount: Math.abs(delta) }
       : { kind: battle ? ("adventure" as const) : ("data" as const), amount: delta }
-  const result = applyPartnerAction(partner, partner, action, now, random)
+  const victories =
+    star && option.kind === "fight"
+      ? [
+          ...state.victories,
+          { regionId: trip.visit.regionId, nodeId: option.nodeId, defeatedAt: new Date(now).toISOString() },
+        ]
+      : state.victories
+  const award =
+    outcome === "player" && option.kind === "fight"
+      ? {
+          ...action,
+          victory: { region: trip.visit.regionId, final: option.role === "boss" || option.role === "guardian" },
+        }
+      : action
+  const result = applyPartnerAction(partner, partner, award, now, random, victories)
   if (!result) throw new Error("Invalid settlement")
   let step = progress === "advance" ? trip.step + 1 : trip.step
   while (trip.plan.stops[step]?.kind === "view") step++
@@ -226,17 +280,13 @@ const settle = (
     shieldUsed: resolved?.consumedShield ?? false,
     boostUsed: Boolean(battle && trip.effects.boostRemaining),
     star,
+    ...(chest?.recruit ? { chestRecruit: chest.recruit } : {}),
     offer,
   }
   return {
+    ...state,
     partner: result.partner,
-    victories:
-      star && option.kind === "fight"
-        ? [
-            ...state.victories,
-            { regionId: trip.visit.regionId, nodeId: option.nodeId, defeatedAt: new Date(now).toISOString() },
-          ]
-        : state.victories,
+    victories,
     trip: {
       ...trip,
       nodeId: result.partner.currentNodeId,
@@ -255,8 +305,8 @@ const settle = (
 
 const afterPresentation = (trip: Journey, receipt: StopReceipt, index: number): Phase => {
   if (receipt.changes[index]) return { kind: "reveal", id: `${receipt.id}.change.${index}`, index }
-  if (receipt.offer && receipt.option.kind === "fight")
-    return { kind: "offer", id: `${receipt.id}.offer`, nodeId: receipt.option.nodeId }
+  const nodeId = receipt.option.kind === "fight" ? receipt.option.nodeId : receipt.chestRecruit
+  if (receipt.offer && nodeId) return { kind: "offer", id: `${receipt.id}.offer`, nodeId }
   return afterOffer(trip)
 }
 
@@ -271,61 +321,98 @@ export const matchesJourney = (trip: Journey, key: JourneyKey) =>
   trip.partnerId === key.partnerId &&
   trip.nodeId === key.nodeId
 
-/** Separate confirmation ends this trip. Never inherit another companion's XP, cooldown or care. */
+export const reserveUnavailable = (owner: JourneyOwner) => {
+  const trial = owner.reserve?.partner.xp.completion?.trial
+  return Boolean(owner.reserve?.trip || trial === "queued" || trial === "retry")
+}
+
+const validRecruit = (owner: JourneyOwner, trip: Journey, last: StopReceipt, nodeId: string) => {
+  if (last.option.kind === "fight") return last.outcome === "player" && last.option.nodeId === nodeId
+  return (
+    trip.combat === 3 &&
+    last.option.kind === "reward" &&
+    last.chestRecruit === nodeId &&
+    last.applied === 0 &&
+    trip.step === trip.plan.stops.length &&
+    chestCandidates(trip.visit.regionId, formOf(owner), owner.reserve?.partner.currentNodeId).some(
+      (node) => node.id === nodeId,
+    )
+  )
+}
+
+/** Confirm the slot against the same team revision and archive only its previous occupant. */
 export const acceptRecruit = (
   owner: JourneyOwner,
   trip: Journey,
   offerId: string,
+  slot: TeamSlot,
   newId: string,
   now: number,
 ): JourneyOwner | null => {
   const { phase } = trip
   const last = trip.history.at(-1)
+  const previous = slot === "principal" ? owner : owner.reserve?.partner
   if (
     trip.paused ||
     phase.kind !== "offer" ||
     phase.id !== offerId ||
     !last?.offer ||
-    last.option.kind !== "fight" ||
-    last.option.nodeId !== phase.nodeId ||
+    phase.id !== last.id + ".offer" ||
+    !validRecruit(owner, trip, last, phase.nodeId) ||
+    (slot !== "principal" && slot !== "reserve") ||
+    (slot === "reserve" && reserveUnavailable(owner)) ||
     trip.partnerId !== owner.partnerId ||
     trip.nodeId !== owner.currentNodeId ||
     !newId ||
     owner.partnerId === newId ||
     owner.reserve?.partner.partnerId === newId ||
     owner.retiredPartners.some((p) => p.partnerId === newId) ||
-    owner.events.length > 256
+    (previous && previous.events.length > 256)
   )
     return null
-  const createdAt = new Date(Math.max(now, Date.parse(owner.events.at(-1)?.createdAt ?? owner.createdAt))).toISOString()
-  return tickPartnerWithTrainer(
+  const createdAt = new Date(now).toISOString()
+  const recruit = tickPartner(
     {
       partnerId: newId,
       currentNodeId: phase.nodeId,
       createdAt,
       events: [{ currentNodeId: phase.nodeId, createdAt }],
       rules: 2,
+      routes: freshRoutes(),
       revision: 0,
       adventureReadyAt: 0,
       xp: { lastTickAt: now, gauge: 0, passiveUsed: 0, held: 0, excess: 0, mastery: 0, combatVictories: 0 },
-      worldVisit: owner.worldVisit,
-      bossVictories: owner.bossVictories,
-      socialCredits: owner.socialCredits,
-      teamRevision: owner.teamRevision + 1,
-      ...(owner.reserve ? { reserve: owner.reserve } : {}),
-      retiredPartners: [
-        ...owner.retiredPartners,
-        { partnerId: owner.partnerId, events: owner.events, createdAt: owner.createdAt, retiredAt: createdAt },
-      ],
     },
     now,
   )
+  const meta = {
+    teamRevision: owner.teamRevision + 1,
+    retiredPartners: previous
+      ? [
+          ...owner.retiredPartners,
+          {
+            partnerId: previous.partnerId,
+            events: previous.events,
+            createdAt: previous.createdAt,
+            retiredAt: new Date(
+              Math.max(now, Date.parse(previous.events.at(-1)?.createdAt ?? previous.createdAt)),
+            ).toISOString(),
+          },
+        ]
+      : owner.retiredPartners,
+  }
+  if (slot === "reserve")
+    return { ...owner, ...tickPartner(owner, now), ...meta, reserve: { partner: recruit, pausedAt: now } }
+  return {
+    ...recruit,
+    ...meta,
+    worldVisit: owner.worldVisit,
+    bossVictories: owner.bossVictories,
+    socialCredits: owner.socialCredits,
+    ...(owner.reserve ? { reserve: owner.reserve } : {}),
+  }
 }
 
-const tickPartnerWithTrainer = (owner: JourneyOwner, now: number): JourneyOwner => ({
-  ...owner,
-  ...tickPartner(owner, now),
-})
 export const advanceJourney = (
   state: TravelState,
   key: JourneyKey,
@@ -341,8 +428,12 @@ export const advanceJourney = (
     ...state,
     trip: { ...trip, ...change, revision: trip.revision + 1 },
   })
-  if (command.kind === "resume") return trip.paused ? update({ paused: false }) : null
-  if (trip.paused) return null
+  if (command.kind === "resume") {
+    if (trip.effects.lives === 0 && phase.kind !== "summary")
+      return update({ paused: false, phase: { kind: "summary", id: trip.id + ".defeat", reason: "defeat" } })
+    return trip.paused ? update({ paused: false }) : null
+  }
+  if (trip.paused || trip.effects.lives === 0) return null
   if (command.kind === "pause") return update({ paused: true })
   if (command.kind === "retreat")
     return phase.kind === "choice"
@@ -363,11 +454,21 @@ export const advanceJourney = (
     if (selected.option.kind !== "fight") return settle(state, selected.option, now, random)
     if (!selected.price) return null
     const player = formOf(partner).combatStats
-    const rival = enemy(selected.option).combatStats
-    const playback =
-      trip.combat === 2
-        ? { duel: { state: startDuel(player, rival, Math.floor(random() * 4294967296)), history: [], auto: false } }
-        : { plan: planCombat(player, rival, random), completedShots: 0 }
+    const rival = enemy(selected.option)
+    const playback = interactive(trip.combat)
+      ? {
+          duel: {
+            state: startDuel(
+              player,
+              rival.combatStats,
+              Math.floor(random() * 4294967296),
+              trip.combat === 3 ? tacticsFor(rival) : undefined,
+            ),
+            history: [],
+            auto: false,
+          },
+        }
+      : { plan: planCombat(player, rival.combatStats, random), completedShots: 0 }
     const settled = tickPartner(partner, now)
     return {
       ...update({

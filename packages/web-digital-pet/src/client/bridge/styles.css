@@ -17,6 +17,14 @@ body {
   box-shadow: none;
 }
 
+body[data-dex-loading] .device.dex > .screen > :not(#notice) {
+  display: none;
+}
+body[data-dex-loading] .device.dex > .screen #notice {
+  margin: auto;
+  font-size: var(--ui-type-label);
+  text-align: center;
+}
 body[data-page="dex"],
 body[data-page="history"] {
   background: var(--lcd);
@@ -36,4 +44,48 @@ body[data-page="history"] {
   padding: 0 4px;
   border: 0;
   box-shadow: none;
+}
+
+.pet-header #evolution-guide {
+  padding: 0 2px;
+  min-height: var(--ui-control-height);
+  margin-block: -12px;
+  background: transparent;
+  color: var(--accent, var(--ink));
+  border: 0;
+  font: inherit;
+  font-size: var(--ui-type-label);
+  cursor: pointer;
+}
+.dueling #evolution-guide,
+.pet-header #evolution-guide[hidden],
+.pet-header .micro[hidden] {
+  display: none;
+}
+#progress-label[data-tracked] {
+  color: var(--accent, var(--ink));
+  font-size: var(--ui-type-label);
+}
+#progress-label[data-tracked]::before {
+  content: "";
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  margin-inline-end: 6px;
+  vertical-align: middle;
+  background: currentColor;
+  clip-path: polygon(
+    0 0,
+    25% 0,
+    25% 8%,
+    60% 8%,
+    60% 16%,
+    100% 16%,
+    100% 70%,
+    60% 70%,
+    60% 62%,
+    25% 62%,
+    25% 100%,
+    0 100%
+  );
 }

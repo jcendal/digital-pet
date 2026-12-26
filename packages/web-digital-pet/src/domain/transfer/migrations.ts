@@ -31,7 +31,8 @@ export const migrateTransfer = (source: unknown, state: Fields): Fields => {
   if (typeof source !== "number" || !Number.isSafeInteger(source) || source < 1 || source > TRANSFER_VERSION)
     throw unsupported()
   for (const slot of [state, state.reserve]) {
-    if (slot && typeof slot === "object" && ("rules" in slot || "xp" in slot || "webXP" in slot)) throw unsupported()
+    if (slot && typeof slot === "object" && ("rules" in slot || "xp" in slot || "webXP" in slot || "routes" in slot))
+      throw unsupported()
   }
   const reserve = state.reserve
   if (reserve && typeof reserve === "object") {

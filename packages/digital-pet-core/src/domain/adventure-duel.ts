@@ -1,18 +1,20 @@
+import { AUTO_TACTICS, orderRates, type Tactics } from "./adventure-tactics.ts"
 import { type BattleOutcome, type BattleSide, COMBAT_POLICY, type CombatStats, hitProbability } from "./combat.ts"
 
 export type Order = "attack" | "guard" | "heavy"
 export type Pair<T> = Readonly<Record<BattleSide, T>>
 export type Fighter = Readonly<{ hits: number; guards: number; aim: number }>
-export type Duel = Readonly<{
-  policy: 1
-  seed: number
-  first: BattleSide
-  chance: Pair<number>
-  fighters: Pair<Fighter>
-  round: number
-  attempts: number
-  outcome?: BattleOutcome
-}>
+export type Duel = Readonly<
+  {
+    seed: number
+    first: BattleSide
+    chance: Pair<number>
+    fighters: Pair<Fighter>
+    round: number
+    attempts: number
+    outcome?: BattleOutcome
+  } & ({ policy: 1; tactics?: never; lastHeavy?: never } | { policy: 2; tactics: Tactics; lastHeavy?: boolean })
+>
 export type Strike = Readonly<{ shooter: BattleSide; result: "blocked" | "hit" | "miss" | "break" }>
 export type Exchange = Readonly<{ orders: Pair<Order>; strikes: readonly Strike[]; next: Duel }>
 export const GUARDS = 2
@@ -33,11 +35,11 @@ const draw = (seed: number, index: number) => {
   x = Math.imul(x ^ (x >>> 13), 0xc2b2ae35)
   return ((x ^ (x >>> 16)) >>> 0) / 4294967296
 }
-export const startDuel = (player: CombatStats, opponent: CombatStats, seed: number): Duel => {
+export const startDuel = (player: CombatStats, opponent: CombatStats, seed: number, tactics?: Tactics): Duel => {
   if (!Number.isInteger(seed) || seed < 0 || seed > 0xffffffff) throw new Error("Invalid encounter seed")
   const fresh = () => ({ hits: 0, guards: GUARDS, aim: 0 })
   return {
-    policy: 1,
+    ...(tactics ? { policy: 2 as const, tactics } : { policy: 1 as const }),
     seed,
     first: draw(seed, 0) < 0.5 ? "player" : "opponent",
     round: 1,
@@ -50,8 +52,26 @@ export const canOrder = (duel: Duel, side: BattleSide, order: Order) =>
   !duel.outcome && (order === "attack" || order === "heavy" || (order === "guard" && duel.fighters[side].guards > 0))
 export const autoOrder = (duel: Duel, side: BattleSide): Order => {
   const roll = draw(duel.seed, duel.round * 4 + Number(side === "opponent"))
+  if (duel.tactics) {
+    const rival = other(side)
+    const rates = orderRates(
+      side === "player" ? AUTO_TACTICS : duel.tactics,
+      duel.fighters[side],
+      duel.fighters[rival],
+      duel.chance[side],
+      duel.chance[rival],
+      duel.lastHeavy === true,
+    )
+    return roll < rates.guard ? "guard" : roll < rates.guard + rates.heavy ? "heavy" : "attack"
+  }
   if (roll < GUARD_RATE) return duel.fighters[side].guards ? "guard" : "attack"
   return roll < GUARD_RATE + HEAVY_RATE && duel.fighters[other(side)].guards ? "heavy" : "attack"
+}
+
+const strikeResult = (order: Order, guarded: boolean, policy: Duel["policy"], landed: boolean): Strike["result"] => {
+  if (!guarded) return landed ? "hit" : "miss"
+  if (order === "attack") return "blocked"
+  return policy === 2 || landed ? "break" : "miss"
 }
 
 export const resolveRound = (duel: Duel, orders: Pair<Order>): Exchange | null => {
@@ -74,7 +94,7 @@ export const resolveRound = (duel: Duel, orders: Pair<Order>): Exchange | null =
     attacker.aim = 0
     attempts++
     const roll = draw(duel.seed, duel.round * 4 + 2 + Number(shooter === "opponent"))
-    const result = guarded && order === "attack" ? "blocked" : roll >= p ? "miss" : guarded ? "break" : "hit"
+    const result = strikeResult(order, guarded, duel.policy, roll < p)
     strikes.push({ shooter, result })
     if (result === "hit" || result === "break") attacker.hits++
     if (attacker.hits === COMBAT_POLICY.hitsToWin) outcome = shooter
@@ -84,7 +104,15 @@ export const resolveRound = (duel: Duel, orders: Pair<Order>): Exchange | null =
   return {
     orders,
     strikes,
-    next: { ...duel, round: duel.round + 1, fighters, attempts, ...(outcome ? { outcome } : {}) },
+    next: {
+      ...(duel.policy === 2 && duel.tactics.skill === "smart"
+        ? { ...duel, lastHeavy: orders.player === "heavy" }
+        : duel),
+      round: duel.round + 1,
+      fighters,
+      attempts,
+      ...(outcome ? { outcome } : {}),
+    },
   }
 }
 

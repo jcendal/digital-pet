@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" shape-rendering="crispEdges">
+  <title>Wing</title>
+  <path fill="#101e39" d="M1 2h5v2h4V3h3V2h3v5h-1v2h-2v2h-2v2H9v1H6v1H2v-2H1v-2H0V9h3V8H1V6h4V5H1z"/>
+  <path fill="#ffaf29" d="M7 5h4V4h3V3h1v3h-1v2h-2v2h-2v2H8v1H5v1H3v-1H2v-2h2V9h1V7h2z"/>
+  <path fill="#ffdc57" d="M7 5h4V4h3V3h1v2h-2v1h-3v1H8v2H7v2H5v1H3v-1h1V9h1V7h2zM10 8h3v1h-3v1H8V9h2z"/>
+  <path fill="#fffbdc" d="M7 5h4V4h3V3h1v1h-1v1h-3v1H8v1H7zM5 7h2v1H5z"/>
+  <path fill="#101e39" d="M10 7h4v1h-4zM8 10h4v1H8z"/>
+</svg>

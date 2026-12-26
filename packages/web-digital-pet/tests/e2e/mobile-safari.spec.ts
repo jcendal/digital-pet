@@ -1,4 +1,5 @@
 import { devices, expect, test, type WebSocketRoute } from "@playwright/test"
+import { catalogs } from "../../src/shared/i18n.ts"
 import { openOptions } from "./helpers/navigation.ts"
 import { linkSocialPeers } from "./helpers/social-peers.ts"
 
@@ -7,7 +8,7 @@ test.describe("iOS presentation", () => {
 
   test("the iOS user agent hides unsupported installation and battle controls fit both orientations", async ({
     page,
-  }, testInfo) => {
+  }) => {
     const errors: string[] = []
     page.on("pageerror", (error) => errors.push(error.message))
     await page.setViewportSize({ width: 390, height: 844 })
@@ -17,7 +18,6 @@ test.describe("iOS presentation", () => {
     await expect(page.locator("#options-dialog")).toBeVisible()
     await expect(page.locator("#install-section")).toBeHidden()
     await expect(page.locator("#install-instructions")).toHaveCount(0)
-    await page.screenshot({ path: testInfo.outputPath("ios-installation.png") })
     await page.locator("#options-dialog .dialog-close").click()
     for (const viewport of [
       { width: 390, height: 844 },
@@ -42,7 +42,6 @@ test.describe("iOS presentation", () => {
       await page.locator("#battle-accept").scrollIntoViewIfNeeded()
       await expect(page.locator("#battle-accept")).toBeInViewport()
       await expect(page.locator("#battle-decline")).toBeInViewport()
-      await page.screenshot({ path: testInfo.outputPath(`battle-${viewport.width}.png`) })
       await page.locator("#battle-dialog .dialog-close").click()
     }
     expect(errors).toEqual([])
@@ -97,8 +96,10 @@ test("restoring a cached page and a socket failure recover battle and transfer o
   await page.locator("#social-code-battle summary").click()
   await page.locator("#battle-target").fill(battle === "000001" ? "000002" : "000001")
   await page.locator("#battle-request").click()
-  await expect(page.locator("#battle-status")).toContainText("Could not reach the other player")
+  await expect(page.locator("#battle-status")).toHaveText(catalogs.en["battleUi.offline"])
   await expect(page.locator("#battle-request")).toBeEnabled()
+  await expect(page.locator("#pair-request")).toBeEnabled()
+  expect(sockets).toHaveLength(3)
 })
 
 test.describe("native installation prompt", () => {

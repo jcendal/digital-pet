@@ -4,21 +4,25 @@ import type { DigimonNode } from "./digimon-node.ts"
 
 export const RECIPES = { easy: "SFCRFVCRFEVB", medium: "SFCRFVCRFCVRFEVB", hard: "SFCRFVCRFCVRFCRFVEVB" } as const
 export type Fight = Readonly<{ kind: "fight"; role: "resident" | "elite" | "boss" | "guardian"; nodeId: string }>
-export type RouteOption = Fight | Readonly<{ kind: "data"; amount: number }> | Readonly<{ kind: "shield" | "boost" }>
+export type RouteOption =
+  | Fight
+  | Readonly<{ kind: "data"; amount: number }>
+  | Readonly<{ kind: "shield" | "boost" | "reward" }>
 export type RouteStop = Readonly<{
   kind: "start" | "view" | "fixed" | "fork" | "cache" | "elite" | "final"
   options: readonly RouteOption[]
 }>
 export type RoutePlan = Readonly<{
   stops: readonly RouteStop[]
-  finale: "boss" | "guardian"
+  layout?: "lanes"
+  finale: "boss" | "guardian" | "reward"
   extreme: boolean
   draws: readonly number[]
 }>
 type Candidate = Readonly<{ id: string; p: number; win: number; mean: number }>
 export type RouteInput = Readonly<{
   withLives?: boolean
-  odds?: typeof combatOdds
+  odds?: (player: DigimonNode, opponent: DigimonNode) => ReturnType<typeof combatOdds>
   partner: DigimonNode
   bosses: readonly DigimonNode[]
   slot: 0 | 1
@@ -68,7 +72,14 @@ export const proposeRoute = (
   random: () => number,
   choice: "recommended" | "boss" = "recommended",
 ): RouteProposal => {
-  const { partner, bosses, slot, difficulty, residents, odds: estimate = combatOdds } = input
+  const {
+    partner,
+    bosses,
+    slot,
+    difficulty,
+    residents,
+    odds: estimate = (a, b) => combatOdds(a.combatStats, b.combatStats),
+  } = input
   const boss = bosses[slot]
   if (!boss || boss.stage === 0) throw new Error("Unknown finale")
   if (!partner.stage) return { kind: "unavailable", reason: "egg" }
@@ -81,10 +92,10 @@ export const proposeRoute = (
   for (const node of residents) {
     if (!node.stage || excluded.has(node.id)) continue
     excluded.add(node.id)
-    const odds = estimate(partner.combatStats, node.combatStats)
+    const odds = estimate(partner, node)
     candidates.push({ id: node.id, p: odds.win, ...battlePrice(odds) })
   }
-  const bossOdds = estimate(partner.combatStats, boss.combatStats).win
+  const bossOdds = estimate(partner, boss).win
   const extreme = bossOdds < ROUTE_WIN_FLOOR
   const preferred = candidates.filter((c) => c.p >= ROUTE_WIN_FLOOR)
   const guardian =
@@ -205,4 +216,67 @@ export const hasUsableForks = (stops: readonly RouteStop[], withLives = false) =
     states = [...next.values()]
   }
   return true
+}
+
+// Old saved plans must still replay their original draws. New expeditions reserve
+// the regional boss pool even on bonus runs so a boss is never an ordinary rival.
+export const expeditionRoute = (input: RouteInput, random: () => number, finale: "boss" | "reward"): RouteProposal => {
+  const result = proposeRoute(input, random, "boss")
+  if (result.kind !== "ready") return result
+  const { plan } = result
+  const stops = plan.stops.map((stop, i): RouteStop => {
+    if (stop.kind === "final" && finale === "reward") return { kind: "final", options: [{ kind: "reward" }] }
+    // A sparse pool can substitute data for the second opponent. The better
+    // supply still belongs behind the fight, never behind the free shortcut.
+    if (stop.kind === "fork" && stop.options[1]?.kind === "data")
+      return { ...stop, options: [...stop.options].reverse() }
+    // A booster or shelter at the very last cache is useless without a final fight.
+    if (finale === "reward" && stop.kind === "cache" && i === plan.stops.length - 3) {
+      const rival = stop.options.find((o) => o.kind === "fight")
+      return { kind: "elite", options: rival ? [data(3), rival] : [data(3)] }
+    }
+    return stop
+  })
+  return {
+    kind: "ready",
+    plan: { layout: "lanes", stops, draws: plan.draws, finale, extreme: finale === "boss" && plan.extreme },
+  }
+}
+
+export const linkedFork = (plan: RoutePlan, step: number) => {
+  if (plan.layout !== "lanes" || plan.stops[step]?.kind !== "cache") return undefined
+  let i = step - 1
+  while (plan.stops[i]?.kind === "view") i--
+  const fork = plan.stops[i]
+  return fork?.kind === "fork" ? fork : undefined
+}
+
+// Lanes retain their physical indices even when only one of them is reachable.
+export const routeLanes = (
+  plan: RoutePlan,
+  step: number,
+  effects: TripEffects,
+  previous?: { option: RouteOption; shieldUsed?: boolean },
+) => {
+  const stop = plan.stops[step]
+  if (!stop) return []
+  const fork = linkedFork(plan, step)
+  // Advertise the right lane after its required battle. If the battle costs
+  // a spare heart, still give the supply shown when the player chose the lane.
+  const supply = fork && !previous ? afterFight(effects, false) : effects
+  const options = availableOptions(stop, supply)
+  const lane =
+    fork && previous
+      ? fork.options.findIndex(
+          (o) =>
+            o.kind === previous.option.kind &&
+            (o.kind !== "fight" || (previous.option.kind === "fight" && o.nodeId === previous.option.nodeId)),
+        )
+      : undefined
+  return options.map((option, index) => {
+    // A full shelter cannot strand the right lane.
+    if (fork && option.kind === "shield" && (supply.lives === 2 || previous?.shieldUsed))
+      option = supply.boostRemaining ? data(12) : { kind: "boost" }
+    return { option, reachable: lane === undefined || lane === index }
+  })
 }

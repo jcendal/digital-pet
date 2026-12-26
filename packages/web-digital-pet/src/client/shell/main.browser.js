@@ -1,6 +1,8 @@
+import { initTeamPanel } from "@jcendal/digital-pet-webviews/panels/team/team-client.browser.js"
 import { IntlModule } from "../../shared/i18n.ts"
 import { initBrowserInstallation } from "../features/installation/controller.ts"
 import { initBrowserMusic } from "../features/music/controller.ts"
+import { renderMember } from "../features/team/member.browser.js"
 import { initVisualTheme } from "../features/theme/controller.ts"
 import { configureWebWorker } from "../platform/service-worker.ts"
 import { initMoreMenu } from "./more-menu.browser.js"
@@ -39,11 +41,13 @@ import { initBrowserTeam } from "../features/team/controller.ts"
     const page = pageFromPath(path)
     const hash = url.hash.slice(1).split("?")[0]
     const social = ["combat", "friends", "activity", "profile", "invite"].includes(hash)
-    const socialPage = ["friends", "activity", "profile"].includes(hash) ? hash : "arena"
-    if (socialView.hidden || socialView.dataset.page !== socialPage)
-      socialView.querySelector(".social-scroll").scrollTop = 0
+    const socialPage =
+      hash === "invite" ? "friends" : ["friends", "activity", "profile"].includes(hash) ? hash : "arena"
+    const changedSocialPage = socialView.hidden || socialView.dataset.page !== socialPage
+    if (changedSocialPage) socialView.querySelector(".social-scroll").scrollTop = 0
     socialView.dataset.page = socialPage
     socialView.hidden = !social
+    if (social && changedSocialPage) window.dispatchEvent(new Event("digital-pet:social-view-open"))
     document.getElementById("social-tabs").hidden = socialPage === "profile"
     for (const panel of socialView.querySelectorAll(".social-scroll > section"))
       panel.hidden = panel.id !== `social-${socialPage}`
@@ -159,6 +163,8 @@ import { initBrowserTeam } from "../features/team/controller.ts"
     if (!frames.some((frame) => frame.contentWindow === event.source)) return
     if (event.data?.type === "digital-pet:map-open") {
       showMap()
+      if (typeof event.data.region === "string")
+        window.dispatchEvent(new CustomEvent("digital-pet:preview-region", { detail: event.data.region }))
       return
     }
     if (event.data?.type === "digital-pet:save-changed") {
@@ -183,6 +189,7 @@ import { initBrowserTeam } from "../features/team/controller.ts"
   })
   window.addEventListener("popstate", () => show(location.pathname + location.search + location.hash))
   show(location.pathname + location.search + location.hash)
+  initTeamPanel(renderMember)
   initBrowserTeam().catch((error) => {
     document.getElementById("team-status").textContent = String(error)
   })

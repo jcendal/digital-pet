@@ -200,3 +200,23 @@
     width: 16.5px;
   }
 }
+
+.dueling .duel-tools button[hidden] {
+  display: none;
+}
+
+.duel-turn time {
+  order: 1;
+  padding: 3px 5px;
+  color: var(--lcd);
+  background: var(--ink);
+  white-space: nowrap;
+}
+.duel-turn time.urgent {
+  background: var(--display-red, var(--ink));
+  outline: 1px solid var(--ink);
+}
+.duel-turn:has(time) span:last-child {
+  order: 2;
+  text-align: right;
+}

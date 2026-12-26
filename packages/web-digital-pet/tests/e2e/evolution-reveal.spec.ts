@@ -5,7 +5,7 @@ for (const [theme, reduced] of [
   ["lcd", false],
   ["color", true],
 ] as const) {
-  test(`evolution hides the destination until reveal in ${theme} (reduced ${reduced})`, async ({ page }, testInfo) => {
+  test(`evolution hides the destination until reveal in ${theme} (reduced ${reduced})`, async ({ page }) => {
     const errors: string[] = []
     page.on("pageerror", (e) => errors.push(e.message))
     await page.emulateMedia({ reducedMotion: reduced ? "reduce" : "no-preference" })
@@ -58,10 +58,8 @@ for (const [theme, reduced] of [
     if (!reduced) {
       await expect(sidebar.locator(".arena")).toHaveCSS("background-image", "none")
       await expect(sidebar.locator("#egg-pet-feedback")).toBeHidden()
-      await page.screenshot({ path: testInfo.outputPath("charge.png") })
     }
     await expect(sidebar.locator("#name")).not.toHaveText(source ?? "")
-    await page.screenshot({ path: testInfo.outputPath("result.png") })
     await expect(sidebar.locator("#artwork[data-reveal]")).toHaveCount(0)
     const log = await trace.jsonValue()
     expect(log.map((f) => f.tick)).toEqual(reduced ? [0, 36] : Array.from({ length: 60 }, (_, i) => i))

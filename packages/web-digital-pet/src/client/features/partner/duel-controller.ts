@@ -8,7 +8,7 @@ import {
 } from "@jcendal/digital-pet-animation/sequences/evolution-battle-artwork.ts"
 import { sleep } from "@jcendal/digital-pet-animation/utils/sleep.ts"
 import { DIGIMON_CATALOG } from "@jcendal/digital-pet-core/data/catalog.ts"
-import type { Order } from "@jcendal/digital-pet-core/domain/adventure-duel.ts"
+import type { Duel, Exchange, Order } from "@jcendal/digital-pet-core/domain/adventure-duel.ts"
 import type { InteractiveBattle, Journey, JourneyCommand } from "../../../domain/adventure/journey.ts"
 import { createDuelView, overlay } from "./duel-view.ts"
 import { label } from "./route-map.ts"
@@ -130,47 +130,7 @@ export const playDuel = async (trip: Journey, opening: InteractiveBattle, host: 
         continue
       }
       const { cursor, exchange } = pending
-      let credited = false
-      await playStrike(
-        stage,
-        state,
-        exchange,
-        cursor,
-        ([artwork, hud, visual], effects, caption) => {
-          check()
-          if (hud && !credited && (hud.caption || caption)) {
-            view.score(state, exchange, cursor + 1)
-            credited = true
-          }
-          host.deliver({
-            type: "animation-frame",
-            artwork,
-            hud: caption ? { ...hud, caption: label(caption) } : hud,
-            visual,
-          })
-          return overlay(artwork, effects)
-        },
-        reduced,
-      )
-      check()
-      if (!credited) view.score(state, exchange, cursor + 1)
-      if (cursor + 1 >= exchange.strikes.length) {
-        view.status(state, exchange)
-        const { outcome, fighters: final } = exchange.next
-        if (outcome) {
-          if (reduced) await sleep(450)
-          else await animateOutcome(...stage, outcome, final.player.hits, final.opponent.hits, show)
-        }
-      } else if (!reduced) {
-        await restingScene(
-          stage,
-          { ...state, fighters: { ...fighters, [state.first]: exchange.next.fighters[state.first] } },
-          show,
-        )
-        await sleep(250)
-      }
-      check()
-
+      await presentStrike(stage, state, exchange, cursor, view, check, host.deliver, reduced, show)
       await move({ kind: "played", id, round, cursor })
     }
   } catch (error) {
@@ -184,4 +144,58 @@ export const playDuel = async (trip: Journey, opening: InteractiveBattle, host: 
     window.removeEventListener("pagehide", cancel)
     view.remove()
   }
+}
+
+export const presentStrike = async (
+  stage: DuelStage,
+  state: Duel,
+  exchange: Exchange,
+  cursor: number,
+  view: ReturnType<typeof createDuelView>,
+  check: () => void,
+  deliver: Deliver,
+  reduced: boolean,
+  show: BattleFrameListener,
+) => {
+  const { fighters } = state
+  let credited = false
+  await playStrike(
+    stage,
+    state,
+    exchange,
+    cursor,
+    ([artwork, hud, visual], effects, caption) => {
+      check()
+      if (hud && !credited && (hud.caption || caption)) {
+        view.score(state, exchange, cursor + 1)
+        credited = true
+      }
+      deliver({
+        type: "animation-frame",
+        artwork,
+        hud: caption ? { ...hud, caption: label(caption) } : hud,
+        visual,
+      })
+      return overlay(artwork, effects)
+    },
+    reduced,
+  )
+  check()
+  if (!credited) view.score(state, exchange, cursor + 1)
+  if (cursor + 1 >= exchange.strikes.length) {
+    view.status(state, exchange)
+    const { outcome, fighters: final } = exchange.next
+    if (outcome) {
+      if (reduced) await sleep(450)
+      else await animateOutcome(...stage, outcome, final.player.hits, final.opponent.hits, show)
+    }
+  } else if (!reduced) {
+    await restingScene(
+      stage,
+      { ...state, fighters: { ...fighters, [state.first]: exchange.next.fighters[state.first] } },
+      show,
+    )
+    await sleep(250)
+  }
+  check()
 }

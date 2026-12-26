@@ -118,6 +118,18 @@ export const mergeOnlineRelationship = (
         pair.active && challenge.expiresAt > Date.now(),
       )
     }
+    // Earlier clients could queue another local operation while a previous ration was unclaimed.
+    // Keep every server receipt, but retire local duplicates that would conflict on retry.
+    const sent = pair.gifts.filter((g) => g.sender === context.accountId)
+    let waiting = sent.some((g) => g.state === "pending" && g.expiresAt > Date.now())
+    for (const item of Object.values(state.outbox).sort((a, b) => a.createdAt - b.createdAt)) {
+      if (item.code !== code || item.event.kind !== "gift" || item.delivery === "delivered" || item.state !== "pending")
+        continue
+      const day = item.event.day
+      if (waiting || sent.some((g) => g.day === day) || Date.now() - item.createdAt >= 14 * 86400000)
+        item.state = "done"
+      else waiting = true
+    }
     const retainedIds = new Set(
       [...pair.invitations, ...pair.gifts, ...(pair.challenges ?? []), ...pair.trades].map((item) => item.id),
     )

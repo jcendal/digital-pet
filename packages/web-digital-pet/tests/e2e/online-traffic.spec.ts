@@ -198,3 +198,28 @@ test("an unexpected socket close reconnects with a fresh ticket and one replacem
   await page.waitForTimeout(500)
   expect(connections).toBe(2)
 })
+
+test("one revision can notify both battle and social without repeating either notification", async ({ page }) => {
+  await linkSocialPeers([page])
+  let publish!: () => void
+  await page.routeWebSocket("ws://127.0.0.1:4178/socket*", (client) => {
+    client.connectToServer()
+    publish = () => {
+      for (const topic of ["battle", "social", "battle", "social"]) {
+        client.send(JSON.stringify({ kind: "changed", topic, eventId: "same-revision" }))
+      }
+    }
+  })
+  await page.goto("http://127.0.0.1:4177")
+  await expect(page.locator("#battle-own-code")).toHaveText(/^\d{6}$/)
+  await page.evaluate(() => {
+    for (const topic of ["battle", "social"]) {
+      window.addEventListener(`digital-pet:online-${topic}`, (event) => {
+        if ((event as CustomEvent).detail === "same-revision")
+          document.body.dataset.notices = (document.body.dataset.notices ?? "") + topic + " "
+      })
+    }
+  })
+  publish()
+  await expect(page.locator("body")).toHaveAttribute("data-notices", "battle social ")
+})

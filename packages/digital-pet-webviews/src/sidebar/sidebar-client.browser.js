@@ -243,10 +243,16 @@ const renderSwitch = () => {
   if (!team?.reserve) return
   button.setAttribute("aria-label", IntlModule.translate("team.switchTo", { name: team.reserve.name }))
   button.title = button.getAttribute("aria-label")
-  button.querySelector(".switch-portrait").setAttribute("viewBox", team.reserve.portraitViewBox ?? team.reserve.viewBox)
-  button.querySelector(".switch-portrait path").setAttribute("d", team.reserve.artwork)
-  button.querySelector(".switch-portrait").dataset.monsterId = team.reserve.nodeId
-  button.querySelector(".switch-portrait").dataset.eggOrigin = team.reserve.originEggId ?? ""
+  const portrait = button.querySelector(".switch-portrait")
+  const box = team.reserve.portraitViewBox ?? team.reserve.viewBox
+  // The web theme can have a different coordinate system. Keep its live box on refresh.
+  if (portrait.dataset.lcdBox !== box) {
+    portrait.dataset.lcdBox = box
+    if (!portrait.hasAttribute("data-color-ready")) portrait.setAttribute("viewBox", box)
+  }
+  portrait.querySelector(":scope > path").setAttribute("d", team.reserve.artwork)
+  portrait.dataset.monsterId = team.reserve.nodeId
+  portrait.dataset.eggOrigin = team.reserve.originEggId ?? ""
 }
 byId("pet-switch")?.addEventListener("click", () => {
   const team = model?.team

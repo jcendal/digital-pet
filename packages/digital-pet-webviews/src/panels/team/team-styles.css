@@ -10,27 +10,6 @@
   padding-top: 20px;
   flex: none;
 }
-.team-management h2 {
-  font-size: var(--type-name);
-  margin: 6px 0 18px;
-}
-.team-member {
-  display: grid;
-  grid-template-columns: 80px minmax(0, 1fr);
-  gap: 14px;
-  align-items: center;
-  border-top: 2px solid var(--line);
-  padding: 20px 0;
-}
-.team-member svg {
-  width: 80px;
-  height: 80px;
-  fill: var(--ink);
-}
-.team-member h3 {
-  overflow-wrap: anywhere;
-  font-size: var(--type-label);
-}
 .team-caption,
 #team-status,
 #egg-status {
@@ -115,22 +94,9 @@
   margin: 10px 0;
 }
 @media (max-width: 350px) {
-  .team-member {
-    grid-template-columns: 64px minmax(0, 1fr);
-    gap: 10px;
-  }
-  .team-member svg {
-    width: 64px;
-    height: 64px;
-  }
   .egg-carousel {
     padding: 12px;
   }
-}
-
-.team-empty-art {
-  text-align: center;
-  color: var(--muted);
 }
 
 .team-member {
@@ -144,17 +110,33 @@ a.team-member:focus-visible {
   outline: 2px dotted var(--ink);
   outline-offset: -3px;
 }
-#team-switch {
+.team-actions button:not([hidden]) {
+  width: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 10px;
 }
-#team-switch .switch-symbol {
+#team-switch:not([hidden]) + #team-egg {
+  margin-top: 8px;
+}
+.team-actions button:not(.primary-action):enabled:hover {
+  background: var(--lcd-edge);
+}
+.team-actions button svg {
   width: 20px;
   height: 20px;
   flex: none;
 }
 #team-status:empty {
   display: none;
+}
+
+@media (max-height: 700px) {
+  .team-actions {
+    padding-top: 6px;
+  }
+  .team-actions .team-caption {
+    margin-top: 6px;
+  }
 }

@@ -1,6 +1,13 @@
 import { sameDestination } from "@jcendal/digital-pet-online/contracts.ts"
-import type { InboxPage, OnlineProfile, OnlineRelationship, OnlineTrade } from "@jcendal/digital-pet-online/social.ts"
-import { type Event, type Offer, type Profile, parseProfile } from "../../../domain/social/model.ts"
+import type {
+  InboxPage,
+  OnlineGift,
+  OnlineInvitation,
+  OnlineProfile,
+  OnlineRelationship,
+  OnlineTrade,
+} from "@jcendal/digital-pet-online/social.ts"
+import { addSocialLog, type Event, type Offer, type Profile, parseProfile } from "../../../domain/social/model.ts"
 import { readArenaFighter } from "../../persistence/arena-store.ts"
 import {
   beginGiftClaim,
@@ -20,7 +27,6 @@ export class SocialSession {
   code = ""
   ready = false
   otherTab = false
-  readonly channels = new Map<string, { profile: Profile }>()
   private pairs = new Map<string, Pair>()
   private context: OnlineContext | undefined
   private available = new Set<string>()
@@ -35,10 +41,12 @@ export class SocialSession {
   private retryTimer?: number
   private retryAttempt = 0
   private expiryTimer?: number
+  private lastSyncAt = 0
   constructor(
     private changed: () => void,
     private error: (error: unknown) => void,
     private busy: () => boolean,
+    private presence: (online: ReadonlySet<string>, friends: ReadonlyMap<string, string>) => void,
   ) {}
   private exclusive<T>(work: () => Promise<T>): Promise<T> {
     const task = this.queue.then(work)
@@ -79,14 +87,10 @@ export class SocialSession {
       }, 50)
     }
     window.addEventListener("digital-pet:online-social", reconcile)
-    // Opening a social view also recovers a notification lost during a connection gap.
-    const reconcileView = (path: string) => {
-      if (/^\/?#(?:friends|activity|profile|arena)(?:$|\?)/.test(path)) reconcile()
-    }
-    window.addEventListener("digital-pet:navigate", (event) => {
-      if (event instanceof CustomEvent && typeof event.detail === "string") reconcileView(event.detail)
+    // pushState does not fire hashchange. Use the shell's actual panel transition.
+    window.addEventListener("digital-pet:social-view-open", () => {
+      if (!this.syncing && Date.now() - this.lastSyncAt > 5000) reconcile()
     })
-    window.addEventListener("hashchange", () => reconcileView(location.hash))
     window.addEventListener("digital-pet:save-updated", () => {
       if (this.owner && this.ready && !document.hidden) void this.publishProfile().catch(this.error)
     })
@@ -176,6 +180,7 @@ export class SocialSession {
     let after: string | null = ""
     const pairs = new Map<string, Pair>()
     const profiles = new Map<string, OnlineProfile>()
+    const onlineAccounts = new Set<string>()
     for (let pageNumber = 0; after !== null && pageNumber < 40; pageNumber++) {
       const page: InboxPage = await api(
         `/api/v1/me/inbox?after=${encodeURIComponent(after)}`,
@@ -199,15 +204,25 @@ export class SocialSession {
             context.accountId,
           )
         pairs.set(profile.code, pair)
-        this.channels.set(profile.code, { profile: parseProfile(profile) })
-        if (pair.value.active && page.online.includes(profile.id)) this.available.add(profile.code)
-        else this.available.delete(profile.code)
+        if (pair.value.active && page.online.includes(profile.id)) onlineAccounts.add(profile.id)
       }
       after = page.next
     }
     if (after !== null) throw new Error("social.full")
     this.pairs = pairs
     this.context = context
+    this.lastSyncAt = Date.now()
+    if (this.owner && onlineWire.connected) {
+      this.available = new Set(
+        [...pairs.values()].filter((pair) => onlineAccounts.has(pair.profile.id)).map((pair) => pair.profile.code),
+      )
+      this.presence(
+        onlineAccounts,
+        new Map(
+          [...pairs.values()].filter((pair) => pair.value.active).map((pair) => [pair.profile.id, pair.profile.alias]),
+        ),
+      )
+    }
     window.clearTimeout(this.expiryTimer)
     const deadlines = [...pairs.values()]
       .flatMap(({ value }) => [
@@ -224,7 +239,6 @@ export class SocialSession {
         },
         Math.min(...deadlines) - Date.now() + 100,
       )
-    for (const code of this.available) if (!pairs.has(code)) this.available.delete(code)
     refreshBrowserViews()
   }
   private async recoverPrepared(context: OnlineContext & { accountId: string }, pair: Pair): Promise<void> {
@@ -280,12 +294,16 @@ export class SocialSession {
       await this.publish(await onlineContext())
     })
   }
-  connect(code: string): void {
-    void this.exclusive(async () => {
-      const profile = await api<OnlineProfile>(`/api/v1/profiles/by-code/${code}`)
-      this.channels.set(code, { profile: parseProfile(profile) })
-      this.changed()
-    }).catch(this.error)
+  async lookup(code: string): Promise<Profile> {
+    const context = await onlineContext()
+    try {
+      const profile = await api<OnlineProfile>(`/api/v1/profiles/by-code/${code}`, "GET", undefined, context.accountId)
+      if (profile.code !== code) throw new Error("social.invalid")
+      return parseProfile(profile)
+    } catch (error) {
+      if (error instanceof ApiError && error.status === 404) throw new Error("social.notFound")
+      throw error
+    }
   }
   friendAccount(code: string): string {
     const pair = this.pair(code)
@@ -332,13 +350,101 @@ export class SocialSession {
       const entry = (await readSocial()).outbox[id]
       if (!entry) return
       const event = entry.event
-      if (event.kind === "invite") await api("/api/v1/invitations", "POST", { id, code: entry.code }, context.accountId)
-      else {
+      if (event.kind === "invite") {
+        if (entry.delivery === "delivered" || entry.state !== "pending") return
+        let invitation: OnlineInvitation
+        try {
+          const response = await api<{ invitation: OnlineInvitation }>(
+            "/api/v1/invitations",
+            "POST",
+            { id, code: entry.code },
+            context.accountId,
+          )
+          invitation = response.invitation
+        } catch (error) {
+          if (
+            !(error instanceof ApiError) ||
+            !["account-not-found", "operation-expired", "already-friends", "invitation-pending"].includes(error.code)
+          )
+            throw error
+          await updateSocial(async (state, store) => {
+            await assertContext(store, context)
+            const local = state.outbox[id]
+            if (local) local.state = "done"
+          })
+          await this.sync()
+          this.changed()
+          throw new Error(
+            error.code === "account-not-found"
+              ? "social.notFound"
+              : error.code === "operation-expired"
+                ? "social.invalid"
+                : error.code === "invitation-pending"
+                  ? "social.requestPending"
+                  : "social.alreadyFriend",
+          )
+        }
+        await updateSocial(async (state, store) => {
+          await assertContext(store, context)
+          const local = state.outbox[id]
+          if (!local || invitation.id !== id || invitation.sender !== context.accountId)
+            throw new Error("social.invalid")
+          local.delivery = "delivered"
+          local.createdAt = invitation.createdAt
+          local.state = invitation.state === "pending" ? "pending" : "done"
+        })
+        this.changed()
+        return
+      } else {
         const pair = this.pair(entry.code)
         const path = `/api/v1/relationships/${pair.id}`
-        if (event.kind === "gift")
-          await api(`${path}/gifts`, "POST", { id, generation: pair.value.generation }, context.accountId)
-        else if (event.kind === "trade-offer")
+        if (event.kind === "gift") {
+          if (entry.delivery === "delivered" || entry.state !== "pending") return
+          let gift: OnlineGift
+          try {
+            gift = await api<OnlineGift>(
+              `${path}/gifts`,
+              "POST",
+              { id, generation: pair.value.generation },
+              context.accountId,
+            )
+          } catch (error) {
+            if (
+              error instanceof ApiError &&
+              ["daily-gift-limit", "gift-pending", "relationship-changed"].includes(error.code)
+            ) {
+              await updateSocial(async (state, store) => {
+                await assertContext(store, context)
+                const local = state.outbox[id]
+                if (local) local.state = "done"
+              })
+              await this.sync()
+              this.changed()
+              throw new Error(
+                error.code === "relationship-changed"
+                  ? "social.notFriend"
+                  : error.code === "daily-gift-limit"
+                    ? "social.giftLimit"
+                    : "social.giftPending",
+              )
+            }
+            throw new Error("social.giftUnconfirmed")
+          }
+          // A successful send is authoritative even when the next inbox read fails.
+          await updateSocial(async (state, store) => {
+            await assertContext(store, context)
+            const local = state.outbox[id]
+            if (!local || gift.id !== id || gift.sender !== context.accountId) throw new Error("social.invalid")
+            if (local.delivery !== "delivered") addSocialLog(state, "giftSent", local.profile.alias)
+            local.delivery = "delivered"
+            local.state = gift.state === "pending" ? "pending" : "done"
+            local.createdAt = gift.createdAt
+            local.event = { kind: "gift", day: gift.day }
+            state.giftDays[entry.code] = gift.day
+          })
+          this.changed()
+          return
+        } else if (event.kind === "trade-offer")
           await api(
             `${path}/trades`,
             "POST",
@@ -358,7 +464,7 @@ export class SocialSession {
       this.changed()
     })
   }
-  async sendEvent(code: string, event: Event, _displayAlias?: string): Promise<string> {
+  async sendEvent(code: string, event: Event, recipient?: Profile): Promise<string> {
     if (code === this.code) throw new Error("social.self")
     if (!this.ready || !this.owner) throw new Error("social.offline")
     if (event.kind === "trade-cancel" || event.kind === "trade-abort-request") {
@@ -366,10 +472,11 @@ export class SocialSession {
       return event.tradeId
     }
     const context = await onlineContext()
-    const id = await queueSocial(code, event, newOperationId(), context)
+    const id = await queueSocial(code, event, newOperationId(), context, recipient)
     try {
       await this.deliver(id)
     } catch (error) {
+      if (event.kind === "gift") throw error
       this.error(error)
       this.changed()
     }
@@ -395,15 +502,7 @@ export class SocialSession {
       const context = await onlineContext()
       const entry = (await readSocial()).outbox[id]
       if (!entry) return
-      try {
-        await api("/api/v1/invitations", "POST", { id, code: entry.code }, context.accountId)
-      } catch (error) {
-        if (
-          !(error instanceof ApiError) ||
-          !["account-not-found", "operation-expired", "already-friends", "invitation-pending"].includes(error.code)
-        )
-          throw error
-      }
+      if (entry.event.kind !== "invite" || entry.state !== "pending") return
       await this.sync()
       const pair = this.pairs.get(entry.code)
       if (pair?.value.invitations.some((item) => item.id === id && item.state === "pending")) {

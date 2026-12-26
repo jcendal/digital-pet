@@ -1,12 +1,15 @@
 import { protectedFromLoss, type TripEffects } from "@jcendal/digital-pet-core/domain/adventure-rewards.ts"
 import { fullShelter } from "@jcendal/digital-pet-core/domain/adventure-route.ts"
-import type { choices, StopReceipt } from "../../../domain/adventure/journey.ts"
+import type { TeamSlot } from "@jcendal/digital-pet-core/domain/partner-team.ts"
+import { type choices, reserveUnavailable, type StopReceipt } from "../../../domain/adventure/journey.ts"
+import type { JourneyOwner } from "../../../domain/pet/experience-upgrade.ts"
+import { IntlModule } from "../../../shared/i18n.ts"
 import { heart } from "./route-lives.ts"
-import { action, element, label, signed, stopName } from "./route-map.ts"
+import { action, element, label, nameOf, portrait, signed, stopName } from "./route-map.ts"
 
 type Choice = ReturnType<typeof choices>[number]
 export const choiceButton = (
-  { option, odds, price, automatic }: Choice,
+  { option, odds, price, automatic, bonus }: Choice,
   i: number,
   run: () => void,
   effects: TripEffects,
@@ -28,7 +31,16 @@ export const choiceButton = (
     const loss = lifeCost ? label("lifeCost") : protectedFromLoss(effects) ? label("protected") : signed(-price.loss)
     const cost = element("b", lifeCost ? "−1" : loss, lifeCost || price.loss ? "route-loss" : "")
     if (lifeCost) cost.append(heart(true))
-    xp.append(element("b", signed(price.win), "route-gain"), cost)
+    if (price.loss && lifeCost) {
+      const amounts = element("span", "", "route-amounts")
+      amounts.append(
+        element("b", "+" + price.win, "route-gain"),
+        " / ",
+        element("b", "−" + price.loss, "route-loss"),
+        " XP",
+      )
+      xp.append(amounts, cost)
+    } else xp.append(element("b", signed(price.win), "route-gain"), cost)
     button.append(chance, bar, xp)
     button.setAttribute(
       "aria-label",
@@ -36,9 +48,15 @@ export const choiceButton = (
         stopName(option),
         label("probability") + (automatic ? " (" + label("auto") + ")" : "") + " " + percent + "%",
         label("won") + " " + signed(price.win),
-        label("lost") + " " + loss,
+        label("lost") + " " + loss + (lifeCost && price.loss ? " " + signed(-price.loss) : ""),
       ].join(", "),
     )
+  } else if (bonus) {
+    button.append(element("b", signed(bonus), "route-gain"), element("span", label("bonus")))
+  } else if (option.kind === "reward") {
+    button.classList.add("route-open")
+    title.textContent = label("openChest")
+    button.append(element("span", label("contents")))
   } else if (option.kind === "data") {
     button.append(element("b", signed(option.amount), "route-gain"), element("span", label("instant")))
   } else if (option.kind === "shield" && effects.lives !== undefined) {
@@ -52,6 +70,10 @@ export const choiceButton = (
 
 export const receipt = (last: StopReceipt, withLives: boolean) => {
   const result = element("div", "", "route-receipt")
+  if (last.chestRecruit) {
+    result.append(element("span", label("reward")), element("b", nameOf(last.chestRecruit)))
+    return result
+  }
   if (withLives && (last.shieldUsed || last.option.kind === "shield")) {
     result.append(
       element("span", label(last.shieldUsed ? "lost" : "shield")),
@@ -80,4 +102,62 @@ export const receipt = (last: StopReceipt, withLives: boolean) => {
   )
   if (last.star) result.append(element("span", "★ " + label("star")))
   return result
+}
+
+export const showRecruit = (
+  note: HTMLElement,
+  buttons: HTMLElement,
+  owner: JourneyOwner,
+  nodeId: string,
+  last: StopReceipt,
+  decline: () => void,
+  accept: (slot: TeamSlot) => void,
+) => {
+  const name = nameOf(nodeId)
+  const candidate = element("div", "", "route-candidate")
+  candidate.append(portrait(nodeId), element("strong", name))
+  const prompt = element("span", label("invite"))
+  note.replaceChildren(candidate, prompt)
+  if (last.option.kind === "fight") note.prepend(receipt(last, false))
+  const choose = () => {
+    prompt.textContent = label("chooseSlot")
+    const slots = element("div", "", "route-slots")
+    const cancel = action("cancel", label("cancel"), () => {
+      slots.remove()
+      prompt.textContent = label("invite")
+      offer()
+      buttons.querySelector("button")?.focus({ preventScroll: true })
+    })
+    for (const slot of ["principal", "reserve"] as const) {
+      const target = slot === "principal" ? owner : owner.reserve?.partner
+      const unavailable = slot === "reserve" && reserveUnavailable(owner)
+      const button = action(slot, "", () => {
+        slots.remove()
+        prompt.textContent = target
+          ? IntlModule.translate("route.replace", { name: nameOf(target.currentNodeId), slot: label(slot) })
+          : label("addReserve")
+        const back = action("cancel", label("cancel"), choose)
+        buttons.replaceChildren(
+          back,
+          action("confirm", label("confirm"), () => accept(slot), true),
+        )
+        back.focus({ preventScroll: true })
+      })
+      button.disabled = unavailable
+      const text = element("span", label(slot))
+      text.append(element("b", unavailable ? label("busy") : target ? nameOf(target.currentNodeId) : label("empty")))
+      button.append(target ? portrait(target.currentNodeId) : element("b", "+"), text)
+      slots.append(button)
+    }
+    buttons.before(slots)
+    buttons.replaceChildren(cancel)
+    slots.querySelector("button")?.focus({ preventScroll: true })
+  }
+  const offer = () => {
+    buttons.replaceChildren(
+      action("decline", label("decline"), decline),
+      action("recruit", label("offer"), choose, true),
+    )
+  }
+  offer()
 }

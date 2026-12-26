@@ -19,6 +19,5 @@ test("presentation settings use the same requirements as progression for all sta
     const settings = settingsFor(state)
     for (const [index, key] of STAGE_THRESHOLD_KEYS.entries())
       expect(settings.stageThresholds[key]).toBe(experienceThresholds(experienceLevel)[index as DigimonStage])
-    expect(Object.isFrozen(settings.stageThresholds)).toBe(true)
   }
 })

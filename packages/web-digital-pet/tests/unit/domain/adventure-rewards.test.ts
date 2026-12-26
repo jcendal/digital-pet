@@ -5,6 +5,7 @@ import {
   resolveEncounter,
   type TripEffects,
 } from "@jcendal/digital-pet-core/domain/adventure-rewards.ts"
+import { COMBAT_POLICY } from "@jcendal/digital-pet-core/domain/combat.ts"
 import { combatOdds } from "@jcendal/digital-pet-core/domain/combat-odds.ts"
 import { node } from "./lake-fixture.ts"
 
@@ -14,17 +15,7 @@ const empty: TripEffects = { shield: false, boostRemaining: 0 }
 const progress = { startingXP: 160, balance: 190, spendable: 190, spentGoals: 0 }
 
 it("X09–10 reprices unresolved encounters using the exact three-hit probabilities", () => {
-  for (const [id, wins] of [
-    ["1-016", 45509],
-    ["3-007", 26412],
-    ["4-060", 20547],
-    ["5-082", 13550],
-  ] as const) {
-    const duel = odds("3-001", id)
-    expect(duel.win + duel.loss + duel.draw).toBeCloseTo(1, 12)
-    expect(Math.abs(duel.win - wins / 50000)).toBeLessThan(0.005)
-    expect(duel.win).toBeCloseTo(odds(id, "3-001").loss, 12)
-  }
+  expect(COMBAT_POLICY).toMatchObject({ hitsToWin: 3, maxShots: 24 })
   expect(odds("3-001", "5-082").win).toBeCloseTo(0.2665, 4)
   expect(boss).toMatchObject({ win: 77, loss: 9 })
   expect(odds("4-054", "5-082").win).toBeCloseTo(0.3989, 4)

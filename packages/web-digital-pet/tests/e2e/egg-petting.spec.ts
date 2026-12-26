@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test"
+import { waitForServiceWorker } from "./helpers/navigation.ts"
 
-test("egg clicks sparkle, earn 1% once, persist offline, and stop at hatching", async ({ page, context }, testInfo) => {
+test("egg clicks sparkle, earn 1% once, persist offline, and stop at hatching", async ({ page, context }) => {
   const errors: string[] = []
   page.on("pageerror", (error) => errors.push(error.message))
   await page.setViewportSize({ width: 320, height: 760 })
@@ -15,17 +16,10 @@ test("egg clicks sparkle, earn 1% once, persist offline, and stop at hatching", 
   await button.click()
   await expect(sidebar.locator("#percent")).toHaveText("1%")
   await expect(sidebar.locator(".egg-pet-star")).toHaveCount(5)
-  await page.screenshot({ path: testInfo.outputPath("pet-egg-320.png") })
   await button.focus()
   await button.press("Space")
   await expect(sidebar.locator("#percent")).toHaveText("2%")
-  await page.evaluate(async () => {
-    await navigator.serviceWorker.ready
-    if (!navigator.serviceWorker.controller)
-      await new Promise<void>((resolve) =>
-        navigator.serviceWorker.addEventListener("controllerchange", () => resolve(), { once: true }),
-      )
-  })
+  await waitForServiceWorker(page)
   await context.setOffline(true)
   await page.reload()
   await expect(sidebar.locator("#percent")).toHaveText("2%")

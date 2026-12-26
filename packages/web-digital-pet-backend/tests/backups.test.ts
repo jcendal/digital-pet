@@ -87,10 +87,15 @@ test("the backup validator accepts both scales and never publishes an invalid XP
   }
   await upload("legacy", { version: 4, state: { ...identity, gauge: 20000000, lastTickAt, isTerminal: false } })
   await upload("journey", { version: 5, state })
+  const routes = { version: 1, target: "7-041", care: 3, wins: ["digital-ocean"], finales: [] }
+  await upload("tracked", { version: 6, state: { ...state, routes } })
+  await expect(
+    upload("wrong-goal", { version: 6, state: { ...state, routes: { ...routes, target: "5-097" } } }),
+  ).rejects.toThrow("invalid-backup")
   await expect(
     upload("broken", { version: 5, state: { ...state, xp: { ...state.xp, passiveUsed: 73 } } }),
   ).rejects.toThrow("invalid-backup")
-  expect([...published.keys()]).toEqual(["alice/legacy.json", "alice/journey.json"])
+  expect([...published.keys()]).toEqual(["alice/legacy.json", "alice/journey.json", "alice/tracked.json"])
 })
 
 test("backup ownership, checksum and concurrent reservation quota are enforced", async () => {

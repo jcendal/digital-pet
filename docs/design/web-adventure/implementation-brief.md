@@ -110,3 +110,33 @@ The user wants the outcome to remain a surprise. Keep the duel commands to an ic
 > Cuando empiezas la aventura tienes que tener una vida, una posibilidad de que si pierdes puedes continuar. Y tiene que indicarse en algún sitio. Como máximo puedes tener dos. Y cuando vas a un refugio consigues otro de esos corazones de aventura.
 
 See [adventure lives](adventure-lives.md) before changing defeat, shelter, journey history or end conditions. The user subsequently requested implementation. New web trips start with one life, cap at two and end on an unprotected loss. Preserve legacy trips, the IndexedDB v6 writer boundary and the portable v5 reader.
+
+## Latest web direction · committed routes and remaining lives
+
+> En la aventura exista un 15% de probabilidades de que en esa aventura vaya a estar el boss final. Y si no, simplemente se termina la aventura con una recompensa.
+>
+> Si tienes dos, puedes perder una y te queda una vida, y entonces si pierdes otra vez perdiste la aventura.
+
+The user also wants the chosen road to determine the next supply. [R1 and R2](rules.md) supersede manual boss choices, unrestricted crossings and the extra-retry interpretation of hearts. Use one draw at departure and a chest in the other 85% of runs. IndexedDB 8 fences older writers. Preserve the recorded plans and receipts of existing trips.
+
+## Departure map and hidden destination
+
+> La primera, la pantalla inicial de la aventura debe de ser ya el mapa de la aventura. Pero en la última casilla [...] debe aparecer un interrogante.
+
+Reuse the playable map for the preview. Hide the destination until the final choice. Preserve the existing Back and Start controls, rewards and lives. Start commits the preview and starts the cooldown.
+
+## Web adventure opponents · combat 3
+
+> La normal que mantenga el perfil de combate conociendo los escudos que me quedan a mi y tambien cuando existen bonos de precision por defensa. La tonta que juegue random siguiendo solo su modo (agresivo, normal o defensivo).
+>
+> Rompe siempre el escudo y suma un impacto
+
+For new web adventures apply [three levels and three styles](combat-commands.md). Smart opponents may evaluate the matchup. Keep the player's command hidden. Preserve combat 2 and existing peer rules. IndexedDB 9 fences older writers.
+
+## Web chest and team selection
+
+> En el chest puede haber dos recompensas: el 80% de las veces que la recompensa sea experiencia [...] Después el chest tiene que tener un 20% de que te toque un Digimon para sustituir por el tuyo.
+>
+> Tiene que permitir sustituir, cuando clicas en sustituir, que te deje elegir si es el primario o el secundario, o puedes cancelar si no quieres.
+
+[R2](rules.md) supersedes the flat 20% of stage XP. Use a regional base and cap the stage bonus in easier zones. Use the slot picker for battle and chest offers.

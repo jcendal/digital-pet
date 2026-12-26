@@ -20,7 +20,7 @@ import { browserSaveSelected, refreshBrowserViews } from "../../platform/save-so
 import { BrowserTransfer, CODE_LENGTH, displayDeviceCode, normalizeDeviceCode, validDeviceCode } from "./transport.ts"
 
 type PairMessage =
-  | { type: "request"; version: 5; sync: boolean }
+  | { type: "request"; version: typeof PORTABLE_VERSION; sync: boolean }
   | { type: "snapshot"; transfer: PortableSave }
   | { type: "result"; accepted: boolean }
   | { type: "decline" }
@@ -320,7 +320,7 @@ export const initBrowserPairing = async (otherBusy: () => boolean = () => false)
       const catalog = await import("../../presentation/browser-session.ts")
       const events = [
         ...parsed.state.events,
-        ...((parsed.version === 5 ? parsed.state.reserve?.partner.events : parsed.state.reserve?.events) ?? []),
+        ...((parsed.version === 4 ? parsed.state.reserve?.events : parsed.state.reserve?.partner.events) ?? []),
         ...(parsed.state.retiredPartners ?? []).flatMap((partner) => partner.events),
       ]
       if (

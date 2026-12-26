@@ -284,7 +284,8 @@ export class RealtimeService {
         { accountId: actor.accountId, installationId: actor.installationId, connectionId, code: ownCode },
         target.value,
       ],
-      expiresAt: this.now() + (friendship ? 120_000 : 15 * 60_000),
+      // Both friend and code duels need time for simultaneous decisions.
+      expiresAt: this.now() + 15 * 60_000,
       ...(friendship ? { friendship } : {}),
     }
     await change<Link, void>(
@@ -313,7 +314,16 @@ export class RealtimeService {
         recipient.connectionId = target.value.connectionId
       },
     )
-    await this.delivery.send(target.value.connectionId, { kind: "incoming", namespace, channel, peer: ownCode })
+    if (
+      !(await this.delivery.send(target.value.connectionId, {
+        kind: "incoming",
+        namespace,
+        channel,
+        peer: ownCode,
+        ...(friendship ? { friend: actor.accountId } : {}),
+      }))
+    )
+      throw new OnlineError("endpoint-offline", 409)
     return channel
   }
 

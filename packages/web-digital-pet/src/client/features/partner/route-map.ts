@@ -2,14 +2,15 @@ import { DIGIMON_CATALOG } from "@jcendal/digital-pet-core/data/catalog.ts"
 import { MONSTER_FRAME_CATALOG } from "@jcendal/digital-pet-core/data/monster-frame-catalog.ts"
 import { afterFight, initialEffects, takeSupply } from "@jcendal/digital-pet-core/domain/adventure-rewards.ts"
 import {
-  availableOptions,
   fullShelter,
+  linkedFork,
   type RouteOption,
-  type RoutePlan,
+  routeLanes,
 } from "@jcendal/digital-pet-core/domain/adventure-route.ts"
 import { getLocation } from "@jcendal/digital-pet-fields/application/world.ts"
 import { artworkToCenteredPixelArt } from "@jcendal/digital-pet-webviews/shared/pixel-artwork.ts"
 import { choices, completedStops, type Journey } from "../../../domain/adventure/journey.ts"
+import type { TripPreview } from "../../../domain/adventure/preview.ts"
 import type { JourneyOwner } from "../../../domain/pet/experience-upgrade.ts"
 import { formOf, WEB_EXPERIENCE } from "../../../domain/pet/web-experience.ts"
 import { IntlModule } from "../../../shared/i18n.ts"
@@ -32,7 +33,7 @@ export const action = (id: string, text: string, run: () => void, primary = fals
   button.addEventListener("click", run)
   return button
 }
-const portrait = (id: string) => {
+export const portrait = (id: string) => {
   const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg")
   const node = DIGIMON_CATALOG.byId.get(id)
   const frame = node && MONSTER_FRAME_CATALOG.get(node.sprite, "walk_1")
@@ -52,7 +53,22 @@ export const stopName = (option: RouteOption) => (option.kind === "fight" ? name
 const icon = (option: RouteOption) => {
   if (option.kind === "fight") return portrait(option.nodeId)
   const item = element("span", option.kind === "data" ? "◆" : "", "route-item")
-  if (option.kind !== "data") {
+  if (option.kind === "reward") {
+    const chest = document.createElementNS("http://www.w3.org/2000/svg", "svg")
+    chest.setAttribute("viewBox", "0 0 16 16")
+    for (const [fill, d] of [
+      ["currentColor", "M3 2h10v1h2v2h1v9H0V5h1V3h2Z"],
+      ["var(--chest, var(--lcd))", "M3 3h10v1h1v3H2V4h1ZM1 9h14v4H1Z"],
+      ["currentColor", "M3 3h1v10H3ZM12 3h1v10h-1ZM6 6h4v5H6Z"],
+      ["var(--key, var(--lcd))", "M7 7h2v3H7ZM5 4h6v1H5Z"],
+    ] as const) {
+      const path = document.createElementNS(chest.namespaceURI, "path")
+      path.setAttribute("d", d)
+      path.setAttribute("fill", fill)
+      chest.append(path)
+    }
+    item.append(chest)
+  } else if (option.kind !== "data") {
     const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg")
     svg.setAttribute("viewBox", "0 0 16 16")
     const path = document.createElementNS(svg.namespaceURI, "path")
@@ -72,12 +88,22 @@ const icon = (option: RouteOption) => {
   return item
 }
 type Row = { lanes: number[]; selected?: number }
-const pathBetween = (upper: Row, lower: Row) => {
+const pathBetween = (upper: Row, lower: Row, linked: boolean) => {
   const path = document.createElementNS("http://www.w3.org/2000/svg", "svg")
   path.setAttribute("viewBox", "0 0 100 30")
   path.setAttribute("preserveAspectRatio", "none")
   path.setAttribute("aria-hidden", "true")
-  // The paths rejoin at each fork. Draw each leg once, including the actual trail.
+  if (linked) {
+    for (const x of lower.lanes) {
+      const line = document.createElementNS(path.namespaceURI, "path")
+      line.setAttribute("d", "M" + x + " 30V0")
+      line.setAttribute("vector-effect", "non-scaling-stroke")
+      if (lower.selected !== undefined)
+        line.setAttribute("class", lower.selected !== x ? "bypassed" : upper.selected === x ? "traveled" : "accessible")
+      path.append(line)
+    }
+    return path
+  }
   for (const [row, y] of [
     [upper, 0],
     [lower, 30],
@@ -158,7 +184,9 @@ export const positionRoute = (panel: HTMLElement, destination?: RouteOption) => 
     previous.animate([{ opacity: 0 }, { opacity: 0.88 }], timing)
     travel.oncancel = unlock
     travel.onfinish = unlock
-    const junction = map.clientWidth / 2 - (to.left - map.getBoundingClientRect().left + to.width / 2)
+    const junction = marker.closest(".route-linked")
+      ? 0
+      : map.clientWidth / 2 - (to.left - map.getBoundingClientRect().left + to.width / 2)
     marker.animate(
       [
         { transform: "translate(" + dx + "px," + dy + "px)" },
@@ -174,11 +202,12 @@ export const positionRoute = (panel: HTMLElement, destination?: RouteOption) => 
 export const routeMap = (
   panel: HTMLElement,
   owner: JourneyOwner,
-  plan: RoutePlan,
-  trip: Journey | undefined,
-  select: (i: number) => void,
+  route: TripPreview | Journey,
+  select?: (i: number) => void,
 ) => {
+  const trip = "phase" in route ? route : undefined
   const place = getLocation(owner.worldVisit.locationId)
+  const { plan } = route
   const last = trip?.history.at(-1)
   const before = last?.changes[0]
   const concealed = trip && (trip.phase.kind === "result" || trip.phase.kind === "reveal") && before
@@ -190,25 +219,36 @@ export const routeMap = (
   const completed = reached.length
   const top = element("header")
   top.append(element("strong", place.name), element("span", completed + " / " + (stops.length - 1), "route-count"))
-  const finale = plan.stops.at(-1)?.options[0]
+  // Do not create a name, tooltip or sprite until the final decision is playable.
+  const finalStep = plan.stops.length - 1
+  const reveal =
+    trip &&
+    (trip.step > finalStep ||
+      (trip.step === finalStep &&
+        (trip.phase.kind === "choice" || last?.step === finalStep || trip.phase.kind === "summary")))
+  const finale = reveal ? plan.stops[finalStep]?.options[0] : undefined
   const location = element("div", "", "route-location")
   if (finale?.kind === "fight") {
     const objective = element(
       "span",
-      (finale.role === "boss" ? "★ " : "") + label(finale.role) + " · " + nameOf(finale.nodeId),
+      (plan.extreme && finale.role === "boss" ? "⚠ " : finale.role === "boss" ? "★ " : "") +
+        label(finale.role) +
+        " · " +
+        nameOf(finale.nodeId),
     )
     objective.title = objective.textContent ?? ""
     location.append(objective)
-  }
-  const effects = trip ? trip.effects : initialEffects(true)
-  if (effects?.shield) {
+  } else if (finale?.kind === "reward") location.append(element("span", label("reward")))
+  else location.append(element("span", label("title")))
+  const effects = trip?.effects ?? initialEffects(true)
+  if (effects.shield) {
     const guard = element("b", "", "route-guard")
     guard.setAttribute("role", "img")
     guard.setAttribute("aria-label", label("guard"))
     guard.title = label("guard")
     location.append(guard)
   }
-  if (effects?.boostRemaining) location.append(element("b", label("multiplier") + " · " + effects.boostRemaining))
+  if (effects.boostRemaining) location.append(element("b", label("multiplier") + " · " + effects.boostRemaining))
   if (effects.lives !== undefined) location.append(lifeMeter(effects.lives))
   const status = element("div", "", "route-status")
   status.append(element("strong", nameOf(id)), element("span", gauge + " / " + goal + " XP"))
@@ -235,35 +275,47 @@ export const routeMap = (
     const row = element("div", "", "route-row")
     const active = index === trip?.step && available.length > 0
     const visited = reached[position - 1]
-    const options = active ? available.map((c) => c.option) : availableOptions(stop, replay)
+    const linked = !!linkedFork(plan, index)
+    const paths = routeLanes(plan, index, index === trip?.step ? effects : replay, reached[position - 2])
+    const options = paths.map((item) => item.option)
+    if (linked) row.classList.add("route-linked")
     const lanes = options.length === 2 ? [25, 75] : [50]
     const chosen = visited
       ? options.findIndex(
           (o) =>
             o.kind === visited.option.kind &&
+            (o.kind !== "data" || (visited.option.kind === "data" && visited.option.amount === o.amount)) &&
             (o.kind !== "fight" || (visited.option.kind === "fight" && visited.option.nodeId === o.nodeId)),
         )
       : 0
     const here: Row = { lanes, ...(position <= completed ? { selected: lanes[chosen] } : {}) }
-    if (lower) track.prepend(pathBetween(here, lower))
+    if (lower) track.prepend(pathBetween(here, lower, linked))
     lower = here
     row.dataset.step = String(position)
     if (stop.kind === "final") row.classList.add("route-final")
     for (const i of lanes.keys()) {
       const option = options[i]
-      const tile = active ? action("node-" + i, "", () => select(i)) : element("div")
+      const accessible = paths[i]?.reachable !== false
+      const choice = linked ? 0 : i
+      const tile = active && accessible && select ? action("node-" + choice, "", () => select(choice)) : element("div")
+      if (!accessible) tile.classList.add("bypassed")
       tile.classList.add("route-tile")
       if (tile instanceof HTMLButtonElement && option && fullShelter(option, effects)) tile.disabled = true
       if (
         trip?.phase.kind === "summary" &&
         trip.phase.reason === "defeat" &&
-        index === trip.step &&
+        index === trip?.step &&
         option?.kind === "fight" &&
         last?.option.kind === "fight"
       ) {
         tile.classList.add(option.nodeId === last.option.nodeId ? "route-defeated" : "bypassed")
       }
-      if (i === chosen && position === completed) {
+      if (stop.kind === "final" && !reveal) {
+        tile.classList.add("route-mystery")
+        tile.setAttribute("role", "img")
+        tile.setAttribute("aria-label", IntlModule.translate("petStore.unknownDestination"))
+        tile.textContent = "?"
+      } else if (i === chosen && position === completed) {
         tile.dataset.here = "true"
         tile.append(portrait(id), element("span", nameOf(id)))
       } else {

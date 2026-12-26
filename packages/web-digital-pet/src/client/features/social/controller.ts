@@ -4,9 +4,8 @@ import {
 } from "@jcendal/digital-pet-animation/sequences/partner-exchange.ts"
 import { DIGIMON_CATALOG } from "@jcendal/digital-pet-core/data/catalog.ts"
 import { MONSTER_FRAME_CATALOG } from "@jcendal/digital-pet-core/data/monster-frame-catalog.ts"
-import { getStageKey } from "@jcendal/digital-pet-core/data/stages.ts"
 import { adventureBusy } from "@jcendal/digital-pet-core/domain/adventure.ts"
-import { IntlModule as CoreIntl } from "@jcendal/digital-pet-core/i18n"
+import { INVITATION_LIFETIME_MS } from "@jcendal/digital-pet-online/contracts.ts"
 import { companionPortrait } from "@jcendal/digital-pet-webviews/shared/companion-portrait.ts"
 import { escapeHtml } from "@jcendal/digital-pet-webviews/shared/escape-html.ts"
 import { exchangeArtwork, exchangePixelPath } from "@jcendal/digital-pet-webviews/shared/exchange-artwork.ts"
@@ -15,8 +14,9 @@ import { socialActivity } from "../../../domain/social/activity.ts"
 import { exchangeOffer } from "../../../domain/social/exchange.ts"
 import {
   displayCode,
-  normalizeCode,
   type Offer,
+  type Profile,
+  pendingGift,
   pendingTrade,
   type Receipt,
   type SocialState,
@@ -32,6 +32,8 @@ import { currentOnlineSession, onlineConfigured } from "../../platform/online-ap
 import { browserSaveSelected, refreshBrowserViews } from "../../platform/save-source.ts"
 import type { BrowserPairingControls } from "../pairing/controller.ts"
 import { paintExchangeColors, themedExchangeArtwork } from "../theme/controller.ts"
+import { friendInvitations } from "./invitations.ts"
+import { companionCard, matchup, name, stage } from "./matchup.ts"
 import { SocialSession } from "./session.ts"
 
 const el = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T
@@ -39,15 +41,6 @@ const t = (key: string, args?: Record<string, string>) => IntlModule.translate(`
 const h = (key: string) => escapeHtml(t(key))
 const action = (name: string, label: string, id = "", primary = false) =>
   `<button type="button" data-social-action="${name}" data-id="${escapeHtml(id)}" class="${primary ? "primary-action" : name === "confirm-remove" || name === "release-trade" ? "danger-action" : ""}">${h(label)}</button>`
-const name = (id: string | null) => escapeHtml(DIGIMON_CATALOG.byId.get(id ?? "")?.nameEn ?? t("player"))
-const stage = (id: string | null) => {
-  const node = DIGIMON_CATALOG.byId.get(id ?? "")
-  return node ? escapeHtml(CoreIntl.translate(`stages.${getStageKey(node.stage)}`)) : ""
-}
-const companionCard = (nodeId: string | null, label: string) =>
-  `<div class="social-companion-card"><span class="social-eyebrow">${escapeHtml(label)}</span>${companionPortrait(nodeId)}<h3>${name(nodeId)}</h3><span class="social-eyebrow">${stage(nodeId)}</span></div>`
-const matchup = (local: string | null, remote: string | null, trade = false) =>
-  `<div class="social-matchup">${companionCard(local, t(trade ? "yourOffer" : "yourCompanion"))}<span class="social-matchup-direction" aria-hidden="true">${trade ? '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 5h12l-3-3m5 9H3l3 3"/></svg>' : "VS"}</span>${companionCard(remote, t(trade ? "theirOffer" : "theirCompanion"))}</div>`
 const foodArtwork = `<svg class="social-food-art" viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges"><path fill="currentColor" d="M7 1h2v4H7zM10 1h3v1h-1v1H9V2h1zM3 4h3v1h4V4h3v1h1v2h1v5h-1v2h-2v1H9v-1H7v1H4v-1H2v-2H1V7h1V5h1z"/><path fill="var(--lcd)" d="M3 6h3v1h4V6h3v1h1v5h-1v1h-2v1H9v-1H7v1H5v-1H3v-1H2V7h1z"/><path fill="currentColor" d="M4 8h1v3H4zM5 7h2v1H5zM11 11h2v1h-2z"/></svg>`
 const person = (alias: string, _nodeId: string | null, code: string) =>
   `<div class="social-dialog-person"><h3>${escapeHtml(alias)}</h3><p class="social-code">${displayCode(code)}</p></div>`
@@ -56,7 +49,8 @@ const navigate = (view: string) =>
 
 export const initBrowserSocial = async (
   otherBusy: () => boolean,
-  challengeFriend: (accountId: string) => void,
+  challengeFriend: (accountId: string, local: string, remote: string | null) => void,
+  presence: (online: ReadonlySet<string>, friends: ReadonlyMap<string, string>) => void,
 ): Promise<BrowserPairingControls> => {
   let state: SocialState = await readSocial()
   let activeTrade: Trade | undefined
@@ -64,8 +58,7 @@ export const initBrowserSocial = async (
   let reviewedOffer: { code: string; incomingId: string | undefined; offer: Offer } | undefined
   let rendering = false
   let queued = false
-  let invitation: { code: string; alias: string } | undefined
-  let dialogRevision = 0
+  let invitation: { code: string; profile: Profile } | undefined
   let running = false
   let animation: number | undefined
   let noticeTimer: number | undefined
@@ -83,7 +76,6 @@ export const initBrowserSocial = async (
     const key = value instanceof Error ? value.message : "social.invalid"
     const message = key.startsWith("social.") || key.startsWith("online.") ? IntlModule.translate(key) : t("invalid")
     note(message)
-    el("social-add-status").textContent = message
     if (dialog.open) el("social-dialog-status").textContent = message
   }
   const engine = new SocialSession(
@@ -92,6 +84,7 @@ export const initBrowserSocial = async (
     },
     error,
     otherBusy,
+    presence,
   )
   const actionRoots = [el("social-view"), dialog]
   const busyButtons = new Set<HTMLButtonElement>()
@@ -107,7 +100,7 @@ export const initBrowserSocial = async (
     for (const root of actionRoots)
       for (const button of Array.from(
         root.querySelectorAll<HTMLButtonElement>(
-          'button[data-social-action], #social-alias-form button[type="submit"], #social-connect, #social-choose-team',
+          'button[data-social-action], #social-alias-form button[type="submit"], #social-choose-team',
         ),
       ))
         if (!button.disabled) {
@@ -116,13 +109,13 @@ export const initBrowserSocial = async (
         }
   }
   const modal = (title: string, body: string, context = "") => {
-    dialogRevision++
+    invitation = undefined
     el("social-dialog-title").textContent = title
     el("social-dialog-body").innerHTML = body
     el("social-dialog-status").textContent = ""
     el("social-dialog-context").textContent = context
     el("social-dialog-context").hidden = !context
-    dialog.scrollTop = 0
+    el("social-dialog-body").scrollTop = 0
     updateActionAvailability()
     if (!dialog.open) dialog.showModal()
   }
@@ -138,15 +131,6 @@ export const initBrowserSocial = async (
         void render().catch(error)
       })
   }
-  const copy = async (value: string) => {
-    if (!ensureAccount()) return
-    try {
-      await navigator.clipboard.writeText(value)
-      note(t("copied"))
-    } catch {
-      note(t("copyFailed"))
-    }
-  }
   const ensureAccount = () => {
     if (!onlineConfigured()) {
       note(IntlModule.translate("online.unconfigured"))
@@ -158,34 +142,44 @@ export const initBrowserSocial = async (
   }
   const ensureProfile = () => {
     if (!ensureAccount()) return false
+    if (engine.otherTab) {
+      note(t("anotherTab"))
+      return false
+    }
     if (state.profile) return true
     navigate("profile")
     note(t("chooseAlias"))
     return false
   }
-  const openInvite = (code: string, alias: string) => {
-    invitation = { code, alias }
-    modal(
-      t("invitedBy", { alias: alias || t("player") }),
-      `<div class="social-invitation-hero">${companionPortrait(null)}<h3>${escapeHtml(alias || t("player"))}</h3><p class="social-code">${displayCode(code)}</p></div><p class="social-hint">${h("inviteHint")}</p><div class="social-dialog-actions">${code === engine.code ? `<p>${h("self")}</p>` : action("invite", "tryRequest", code, true)}${action("close", "later")}</div>`,
-      t("inviteContext"),
-    )
-  }
+  const invitations = friendInvitations(
+    engine,
+    () => state,
+    ensureProfile,
+    navigate,
+    (code, profile) => {
+      modal(
+        t("addFriend"),
+        `<div class="social-invitation-hero">${companionPortrait(profile.nodeId)}${person(profile.alias, profile.nodeId, code)}</div><div class="social-dialog-actions">${action("invite", "sendRequest", code, true)}${action("close", "cancel")}</div>`,
+      )
+      invitation = { code, profile }
+    },
+    note,
+  )
   const invite = async (code: string) => {
+    if (invitation?.code !== code || !validCode(code)) return
     if (!ensureProfile()) {
       dialog.close()
       return
     }
-    if (!validCode(code)) throw new Error("social.invalid")
-    if (code === engine.code) throw new Error("social.self")
-    await engine.sendEvent(code, { kind: "invite" }, invitation?.code === code ? invitation.alias : undefined)
+    el("social-dialog-status").textContent = t("connectingHint")
+    const reviewed = invitation
+    await engine.sendEvent(code, { kind: "invite" }, reviewed.profile)
+    if (invitation !== reviewed || !dialog.open) return
     dialog.close()
-    invitation = undefined
     navigate("activity")
   }
   const activityItem = (r: Receipt, outgoing = false) => {
-    const out = state.outbox[r.id]
-    const delivery = out?.delivery
+    const delivery = state.outbox[r.id]?.delivery
     const label = outgoing
       ? delivery === "delivered"
         ? "delivered"
@@ -193,34 +187,40 @@ export const initBrowserSocial = async (
           ? "connecting"
           : "unavailable"
       : "received"
-    const minutes = Math.max(0, Math.floor((Date.now() - r.createdAt) / 60000))
-    const relative = new Intl.RelativeTimeFormat(IntlModule.locale, { numeric: "auto" }).format(
-      minutes < 60 ? -minutes : minutes < 1440 ? -Math.floor(minutes / 60) : -Math.floor(minutes / 1440),
-      minutes < 60 ? "minute" : minutes < 1440 ? "hour" : "day",
-    )
+    const expires = (r.event.kind === "gift" || r.event.kind === "invite") && (!outgoing || delivery === "delivered")
+    const expiry = expires
+      ? t("expires", {
+          date: new Date(r.createdAt + INVITATION_LIFETIME_MS).toLocaleDateString(IntlModule.locale, {
+            day: "numeric",
+            month: "short",
+          }),
+        })
+      : ""
     const title =
       !outgoing && r.event.kind === "gift"
         ? t("giftFrom", { alias: r.profile.alias })
         : !outgoing && r.event.kind === "trade-offer"
           ? t("proposalFrom", { alias: r.profile.alias })
           : r.profile.alias
-    let body = `<span class="social-eyebrow" role="status">${h(label)}${outgoing ? "" : ` · ${escapeHtml(relative)}`}</span><h3>${escapeHtml(title)}</h3>`
+    let body = `<span class="social-eyebrow" role="status">${h(label)}${expiry ? ` · ${escapeHtml(expiry)}` : ""}</span><h3>${escapeHtml(title)}</h3>`
     let buttons = ""
     if (r.event.kind === "invite") {
-      body += `<p class="social-code">${displayCode(r.code)}</p>`
+      body = `<div class="social-person">${companionPortrait(r.profile.nodeId)}<div>${body}<p class="social-code">${displayCode(r.code)}</p></div></div>`
       if (outgoing) {
-        if (delivery === "delivered") body += `<p class="social-hint">${h("deliveredHint")}</p>`
         if (delivery === "sending") body += `<p class="social-hint">${h("connectingHint")}</p>`
         buttons =
           (delivery === "unavailable" ? action("retry", "retry", r.id, true) : "") +
           action("cancel-outgoing", "cancel", r.id)
       } else {
-        body += `<p class="social-hint">${h("receivedHint")}</p>`
         buttons = action("accept", "accept", r.id, true) + action("decline", "decline", r.id)
       }
     } else if (r.event.kind === "gift") {
-      body += `<p>${h("ration")}</p><p class="social-hint">${h(outgoing ? "connectionHint" : "giftReceived")}</p>`
-      buttons = outgoing ? action("retry", "retry", r.id) : action("collect", "collect", r.id)
+      body = `<div class="social-person">${foodArtwork}<div>${body}${outgoing ? `<p class="social-hint">${h("giftUnconfirmed")}</p>` : ""}</div></div>`
+      buttons = outgoing
+        ? !running && delivery === "unavailable"
+          ? action("retry", "retry", r.id)
+          : ""
+        : action("collect", "collect", r.id, true)
     } else if (r.event.kind === "challenge")
       buttons = action("accept-challenge", "challenge", r.id, true) + action("dismiss", "decline", r.id)
     else if (r.event.kind === "trade-offer") {
@@ -254,9 +254,8 @@ export const initBrowserSocial = async (
       const codeAvailable = configured && !signedOut && validCode(engine.code)
       for (const out of Array.from(document.querySelectorAll<HTMLElement>(".social-own-code")))
         out.textContent = codeAvailable ? displayCode(engine.code) : "—"
-      for (const id of ["friends-copy-code", "profile-copy-code", "profile-copy-invite"])
-        el<HTMLButtonElement>(id).disabled = !codeAvailable
-      el<HTMLButtonElement>("social-add").disabled = !configured
+      for (const id of ["friends-copy-code", "friends-copy-invite"]) el<HTMLButtonElement>(id).disabled = !codeAvailable
+      el<HTMLButtonElement>("social-add").disabled = !configured || running
       const field = el<HTMLInputElement>("social-alias")
       if (document.activeElement !== field) field.value = state.profile?.alias ?? ""
       const friends = Object.values(state.friends)
@@ -266,7 +265,12 @@ export const initBrowserSocial = async (
       const usable = browserSaveSelected() && Boolean(state.profile) && !activeTrade && !otherBusy()
       const node = DIGIMON_CATALOG.byId.get(fighter.currentNodeId)
       const fighterPartner = pet.reserve?.partnerId === fighter.partnerId ? pet.reserve : pet
+      const canFight = (profile: Profile) =>
+        Boolean(DIGIMON_CATALOG.byId.get(profile.arenaNodeId ?? profile.nodeId ?? "")?.stage)
       const battleReady = usable && arenaEligible(fighterPartner) && engine.ready && !engine.otherTab
+      const heading = battleReady ? "arenaReady" : "yourCompanion"
+      el("social-arena-title").dataset.i18n = "web:social." + heading
+      el("social-arena-title").textContent = t(heading)
       el("social-arena-status").textContent =
         `■ ${t(!configured || signedOut ? "offline" : !state.profile ? "chooseAlias" : !browserSaveSelected() ? "browserOnly" : battleReady ? "online" : !node?.stage ? "hatchFirst" : activeTrade || otherBusy() ? "occupied" : "offline")}`
       el("social-current").innerHTML =
@@ -281,13 +285,15 @@ export const initBrowserSocial = async (
           ? friends
               .map((f) => {
                 const available = online.has(f.code) && f.confirmed && usable
-                const gifted = state.giftDays[f.code] === new Date().toISOString().slice(0, 10)
-                return `<article class="social-friend"><div class="social-row"><div class="social-person"><button class="social-avatar-button" type="button" data-social-action="companion" data-id="${f.code}" aria-label="${escapeHtml(t("inspectCompanion", { alias: f.profile.alias }))}">${companionPortrait(f.profile.nodeId)}</button><div><h3>${escapeHtml(f.profile.alias)}</h3><p class="social-code">${displayCode(f.code)}</p></div></div><button class="social-remove" type="button" data-social-action="remove" data-id="${f.code}" aria-label="${escapeHtml(t("removeAlias", { alias: f.profile.alias }))}">×</button></div><div class="social-presence"><span>${online.has(f.code) ? "■" : "□"} ${h(online.has(f.code) ? "online" : "offline")}</span><span>${name(f.profile.nodeId)} · ${stage(f.profile.nodeId)}</span></div><div class="social-actions">${["challenge", "gift", "exchange"].map((k) => `<button type="button" class="${k === "challenge" ? "primary-action" : ""}" data-social-action="${k}" data-id="${f.code}" ${!(k === "gift" ? f.confirmed && usable && engine.ready : available) || (k === "challenge" && !battleReady) || (k === "gift" && gifted) ? "disabled" : ""}>${h(k === "gift" && gifted ? "sent" : k)}${k === "gift" && gifted ? " ✓" : ""}</button>`).join("")}</div></article>`
+                const gift = pendingGift(state, f.code)
+                const gifted = Boolean(gift) || state.giftDays[f.code] === new Date().toISOString().slice(0, 10)
+                const confirmed = gift ? gift.delivery === "delivered" : gifted
+                return `<article class="social-friend"><button type="button" class="friend-summary" data-social-action="companion" data-id="${f.code}" aria-label="${escapeHtml(t("inspectCompanion", { alias: f.profile.alias }))}">${companionPortrait(f.profile.nodeId)}<span><strong>${escapeHtml(f.profile.alias)}</strong><span class="social-eyebrow">${name(f.profile.nodeId)}</span></span><span class="social-eyebrow">${online.has(f.code) ? "■" : "□"} ${h(online.has(f.code) ? "online" : "offline")}</span><span aria-hidden="true">›</span></button><div class="social-actions">${["challenge", "gift", "exchange"].map((k) => `<button type="button" class="${k === "challenge" ? "primary-action" : ""}" data-social-action="${k}" data-id="${f.code}" ${!(k === "gift" ? f.confirmed && usable && engine.ready : available) || (k === "challenge" && (!battleReady || !canFight(f.profile))) || (k === "gift" && gifted) ? "disabled" : ""}>${h(k === "gift" && gifted ? (confirmed ? "sent" : "pendingGiftLabel") : k)}${k === "gift" && confirmed ? " ✓" : ""}</button>`).join("")}</div></article>`
               })
               .join("")
           : "",
       )
-      el("social-no-friends").hidden = friends.length > 0
+      el("social-no-friends").hidden = friends.length > 0 || signedOut || !configured
       const onlineFriends = friends.filter((f) => online.has(f.code) && f.confirmed)
       renderHtml(
         "social-arena-friends",
@@ -296,7 +302,7 @@ export const initBrowserSocial = async (
             ? onlineFriends
                 .map(
                   (f) =>
-                    `<div class="social-arena-friend social-row"><div><h3>${escapeHtml(f.profile.alias)}</h3><span class="social-eyebrow">${name(f.profile.arenaNodeId ?? f.profile.nodeId)} · ${stage(f.profile.arenaNodeId ?? f.profile.nodeId)}</span></div><button type="button" class="primary-action social-small-button" data-social-action="challenge" data-id="${f.code}" ${battleReady ? "" : "disabled"}>${h("challenge")}</button></div>`,
+                    `<div class="social-arena-friend social-row"><div><h3>${escapeHtml(f.profile.alias)}</h3><span class="social-eyebrow">${name(f.profile.arenaNodeId ?? f.profile.nodeId)} · ${stage(f.profile.arenaNodeId ?? f.profile.nodeId)}</span></div><button type="button" class="primary-action social-small-button" data-social-action="challenge" data-id="${f.code}" ${battleReady && canFight(f.profile) ? "" : "disabled"}>${h("challenge")}</button></div>`,
                 )
                 .join("")
             : `<p class="social-hint">${h("noOnlineFriends")}</p>`),
@@ -334,13 +340,14 @@ export const initBrowserSocial = async (
       )
       const total = count + engine.recoveries.length
       el("social-count").textContent = String(total)
-      el("social-total").textContent = t("pendingTotal", { count: String(total).padStart(2, "0") })
       el("social-log-heading").hidden = state.log.length === 0
       el("social-log").hidden = state.log.length === 0
       for (const button of Array.from(dialog.querySelectorAll<HTMLButtonElement>("[data-requires-online]"))) {
-        button.disabled = !online.has(button.dataset.requiresOnline ?? "")
+        if (!running) button.disabled = !online.has(button.dataset.requiresOnline ?? "")
         if (button.dataset.onlineLabel)
-          button.textContent = t(button.disabled ? "waitingConnection" : button.dataset.onlineLabel)
+          button.textContent = t(
+            !online.has(button.dataset.requiresOnline ?? "") ? "waitingConnection" : button.dataset.onlineLabel,
+          )
       }
       const waiting = dialog.querySelector<HTMLElement>(".social-review-availability")
       if (waiting) waiting.hidden = online.has(waiting.dataset.code ?? "")
@@ -529,7 +536,6 @@ export const initBrowserSocial = async (
       return
     }
     if (kind === "reconnect") {
-      engine.connect(id)
       await engine.reconnect()
       return
     }
@@ -539,6 +545,7 @@ export const initBrowserSocial = async (
     }
     if (kind === "accept" || kind === "decline") {
       await engine.decide(id, kind === "accept")
+      if (kind === "accept") note(t("friendAdded"))
       return
     }
     if (kind === "collect") {
@@ -563,9 +570,9 @@ export const initBrowserSocial = async (
       const f = state.friends[id]
       if (!f) throw new Error("social.notFriend")
       modal(
-        DIGIMON_CATALOG.byId.get(f.profile.nodeId ?? "")?.nameEn ?? t("theirCompanion"),
-        `${person(f.profile.alias, f.profile.nodeId, id)}<div class="social-dialog-hero">${companionPortrait(f.profile.nodeId)}<h3>${name(f.profile.nodeId)}</h3></div><p class="social-hint">${escapeHtml(t("activeCompanionHint", { alias: f.profile.alias }))}</p><div class="social-dialog-actions">${action("close", "backFriends")}</div>`,
-        t("currentCompanion"),
+        f.profile.alias,
+        `<div class="social-dialog-hero">${companionPortrait(f.profile.nodeId)}<h3>${name(f.profile.nodeId)}</h3><span class="social-eyebrow">${stage(f.profile.nodeId)}</span><p class="social-code">${displayCode(id)}</p></div><div class="social-dialog-actions">${action("close", "backFriends")}${action("remove", "remove", id)}</div>`,
+        t("friends"),
       )
       return
     }
@@ -579,20 +586,29 @@ export const initBrowserSocial = async (
     if (kind === "confirm-remove") {
       await engine.remove(id)
       dialog.close()
-      await engine.reconnect()
+      note(t("friendRemoved"))
       return
     }
     if (kind === "gift") {
+      const friend = state.friends[id]
+      if (!friend) throw new Error("social.notFriend")
       modal(
         t("giftTitle"),
-        `${state.friends[id] ? person(state.friends[id].profile.alias, state.friends[id].profile.nodeId, id) : ""}<div class="social-dialog-hero">${foodArtwork}<h3>${h("oneRation")}</h3><p class="social-hint">${h("foodForCompanion")}</p></div><div class="social-history-note"><p>${h("giftHint")}</p></div><div class="social-dialog-actions">${action("send-gift", "sendGift", id, true).replace(h("sendGift"), escapeHtml(t("sendTo", { alias: state.friends[id]?.profile.alias ?? t("player") })))}${action("close", "cancel")}</div>`,
-        t("giftContext"),
+        `<div class="social-dialog-hero">${foodArtwork}<h3>${h("oneRation")}</h3><p class="social-hint">${h("giftHint")}</p></div><div class="social-dialog-actions">${action("send-gift", "sendGift", id, true).replace(h("sendGift"), escapeHtml(t("sendTo", { alias: friend.profile.alias })))}${action("close", "cancel")}</div>`,
       )
       return
     }
     if (kind === "send-gift") {
-      await engine.sendEvent(id, { kind: "gift", day: new Date().toISOString().slice(0, 10) })
-      dialog.close()
+      el("social-dialog-status").textContent = t("sending")
+      try {
+        await engine.sendEvent(id, { kind: "gift", day: new Date().toISOString().slice(0, 10) })
+        note(t("giftSent"))
+      } catch (error) {
+        if (error instanceof Error && error.message === "social.giftUnconfirmed") navigate("activity")
+        throw error
+      } finally {
+        dialog.close()
+      }
       return
     }
     if (kind === "challenge") {
@@ -600,16 +616,25 @@ export const initBrowserSocial = async (
       if (!f) throw new Error("social.notFriend")
       const fighter = await readArenaFighter()
       modal(
-        t("challengeFriend"),
-        `${person(f.profile.alias, f.profile.nodeId, id)}${matchup(fighter.currentNodeId, f.profile.arenaNodeId ?? f.profile.nodeId)}<p class="social-hint">${h("challengeHint")}</p><div class="social-dialog-actions">${action("send-challenge", "sendChallenge", id, true)}${action("close", "cancel")}</div>`,
-        t("challengeContext"),
+        t("challengeAlias", { alias: f.profile.alias }),
+        `${matchup(fighter.currentNodeId, f.profile.arenaNodeId ?? f.profile.nodeId)}<p class="social-hint">${h("challengeHint")}</p><div class="social-dialog-actions">${action("send-challenge", "sendChallenge", id, true).replace('type="button"', `type="button" data-requires-online="${escapeHtml(id)}" data-online-label="sendChallenge"`)}${action("close", "cancel")}</div>`,
       )
       return
     }
     if (kind === "send-challenge") {
-      if (!engine.online.has(id) || otherBusy() || activeTrade) throw new Error("social.busy")
+      if (!engine.online.has(id)) throw new Error("social.offline")
+      if (otherBusy() || activeTrade) throw new Error("social.busy")
+      const friend = state.friends[id]
+      if (!friend) throw new Error("social.notFriend")
+      const fighter = await readArenaFighter()
+      const target = friend.profile.arenaNodeId ?? friend.profile.nodeId
+      if (!target || !DIGIMON_CATALOG.byId.get(target)?.stage) throw new Error("social.noArenaEligible")
       dialog.close()
-      challengeFriend(engine.friendAccount(id))
+      challengeFriend(
+        engine.friendAccount(id),
+        fighter.currentNodeId,
+        friend.profile.arenaNodeId ?? friend.profile.nodeId,
+      )
       return
     }
     if (kind === "accept-challenge") {
@@ -701,59 +726,8 @@ export const initBrowserSocial = async (
   for (const root of actionRoots)
     root.addEventListener("click", (event) => {
       const button = (event.target as Element).closest<HTMLElement>("[data-social-action]")
-      if (button && button.dataset.socialAction !== "manual-connect")
-        run(() => act(button.dataset.socialAction ?? "", button.dataset.id ?? ""))
+      if (button) run(() => act(button.dataset.socialAction ?? "", button.dataset.id ?? ""))
     })
-  el("social-add").addEventListener("click", () => {
-    if (!ensureProfile()) return
-    const form = el<HTMLFormElement>("social-add-form")
-    form.hidden = !form.hidden
-    el("social-add").setAttribute("aria-expanded", String(!form.hidden))
-    if (!form.hidden) el<HTMLInputElement>("social-target").focus()
-  })
-  el("social-connect").addEventListener("click", () => el<HTMLFormElement>("social-add-form").requestSubmit())
-  const friendCode = el<HTMLInputElement>("social-target")
-  const invalidateLookup = () => {
-    dialogRevision++
-    el("social-add-status").textContent = ""
-  }
-  friendCode.addEventListener("input", invalidateLookup)
-  const lookupView = new MutationObserver(invalidateLookup)
-  for (const id of ["social-view", "social-friends", "social-add-form"])
-    lookupView.observe(el(id), { attributeFilter: ["hidden"] })
-  el<HTMLFormElement>("social-add-form").addEventListener("submit", (event) => {
-    event.preventDefault()
-    run(async () => {
-      if (!ensureProfile()) return
-      const code = normalizeCode(friendCode.value)
-      if (!validCode(code)) throw new Error("social.invalid")
-      if (code === engine.code) throw new Error("social.self")
-      if (state.friends[code]) throw new Error("social.alreadyFriend")
-      const revision = dialogRevision
-      const current = () =>
-        revision === dialogRevision && !friendCode.closest("[hidden]") && normalizeCode(friendCode.value) === code
-      engine.connect(code)
-      el("social-add-status").textContent = t("connecting")
-      const deadline = Date.now() + 12000
-      while (Date.now() < deadline && current()) {
-        const profile = engine.channels.get(code)?.profile
-        if (profile) {
-          el("social-add-status").textContent = ""
-          modal(
-            t("addFriend"),
-            `${person(profile.alias, profile.nodeId, code)}<p class="social-hint">${h("verifyCode")}</p><div class="social-dialog-actions">${action("invite", "sendRequest", code, true)}${action("close", "cancel")}</div>`,
-            t("friends"),
-          )
-          return
-        }
-        await new Promise((resolve) => setTimeout(resolve, 100))
-      }
-      if (current()) {
-        el("social-add-status").textContent = ""
-        await invite(code)
-      }
-    })
-  })
   el<HTMLFormElement>("social-alias-form").addEventListener("submit", (event) => {
     event.preventDefault()
     run(async () => {
@@ -761,24 +735,13 @@ export const initBrowserSocial = async (
       if (!validAlias(alias)) throw new Error("social.aliasRule")
       if (!ensureAccount()) return
       await saveAlias(alias)
+      state = await readSocial()
       note(t("aliasSaved"))
       await engine.reconnect()
       await render()
       await engine.publishProfile()
-      if (invitation) openInvite(invitation.code, invitation.alias)
+      invitations.aliasSaved()
     })
-  })
-  el("friends-copy-code").addEventListener("click", () => {
-    void copy(displayCode(engine.code))
-  })
-  el("profile-copy-code").addEventListener("click", () => {
-    void copy(displayCode(engine.code))
-  })
-  el("profile-copy-invite").addEventListener("click", () => {
-    if (!ensureProfile()) return
-    const url = new URL("/", location.origin)
-    url.hash = `invite?code=${engine.code}&alias=${encodeURIComponent(state.profile?.alias ?? "")}`
-    void copy(url.href)
   })
   el("profile-friends").addEventListener("click", () => navigate("friends"))
   el("social-choose-team").addEventListener("click", () =>
@@ -807,25 +770,13 @@ export const initBrowserSocial = async (
   window.addEventListener("pagehide", () => {
     if (animation !== undefined) cancelAnimationFrame(animation)
   })
-  const route = () => {
-    if (!location.hash.startsWith("#invite?")) return
-    const params = new URLSearchParams(location.hash.slice(8))
-    const code = normalizeCode(params.get("code") ?? "")
-    const raw = params.get("alias") ?? ""
-    if (validCode(code)) openInvite(code, validAlias(raw) ? raw : "")
-    else {
-      modal(t("inviteTitle"), `<p>${h("invalid")}</p>${action("close", "close")}`)
-    }
-  }
-  window.addEventListener("hashchange", route)
-  window.addEventListener("popstate", route)
   window.addEventListener("digital-pet:save-updated", () => {
     engine.setEnabled(browserSaveSelected())
     void render().catch(error)
   })
   await engine.start()
   await render()
-  route()
+  invitations.route()
   return {
     get busy() {
       return Boolean(activeTrade)

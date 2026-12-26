@@ -2,6 +2,7 @@ import { DIGIMON_CATALOG } from "@jcendal/digital-pet-core/data/catalog.ts"
 import { canExchangePartner, exchangeJourney } from "@jcendal/digital-pet-core/domain/partner-exchange.ts"
 import type { LocalPartnerState, LocalPetState } from "../pet/progress.ts"
 import { localPartner, partnerState } from "../pet/team.ts"
+import { sameData } from "../transfer/same-data.ts"
 import { type Offer, parseOffer } from "./model.ts"
 
 export const exchangeOffer = (state: LocalPetState, slot: Offer["slot"], busy: boolean): Offer => {
@@ -19,16 +20,11 @@ export const exchangeOffer = (state: LocalPetState, slot: Offer["slot"], busy: b
 }
 export const offerMatches = (state: LocalPetState, offer: Offer): boolean => {
   const partner = offer.slot === "principal" ? state : state.reserve
-  return Boolean(
-    partner &&
-      !partner.onRoute &&
-      Boolean(offer.progress) === Boolean(partner.webXP) &&
-      (!partner.webXP ||
-        JSON.stringify(parseOffer({ ...offer, progress: partner.webXP }).progress) ===
-          JSON.stringify(offer.progress)) &&
-      (state.teamRevision ?? 0) === offer.revision &&
-      JSON.stringify(partnerState(partner)) === JSON.stringify(offer.partner),
-  )
+  if (!partner || partner.onRoute || (state.teamRevision ?? 0) !== offer.revision) return false
+  if (!sameData(offer.partner, partnerState(partner))) return false
+  if (!partner.webXP || !offer.progress) return !partner.webXP && !offer.progress
+  const { rules, revision, xp, routes } = partner.webXP
+  return sameData(offer.progress, { rules, revision, xp, ...(routes ? { routes } : {}) })
 }
 /** Close only the sender's local journey; trainer unlocks and the other slot stay local. */
 export const applyExchange = (

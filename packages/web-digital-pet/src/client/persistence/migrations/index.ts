@@ -4,7 +4,7 @@ import { IntlModule } from "../../../shared/i18n.ts"
 import { migrateCompanionClocks } from "./v3-companion-clocks.ts"
 import { migrateJourneyCombat } from "./v5-journey-combat.ts"
 
-export const DATABASE_VERSION = 6
+export const DATABASE_VERSION = 9
 
 type Upgrade = {
   readonly from: number
@@ -53,6 +53,27 @@ const upgrades: readonly Upgrade[] = [
       next()
     },
   },
+  // Old writers cannot settle selected routes. Preserve old forms until evolution or explicit opt-in.
+  {
+    from: 6,
+    run(_tx, next) {
+      next()
+    },
+  },
+  // Earlier writers cannot enforce linked branches or recognize a completion bonus.
+  {
+    from: 7,
+    run(_tx, next) {
+      next()
+    },
+  },
+  // Keep existing duels at their original odds and fence clients without tactics.
+  {
+    from: 8,
+    run(_tx, next) {
+      next()
+    },
+  },
 ]
 
 export const upgradeDatabase = (transaction: IDBTransaction, oldVersion: number, fail: (error: unknown) => void) => {
@@ -83,7 +104,7 @@ export const upgradeDatabase = (transaction: IDBTransaction, oldVersion: number,
           trip &&
           (("rules" in trip && trip.rules !== 2) ||
             ("combat" in trip && (oldVersion < 5 || (trip.combat !== 1 && trip.combat !== 2))) ||
-            trip.effects?.lives !== undefined)
+            (oldVersion < 6 && trip.effects?.lives !== undefined))
         )
           throw new Error(IntlModule.translate("petStore.newerVersion"))
       }

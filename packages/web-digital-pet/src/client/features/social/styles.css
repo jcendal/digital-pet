@@ -90,6 +90,7 @@
   color: var(--lcd);
 }
 .social-device input,
+#friend-dialog input,
 #social-dialog input,
 #social-dialog select {
   width: 100%;
@@ -153,32 +154,16 @@
 .social-heading h3 {
   margin: 0;
 }
-.social-code-bar {
-  border-bottom: 4px solid var(--line);
-  padding: 8px 0 14px;
-  font-size: var(--ui-type-meta);
-}
 .social-own-code {
   display: block;
   font-size: var(--ui-type-body);
   overflow-wrap: anywhere;
   line-height: 1.8;
 }
-.social-row .social-own-code {
-  font-size: var(--ui-type-body);
-}
 .social-friend,
 .social-item {
   padding: 16px 0;
   border-bottom: 2px dotted var(--line);
-}
-.social-presence {
-  display: flex;
-  justify-content: space-between;
-  gap: 8px;
-  margin: 8px 0;
-  font-size: var(--ui-type-meta);
-  color: var(--muted);
 }
 .social-actions {
   display: flex;
@@ -194,14 +179,7 @@
   padding: var(--ui-control-padding);
   font-size: var(--ui-type-control);
 }
-.social-device .social-remove {
-  border: 0;
-  min-width: 44px;
-  min-height: 44px;
-  padding: 4px;
-  font-size: var(--ui-type-name);
-}
-.social-group {
+.social-group + .social-group {
   margin-top: 20px;
 }
 .social-device .social-log-heading {
@@ -212,15 +190,6 @@
   padding: 14px 0;
   font-size: var(--ui-type-body);
   line-height: 1.8;
-}
-.social-profile-code {
-  margin-top: 24px;
-  padding-top: 18px;
-  border-top: 4px solid var(--line);
-}
-.social-profile-code .social-actions button {
-  flex: 1;
-  min-height: 44px;
 }
 .social-device .social-text-action {
   display: inline-flex;
@@ -501,43 +470,6 @@
   padding: 16px 0;
   border-bottom: 2px dotted var(--line);
 }
-.social-device .social-avatar-button {
-  border: 0;
-  padding: 0;
-  width: 48px;
-  height: 48px;
-  flex: none;
-}
-.social-device .social-avatar-button:hover,
-.social-device .social-avatar-button:focus-visible {
-  outline: 2px dotted var(--muted);
-  outline-offset: 3px;
-}
-.social-code-bar > div {
-  min-width: 0;
-}
-.social-code-bar > button {
-  flex: none;
-}
-.social-device .social-code-bar .social-own-code {
-  font-size: var(--ui-type-label);
-  margin-top: 8px;
-}
-.social-input-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-}
-.social-input-row input {
-  flex: 1 1 254px;
-  min-width: 0;
-  margin-bottom: 0;
-}
-#social-add-form {
-  padding-bottom: 12px;
-  border-bottom: 2px dotted var(--line);
-}
 #social-count {
   display: inline-block;
   border: 1px solid var(--muted);
@@ -547,10 +479,6 @@
 }
 .social-device .dex-tabs [aria-selected="true"] #social-count {
   border-color: currentColor;
-}
-#social-total {
-  font-size: var(--ui-type-meta);
-  color: var(--muted);
 }
 #social-alias-form > button {
   width: 100%;
@@ -599,7 +527,7 @@
 .social-companion-card {
   min-width: 0;
 }
-#social-dialog .social-companion-card .social-portrait {
+:is(#social-dialog, #battle-dialog) .social-companion-card .social-portrait {
   width: 96px;
   height: 96px;
   max-width: 100%;
@@ -651,12 +579,6 @@
 @media (max-width: 350px) {
   .social-device .social-heading h2 {
     font-size: var(--ui-type-heading);
-  }
-  .social-device .social-code-bar .social-own-code {
-    font-size: var(--ui-type-label);
-  }
-  .social-code-bar {
-    gap: 5px;
   }
   .social-device #social-current .social-portrait {
     width: 128px;
@@ -892,4 +814,169 @@
 .battle-rules .battle-rule-notes {
   font-size: var(--ui-type-meta);
   color: var(--muted);
+}
+
+#battle-interrupted:not([hidden]) {
+  position: fixed;
+  inset: max(16px, env(safe-area-inset-top)) 16px auto;
+  max-width: 390px;
+  margin: auto;
+  padding: 12px;
+  z-index: 10;
+  color: var(--lcd);
+  background: var(--ink);
+  text-align: center;
+  font-size: var(--ui-type-body);
+  line-height: var(--ui-line-height);
+  pointer-events: none;
+}
+
+#battle-dialog .social-matchup {
+  margin-top: 0;
+}
+#battle-dialog .social-companion-card h3 {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  font-size: var(--ui-type-body);
+  margin: 8px 0 4px;
+}
+#battle-dialog .social-eyebrow {
+  font-size: var(--ui-type-meta);
+  color: var(--muted);
+}
+#battle-progress,
+#battle-incoming-text {
+  text-align: center;
+  line-height: 1.65;
+}
+#battle-dialog .dialog-actions {
+  margin-top: 16px;
+}
+
+#friend-dialog .friend-share {
+  text-align: center;
+  padding: 4px 0 20px;
+  border-bottom: 2px dotted var(--line);
+}
+#friend-dialog .social-own-code {
+  margin: 8px 0 12px;
+  font-size: var(--ui-type-name);
+  user-select: all;
+}
+#friend-dialog .friend-actions,
+#battle-dialog .dialog-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+#friend-dialog .friend-actions button,
+#battle-dialog .dialog-actions button {
+  padding-inline: 4px;
+  justify-content: center;
+}
+#friend-dialog p:empty {
+  display: none;
+}
+#social-add-form {
+  margin-top: 20px;
+}
+#social-add-form label {
+  font-size: var(--ui-type-label);
+  line-height: 1.7;
+}
+#social-add-form input {
+  margin: 10px 0;
+  min-width: 0;
+  box-sizing: border-box;
+  font-size: var(--ui-type-control);
+}
+#social-connect,
+#battle-cancel {
+  width: 100%;
+  justify-content: center;
+}
+#social-add-status,
+#friend-copy-status {
+  margin: 10px 0 0;
+  text-align: center;
+}
+.social-device button.friend-summary {
+  display: grid;
+  width: 100%;
+  align-items: center;
+  gap: 10px;
+  grid-template-columns: 48px minmax(0, 1fr) auto auto;
+  border: 0;
+  padding: 0;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.friend-summary strong {
+  display: block;
+  font-weight: 400;
+  font-size: var(--ui-type-name);
+  margin-bottom: 4px;
+}
+.friend-summary > .social-eyebrow {
+  max-width: 100px;
+  text-align: right;
+}
+.social-device .social-actions button {
+  flex: 1 0 auto;
+  padding-inline: 8px;
+}
+#social-dialog .social-dialog-actions [data-social-action="remove"] {
+  border-color: transparent;
+  color: var(--muted);
+}
+.social-person .social-food-art {
+  width: 42px;
+  height: 42px;
+  margin: 0;
+  flex: none;
+}
+#social-dialog .social-food-art {
+  width: 64px;
+  height: 64px;
+  margin: 4px auto;
+}
+#social-dialog .social-invitation-hero .social-dialog-person {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  text-align: center;
+}
+#battle-dialog .battle-wait {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 2px dotted var(--line);
+  padding-top: 14px;
+  gap: 10px;
+}
+#battle-dialog .battle-wait p {
+  margin: 0;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+#battle-time {
+  font-size: var(--ui-type-name);
+  white-space: nowrap;
+}
+#battle-cancel {
+  margin-top: 16px;
+}
+#battle-dialog [hidden] {
+  display: none;
+}
+@media (max-width: 350px) {
+  .social-device .social-actions button {
+    padding-inline: 4px;
+  }
+  .social-device button.friend-summary {
+    gap: 6px;
+  }
+  #friend-dialog .social-own-code {
+    font-size: var(--ui-type-body);
+  }
 }

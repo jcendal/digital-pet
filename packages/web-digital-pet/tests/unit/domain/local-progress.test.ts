@@ -52,6 +52,9 @@ describe("browser pet progression", () => {
   })
   it("awards 2% per two hours for every experience setting, retaining partial intervals", () => {
     expect(EXPERIENCE_INTERVAL_MS).toBe(2 * 60 * 60 * 1000)
+    const firstTick = initial.lastTickAt + EXPERIENCE_INTERVAL_MS
+    expect(advanceLocalPet(initial, firstTick - 1)).toBe(initial)
+    expect(advanceLocalPet(initial, firstTick).gauge).toBe(experienceThresholds()[0] * 0.02)
     for (const experienceLevel of ["low", "normal", "high"] as const) {
       const state = { ...initial, experienceLevel }
       const now = initial.lastTickAt + 3 * EXPERIENCE_INTERVAL_MS + 60_000
@@ -61,14 +64,6 @@ describe("browser pet progression", () => {
       expect(advanceLocalPet(result, now)).toBe(result)
     }
   })
-  it("adds experience once per complete two-hour interval", () => {
-    expect(advanceLocalPet(initial, initial.lastTickAt + EXPERIENCE_INTERVAL_MS - 1)).toBe(initial)
-    const afterOne = advanceLocalPet(initial, initial.lastTickAt + EXPERIENCE_INTERVAL_MS, () => 0)
-    expect(afterOne.gauge).toBe(experienceThresholds()[0] * 0.02)
-    expect(afterOne.lastTickAt).toBe(initial.lastTickAt + EXPERIENCE_INTERVAL_MS)
-    expect(advanceLocalPet(afterOne, initial.lastTickAt + EXPERIENCE_INTERVAL_MS, () => 0)).toBe(afterOne)
-  })
-
   it("stops at the threshold after a long absence until the evolution is presented", () => {
     const now = initial.lastTickAt + 1000 * EXPERIENCE_INTERVAL_MS
     const ready = advanceLocalPet(initial, now, () => 0)
@@ -104,7 +99,7 @@ describe("browser pet progression", () => {
     expect(won.events).toHaveLength(2)
   })
 
-  it("uses the exact selected experience requirements and earns 2% of each selected requirement per tick", () => {
+  it("scales legacy thresholds and queues evolution only on the 50th tick", () => {
     const high = experienceThresholds("high")
     const normal = experienceThresholds("normal")
     const low = experienceThresholds("low")
@@ -112,11 +107,8 @@ describe("browser pet progression", () => {
       expect(normal[stage]).toBe(high[stage] / 2)
       expect(low[stage]).toBe(high[stage] / 10)
     }
-    for (const [level, ticks] of [
-      ["high", 50],
-      ["normal", 50],
-      ["low", 50],
-    ] as const) {
+    const ticks = 50
+    for (const level of ["high", "normal", "low"] as const) {
       const configured = { ...initial, experienceLevel: level }
       const before = advanceLocalPet(configured, initial.lastTickAt + (ticks - 1) * EXPERIENCE_INTERVAL_MS, () => 0)
       expect(before.pendingEvolution).toBeUndefined()

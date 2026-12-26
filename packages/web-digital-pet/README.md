@@ -119,8 +119,8 @@ battle can continue when you return or reload. Battle codes change when you relo
 
 ## Options
 
-Open **More → Options** to choose language and theme or create an egg. Use
-**Team** to switch your principal companion and browse the Dex and History.
+Open **More → Options** to choose your language and theme. Open **Team** to
+create a new egg, switch your principal companion or browse the Dex and History.
 
 <div align="center">
   <img src="assets/screenshots/options.jpg" alt="Options in the local computer viewer" width="70%">

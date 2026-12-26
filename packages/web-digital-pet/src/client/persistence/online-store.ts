@@ -27,14 +27,14 @@ export const onlineTransaction = async <T>(run: (store: IDBObjectStore) => Promi
     db.close()
   }
 }
-export const readOnlineContext = (): Promise<OnlineContext> =>
-  onlineTransaction(async (store) => {
-    const old = await resultOf<OnlineContext | undefined>(store.get(ONLINE_CONTEXT_KEY))
-    if (old) return old
-    const value = { accountId: null, installationId: crypto.randomUUID(), saveId: crypto.randomUUID() }
-    store.put(value, ONLINE_CONTEXT_KEY)
-    return value
-  })
+export const ensureOnlineContext = async (store: IDBObjectStore): Promise<OnlineContext> => {
+  const old = await resultOf<OnlineContext | undefined>(store.get(ONLINE_CONTEXT_KEY))
+  if (old) return old
+  const value = { accountId: null, installationId: crypto.randomUUID(), saveId: crypto.randomUUID() }
+  store.put(value, ONLINE_CONTEXT_KEY)
+  return value
+}
+export const readOnlineContext = () => onlineTransaction(ensureOnlineContext)
 export const assertContext = async (store: IDBObjectStore, expected: OnlineContext): Promise<void> => {
   const actual = await resultOf<OnlineContext | undefined>(store.get(ONLINE_CONTEXT_KEY))
   if (!actual || !sameContext(actual, expected)) throw new Error("online.saveChanged")

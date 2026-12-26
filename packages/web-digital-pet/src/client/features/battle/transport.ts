@@ -7,7 +7,7 @@ export const battleCodeOf = (connection: OnlineConnection): string => connection
 export class BattleTransport extends OnlineEndpoint {
   constructor(listeners: {
     ready: (code: string) => void
-    incoming: (connection: OnlineConnection) => void
+    incoming: (connection: OnlineConnection, friend?: string) => void
     disconnected: () => void
     error: (message: string) => void
   }) {

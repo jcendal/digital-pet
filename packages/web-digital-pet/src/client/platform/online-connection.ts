@@ -69,7 +69,12 @@ export class OnlineConnection {
     })
     this.open = true
     if (this.closing) {
-      this.ordered.send({ kind: "finish" })
+      try {
+        this.ordered.send({ kind: "finish" })
+      } catch {
+        this.finish(false)
+        return
+      }
       return
     }
     void this.emit("open").catch((error) => this.fail(error))
@@ -101,7 +106,12 @@ export class OnlineConnection {
     if (this.closing || this.ended) return
     this.closing = true
     if (this.ordered) {
-      this.ordered.send({ kind: "finish" })
+      try {
+        this.ordered.send({ kind: "finish" })
+      } catch {
+        this.finish(false)
+        return
+      }
       this.closeTimer = window.setTimeout(() => this.finish(), 30_000)
       this.finishIfDrained()
     } else this.closeTimer = window.setTimeout(() => this.finish(), 30_000)
