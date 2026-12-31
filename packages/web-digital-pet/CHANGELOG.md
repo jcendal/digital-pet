@@ -4,6 +4,13 @@ Changes to the browser site are recorded here. OpenCode and Cursor releases have
 
 ## [Unreleased]
 
+## [0.22.0] - 2026-12-31
+
+### Changed
+
+- feat(web): add regional evolution goals, Dex fusions and companion progress
+
+
 ## [0.21.0] - 2026-12-26
 
 ### Changed
