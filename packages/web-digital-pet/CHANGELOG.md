@@ -4,6 +4,13 @@ Changes to the browser site are recorded here. OpenCode and Cursor releases have
 
 ## [Unreleased]
 
+## [0.22.1] - 2026-12-31
+
+### Changed
+
+- fix(web): resume adventure evolutions after a visible mobile reload
+
+
 ## [0.22.0] - 2026-12-31
 
 ### Changed
