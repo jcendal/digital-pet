@@ -3,19 +3,20 @@ import type { DigimonNode } from "@jcendal/digital-pet-core/domain/digimon-node.
 import { hasNormalBranch } from "@jcendal/digital-pet-core/domain/experience.ts"
 import { fusionFor, fusionOnly } from "@jcendal/digital-pet-core/domain/fusion.ts"
 import { defeatedBossSlot, REGION_BOSS_SLOTS } from "@jcendal/digital-pet-fields/data/bosses.ts"
-import { breedingRoutes } from "./evolution-policy.ts"
+import { breedingRoutes, revisedGoals } from "./evolution-policy.ts"
 import type { RegionOrigin } from "./regional-badges.ts"
-import { regionalObjectives } from "./regional-objectives.ts"
+import { regionalObjective } from "./regional-objectives.ts"
 
+export const ROUTE_VERSION = 5
 export type RouteProgress = Readonly<{
-  version: 1 | 2 | 3 | 4
+  version: 1 | 2 | 3 | 4 | typeof ROUTE_VERSION
   fusion?: true
   care: number
   wins: readonly string[]
   finales: readonly string[]
   target?: string
 }>
-export const freshRoutes = (): RouteProgress => ({ version: 4, care: 0, wins: [], finales: [] })
+export const freshRoutes = (): RouteProgress => ({ version: ROUTE_VERSION, care: 0, wins: [], finales: [] })
 export const previousRoutes = (): RouteProgress => ({ ...freshRoutes(), version: 1 })
 // Only the web rules exclude these destinations. Keep the device catalog intact.
 export const soloForm = (node: DigimonNode): DigimonNode => {
@@ -206,7 +207,10 @@ export const evolutionRoutes = (
   if (regional) choices.set(regional.to, "regional")
   return Array.from(choices, ([id, goal]) => {
     const conditions: EvolutionRoute["conditions"][number][] = []
-    const objective = progress.version === 4 && regionalObjectives[node.id + "/" + id]
+    const pair = node.id + "/" + id
+    if (progress.version >= 5) goal = revisedGoals[pair] ?? goal
+    // A previous Pyramid clear still qualifies Tailmon, even without wins on this form.
+    const objective = goal === "star" && pyramidStar(stars) ? undefined : regionalObjective(progress.version, pair)
     if (objective) {
       if ("badge" in objective) {
         goal = "badge"
@@ -303,7 +307,7 @@ export const validRoutes = (
   if (!value || typeof value !== "object") return false
   const p = value as RouteProgress
   return (
-    (p.version === 1 || p.version === 2 || p.version === 3 || p.version === 4) &&
+    (p.version === 1 || p.version === 2 || p.version === 3 || p.version === 4 || p.version === ROUTE_VERSION) &&
     (!("fusion" in p) || (p.fusion === true && !("target" in p) && Boolean(fusionFor(node.id)))) &&
     Object.keys(p).every((k) => ["version", "target", "fusion", "care", "wins", "finales"].includes(k)) &&
     Number.isInteger(p.care) &&

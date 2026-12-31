@@ -7,6 +7,8 @@ import {
   freshRoutes,
   PYRAMID,
   previousRoutes,
+  ROUTE_VERSION,
+  type RouteProgress,
 } from "../../../domain/pet/evolution-routes.ts"
 import { fusionBlocked } from "../../../domain/pet/fusion.ts"
 import type { LocalPetState } from "../../../domain/pet/progress.ts"
@@ -60,8 +62,8 @@ export const companion = (state: LocalPetState, growth: string) => {
       known ? label("with", name(recipe.other)) : t("dexPartner"),
     )
   }
-  const progress = canAdoptRoutes(node, saved)
-    ? { ...freshRoutes(), ...saved, version: 4 as const }
+  const progress: RouteProgress = canAdoptRoutes(node, saved)
+    ? { ...freshRoutes(), ...saved, version: ROUTE_VERSION }
     : (saved ?? previousRoutes())
   const routes = evolutionRoutes(
     node,

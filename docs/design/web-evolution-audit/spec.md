@@ -1,5 +1,13 @@
 # Web evolution audit and proposal
 
+## Web v5 · implemented locally
+
+The player approved [distribution H](variety.md) plus [27 badge routes](badge-variety.md). Compared with v4, [164 changes](variety-proposal.csv) and 25 additional badge requirements affect 189 distinct pairs. For new forms the 1,049 solo paths comprise 458 XP-only, 158 care, 155 general victory, 148 clear, 64 named victory, 22 combined care and clear, nine egg origin, eight named hunt and 27 badge routes. All ten manual fusions remain separate. The bonus for a previously earned Pyramid star is retained as an alternative for Tailmon. All nine badges have one use at each of stages 3, 4 and 5.
+
+Database 13 closes out old writers. The active, reserve and rollback partners keep their current route version, target and progress. New forms and voluntary adoption by previously terminal forms use route version 5. Portable journey files stay at format 8. The reader accepts a v5 Pyramid evolution in a paused trip without requiring a boss star. The Dex explains the team-wide requirement before following an unearned badge. Newly earned badges become available even within a single multi-form XP award.
+
+Audited all 1,049 pairs against H and the badge ledger, including the 13,824 marked and unmarked badge checks. The browser cases cover the Dex, hidden destinations, profile link, renewals, journey decisions and database upgrades. Publish the backend validators and the web bundle together through the unified release. Do not deploy the frontend alone.
+
 ## Web v4 · implemented locally
 
 Read [regional objectives and repeated XP decisions](regional-design.md) and [the 34 pairs](regional-pilot.csv). Of 1,049 individual paths, 35 require a named win, including eight hunts. Two more require a shared breeding badge. The nine special egg paths and ten manual fusions stay separate. New maps draw 25% bosses and 75% chests. Preserve existing plans and the active form’s earlier route version. The v3 ledger below is the base graph. The player confirms retry or a random eligible evolution directly on the adventure map or companion screen. Resume the same step after the debit or reveal.

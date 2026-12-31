@@ -23,9 +23,11 @@ import {
   evolutionRoutes,
   freshRoutes,
   previousRoutes,
+  ROUTE_VERSION,
   type RouteProgress,
   recordChest,
   recordVictory,
+  regionalBranches,
   routeTargets,
   soloForm,
   webHasBranch,
@@ -86,7 +88,8 @@ type Expected = Pick<WebPartner, "partnerId" | "revision">
 export const routeDecision = (partner: WebPartner, stars: readonly BossVictory[], badges = regionalBadges(partner)) => {
   const { routes, xp } = partner
   if (
-    routes?.version !== 4 ||
+    !routes ||
+    routes.version < 4 ||
     !routes.target ||
     routes.fusion ||
     !xp.completion ||
@@ -114,27 +117,36 @@ const contextFor = (
   random: () => number,
   stars: readonly BossVictory[],
   badges: ReadonlySet<RegionOrigin>,
-) => ({
-  canEvolve: (node: DigimonNode, first: boolean) =>
-    (first && Boolean(partner.routes?.fusion)) || webHasBranch(node, first ? partner.routes : freshRoutes()),
-  eligibleTargets: (node: DigimonNode, first: boolean) => {
-    if (node.stage === 0 || (first && !partner.routes)) return undefined
-    // Give the player a chance to see the tracked result before carrying into another choice.
-    if (!first && partner.routes?.version === 4 && partner.routes.target) return []
-    return routeTargets(
-      node,
-      first && partner.routes ? partner.routes : freshRoutes(),
-      stars,
-      partner.originEggId,
-      badges,
-    )
-  },
-  now,
-  random,
-  policy: WEB_EXPERIENCE,
-  catalog: DIGIMON_CATALOG,
-  poops: partner.hygiene?.poops.length ?? 0,
-})
+) => {
+  // The ledger can settle several forms before projectProgress writes their history.
+  const branch = regionalBranches.find((b) => b.origin === partner.originEggId)
+  let previousId = partner.currentNodeId
+  let earned = badges
+  return {
+    canEvolve: (node: DigimonNode, first: boolean) =>
+      (first && Boolean(partner.routes?.fusion)) || webHasBranch(node, first ? partner.routes : freshRoutes()),
+    eligibleTargets: (node: DigimonNode, first: boolean) => {
+      if (node.stage === 0 || (first && !partner.routes)) return undefined
+      // Give the player a chance to see the tracked result before carrying into another choice.
+      if (!first && partner.routes?.target && partner.routes.version >= 4) return []
+      if (!first && branch?.from === previousId && branch.to === node.id && !earned.has(branch.origin))
+        earned = new Set(earned).add(branch.origin)
+      previousId = node.id
+      return routeTargets(
+        node,
+        first && partner.routes ? partner.routes : freshRoutes(),
+        stars,
+        partner.originEggId,
+        earned,
+      )
+    },
+    now,
+    random,
+    policy: WEB_EXPERIENCE,
+    catalog: DIGIMON_CATALOG,
+    poops: partner.hygiene?.poops.length ?? 0,
+  }
+}
 
 export const projectProgress = (
   partner: WebPartner,
@@ -217,8 +229,8 @@ export const applyPartnerAction = (
     action.kind === "evolve"
   ) {
     const { target: oldTarget, fusion, ...saved } = partner.routes ?? previousRoutes()
-    const progress =
-      action.kind === "follow" && canAdoptRoutes(node, partner.routes) ? { ...saved, version: 4 as const } : saved
+    const progress: RouteProgress =
+      action.kind === "follow" && canAdoptRoutes(node, partner.routes) ? { ...saved, version: ROUTE_VERSION } : saved
     const routes = evolutionRoutes(node, progress, stars, partner.originEggId, badges)
     const choice = routeDecision(partner, stars, badges)
     if (choice && (!choice.ready || action.kind !== "evolve" || action.target !== choice.target)) return null

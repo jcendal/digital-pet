@@ -18,7 +18,7 @@ import {
 } from "@jcendal/digital-pet-fields/application/world.ts"
 import { defeatedBossSlot } from "@jcendal/digital-pet-fields/data/bosses.ts"
 import type { WorldVisit } from "@jcendal/digital-pet-fields/domain/world.ts"
-import { regionalObjectives } from "../pet/regional-objectives.ts"
+import { regionalObjective } from "../pet/regional-objectives.ts"
 import { formOf, type WebPartner } from "../pet/web-experience.ts"
 export type CombatVersion = 1 | 2 | 3
 export const isCombatVersion = (version: unknown): version is CombatVersion =>
@@ -87,8 +87,8 @@ export const previewTrip = (
 
 export const BOSS_CHANCE = 0.25
 export const huntSlot = (pet: WebPartner | undefined, region: string) => {
-  if (pet?.routes?.version !== 4 || !pet.routes.target) return
-  const rule = regionalObjectives[pet.currentNodeId + "/" + pet.routes.target]
+  if (!pet?.routes?.target) return
+  const rule = regionalObjective(pet.routes.version, pet.currentNodeId + "/" + pet.routes.target)
   return rule && "region" in rule && rule.region === region ? rule.slot : undefined
 }
 export const drawTrip = (

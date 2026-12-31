@@ -1,4 +1,5 @@
 import { expect, type Page, test } from "@playwright/test"
+import { ROUTE_VERSION } from "../../src/domain/pet/evolution-routes.ts"
 import { openSavedGame } from "./helpers/saved-game.ts"
 
 test.use({ locale: "es-ES" })
@@ -38,7 +39,7 @@ const seed = async (
         ...(!legacy
           ? {
               routes: {
-                version: opts.modern ? 3 : 1,
+                version: opts.modern ? ROUTE_VERSION : 1,
                 wins: ["gear-savannah", "digital-ocean"],
                 finales: ["digital-ocean"],
                 care: opts.modern ? 1 : 8,
@@ -217,6 +218,22 @@ test("current Dex shows numeric care without listing regions and a named win in 
     .click()
   await expect(d.locator("img.zone")).toBeVisible()
   await expect(d.locator(".guide")).toContainText("1 / 1")
+})
+
+test("a missing profile badge stays secret and links to Profile after tracking", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 })
+  const d = await seed(page, { node: "3-033", modern: true })
+  await d.locator(".record").filter({ hasText: "Insignia de perfil" }).click()
+  await expect(d.locator(".tile.objective")).toContainText("Máquina")
+  await expect(d.locator(".guide")).not.toContainText("Tankmon")
+  await expect(d.locator(".guide")).toContainText("Otro compañero")
+  await d.locator('[data-action="follow"]').click()
+  await expect(d.locator(".tracked")).toContainText("Insignia")
+  await page.reload()
+  await expect(d.locator(".tracked")).toContainText("Insignia")
+  await d.locator(".tracked").click()
+  await d.locator('[data-action="profile"]').click()
+  await expect(page.locator("#regional-badges")).toBeVisible()
 })
 
 const pendingRoute = async (page: Page, full = false, care = 0) => {

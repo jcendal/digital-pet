@@ -86,7 +86,7 @@ it("keeps classic and regional paths distinct without hiding disconnected forms"
   expect(graph.origin("1-002")).toBe("regional")
   expect(graph.entries.get("4-046")?.parents).toContain("3-022")
   expect(graph.entries.get("4-046")?.parents).not.toContain("3-001")
-  expect(graph.entries.get("4-047")?.routes.find((route) => route.id === "5-097")?.goal).toBe("star")
+  expect(graph.entries.get("4-047")?.routes.find((route) => route.id === "5-097")?.goal).toBe("regionalWin")
 })
 
 it("places every form once in its actual stage with room for every portrait", () => {

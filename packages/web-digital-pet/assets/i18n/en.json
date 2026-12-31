@@ -740,6 +740,7 @@
   "guide.otherWin": "Another region",
   "guide.otherWinHint": "Win in a different region.",
   "guide.badge": "Profile badge",
+  "guide.badgeTrack": "Another partner can earn it. Refilling the XP bar won’t unlock the badge.",
   "guide.badgeHint": "Complete that egg’s special route. The badge counts for your whole team.",
   "guide.winWith": "Win with",
   "guide.fullXP": "Full XP",

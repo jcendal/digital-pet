@@ -1,0 +1,165 @@
+from,source,to,destination,v4,proposal,region,v4_success_48_of_20,proposal_success_48_of_20,v4_half_bars,proposal_half_bars
+1-002,Botamon,2-021,Tokomon,natural,win,,20,20,0,0
+1-023,Yukimibotamon,2-034,Moonmon,care,win,,20,20,2,0
+2-001,Algomon,3-045,Labramon,care,win,,20,20,0,0
+2-002,Babydmon,3-003,Agumon Hakase,natural,win,,20,20,0,0
+2-003,Budmon,3-077,ToyAgumon,natural,win,,20,20,0,0
+2-004,Pukamon,3-070,Shakomon,natural,win,,20,20,0,0
+2-005,PetiMeramon,3-014,PicoDevimon,natural,win,,20,20,0,0
+2-008,Gummymon,3-057,Palmon X,care,win,,20,20,0,0
+2-009,Hopmon,3-040,Junkmon,natural,win,,20,20,0,0
+2-011,Capromon,3-043,Kokuwamon X,care,win,,20,20,2,0
+2-012,Chocomon,3-071,Shakomon X,care,coela,digital-ocean,20,20,0,0
+2-013,Koromon,3-007,Betamon,natural,win,,20,20,0,0
+2-013,Koromon,3-010,BushiAgumon,care,journey,,20,20,0,3
+2-015,Mochimon,3-055,Otamamon X,care,win,,20,20,0,0
+2-016,Nyaromon,3-064,Plotmon X,care,gear,gear-savannah,20,20,1,0
+2-016,Nyaromon,3-072,Bakumon,natural,win,,20,20,0,0
+2-017,Pagumon,3-054,Otamamon,natural,win,,20,20,0,0
+2-018,Poromon,3-025,Tailmon,care,gear,gear-savannah,20,20,1,0
+2-018,Poromon,3-060,Pomumon,natural,win,,20,20,0,0
+2-019,Sakuttomon,3-062,Ryudamon,natural,win,,20,20,0,0
+2-020,Tanemon,3-076,Tinkermon,natural,win,,20,20,0,0
+2-021,Tokomon,3-013,Ganimon,natural,journey,,20,20,0,2
+2-021,Tokomon,3-066,Shoutmon,natural,win,,20,20,0,0
+2-022,Tokomon X,3-035,Herissmon,natural,journey,,20,20,0,6
+2-022,Tokomon X,3-061,Renamon X,care,coela,digital-ocean,20,20,0,0
+2-022,Tokomon X,3-067,Sistermon Blanc,natural,gear,gear-savannah,20,20,0,0
+2-023,Tsumemon,3-002,Agumon (Black) X,care,win,,20,20,0,0
+2-024,Tunomon,3-078,V-mon,natural,win,,20,20,0,0
+2-025,Upamon,3-028,Gizamon,natural,win,,20,20,0,0
+2-026,Wanyamon,3-052,Morphomon,natural,win,,20,20,0,0
+2-026,Wanyamon,3-059,Phascomon,natural,journey,,20,20,0,8
+2-027,Yarmon,3-015,DORUmon,natural,win,,20,20,0,0
+2-028,Pyocomon,3-044,Kunemon,natural,win,,20,20,0,0
+2-028,Pyocomon,3-053,Mushmon,natural,journey,,20,20,0,3
+3-004,Agumon X,4-054,Greymon,natural,win,,20,20,0,0
+3-006,Armadimon,4-118,Submarimon,natural,coela,digital-ocean,20,20,0,0
+3-007,Betamon,4-002,Airdramon,natural,journey,,20,20,0,0
+3-007,Betamon,4-034,Drimogemon,win,care,,20,20,0,0
+3-008,Piyomon,4-064,Cockatrimon,natural,gear,gear-savannah,20,20,0,0
+3-009,Blucomon,4-043,Yukidarumon,natural,win,,20,20,0,0
+3-010,BushiAgumon,4-103,Reppamon,care,win,,20,20,0,0
+3-012,Coronamon,4-070,Leomon,natural,care,,20,20,0,0
+3-013,Ganimon,4-111,Shellmon,natural,journey,,20,20,0,0
+3-014,PicoDevimon,4-011,Bakemon,natural,journey,,20,20,0,0
+3-015,DORUmon,4-080,Meramon X,win,care,,20,20,0,0
+3-019,Elecmon,4-043,Yukidarumon,natural,care,,20,20,0,0
+3-019,Elecmon,4-085,Nanimon,win,gear,gear-savannah,20,20,0,0
+3-020,Falcomon,4-096,Peckmon,natural,win,,20,20,0,0
+3-021,Floramon,4-127,Togemon,natural,gear,gear-savannah,20,20,0,0
+3-023,Gabumon X,4-126,Tobucatmon,win,care,,20,20,0,0
+3-024,Gaomon,4-010,Baboongamon,natural,gear,gear-savannah,20,20,0,0
+3-026,Gazimon,4-027,Devidramon,natural,care,,20,20,0,0
+3-027,Ghostmon,4-142,Witchmon,natural,journey,,20,20,0,2
+3-028,Gizamon,4-036,Ebidramon,natural,coela,digital-ocean,20,20,0,0
+3-029,Gomamon,4-032,Rukamon,natural,journey,,20,20,0,0
+3-031,Gottsumon,4-115,Starmon,natural,gear,gear-savannah,20,20,0,0
+3-032,Guilmon,4-012,Baluchimon,win,care,,20,20,0,0
+3-033,Hagurumon,4-078,Mechanorimon,natural,journey,,20,20,0,0
+3-034,Hawkmon,4-064,Cockatrimon,natural,win,,20,20,0,0
+3-035,Herissmon,4-106,Sangloupmon,natural,win,,20,20,0,0
+3-036,Hackmon,4-018,Coredramon (Blue),natural,win,,20,20,0,0
+3-037,Impmon,4-074,MadLeomon,natural,win,,20,20,0,0
+3-039,Jazamon,4-100,Pteranomon X,win,gear,gear-savannah,20,20,0,0
+3-040,Junkmon,4-101,Raremon,natural,win,,20,20,0,0
+3-042,Kokuwamon,4-026,Revolmon,natural,journey,,20,20,0,0
+3-044,Kunemon,4-034,Drimogemon,natural,gear,gear-savannah,20,20,0,0
+3-048,Lopmon X,4-052,Ginryumon,natural,care,,20,20,0,0
+3-048,Lopmon X,4-144,Wizarmon X,win,journey,,20,20,0,0
+3-051,Monodramon,4-101,Raremon,win,care,,20,20,0,0
+3-052,Morphomon,4-105,Gokimon,natural,win,,20,20,0,0
+3-053,Mushmon,4-102,RedVegimon,natural,gear,gear-savannah,20,20,0,0
+3-054,Otamamon,4-129,Tortamon,natural,journey,,20,20,0,0
+3-054,Otamamon,4-141,Whamon,win,care,,20,20,0,0
+3-056,Palmon,4-139,Vegimon,natural,journey,,20,20,0,1
+3-058,Patamon,4-137,Unimon,natural,journey,,20,20,0,0
+3-059,Phascomon,4-110,Shadramon,natural,win,,20,20,0,0
+3-060,Pomumon,4-064,Cockatrimon,natural,gear,gear-savannah,20,20,0,0
+3-063,Plotmon,4-077,Meicoomon,natural,win,,20,20,0,0
+3-065,Sangomon,4-107,Seadramon,natural,coela,digital-ocean,20,20,0,0
+3-066,Shoutmon,4-022,Darcmon,win,care,,20,20,0,0
+3-068,Sunarizamon,4-129,Tortamon,natural,win,,20,20,0,0
+3-069,Swimmon,4-118,Submarimon,natural,coela,digital-ocean,20,20,0,0
+3-070,Shakomon,4-090,Octmon,natural,coela,digital-ocean,20,20,0,0
+3-073,Tentomon,4-066,Kuwagamon,natural,journey,,20,20,0,1
+3-075,Terriermon X,4-033,DORUgamon,natural,care,,20,20,0,0
+3-077,ToyAgumon,4-026,Revolmon,natural,journey,,20,20,0,1
+3-078,V-mon,4-138,V-dramon,natural,win,,20,20,0,0
+3-079,Vorvomon,4-079,Meramon,natural,journey,,20,20,0,0
+3-080,Wormmon,4-110,Shadramon,natural,journey,,20,20,0,0
+3-082,Agumon (Black),4-054,Greymon,natural,journey,,20,20,0,0
+3-085,Renamon,4-069,Lekismon,natural,care,,20,20,0,0
+4-002,Airdramon,5-080,Megadramon,natural,journey,,20,20,0,0
+4-007,Aquilamon,5-043,Garudamon,natural,journey,,20,20,0,0
+4-007,Aquilamon,5-050,Hippogriffomon,journey,win,,20,20,0,0
+4-009,Arresterdramon,5-115,RizeGreymon,finales,journey,,20,20,4,0
+4-011,Bakemon,5-110,Pumpmon,natural,journey,,20,20,0,0
+4-021,Damemon,5-021,Cho-Hakkaimon,natural,journey,,20,20,0,0
+4-023,DarkTyranomon,5-040,Ex-Tyranomon,care,journey,,20,20,0,0
+4-025,Deltamon,5-028,Nanomon,natural,journey,,20,20,0,0
+4-027,Devidramon,5-080,Megadramon,finales,journey,,20,20,9,0
+4-032,Rukamon,5-143,Zudomon,explore,journey,,20,20,0,1
+4-034,Drimogemon,5-045,Giromon,natural,journey,,20,20,0,0
+4-036,Ebidramon,5-082,MegaSeadramon,explore,journey,,20,20,0,0
+4-039,Filmon,5-072,Mametyramon,natural,journey,,20,20,0,0
+4-041,FlareLizamon,5-016,Vritramon,natural,journey,,20,20,0,0
+4-042,Flymon,5-055,Jewelbeemon,natural,journey,,20,20,0,0
+4-043,Yukidarumon,5-022,Crescemon,natural,journey,,20,20,0,0
+4-046,Garurumon,5-018,Cerberumon,natural,journey,,20,20,0,0
+4-047,Tailmon,5-097,Mummymon,star,regionalWin,upside-down-pyramid,8,20,171,0
+4-052,Ginryumon,5-047,Grademon,natural,journey,,20,20,0,0
+4-057,Guardromon,5-080,Megadramon,natural,regionalWin,digital-city,20,20,0,0
+4-059,Hudiemon,5-017,CannonBeemon,natural,regionalWin,digital-city,20,20,0,0
+4-060,Ikkakumon,5-082,MegaSeadramon,natural,regionalWin,digital-ocean,20,20,0,0
+4-062,Kabuterimon,5-101,Okuwamon,natural,regionalWin,digital-forest,20,20,0,0
+4-070,Leomon,5-041,Flaremon,natural,journey,,20,20,0,0
+4-070,Leomon,5-139,WereGarurumon,journey,win,,20,20,0,0
+4-074,MadLeomon,5-011,Baalmon,finales,journey,,20,20,3,0
+4-084,Monochromon,5-040,Ex-Tyranomon,care,journey,,20,20,0,0
+4-088,Numemon,5-039,Etemon,natural,journey,,20,20,0,0
+4-090,Octmon,5-076,MarinChimairamon,natural,journey,,20,20,0,0
+4-091,Orgemon,5-010,Asuramon,natural,regionalWin,tropical-jungle,20,20,0,0
+4-092,Orgemon X,5-072,Mametyramon,natural,journey,,20,20,0,0
+4-101,Raremon,5-065,LoaderLeomon,natural,regionalWin,digital-city,20,20,0,0
+4-101,Raremon,5-093,MetalTyranomon,care,journey,,20,20,0,0
+4-107,Seadramon,5-076,MarinChimairamon,natural,journey,,20,20,0,0
+4-111,Shellmon,5-049,Gusokumon,natural,journey,,20,20,0,0
+4-116,Stingmon,5-055,Jewelbeemon,care,journey,,20,20,0,0
+4-123,Thunderballmon,5-045,Giromon,natural,journey,,20,20,0,0
+4-125,Tobiumon,5-108,Piranimon,natural,care,,20,20,0,0
+4-126,Tobucatmon,5-023,Yatagaramon,natural,journey,,20,20,0,0
+4-127,Togemon,5-014,Blossomon,natural,journey,,20,20,0,0
+4-129,Tortamon,5-148,Scorpiomon,natural,journey,,20,20,0,0
+4-135,Tyranomon,5-131,Triceramon,natural,regionalWin,ancient-dino-region,20,20,0,0
+4-139,Vegimon,5-130,Toropiamon,natural,journey,,20,20,0,0
+4-140,Velgrmon,5-092,MetalFantomon,win,journey,,20,20,0,0
+4-143,Wizarmon,5-098,Vamdemon,natural,journey,,20,20,0,0
+4-143,Wizarmon,5-107,Fantomon,journey,win,,20,20,0,0
+5-012,Beowolfmon,6-083,MagnaGarurumon,natural,win,,20,20,0,0
+5-017,CannonBeemon,6-061,GranKuwagamon,natural,regionalWin,digital-forest,20,20,0,0
+5-019,Cerberumon X,6-020,Baihumon,natural,regionalWin,gear-savannah,20,20,0,0
+5-047,Grademon,6-104,Ouryumon,natural,explore,,20,20,0,0
+5-051,Hisyaryumon,6-098,Nidhoggmon,natural,regionalWin,ancient-dino-region,20,20,0,0
+5-053,KaiserLeomon,6-009,AncientSphinxmon,natural,explore,,20,20,0,0
+5-054,Jazarichmon,6-105,Hououmon,natural,regionalWin,gear-savannah,20,20,0,0
+5-056,Garummon,6-083,MagnaGarurumon,natural,care,,20,20,0,0
+5-057,Chimairamon,6-088,Megidramon,natural,explore,,20,20,0,0
+5-058,Knightmon,6-036,Craniummon,natural,win,,20,20,0,0
+5-063,Lilimon,6-114,Rafflesimon,natural,regionalWin,digital-forest,20,20,0,0
+5-072,Mametyramon,6-094,MetalPiranimon,journey,explore,,20,20,4,0
+5-080,Megadramon,6-095,MetalSeadramon,journey,explore,,20,20,1,0
+5-083,MegaSeadramon X,6-110,Plesiomon X,journey,explore,,20,20,1,0
+5-092,MetalFantomon,6-131,SkullMammon X,journey,explore,,20,20,1,0
+5-093,MetalTyranomon,6-080,Mugendramon,natural,regionalWin,digital-city,20,20,0,0
+5-093,MetalTyranomon,6-088,Megidramon,journey,explore,,20,20,1,0
+5-094,MetalTyranomon X,6-144,WarGreymon X,journey,explore,,20,20,0,0
+5-098,Vamdemon,6-023,Barbamon,journey,care,,20,20,0,0
+5-098,Vamdemon,6-085,BelialVamdemon,natural,explore,,20,20,0,0
+5-103,OmegaShoutmon X,6-002,Alphamon,natural,regionalWin,digital-city,20,20,0,0
+5-120,Shakkoumon,6-146,Vikemon,natural,regionalWin,digital-ocean,20,20,0,0
+5-126,SkullGreymon,6-051,Gaioumon,natural,regionalWin,ancient-dino-region,20,20,0,0
+5-128,Stiffilmon,6-027,BlackWarGreymon X,journey,explore,,20,20,5,0
+5-128,Stiffilmon,6-118,Rasenmon: Fury Mode,natural,regionalWin,ancient-dino-region,20,20,0,0
+5-132,Triceramon X,6-111,PrinceMamemon X,journey,explore,,20,20,1,0
+5-139,WereGarurumon,6-013,Anubimon,journey,explore,,20,20,4,0

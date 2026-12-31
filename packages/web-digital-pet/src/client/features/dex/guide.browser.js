@@ -8,6 +8,7 @@ import {
   freshRoutes,
   PYRAMID,
   previousRoutes,
+  ROUTE_VERSION,
   regionalBranches,
 } from "../../../domain/pet/evolution-routes.ts"
 import { fusionBlocked } from "../../../domain/pet/fusion.ts"
@@ -272,7 +273,7 @@ export const createGuide = ({ navigate, refresh, active }) => {
     const saved = owner?.webXP?.routes
     const adopt = owner && node && canAdoptRoutes(node, saved)
     const progress = adopt
-      ? { ...freshRoutes(), ...saved, version: 4 }
+      ? { ...freshRoutes(), ...saved, version: ROUTE_VERSION }
       : (saved ?? (owner?.webXP ? previousRoutes() : freshRoutes()))
     const legacy = playable && (!pet.routes || adopt)
     const full = playable && Boolean(pet.xp.completion)
@@ -591,7 +592,15 @@ export const createGuide = ({ navigate, refresh, active }) => {
         if (nextTask(route) && nextTask(route).kind !== "care") foot.append(mapAction(route))
         foot.append(button("stop", () => save("stop"), "btn", t("stop")))
       } else {
-        const hint = note(t(route.goal === "hunt" && !route.conditions[1].count ? "huntTrack" : "benefit"))
+        const hint = note(
+          t(
+            route.goal === "hunt" && !route.conditions[1].count
+              ? "huntTrack"
+              : route.goal === "badge" && !route.ready
+                ? "badgeTrack"
+                : "benefit",
+          ),
+        )
         hint.classList.add("benefit")
         panel.append(hint)
         foot.append(action("follow", () => (legacy || tracked ? go("switch") : save("follow", route.id)), "flag"))
