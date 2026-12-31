@@ -4,6 +4,13 @@ Changes to the browser site are recorded here. OpenCode and Cursor releases have
 
 ## [Unreleased]
 
+## [0.22.2] - 2026-12-31
+
+### Changed
+
+- fix(web): open Options on the first tap during a cold load
+
+
 ## [0.22.1] - 2026-12-31
 
 ### Changed
