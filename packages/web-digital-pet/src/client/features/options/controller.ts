@@ -209,17 +209,8 @@ export const initBrowserOptions = async (): Promise<void> => {
     })
     return checking
   }
-  byId("options-button").addEventListener("click", () => {
-    byId("options-status").textContent = ""
-    dialog.showModal()
-    byId("options-button").setAttribute("aria-expanded", "true")
-    dialog.querySelector(".dialog-body")?.scrollTo(0, 0)
-    void refreshAvailability()
-  })
-  dialog.addEventListener("close", () => {
-    byId("options-button").setAttribute("aria-expanded", "false")
-    dismissResult()
-  })
+  byId("options-button").addEventListener("click", () => void refreshAvailability())
+  dialog.addEventListener("close", dismissResult)
   byId("computer-retry").addEventListener("click", () => {
     void refreshAvailability()
   })
@@ -412,6 +403,9 @@ export const initBrowserOptions = async (): Promise<void> => {
   window.addEventListener("digital-pet:save-updated", () => {
     void refreshSettings()
   })
+  // Local options and file imports are usable before the online session resolves.
+  status.textContent = ""
+  dialog.querySelector<HTMLElement>(".dialog-body")!.hidden = false
   await initOnlineAccount(() => Boolean(pairing?.busy || battles?.busy || social?.busy))
   try {
     const module = await import("../pairing/controller.ts")

@@ -236,6 +236,7 @@
   "optionsMarkup.enterTheOtherDeviceSCodeToBring": "Open the game on both devices and enter the other device’s code to bring its save here.",
   "optionsMarkup.thisDevice": "THIS DEVICE",
   "optionsMarkup.loading": "LOADING…",
+  "optionsMarkup.loadFailed": "Options could not load. Reload the page to try again.",
   "optionsMarkup.otherDeviceCode": "OTHER DEVICE CODE",
   "optionsMarkup.request": "REQUEST",
   "optionsMarkup.pairingRequest": "PAIRING REQUEST",

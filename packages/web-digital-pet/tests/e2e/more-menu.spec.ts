@@ -3,6 +3,30 @@ import { openHistory, openOptions } from "./helpers/navigation.ts"
 
 test.use({ locale: "es-ES" })
 
+test("the first tap opens Options while the controller loads and closing cancels the view", async ({ page }) => {
+  const { promise, resolve } = Promise.withResolvers<void>()
+  await page.route("**/features/options/controller.ts*", async (route) => {
+    await promise
+    await route.continue()
+  })
+  await page.goto("http://127.0.0.1:4177/", { waitUntil: "domcontentloaded" })
+  const dialog = page.locator("#options-dialog")
+  try {
+    await openOptions(page)
+    await expect(dialog).toBeVisible()
+    await expect(dialog.locator("#options-status")).toHaveText("CARGANDO…")
+    await expect(dialog.locator("#backup-import")).toBeHidden()
+    await dialog.locator(".dialog-close").click()
+  } finally {
+    resolve()
+  }
+  await expect(dialog.locator(".dialog-body")).not.toHaveAttribute("hidden")
+  await expect(dialog).toBeHidden()
+  await openOptions(page)
+  await expect(dialog.locator("#backup-import")).toBeVisible()
+  await expect(dialog.locator("#options-status")).toBeEmpty()
+})
+
 test("More opens Options and closes on selection, outside taps and Escape", async ({ page }) => {
   await page.goto("/")
   await expect(page.frameLocator('iframe[data-page="sidebar"]').locator("#name")).not.toHaveText("")

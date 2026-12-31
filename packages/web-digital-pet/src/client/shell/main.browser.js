@@ -193,14 +193,12 @@ import { initBrowserTeam } from "../features/team/controller.ts"
   initBrowserTeam().catch((error) => {
     document.getElementById("team-status").textContent = String(error)
   })
+  const optionsStatus = document.getElementById("options-status")
+  optionsStatus.textContent = IntlModule.translate("optionsMarkup.loading")
   import("../features/options/controller.ts")
     .then((module) => module.initBrowserOptions())
-    .catch((error) => {
-      const dialog = document.getElementById("options-dialog")
-      document.getElementById("options-status").textContent = String(error)
-      document.getElementById("options-button").addEventListener("click", () => {
-        if (!dialog.open) dialog.showModal()
-      })
+    .catch(() => {
+      optionsStatus.textContent = IntlModule.translate("optionsMarkup.loadFailed")
     })
   window.addEventListener(
     "load",

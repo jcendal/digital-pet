@@ -236,6 +236,7 @@
   "optionsMarkup.enterTheOtherDeviceSCodeToBring": "Abre o xogo nos dous dispositivos e introduce o código do outro para traer a súa partida aquí.",
   "optionsMarkup.thisDevice": "ESTE DISPOSITIVO",
   "optionsMarkup.loading": "CARGANDO…",
+  "optionsMarkup.loadFailed": "Non se puideron cargar as opcións. Recarga a páxina para tentalo de novo.",
   "optionsMarkup.otherDeviceCode": "CÓDIGO DO OUTRO DISPOSITIVO",
   "optionsMarkup.request": "SOLICITAR",
   "optionsMarkup.pairingRequest": "SOLICITUDE DE VINCULACIÓN",

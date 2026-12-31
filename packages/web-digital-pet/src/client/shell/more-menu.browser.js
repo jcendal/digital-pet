@@ -3,6 +3,16 @@ export const initMoreMenu = () => {
   const button = document.getElementById("more-button")
   const menu = document.getElementById("more-menu")
   const options = document.getElementById("options-dialog")
+  const optionsButton = document.getElementById("options-button")
+  const optionsBody = options.querySelector(".dialog-body")
+  const status = document.getElementById("options-status")
+  optionsBody.hidden = true
+  optionsButton.addEventListener("click", () => {
+    if (!optionsBody.hidden) status.textContent = ""
+    options.showModal()
+    optionsButton.setAttribute("aria-expanded", "true")
+    optionsBody.scrollTo(0, 0)
+  })
   const close = () => {
     const restoreFocus = !menu.hidden && menu.contains(document.activeElement)
     menu.hidden = true
@@ -40,6 +50,7 @@ export const initMoreMenu = () => {
     button.focus()
   })
   options.addEventListener("close", () => {
+    optionsButton.setAttribute("aria-expanded", "false")
     const active = document.activeElement
     if (active === document.body || active.id === "options-button" || options.contains(active)) button.focus()
   })
