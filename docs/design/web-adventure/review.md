@@ -1,5 +1,11 @@
 # Review log · web adventure and XP
 
+## Evolution recovery after reloading the adventure map
+
+- Reproduced a stalled reveal on three WebKit reloads. The save already held the new form and 7 excess XP. The document was visible but lacked window focus, so the reveal never advanced.
+- A pending route evolution now uses the existing adventure visibility check. Other reveals still require focus. The cross-tab lock and the saved evolution remain unchanged.
+- Verified the return to the next choice with 7 XP in an isolated WebKit session. The regression case keeps focus false through reload. All 50 selected WebKit cases passed.
+
 ## Companion screen · web browser saves
 
 - Status and the location button occupy the first row. The second block groups name, stage, attribute and 12 px hygiene and victory indicators. The link opens the current form in the Dex. The egg card triggers the same action as tapping the egg.

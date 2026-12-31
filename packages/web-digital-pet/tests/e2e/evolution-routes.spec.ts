@@ -321,6 +321,8 @@ for (const branch of ["retryRoute", "drawRoute"]) {
     await pick(branch).click()
     if (branch === "drawRoute") {
       await expect(pet.locator(".route-panel")).toHaveCount(0)
+      // A visible WebKit document may have no focus after a reload until the next tap.
+      await page.addInitScript(() => Object.defineProperty(document, "hasFocus", { value: () => false }))
       await page.reload()
     }
     await expect(pet.locator('.route-panel[data-phase="choice"] .route-status')).toContainText(

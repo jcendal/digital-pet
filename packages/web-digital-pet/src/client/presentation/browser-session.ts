@@ -99,6 +99,7 @@ export const sidebar = async (requestedWidth: number) => {
     companion: !battle && !adventuring && !state.pendingEvolution ? companion(state, growthLabel) : undefined,
     decision,
     pending: Boolean(state.pendingEvolution) && !battle && !retry,
+    pendingOnRoute: Boolean(state.onRoute && state.pendingEvolution?.targetNodeId),
     retry: retry && xp && !battle ? { partnerId: xp.partnerId, revision: xp.revision } : undefined,
     food: {
       partnerId: state.partnerId,
