@@ -4,6 +4,13 @@ Changes to the browser site are recorded here. OpenCode and Cursor releases have
 
 ## [Unreleased]
 
+## [0.23.0] - 2026-12-31
+
+### Changed
+
+- feat(web): rebalance evolution requirements and unlock 27 routes with regional badges
+
+
 ## [0.22.2] - 2026-12-31
 
 ### Changed
