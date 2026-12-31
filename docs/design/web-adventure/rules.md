@@ -1,5 +1,9 @@
 # Functional specification · web adventure
 
+The [v4 regional rules](../web-evolution-audit/regional-design.md) change 34 objectives for new forms and allow a confirmed half-bar retry on each refill when another route is ready. A ready tracked destination evolves directly. No eligible route means a free wait. The player confirms retry or a random eligible evolution directly on the adventure map or companion screen. Resume the same step after the debit or reveal.
+
+The [v3 evolution rules](../web-evolution-audit/implementation.md) supersede earlier route counts and selection restrictions. They leave the battle engine, chest odds, adventure lives and XP prices unchanged.
+
 [Brief](implementation-brief.md) · [Code contracts](architecture.md) · [Test catalog](acceptance.md)
 
 The [adventure lives contract](adventure-lives.md) applies to new web routes. In-flight routes created through 0.20.0 retain a single optional shield and advance after ordinary defeats.
@@ -50,7 +54,7 @@ S is preview and departure, F a mandatory fight, C two opponents, R the supply r
 | Draw | 0 | Continue unless finale. Finale ends without star. No free new roll |
 | Retreat | 0 | Close, keep committed balance, no new star, clear route effects, keep cooldown |
 
-**Chest rules for combat 3.** After the 15% boss draw, 85% of routes end at a chest. The chest roll is independent and happens when the final choice commits. Until then show only the two possible reward types at the chest. Commit either XP or the offered form in the receipt before presentation. Preserve existing receipts and pre-combat-3 chest values.
+**Chest rules for combat 3.** New maps draw a 25% boss chance and a 75% chest chance. Previously generated maps retain their outcome. The chest roll is independent and happens when the final choice commits. Until then show only the two possible reward types at the chest. Commit either XP or the offered form in the receipt before presentation. Preserve existing receipts and pre-combat-3 chest values.
 
 | Zone | Base XP | XP added per stage after stage 1 | Last stage with an increase | Maximum XP |
 | --- | ---: | ---: | ---: | ---: |
@@ -58,7 +62,7 @@ S is preview and departure, F a mandatory fight, C two opponents, R the supply r
 | Medium | 36 | 6 | 5 | 60 |
 | Hard | 54 | 9 | 7 | 108 |
 
-Use the active form at the chest. Apply XP through the data award with evolution, carry and mastery. For a companion draw, prefer regional residents of that stage, falling back to the same stage across the catalog. Exclude both team forms and current regional bosses across all zones. Passing gives no substitute XP.
+Use the active form at the chest. Apply XP through the data award with evolution, carry and mastery. For a companion draw, prefer regional residents of that stage, falling back to the same stage across the catalog. Exclude both team forms, current regional bosses and the [reviewed fusion results](../../../packages/digital-pet-core/src/domain/fusion.ts) across all zones. Also exclude the four fusion-only forms from new victory offers. Keep pending offers and existing team members. An opened combat-3 chest counts once per region and form toward completion before settling XP or offering a recruit. Preserve pre-award eligibility even if the opening form evolves. Already rolled offers keep their original pool. Passing gives no substitute XP.
 
 **Recruitment.** Both battle and chest offers require an explicit slot followed by confirmation. Cancel backs out without writing. Passing a battle offer continues the journey and passing a chest offer shows the summary. Confirmation ends the active journey. Only archive the selected occupant, leave the other partner intact and allow filling an empty reserve. Disable reserve placement for a paused journey or pending trial. Validate again in the team transaction.
 

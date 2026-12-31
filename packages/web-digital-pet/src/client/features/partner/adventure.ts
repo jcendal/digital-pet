@@ -169,3 +169,5 @@ export const actAdventure = async (
     }
   } else if (command.kind !== "tick") changed()
 }
+
+export { openRoute }

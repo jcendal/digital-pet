@@ -1,5 +1,6 @@
 import { digitamaArtworkForOrigin } from "@jcendal/digital-pet-animation/render/digitama-artwork.ts"
 import { evolutionPixels, REVEAL_SIZE } from "@jcendal/digital-pet-animation/themes/evolution-field.ts"
+import { fusionPixels } from "@jcendal/digital-pet-animation/themes/fusion-field.ts"
 import { lcdArtworkFrame, type PixelFrame } from "@jcendal/digital-pet-animation/themes/pixel-frame.ts"
 import { VISUAL_THEMES } from "@jcendal/digital-pet-animation/themes/theme.ts"
 import type { VisualThemeId } from "@jcendal/digital-pet-core/config/theme.ts"
@@ -12,6 +13,7 @@ export type RevealSnapshot = {
   readonly nodeId: string
   readonly pose: MonsterFrameName
   readonly origin?: string
+  readonly fusionPartner?: string
 }
 
 const monochrome = ({ nodeId, pose, origin }: RevealSnapshot): PixelFrame | undefined => {
@@ -28,8 +30,17 @@ export const paintEvolution = (
   snapshot: RevealSnapshot,
   theme: VisualThemeId,
   colorFrame?: PixelFrame,
+  otherFrame?: PixelFrame,
 ) => {
-  const pixels = evolutionPixels(snapshot.tick, theme, colorFrame ?? monochrome(snapshot))
+  const first = colorFrame ?? monochrome(snapshot)
+  const pixels = snapshot.fusionPartner
+    ? fusionPixels(
+        snapshot.tick,
+        theme,
+        first,
+        otherFrame ?? monochrome({ ...snapshot, nodeId: snapshot.fusionPartner }),
+      )
+    : evolutionPixels(snapshot.tick, theme, first)
   const runs = new Map<string, string[]>()
   for (let y = 0; y < REVEAL_SIZE; y++) {
     let x = 0

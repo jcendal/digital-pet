@@ -8,10 +8,18 @@ import {
 import { freshRoutes } from "./evolution-routes.ts"
 import { type JourneySave, switchTravelers } from "./experience-upgrade.ts"
 import type { LocalPartnerState, LocalPetState } from "./progress.ts"
+import { archivePartner } from "./progress.ts"
 import { localTeam } from "./team.ts"
 import { tickPartner, type WebPartner } from "./web-experience.ts"
 
-export type Reveal = { partnerId: string; changes: readonly FormChange[]; index: number; tick: number }
+export type Reveal = {
+  resumeTrip?: string
+  partnerId: string
+  changes: readonly FormChange[]
+  index: number
+  tick: number
+  fusion?: { other: string; gauge: number; revision: number }
+}
 export const needsTrial = (partner: WebPartner) => ["queued", "retry"].includes(partner.xp.completion?.trial ?? "")
 
 export const partnerView = (partner: WebPartner, onRoute = false): LocalPartnerState => ({
@@ -53,7 +61,7 @@ export const teamView = ({ owner, trip }: JourneySave, reveal?: Reveal): LocalPe
     ...(change && scene
       ? {
           currentNodeId: change.from,
-          gauge: change.goal,
+          gauge: reveal?.fusion?.gauge ?? change.goal,
           events: principal.events.slice(0, scene.index - scene.changes.length),
         }
       : {}),
@@ -109,12 +117,7 @@ export const changeTeam = (
   }
   const meta = {
     teamRevision: owner.teamRevision + 1,
-    retiredPartners: old
-      ? [
-          ...owner.retiredPartners,
-          { partnerId: old.partnerId, createdAt: old.createdAt, events: old.events, retiredAt: createdAt },
-        ]
-      : owner.retiredPartners,
+    retiredPartners: old ? [...owner.retiredPartners, archivePartner(old, createdAt)] : owner.retiredPartners,
   }
   if (primary)
     return done({

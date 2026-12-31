@@ -1,25 +1,91 @@
 import type { BossVictory } from "@jcendal/digital-pet-core/domain/boss-victory.ts"
 import type { DigimonNode } from "@jcendal/digital-pet-core/domain/digimon-node.ts"
+import { hasNormalBranch } from "@jcendal/digital-pet-core/domain/experience.ts"
+import { fusionFor, fusionOnly } from "@jcendal/digital-pet-core/domain/fusion.ts"
 import { defeatedBossSlot, REGION_BOSS_SLOTS } from "@jcendal/digital-pet-fields/data/bosses.ts"
+import { breedingRoutes } from "./evolution-policy.ts"
+import type { RegionOrigin } from "./regional-badges.ts"
+import { regionalObjectives } from "./regional-objectives.ts"
 
 export type RouteProgress = Readonly<{
-  version: 1
+  version: 1 | 2 | 3 | 4
+  fusion?: true
   care: number
   wins: readonly string[]
   finales: readonly string[]
   target?: string
 }>
-export const freshRoutes = (): RouteProgress => ({ version: 1, care: 0, wins: [], finales: [] })
+export const freshRoutes = (): RouteProgress => ({ version: 4, care: 0, wins: [], finales: [] })
+export const previousRoutes = (): RouteProgress => ({ ...freshRoutes(), version: 1 })
+// Only the web rules exclude these destinations. Keep the device catalog intact.
+export const soloForm = (node: DigimonNode): DigimonNode => {
+  const allowed = (id: string) => !fusionOnly(id)
+  if (
+    node.nextEvolutions.every(allowed) &&
+    !node.evolutionRoutes?.some((r) => !allowed(r.canonicalTargetId ?? r.targetId))
+  )
+    return node
+  return {
+    ...node,
+    nextEvolutions: node.nextEvolutions.filter(allowed),
+    ...(node.evolutionRoutes
+      ? { evolutionRoutes: node.evolutionRoutes.filter((r) => allowed(r.canonicalTargetId ?? r.targetId)) }
+      : {}),
+  }
+}
+
+// Historical targets are readable in snapshots and trip receipts, never selectable.
+export const formerOmegamonParent = (id: string) => id === "6-091" || id === "6-143"
+export const retiredSoloStep = (from: string, to: string, version: RouteProgress["version"]) => {
+  if (to === "7-032") return formerOmegamonParent(from)
+  return (
+    to === "5-105" &&
+    (from === "4-038" || from === "4-116" || (version < 3 && ["4-005", "4-059", "4-118"].includes(from)))
+  )
+}
+
+export const webHasBranch = (node: DigimonNode, progress?: RouteProgress) =>
+  (progress?.version ?? 0) >= 3 && node.stage !== 0
+    ? Boolean(breedingRoutes[node.id]?.length)
+    : hasNormalBranch(soloForm(node))
+
+// Previously terminal forms have no next transition at which to adopt the new tree.
+// They keep mastery until the player explicitly follows one of the new branches.
+export const canAdoptRoutes = (node: DigimonNode, progress?: RouteProgress) =>
+  !webHasBranch(node, progress) && webHasBranch(node, freshRoutes())
 export const PYRAMID = "upside-down-pyramid"
-export type Goal = "natural" | "valor" | "friendship" | "finales" | "explore" | "star"
+export type Goal =
+  | "natural"
+  | "valor"
+  | "friendship"
+  | "finales"
+  | "explore"
+  | "star"
+  | "regional"
+  | "care"
+  | "win"
+  | "journey"
+  | "bond"
+  | "gear"
+  | "coela"
+  | "regionalWin"
+  | "hunt"
+  | "badge"
 export type EvolutionRoute = Readonly<{
   id: string
   goal: Goal
   ready: boolean
-  conditions: readonly { kind: "care" | "wins" | "finales" | "star"; count: number; required: number }[]
+  conditions: readonly {
+    kind: "care" | "wins" | "finales" | "star" | "otherWin" | "hunt" | "badge"
+    count: number
+    required: number
+    region?: string
+    boss?: string
+    badge?: RegionOrigin
+  }[]
 }>
 
-// Authored canonical pairs. A new catalog entry never inherits device hygiene masks.
+// Frozen for forms already in progress under v1/v2. A new catalog entry never inherits device hygiene masks.
 // Leave a natural exit even for forms whose only branches required combat.
 const goals = new Map<string, Goal>()
 const assign = (goal: Goal, pairs: readonly string[]) => {
@@ -102,56 +168,153 @@ assign("finales", [
   "6-024/7-004",
 ])
 
+// Only the matching egg lineage can opt into this extra step. Recruits have no origin.
+export const regionalBranches = [
+  { origin: "savannah", from: "2-024", to: "3-047" },
+  { origin: "aquatic", from: "2-004", to: "3-069" },
+  { origin: "forest", from: "2-020", to: "3-034" },
+  { origin: "machine", from: "2-011", to: "3-040" },
+  { origin: "dragon", from: "2-002", to: "3-051" },
+  { origin: "jungle", from: "2-015", to: "3-080" },
+  { origin: "nightmare", from: "2-005", to: "3-027" },
+  { origin: "dark", from: "2-027", to: "3-083" },
+  { origin: "mystery", from: "2-023", to: "3-026" },
+] as const
+
 export const pyramidStar = (stars: readonly BossVictory[]) =>
   [0, 1].some((slot) => defeatedBossSlot(PYRAMID, slot, stars))
 export const evolutionRoutes = (
   node: DigimonNode,
   progress: RouteProgress = freshRoutes(),
   stars: readonly BossVictory[] = [],
+  originEggId?: string,
+  badges?: ReadonlySet<RegionOrigin>,
 ): EvolutionRoute[] => {
-  const ids = new Set(
-    node.evolutionRoutes
-      ?.filter((r) => r.kind === "normal" || (r.kind === "special" && goals.get(node.id + "/" + r.targetId) === "star"))
-      .map((r) => r.canonicalTargetId ?? r.targetId) ?? node.nextEvolutions,
-  )
-  return Array.from(ids, (id) => {
-    const goal = goals.get(node.id + "/" + id) ?? "natural"
+  const choices = new Map<string, Goal>()
+  if (progress.version >= 3 && node.stage !== 0) {
+    for (const [id, goal] of breedingRoutes[node.id] ?? []) choices.set(id, goal)
+  } else {
+    const targets =
+      node.evolutionRoutes
+        ?.filter(
+          (r) => r.kind === "normal" || (r.kind === "special" && goals.get(node.id + "/" + r.targetId) === "star"),
+        )
+        .map((r) => r.canonicalTargetId ?? r.targetId) ?? node.nextEvolutions
+    for (const id of targets) if (!fusionOnly(id)) choices.set(id, goals.get(node.id + "/" + id) ?? "natural")
+  }
+  const regional = regionalBranches.find((r) => r.from === node.id && r.origin === originEggId)
+  if (regional) choices.set(regional.to, "regional")
+  return Array.from(choices, ([id, goal]) => {
     const conditions: EvolutionRoute["conditions"][number][] = []
+    const objective = progress.version === 4 && regionalObjectives[node.id + "/" + id]
+    if (objective) {
+      if ("badge" in objective) {
+        goal = "badge"
+        conditions.push({
+          kind: "badge",
+          badge: objective.badge,
+          count: Number(badges?.has(objective.badge) ?? false),
+          required: 1,
+        })
+      } else {
+        const { region, slot } = objective
+        conditions.push({ kind: "wins", region, count: Number(progress.wins.includes(region)), required: 1 })
+        if (slot === undefined) {
+          goal = "regionalWin"
+          const other = progress.wins.find((id) => id !== region)
+          conditions.push({
+            kind: "otherWin",
+            ...(other ? { region: other } : {}),
+            count: Number(Boolean(other)),
+            required: 1,
+          })
+        } else {
+          goal = "hunt"
+          const boss = REGION_BOSS_SLOTS[region][slot]
+          if (!boss) throw new Error("Missing regional boss")
+          conditions.push({
+            kind: "hunt",
+            region,
+            boss: boss.nodeId,
+            count: Number(defeatedBossSlot(region, slot, stars)),
+            required: 1,
+          })
+        }
+      }
+    }
+    if (goal === "care" || goal === "bond")
+      conditions.push({
+        kind: "care",
+        count: progress.care,
+        required: goal === "bond" ? (node.stage >= 5 ? 8 : 4) : Math.min(6, node.stage + 1),
+      })
+    if (goal === "journey" || goal === "bond")
+      conditions.push({
+        kind: "finales",
+        count: progress.finales.length,
+        required: goal === "bond" && node.stage >= 5 ? 3 : node.stage >= 5 || goal === "bond" ? 2 : 1,
+      })
+    if (goal === "win")
+      conditions.push({ kind: "wins", count: progress.wins.length, required: node.stage >= 4 ? 2 : 1 })
+    if (goal === "gear" || goal === "coela") {
+      const region = goal === "gear" ? "gear-savannah" : "digital-ocean"
+      conditions.push({ kind: "wins", region, count: Number(progress.wins.includes(region)), required: 1 })
+    }
     if (goal === "valor" || goal === "friendship") conditions.push({ kind: "care", count: progress.care, required: 8 })
     if (goal === "finales" || goal === "valor" || goal === "friendship")
       conditions.push({ kind: "finales", count: progress.finales.length, required: node.stage >= 5 ? 3 : 2 })
-    if (goal === "explore") conditions.push({ kind: "wins", count: progress.wins.length, required: 5 })
+    if (goal === "explore") conditions.push({ kind: "wins", count: progress.wins.length, required: 3 })
     if (goal === "star") conditions.push({ kind: "star", count: Number(pyramidStar(stars)), required: 1 })
     return { id, goal, conditions, ready: conditions.every((c) => c.count >= c.required) }
   })
 }
-export const routeTargets = (node: DigimonNode, progress: RouteProgress, stars: readonly BossVictory[]) =>
-  evolutionRoutes(node, progress, stars)
-    .filter((r) => r.ready && (progress.target ? r.id === progress.target : r.goal !== "star"))
+export const routeTargets = (
+  node: DigimonNode,
+  progress: RouteProgress,
+  stars: readonly BossVictory[],
+  originEggId?: string,
+  badges?: ReadonlySet<RegionOrigin>,
+) =>
+  evolutionRoutes(node, progress, stars, originEggId, badges)
+    .filter((r) => r.ready && !progress.fusion && (!progress.target || r.id === progress.target))
     .map((r) => r.id)
 export const recordVictory = (progress: RouteProgress, region: string, final: boolean): RouteProgress => {
   if (!Object.hasOwn(REGION_BOSS_SLOTS, region)) throw new Error("Unknown region")
   const add = (ids: readonly string[]) => (ids.includes(region) ? ids : [...ids, region])
   return { ...progress, wins: add(progress.wins), finales: final ? add(progress.finales) : progress.finales }
 }
+// V1 finales are a subset of wins. A chest can clear a region on a newly evolved form with no wins.
+export const recordChest = (progress: RouteProgress, region: string): RouteProgress => {
+  if (!Object.hasOwn(REGION_BOSS_SLOTS, region)) throw new Error("Unknown region")
+  if (progress.finales.includes(region)) return progress
+  return { ...progress, version: progress.version === 1 ? 2 : progress.version, finales: [...progress.finales, region] }
+}
 const validRegions = (value: unknown): value is string[] =>
   Array.isArray(value) &&
   value.length <= Object.keys(REGION_BOSS_SLOTS).length &&
   value.every((id) => typeof id === "string" && Object.hasOwn(REGION_BOSS_SLOTS, id)) &&
   new Set(value).size === value.length
-export const validRoutes = (value: unknown, node: DigimonNode): value is RouteProgress => {
+export const validRoutes = (
+  value: unknown,
+  node: DigimonNode,
+  originEggId?: string,
+  historical = false,
+): value is RouteProgress => {
   if (!value || typeof value !== "object") return false
   const p = value as RouteProgress
   return (
-    p.version === 1 &&
-    Object.keys(p).every((k) => ["version", "target", "care", "wins", "finales"].includes(k)) &&
+    (p.version === 1 || p.version === 2 || p.version === 3 || p.version === 4) &&
+    (!("fusion" in p) || (p.fusion === true && !("target" in p) && Boolean(fusionFor(node.id)))) &&
+    Object.keys(p).every((k) => ["version", "target", "fusion", "care", "wins", "finales"].includes(k)) &&
     Number.isInteger(p.care) &&
     p.care >= 0 &&
     p.care <= 8 &&
     validRegions(p.wins) &&
     validRegions(p.finales) &&
-    p.finales.every((id) => p.wins.includes(id)) &&
-    (node.stage !== 0 || (!p.wins.length && !p.care && !p.target)) &&
-    (!("target" in p) || evolutionRoutes(node).some((r) => r.id === p.target))
+    (p.version !== 1 || p.finales.every((id) => p.wins.includes(id))) &&
+    (node.stage !== 0 || (!p.wins.length && !p.finales.length && !p.care && !p.target)) &&
+    (!("target" in p) ||
+      (historical && typeof p.target === "string" && retiredSoloStep(node.id, p.target, p.version)) ||
+      evolutionRoutes(node, p, [], originEggId).some((r) => r.id === p.target))
   )
 }

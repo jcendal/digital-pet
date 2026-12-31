@@ -1,0 +1,39 @@
+.classification .attribute {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+.classification .attribute-icon {
+  width: 12px;
+  height: 12px;
+  aspect-ratio: 1;
+}
+[data-theme="color"] .attribute-icon.data {
+  --pixel-a: #08759c;
+  --pixel-b: #27d8f6;
+}
+[data-theme="color"] .attribute-icon.vaccine {
+  --pixel-a: #144b96;
+  --pixel-b: #4096f5;
+}
+[data-theme="color"] .attribute-icon.virus {
+  --pixel-a: #a32a41;
+  --pixel-b: #fa5557;
+}
+[data-theme="color"] .attribute-icon.free {
+  --pixel-a: #087462;
+  --pixel-b: #27cb8d;
+}
+[data-theme="color"] .attribute-icon.variable {
+  --pixel-a: #793da3;
+  --pixel-b: #cd8afe;
+}
+[data-theme="color"] .attribute-icon.unknown {
+  --pixel-a: #475972;
+  --pixel-b: #889cb1;
+}
+[data-theme="color"] .attribute-icon.noData {
+  --pixel-a: #58657a;
+  --pixel-b: #9baab8;
+}

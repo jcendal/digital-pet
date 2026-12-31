@@ -4,6 +4,7 @@ import { adventureBusy, parseAdventure } from "@jcendal/digital-pet-core/domain/
 import type { BossVictory } from "@jcendal/digital-pet-core/domain/boss-victory.ts"
 import { isEvolutionBattleOpponent } from "@jcendal/digital-pet-core/domain/evolution-battle.ts"
 import type { FoodState } from "@jcendal/digital-pet-core/domain/feeding.ts"
+import { fusionFor } from "@jcendal/digital-pet-core/domain/fusion.ts"
 import { parseHygiene } from "@jcendal/digital-pet-core/domain/hygiene.ts"
 import { isWorldVisit } from "@jcendal/digital-pet-fields/application/world.ts"
 import { isRegionalBossId } from "@jcendal/digital-pet-fields/data/bosses.ts"
@@ -31,13 +32,20 @@ const parseEvents = (value: unknown): LocalPetState["events"] => {
   if (!Array.isArray(value) || value.length < 1 || value.length > 256)
     throw new Error(IntlModule.translate("protocol.theReceivedSaveContainsAnInvalidHistory"))
   let previousTime = 0
+  let previousId = ""
   return value.map((event) => {
     if (!isRecord(event) || !validNodeId(event.currentNodeId) || !validDate(event.createdAt))
       throw new Error(IntlModule.translate("protocol.theReceivedSaveContainsAnInvalidHistory"))
     const timestamp = Date.parse(event.createdAt)
     if (timestamp < previousTime) throw new Error(IntlModule.translate("protocol.theReceivedSaveHasAnUnorderedHistory"))
     previousTime = timestamp
-    return { currentNodeId: event.currentNodeId, createdAt: event.createdAt }
+    const pair = fusionFor(previousId)
+    previousId = event.currentNodeId
+    const form = { currentNodeId: event.currentNodeId, createdAt: event.createdAt }
+    if (event.fusionPartner === undefined) return form
+    if (!pair || pair.other !== event.fusionPartner || pair.result !== event.currentNodeId)
+      throw new Error(IntlModule.translate("protocol.theReceivedSaveContainsAnInvalidHistory"))
+    return { ...form, fusionPartner: pair.other }
   })
 }
 
@@ -51,9 +59,12 @@ export const parsePetTransfer = (input: unknown, maxBytes = MAX_TRANSFER_BYTES):
 }
 
 export type PortableSave = PetTransfer | JourneyTransfer
-export const PORTABLE_VERSION = 6
+export const PORTABLE_VERSION = 8
 export const parsePortableSave = (input: unknown, maxBytes = MAX_TRANSFER_BYTES): PetTransfer | JourneyTransfer => {
-  if (!isRecord(input) || (input.version !== 5 && input.version !== PORTABLE_VERSION))
+  if (
+    !isRecord(input) ||
+    (input.version !== 5 && input.version !== 6 && input.version !== 7 && input.version !== PORTABLE_VERSION)
+  )
     return parsePetTransfer(input, maxBytes)
   if (new TextEncoder().encode(JSON.stringify(input)).byteLength > maxBytes)
     throw new Error(IntlModule.translate("protocol.theReceivedSaveIsTooLarge"))
@@ -194,6 +205,7 @@ const parseCurrentTransfer = (state: Record<string, unknown>): PetTransfer => {
         partner.partnerId.length > 100 ||
         !validDate(partner.createdAt) ||
         !validDate(partner.retiredAt) ||
+        (partner.originEggId !== undefined && !isEggFamilyId(partner.originEggId)) ||
         Date.parse(partner.retiredAt) < Date.parse(partner.createdAt)
       )
         throw new Error(IntlModule.translate("protocol.theReceivedSaveHasAnInvalidArchivedPartner"))
@@ -201,6 +213,7 @@ const parseCurrentTransfer = (state: Record<string, unknown>): PetTransfer => {
         partnerId: partner.partnerId,
         createdAt: partner.createdAt,
         retiredAt: partner.retiredAt,
+        ...(isEggFamilyId(partner.originEggId) ? { originEggId: partner.originEggId } : {}),
         events: parseEvents(partner.events),
       }
     })

@@ -298,6 +298,7 @@ export const routeMap = (
       const accessible = paths[i]?.reachable !== false
       const choice = linked ? 0 : i
       const tile = active && accessible && select ? action("node-" + choice, "", () => select(choice)) : element("div")
+      if (panel.dataset.phase === "decision" && index === trip?.step && accessible) tile.classList.add("route-upcoming")
       if (!accessible) tile.classList.add("bypassed")
       tile.classList.add("route-tile")
       if (tile instanceof HTMLButtonElement && option && fullShelter(option, effects)) tile.disabled = true

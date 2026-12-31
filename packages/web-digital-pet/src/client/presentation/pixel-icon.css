@@ -1,0 +1,56 @@
+.pixel-icon {
+  --pixel-k: #26341d;
+  --pixel-a: #455433;
+  --pixel-b: #94a67d;
+  --pixel-w: #bac79a;
+  --pixel-g: #425431;
+  --pixel-r: #425431;
+  flex: none;
+  display: block;
+}
+[data-theme="color"] .pixel-icon {
+  --pixel-k: #10243c;
+  --pixel-w: #fcfcf6;
+  --pixel-a: #cf7713;
+  --pixel-b: #ffcf4c;
+  --pixel-g: #318452;
+  --pixel-r: #157698;
+}
+.pixel-icon.unearned {
+  --pixel-k: #52623c;
+  --pixel-a: #849569;
+  --pixel-b: #aab88a;
+  --pixel-r: #93a57a;
+  --pixel-g: #52623c;
+}
+[data-theme="color"] .pixel-icon.unearned {
+  --pixel-k: #637e93;
+  --pixel-a: #9db3c4;
+  --pixel-b: #d0dfe9;
+  --pixel-r: #b0c4d2;
+  --pixel-g: #526d86;
+  --pixel-w: #eff4fa;
+}
+
+.arena .breeding-notice {
+  position: absolute;
+  z-index: 5;
+  inset: 5% auto auto 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: max-content;
+  max-width: 95%;
+  padding: 5px 8px;
+  background: var(--lcd);
+  color: var(--ink);
+  border: 2px solid currentColor;
+  font-size: var(--ui-type-label);
+  pointer-events: none;
+}
+.arena .breeding-notice .regional-medal {
+  width: 16px;
+  height: 18px;
+  margin: 0;
+}

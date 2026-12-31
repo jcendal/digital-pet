@@ -29,12 +29,15 @@ test("Dex separates special evolution routes and shows regional goals instead of
   await expect(wereGarurumon).toContainText("0 / 2")
   await expect(normal).not.toContainText("0/1/2")
   await expect(normal.getByRole("button", { name: /Orochimon/ })).toHaveCount(0)
-  await normal.locator('[data-action="archive"]').click()
-  await expect(normal.getByRole("button", { name: /Orochimon/ })).toBeVisible()
+  await expect(normal.locator('[data-action="archive"]')).toHaveCount(0)
+  await expect(normal.locator(".record:visible")).toHaveCount(4)
+  await normal.locator(".more-routes summary").click()
+  await expect(normal.locator(".record:visible")).toHaveCount(6)
+  await expect(normal.getByRole("button", { name: /Orochimon/ })).toHaveCount(0)
   await expect(normal.locator('[data-action="follow"]')).toHaveCount(0)
 })
 
-test("Lopmon's Dex route leads to Turuiemon and exposes Antylamon's actual requirements", async ({ page }) => {
+test("Lopmon’s Dex shows Andiramon as the classic path and rewards an adventure with Rapidmon", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   const now = Date.now()
   const createdAt = new Date(now).toISOString()
@@ -48,7 +51,7 @@ test("Lopmon's Dex route leads to Turuiemon and exposes Antylamon's actual requi
         lastTickAt: now,
         gauge: 0,
         isTerminal: false,
-        events: ["3-047", "4-131", "5-006"].map((currentNodeId) => ({ currentNodeId, createdAt })),
+        events: ["3-047", "4-131", "5-006", "5-112"].map((currentNodeId) => ({ currentNodeId, createdAt })),
       },
     },
     "/dex?selected=3-047",
@@ -59,7 +62,8 @@ test("Lopmon's Dex route leads to Turuiemon and exposes Antylamon's actual requi
   await expect(dex.locator(".detail-name h2")).toHaveText("Turuiemon")
   await dex.locator('[data-action="detail"]').click()
   const antylamon = dex.getByRole("button", { name: /Antylamon|Andiramon/ })
-  await expect(antylamon).toContainText(/Finales en distintas regiones/i)
+  await expect(antylamon).toContainText("Solo XP")
+  await expect(dex.getByRole("button", { name: /Rapidmon/ })).toContainText("Regiones completadas")
   await expect(dex.locator('[data-action="follow"]')).toHaveCount(0)
   await page.setViewportSize({ width: 320, height: 700 })
   expect(await antylamon.evaluate((node) => node.scrollWidth <= node.clientWidth)).toBe(true)

@@ -120,6 +120,7 @@ export const parseOffer = (x: unknown): Offer => {
     })
     const progress = { rules, revision, xp, ...(routes ? { routes } : {}) }
     if (
+      progress.routes?.fusion ||
       progress.xp.completion ||
       progress.xp.excess ||
       progress.xp.held ||

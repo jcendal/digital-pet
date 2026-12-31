@@ -1,0 +1,651 @@
+id,jp,en,stage,origin,parents,exits,xp_exits,regional_eggs,boss_in,possible_chest_in,same_reference,flags,p_xp_starter,p_xp_savannah,p_xp_aquatic,p_xp_forest,p_xp_machine,p_xp_dragon,p_xp_jungle,p_xp_nightmare,p_xp_dark,p_xp_mystery
+0-001,Digitama,Digiegg,0,classic,0,31,31,,,,,,0,0,0,0,0,0,0,0,0,0
+1-001,Algomon,Argomon,1,classic,1,1,1,,,tropical-jungle|wasteland|vamdemon-castle|upside-down-pyramid,,,0,0,0,0,0,0,0,0,0,0
+1-002,Botamon,Botamon,1,regional,2,2,2,starter,,village-of-beginnings|gear-savannah|tropical-jungle|vamdemon-castle|upside-down-pyramid,,,1,0,0,0,0,0,0,0,0,0
+1-003,Chicomon,Chibomon,1,classic,1,1,1,,,ancient-dino-region|tropical-jungle|vamdemon-castle|upside-down-pyramid,,,0,0,0,0,0,0,0,0,0,0
+1-004,Choromon,Choromon,1,regional,2,1,1,machine,,digital-city|tropical-jungle|wasteland|vamdemon-castle|upside-down-pyramid,,,0,0,0,0,1,0,0,0,0,0
+1-005,Cocomon,Conomon,1,classic,1,1,1,,,village-of-beginnings|gear-savannah|tropical-jungle|vamdemon-castle|upside-down-pyramid,,,0,0,0,0,0,0,0,0,0,0
+1-006,Cotsucomon,Cotsucomon,1,classic,1,1,1,,,village-of-beginnings|digital-city|tropical-jungle|vamdemon-castle|upside-down-pyramid,,,0,0,0,0,0,0,0,0,0,0
+1-007,Dodomon,Dodomon,1,classic,1,1,1,,,village-of-beginnings|gear-savannah|tropical-jungle|vamdemon-castle|upside-down-pyramid,,,0,0,0,0,0,0,0,0,0,0
+1-008,Fufumon,Fufumon,1,classic,1,1,1,,,village-of-beginnings|ancient-dino-region|tropical-jungle|vamdemon-castle|upside-down-pyramid,,,0,0,0,0,0,0,0,0,0,0
+1-009,Kiimon,Keemon,1,regional,2,1,1,dark,,village-of-beginnings|tropical-jungle|wasteland|vamdemon-castle|upside-down-pyramid,,,0,0,0,0,0,0,0,0,1,0
+1-010,Ketomon,Ketomon,1,classic,1,1,1,,,digital-city|tropical-jungle|vamdemon-castle|upside-down-pyramid,,,0,0,0,0,0,0,0,0,0,0
+1-011,Kuramon,Kuramon,1,regional,2,1,1,mystery,,village-of-beginnings|tropical-jungle|vamdemon-castle|upside-down-pyramid,,,0,0,0,0,0,0,0,0,0,1
+1-012,Mokumon,Mokumon,1,regional,2,1,1,nightmare,,tropical-jungle|wasteland|vamdemon-castle|upside-down-pyramid,,,0,0,0,0,0,0,0,1,0,0
+1-013,Nyokimon,Nyokimon,1,classic,1,2,2,,,digital-forest|tropical-jungle|vamdemon-castle|upside-down-pyramid,,,0,0,0,0,0,0,0,0,0,0
+1-014,Bubbmon,Pabumon,1,regional,2,1,1,jungle,,gear-savannah|tropical-jungle|vamdemon-castle|upside-down-pyramid,,,0,0,0,0,0,0,1,0,0,0
+1-015,Petitmon,Petitmon,1,regional,2,1,1,dragon,,village-of-beginnings|ancient-dino-region|tropical-jungle|vamdemon-castle|upside-down-pyramid,,,0,0,0,0,0,1,0,0,0,0
+1-016,Pitchmon,Pichimon,1,regional,2,1,1,aquatic,,digital-ocean|tropical-jungle|vamdemon-castle|upside-down-pyramid,,,0,0,1,0,0,0,0,0,0,0
+1-017,Poyomon,Poyomon,1,classic,1,1,1,,,village-of-beginnings|tropical-jungle|vamdemon-castle|upside-down-pyramid,,,0,0,0,0,0,0,0,0,0,0
+1-018,Punimon,Punimon,1,regional,2,1,1,savannah,,village-of-beginnings|gear-savannah|tropical-jungle|vamdemon-castle|upside-down-pyramid,,,0,1,0,0,0,0,0,0,0,0
+1-019,Pururumon,Pururumon,1,classic,1,1,1,,,digital-forest|tropical-jungle|vamdemon-castle|upside-down-pyramid,,,0,0,0,0,0,0,0,0,0,0
+1-020,Puttimon,Puttimon,1,classic,1,1,1,,,village-of-beginnings|tropical-jungle|vamdemon-castle|upside-down-pyramid,,,0,0,0,0,0,0,0,0,0,0
+1-021,Sakumon,Sakumon,1,classic,1,1,1,,,village-of-beginnings|digital-city|tropical-jungle|vamdemon-castle|upside-down-pyramid,,,0,0,0,0,0,0,0,0,0,0
+1-022,Tsubumon,Tsubumon,1,classic,1,1,1,,,digital-ocean|tropical-jungle|vamdemon-castle|upside-down-pyramid,,,0,0,0,0,0,0,0,0,0,0
+1-023,Yukimibotamon,YukimiBotamon,1,classic,1,2,2,,,village-of-beginnings|tropical-jungle|vamdemon-castle|upside-down-pyramid,,,0,0,0,0,0,0,0,0,0,0
+1-024,Yuramon,Yuramon,1,regional,2,1,1,forest,,village-of-beginnings|digital-forest|tropical-jungle|vamdemon-castle|upside-down-pyramid,,,0,0,0,1,0,0,0,0,0,0
+1-025,Zerimon,Zerimon,1,classic,1,1,1,,,village-of-beginnings|gear-savannah|tropical-jungle|vamdemon-castle|upside-down-pyramid,,,0,0,0,0,0,0,0,0,0,0
+1-026,Zurumon,Zurumon,1,classic,1,1,1,,,village-of-beginnings|tropical-jungle|wasteland|vamdemon-castle|upside-down-pyramid,,,0,0,0,0,0,0,0,0,0,0
+1-027,Chibickmon,Chibickmon,1,classic,1,1,1,,,village-of-beginnings|digital-city|tropical-jungle|vamdemon-castle|upside-down-pyramid,,,0,0,0,0,0,0,0,0,0,0
+1-028,Dokimon,Dokimon,1,classic,1,1,1,,,village-of-beginnings|tropical-jungle|vamdemon-castle|upside-down-pyramid,,,0,0,0,0,0,0,0,0,0,0
+1-029,Jyarimon,Jyarimon,1,classic,1,1,1,,,ancient-dino-region|tropical-jungle|vamdemon-castle|upside-down-pyramid,,,0,0,0,0,0,0,0,0,0,0
+1-030,Relemon,Relemon,1,classic,1,1,1,,,village-of-beginnings|gear-savannah|tropical-jungle|vamdemon-castle|upside-down-pyramid,,,0,0,0,0,0,0,0,0,0,0
+1-031,Sunamon,Sandmon,1,classic,1,1,1,,,village-of-beginnings|gear-savannah|tropical-jungle|vamdemon-castle|upside-down-pyramid,,,0,0,0,0,0,0,0,0,0,0
+2-001,Algomon,Argomon,2,classic,1,3,3,,,wasteland|vamdemon-castle|upside-down-pyramid,,,0,0,0,0,0,0,0,0,0,0
+2-002,Babydmon,Bebydomon,2,regional,1,4,3,dragon,,village-of-beginnings|ancient-dino-region|vamdemon-castle|upside-down-pyramid,,,0,0,0,0,0,1,0,0,0,0
+2-003,Budmon,Budmon,2,classic,1,1,1,,,village-of-beginnings|digital-forest|tropical-jungle|vamdemon-castle|upside-down-pyramid,,,0,0,0,0,0,0,0,0,0,0
+2-004,Pukamon,Bukamon,2,regional,1,7,6,aquatic,,digital-ocean|vamdemon-castle|upside-down-pyramid,,wide,0,0,1,0,0,0,0,0,0,0
+2-005,PetiMeramon,DemiMeramon,2,regional,1,6,5,nightmare,,wasteland|vamdemon-castle|upside-down-pyramid,,wide,0,0,0,0,0,0,0,1,0,0
+2-006,Chibimon,DemiVeemon,2,classic,1,1,1,,,village-of-beginnings|ancient-dino-region|vamdemon-castle|upside-down-pyramid,,,0,0,0,0,0,0,0,0,0,0
+2-007,Dorimon,Dorimon,2,classic,1,2,2,,,village-of-beginnings|gear-savannah|vamdemon-castle|upside-down-pyramid,,,0,0,0,0,0,0,0,0,0,0
+2-008,Gummymon,Gummymon,2,classic,1,4,4,,,village-of-beginnings|gear-savannah|vamdemon-castle|upside-down-pyramid,,,0,0,0,0,0,0,0,0,0,0
+2-009,Hopmon,Hopmon,2,classic,1,3,3,,,digital-city|vamdemon-castle|upside-down-pyramid,,,0,0,0,0,0,0,0,0,0,0
+2-010,Kakkinmon,Kakkinmon,2,classic,1,1,1,,,village-of-beginnings|digital-city|vamdemon-castle|upside-down-pyramid,,,0,0,0,0,0,0,0,0,0,0
+2-011,Capromon,Kapurimon,2,regional,1,6,5,machine,,digital-city|wasteland|vamdemon-castle|upside-down-pyramid,,wide,0,0,0,0,1,0,0,0,0,0
+2-012,Chocomon,Kokomon,2,classic,1,4,4,,,village-of-beginnings|gear-savannah|vamdemon-castle|upside-down-pyramid,,,0,0,0,0,0,0,0,0,0,0
+2-013,Koromon,Koromon,2,regional,1,5,5,starter,,village-of-beginnings|vamdemon-castle|upside-down-pyramid,,wide,0.5,0,0,0,0,0,0,0,0,0
+2-014,Kyokyomon,Kyokyomon,2,classic,1,1,1,,,village-of-beginnings|ancient-dino-region|vamdemon-castle|upside-down-pyramid,,,0,0,0,0,0,0,0,0,0,0
+2-015,Mochimon,Motimon,2,regional,1,5,4,jungle,,gear-savannah|vamdemon-castle|upside-down-pyramid,,wide,0,0,0,0,0,0,1,0,0,0
+2-016,Nyaromon,Nyaromon,2,classic,1,3,3,,,village-of-beginnings|vamdemon-castle|upside-down-pyramid,,,0,0,0,0,0,0,0,0,0,0
+2-017,Pagumon,Pagumon,2,classic,1,3,3,,,village-of-beginnings|wasteland|vamdemon-castle|upside-down-pyramid,,,0,0,0,0,0,0,0,0,0,0
+2-018,Poromon,Poromon,2,classic,1,6,6,,,digital-forest|vamdemon-castle|upside-down-pyramid,,wide,0,0,0,0,0,0,0,0,0,0
+2-019,Sakuttomon,Sakuttomon,2,classic,1,3,3,,,village-of-beginnings|digital-city|vamdemon-castle|upside-down-pyramid,,,0,0,0,0,0,0,0,0,0,0
+2-020,Tanemon,Tanemon,2,regional,1,5,4,forest,,village-of-beginnings|digital-forest|tropical-jungle|vamdemon-castle|upside-down-pyramid,,wide,0,0,0,1,0,0,0,0,0,0
+2-021,Tokomon,Tokomon,2,classic,1,4,4,,,village-of-beginnings|vamdemon-castle|upside-down-pyramid,,,0,0,0,0,0,0,0,0,0,0
+2-022,Tokomon X,Tokomon X,2,classic,1,4,4,,,village-of-beginnings|vamdemon-castle|upside-down-pyramid,,,0,0,0,0,0,0,0,0,0,0
+2-023,Tsumemon,Tsumemon,2,regional,1,2,1,mystery,,village-of-beginnings|vamdemon-castle|upside-down-pyramid,,,0,0,0,0,0,0,0,0,0,1
+2-024,Tunomon,Tsunomon,2,regional,1,3,2,savannah,,village-of-beginnings|gear-savannah|vamdemon-castle|upside-down-pyramid,,,0,1,0,0,0,0,0,0,0,0
+2-025,Upamon,Upamon,2,classic,1,6,6,,,digital-ocean|vamdemon-castle|upside-down-pyramid,,wide,0,0,0,0,0,0,0,0,0,0
+2-026,Wanyamon,Wanyamon,2,regional,1,6,6,starter,,gear-savannah|vamdemon-castle|upside-down-pyramid,,wide,0.5,0,0,0,0,0,0,0,0,0
+2-027,Yarmon,Yaamon,2,regional,1,8,7,dark,,village-of-beginnings|wasteland|vamdemon-castle|upside-down-pyramid,,wide,0,0,0,0,0,0,0,0,1,0
+2-028,Pyocomon,Yokomon,2,classic,1,4,4,,,digital-forest|vamdemon-castle|upside-down-pyramid,,,0,0,0,0,0,0,0,0,0,0
+2-029,Bibimon,Bibimon,2,classic,1,1,1,,,village-of-beginnings|gear-savannah|vamdemon-castle|upside-down-pyramid,,,0,0,0,0,0,0,0,0,0,0
+2-030,Gigimon,Gigimon,2,classic,1,1,1,,,ancient-dino-region|vamdemon-castle|upside-down-pyramid,,,0,0,0,0,0,0,0,0,0,0
+2-031,Goromon,Tumblemon,2,classic,1,1,1,,,village-of-beginnings|gear-savannah|vamdemon-castle|upside-down-pyramid,,,0,0,0,0,0,0,0,0,0,0
+2-032,Hiyarimon,Hiyarimon,2,classic,1,1,1,,,village-of-beginnings|digital-ocean|vamdemon-castle|upside-down-pyramid,,,0,0,0,0,0,0,0,0,0,0
+2-033,Minomon,Minomon,2,unlinked,0,1,1,,,village-of-beginnings|tropical-jungle|vamdemon-castle|upside-down-pyramid,,no-parent,0,0,0,0,0,0,0,0,0,0
+2-034,Moonmon,Moonmon,2,unlinked,0,0,0,,,village-of-beginnings|wasteland|vamdemon-castle|upside-down-pyramid,,no-parent|early-end,0,0,0,0,0,0,0,0,0,0
+2-035,Pickmon,Pickmon,2,classic,1,1,1,,,village-of-beginnings|digital-city|vamdemon-castle|upside-down-pyramid,,,0,0,0,0,0,0,0,0,0,0
+2-036,Pokomon,Viximon,2,classic,1,1,1,,,village-of-beginnings|gear-savannah|vamdemon-castle|upside-down-pyramid,,,0,0,0,0,0,0,0,0,0,0
+2-037,Sunmon,Sunmon,2,unlinked,0,0,0,,,village-of-beginnings|digital-forest|vamdemon-castle|upside-down-pyramid,,no-parent|early-end,0,0,0,0,0,0,0,0,0,0
+3-001,Agumon,Agumon,3,regional,2,16,15,starter,,village-of-beginnings|gear-savannah|digital-ocean|digital-city|ancient-dino-region|wasteland,,wide,0.1,0,0,0,0,0,0,0,0,0
+3-002,Agumon (Black) X,Agumon (Black) X,3,regional,1,2,2,dark,,ancient-dino-region,,,0,0,0,0,0,0,0,0,0.142857143,0
+3-003,Agumon Hakase,Agumon Expert,3,regional,1,2,2,dragon,,ancient-dino-region,,,0,0,0,0,0,0.333333333,0,0,0,0
+3-004,Agumon X,Agumon X,3,classic,1,2,2,,,gear-savannah|digital-city,,,0,0,0,0,0,0,0,0,0,0
+3-005,Algomon,Argomon,3,classic,1,3,3,,,wasteland,,,0,0,0,0,0,0,0,0,0,0
+3-006,Armadimon,Armadillomon,3,classic,1,3,3,,,gear-savannah|digital-ocean,,,0,0,0,0,0,0,0,0,0,0
+3-007,Betamon,Betamon,3,regional,1,5,5,starter,,gear-savannah|digital-ocean,,wide,0.1,0,0,0,0,0,0,0,0,0
+3-008,Piyomon,Biyomon,3,regional,2,13,13,forest,,village-of-beginnings|gear-savannah|digital-forest|tropical-jungle,,wide,0,0,0,0.25,0,0,0,0,0,0
+3-009,Blucomon,Bulucomon,3,classic,1,9,9,,,digital-ocean|ancient-dino-region,,wide,0,0,0,0,0,0,0,0,0,0
+3-010,BushiAgumon,BushiAgumon,3,regional,1,3,3,starter,,village-of-beginnings,,,0.1,0,0,0,0,0,0,0,0,0
+3-011,Candmon,Candlemon,3,regional,1,5,5,nightmare,,wasteland,,wide,0,0,0,0,0,0,0,0.2,0,0
+3-012,Coronamon,Coronamon,3,regional,2,3,3,starter|aquatic,,ancient-dino-region,,,0.0833333333,0,0.166666667,0,0,0,0,0,0,0
+3-013,Ganimon,Crabmon,3,regional,1,6,6,aquatic,,digital-ocean,,wide,0,0,0.166666667,0,0,0,0,0,0,0
+3-014,PicoDevimon,DemiDevimon,3,regional,1,5,5,nightmare,,digital-forest|wasteland|vamdemon-castle,,wide,0,0,0,0,0,0,0,0.2,0,0
+3-015,DORUmon,Dorumon,3,classic,2,2,2,,,village-of-beginnings|gear-savannah|ancient-dino-region|wasteland,,,0,0,0,0,0,0,0,0,0,0
+3-016,Dracomon,Dracomon,3,regional,1,3,3,dragon,,ancient-dino-region,,,0,0,0,0,0,0.333333333,0,0,0,0
+3-017,Dracomon X,Dracomon X,3,unlinked,0,2,2,,,ancient-dino-region,,no-parent,0,0,0,0,0,0,0,0,0,0
+3-018,Duskmon,Duskmon,3,unlinked,0,4,4,,,wasteland|vamdemon-castle,4-035,no-parent|variant,0,0,0,0,0,0,0,0,0,0
+3-019,Elecmon,Elecmon,3,regional,1,5,5,savannah,,gear-savannah|digital-ocean|digital-city,,wide,0,0.5,0,0,0,0,0,0,0,0
+3-020,Falcomon,Falcomon,3,classic,1,3,3,,,digital-forest,,,0,0,0,0,0,0,0,0,0,0
+3-021,Floramon,Floramon,3,classic,1,6,6,,,digital-forest|tropical-jungle,,wide,0,0,0,0,0,0,0,0,0,0
+3-022,Gabumon,Gabumon,3,regional,2,13,12,savannah,,village-of-beginnings|gear-savannah|digital-forest|digital-city,,wide,0,0.5,0,0,0,0,0,0,0,0
+3-023,Gabumon X,Gabumon X,3,classic,1,2,2,,,gear-savannah|digital-city,,,0,0,0,0,0,0,0,0,0,0
+3-024,Gaomon,Gaomon,3,regional,1,5,5,starter,,gear-savannah|ancient-dino-region|tropical-jungle,,wide,0.0833333333,0,0,0,0,0,0,0,0,0
+3-025,Tailmon,Gatomon,3,classic,1,2,2,,,village-of-beginnings|gear-savannah|wasteland,4-047,variant,0,0,0,0,0,0,0,0,0,0
+3-026,Gazimon,Gazimon,3,regional,2,7,7,mystery,,gear-savannah|digital-forest|wasteland|upside-down-pyramid,,wide,0,0,0,0,0,0,0,0,0,0
+3-027,Ghostmon,Ghostmon,3,regional,3,7,7,nightmare,,wasteland,,wide,0,0,0,0,0,0,0,0,0,0
+3-028,Gizamon,Gizamon,3,regional,3,10,10,starter,,digital-ocean|upside-down-pyramid,,wide,0.0833333333,0,0,0,0,0,0,0,0,0
+3-029,Gomamon,Gomamon,3,regional,1,6,6,aquatic,,digital-ocean,,wide,0,0,0.166666667,0,0,0,0,0,0,0
+3-030,Gomamon X,Gomamon X,3,regional,1,2,2,dark,,digital-ocean,,,0,0,0,0,0,0,0,0,0.142857143,0
+3-031,Gottsumon,Gotsumon,3,regional,2,4,4,jungle|nightmare,,gear-savannah|digital-city|wasteland|upside-down-pyramid,,,0,0,0,0,0,0,0.25,0.2,0,0
+3-032,Guilmon,Guilmon,3,regional,3,6,6,starter,,village-of-beginnings|gear-savannah|digital-ocean|digital-city|ancient-dino-region,,wide,0.1,0,0,0,0,0,0,0,0,0
+3-033,Hagurumon,Hagurumon,3,regional,1,6,6,machine,,digital-city,,wide,0,0,0,0,0.2,0,0,0,0,0
+3-034,Hawkmon,Hawkmon,3,regional,2,3,3,forest,,digital-forest,,,0,0,0,0,0,0,0,0,0,0
+3-035,Herissmon,Herissmon,3,classic,1,6,6,,,gear-savannah,,wide,0,0,0,0,0,0,0,0,0,0
+3-036,Hackmon,Huckmon,3,regional,2,3,3,dragon,,village-of-beginnings|digital-city,,,0,0,0,0,0,0.333333333,0,0,0,0
+3-037,Impmon,Impmon,3,regional,2,4,4,machine|dark,,wasteland|vamdemon-castle|upside-down-pyramid,,,0,0,0,0,0.2,0,0,0,0.142857143,0
+3-038,Impmon X,Impmon X,3,regional,1,2,2,dark,,wasteland|vamdemon-castle,,,0,0,0,0,0,0,0,0,0.142857143,0
+3-039,Jazamon,Jazamon,3,classic,1,9,9,,,digital-city,,wide,0,0,0,0,0,0,0,0,0,0
+3-040,Junkmon,Junkmon,3,regional,2,3,3,machine,,digital-city,,,0,0,0,0,0,0,0,0,0,0
+3-041,Keramon X,Keramon X,3,regional,1,1,1,mystery,,upside-down-pyramid,,,0,0,0,0,0,0,0,0,0,1
+3-042,Kokuwamon,Kokuwamon,3,regional,1,5,5,machine,,digital-city,,wide,0,0,0,0,0.2,0,0,0,0,0
+3-043,Kokuwamon X,Kokuwamon X,3,regional,1,1,1,dark,,digital-city|tropical-jungle,,,0,0,0,0,0,0,0,0,0.142857143,0
+3-044,Kunemon,Kunemon,3,classic,1,5,5,,,gear-savannah|tropical-jungle,,wide,0,0,0,0,0,0,0,0,0,0
+3-045,Labramon,Labramon,3,classic,1,3,3,,,gear-savannah|wasteland,,,0,0,0,0,0,0,0,0,0,0
+3-046,Lalamon,Lalamon,3,regional,2,1,1,jungle,,gear-savannah|digital-forest|tropical-jungle,,,0,0,0,0,0,0,0.25,0,0,0
+3-047,Lopmon,Lopmon,3,regional,2,1,1,savannah,,gear-savannah,,,0,0,0,0,0,0,0,0,0,0
+3-048,Lopmon X,Lopmon X,3,classic,1,2,2,,,gear-savannah,,,0,0,0,0,0,0,0,0,0,0
+3-049,Ludomon,Ludomon,3,classic,1,2,2,,,digital-city,,,0,0,0,0,0,0,0,0,0,0
+3-050,Lunamon,Lunamon,3,regional,2,2,2,starter|aquatic,,digital-ocean,,,0.0833333333,0,0.166666667,0,0,0,0,0,0,0
+3-051,Monodramon,Monodramon,3,regional,2,3,3,dragon,,gear-savannah|digital-city|ancient-dino-region,,,0,0,0,0,0,0,0,0,0,0
+3-052,Morphomon,Morphomon,3,regional,1,3,3,starter,,gear-savannah|tropical-jungle,,,0.0833333333,0,0,0,0,0,0,0,0,0
+3-053,Mushmon,Mushroomon,3,classic,1,5,5,,,gear-savannah|digital-forest|tropical-jungle,,wide,0,0,0,0,0,0,0,0,0,0
+3-054,Otamamon,Otamamon,3,regional,1,7,7,jungle,,gear-savannah|digital-ocean,,wide,0,0,0,0,0,0,0.25,0,0,0
+3-055,Otamamon X,Otamamon X,3,regional,1,1,1,dark,,digital-ocean,,,0,0,0,0,0,0,0,0,0.142857143,0
+3-056,Palmon,Palmon,3,regional,2,13,13,forest,,gear-savannah|digital-forest|tropical-jungle,,wide,0,0,0,0.25,0,0,0,0,0,0
+3-057,Palmon X,Palmon X,3,classic,1,3,3,,,gear-savannah|tropical-jungle,,,0,0,0,0,0,0,0,0,0,0
+3-058,Patamon,Patamon,3,classic,2,9,9,,,village-of-beginnings|gear-savannah|digital-forest|tropical-jungle,,wide,0,0,0,0,0,0,0,0,0,0
+3-059,Phascomon,Phascomon,3,regional,1,4,4,machine,,wasteland|vamdemon-castle,,,0,0,0,0,0.2,0,0,0,0,0
+3-060,Pomumon,Pomumon,3,regional,2,3,3,forest,,digital-forest|tropical-jungle,,,0,0,0,0.25,0,0,0,0,0,0
+3-061,Renamon X,Renamon X,3,unlinked,0,2,2,,,gear-savannah,,no-parent,0,0,0,0,0,0,0,0,0,0
+3-062,Ryudamon,Ryudamon,3,classic,3,5,5,,,gear-savannah|ancient-dino-region,,wide,0,0,0,0,0,0,0,0,0,0
+3-063,Plotmon,Salamon,3,classic,1,8,8,,,village-of-beginnings|gear-savannah,,wide,0,0,0,0,0,0,0,0,0,0
+3-064,Plotmon X,Salamon X,3,regional,1,2,2,dark,,village-of-beginnings|gear-savannah,,,0,0,0,0,0,0,0,0,0.142857143,0
+3-065,Sangomon,Sangomon,3,regional,2,6,6,aquatic,,digital-ocean,,wide,0,0,0.166666667,0,0,0,0,0,0,0
+3-066,Shoutmon,Shoutmon,3,classic,2,5,5,,,village-of-beginnings|gear-savannah,,wide,0,0,0,0,0,0,0,0,0,0
+3-067,Sistermon Blanc,Sistermon Blanc,3,classic,1,2,2,,,gear-savannah,,,0,0,0,0,0,0,0,0,0,0
+3-068,Sunarizamon,Sunarizamon,3,regional,2,5,5,starter,,gear-savannah,,wide,0.0833333333,0,0,0,0,0,0,0,0,0
+3-069,Swimmon,Swimmon,3,regional,2,3,3,aquatic,,digital-ocean,,,0,0,0,0,0,0,0,0,0,0
+3-070,Shakomon,Syakomon,3,regional,1,4,4,aquatic,,digital-ocean,,,0,0,0.166666667,0,0,0,0,0,0,0
+3-071,Shakomon X,Syakomon X,3,classic,1,2,2,,,digital-ocean,,,0,0,0,0,0,0,0,0,0,0
+3-072,Bakumon,Tapirmon,3,regional,1,4,4,nightmare,,village-of-beginnings|gear-savannah|wasteland,,,0,0,0,0,0,0,0,0.2,0,0
+3-073,Tentomon,Tentomon,3,regional,1,7,7,jungle,,gear-savannah|digital-city|tropical-jungle,,wide,0,0,0,0,0,0,0.25,0,0,0
+3-074,Terriermon,Terriermon,3,classic,1,2,2,,,village-of-beginnings|gear-savannah|digital-forest|digital-city,,,0,0,0,0,0,0,0,0,0,0
+3-075,Terriermon X,Terriermon X,3,classic,1,2,2,,,gear-savannah,,,0,0,0,0,0,0,0,0,0,0
+3-076,Tinkermon,Tinkermon,3,regional,2,4,4,forest,,digital-forest,,,0,0,0,0.25,0,0,0,0,0,0
+3-077,ToyAgumon,ToyAgumon,3,regional,1,5,5,machine,,digital-city|upside-down-pyramid,,wide,0,0,0,0,0.2,0,0,0,0,0
+3-078,V-mon,Veemon,3,classic,2,4,4,,,village-of-beginnings|gear-savannah|digital-forest|digital-city|ancient-dino-region|upside-down-pyramid,,,0,0,0,0,0,0,0,0,0,0
+3-079,Vorvomon,Vorvomon,3,regional,1,4,4,nightmare,,ancient-dino-region,,,0,0,0,0,0,0,0,0.2,0,0
+3-080,Wormmon,Wormmon,3,regional,3,6,6,jungle,,gear-savannah|tropical-jungle|wasteland|upside-down-pyramid,,wide,0,0,0,0,0,0,0,0,0,0
+3-081,Zubamon,Zubamon,3,classic,1,3,3,,,digital-city,,,0,0,0,0,0,0,0,0,0,0
+3-082,Agumon (Black),Agumon (Black),3,regional,2,4,4,starter,,gear-savannah,,,0.1,0,0,0,0,0,0,0,0,0
+3-083,Dracumon,Dracmon,3,regional,1,1,1,dark,,wasteland|vamdemon-castle,,goal-only,0,0,0,0,0,0,0,0,0,0
+3-084,Pulsemon,Pulsemon,3,classic,1,2,2,,,village-of-beginnings|gear-savannah,,,0,0,0,0,0,0,0,0,0,0
+3-085,Renamon,Renamon,3,classic,1,2,2,,,gear-savannah|wasteland|upside-down-pyramid,,,0,0,0,0,0,0,0,0,0,0
+4-001,Agnimon,Agunimon,4,unlinked,0,2,2,,,gear-savannah|digital-ocean|ancient-dino-region|wasteland,,no-parent,0,0,0,0,0,0,0,0,0,0
+4-002,Airdramon,Airdramon,4,regional,2,4,4,starter,,gear-savannah|digital-forest|ancient-dino-region,,,0.045,0,0,0,0,0,0,0,0,0
+4-003,Allomon X,Allomon X,4,regional,4,2,2,dark,,gear-savannah,,,0,0,0,0,0,0,0,0,0.285714286,0
+4-004,Angemon,Angemon,4,regional,5,2,2,starter|savannah,,village-of-beginnings|digital-forest,,,0.00666666667,0.141666667,0,0,0,0,0,0,0,0
+4-005,Ankylomon,Ankylomon,4,classic,2,2,2,,,gear-savannah|digital-ocean|digital-city,,,0,0,0,0,0,0,0,0,0,0
+4-006,Hanumon,Apemon,4,regional,2,1,1,nightmare,,village-of-beginnings|gear-savannah|wasteland,,,0,0,0,0,0,0,0,0.09,0,0
+4-007,Aquilamon,Aquilamon,4,regional,2,2,2,forest,,digital-forest,,,0,0,0,0,0,0,0,0,0,0
+4-008,Algomon,Argomon,4,regional,5,7,7,starter|savannah|nightmare,,wasteland,,wide,0.00666666667,0.0416666667,0,0,0,0,0,0,0,0
+4-009,Arresterdramon,Arresterdramon,4,regional,2,2,1,starter,,village-of-beginnings|gear-savannah,,,0.05,0,0,0,0,0,0,0,0,0
+4-010,Baboongamon,Baboongamon,4,regional,2,1,1,starter,,gear-savannah,,,0.0333333333,0,0,0,0,0,0,0,0,0
+4-011,Bakemon,Bakemon,4,regional,4,5,4,nightmare,,wasteland,,wide,0,0,0,0,0,0,0,0.04,0,0
+4-012,Baluchimon,Baluchimon,4,regional,1,1,1,starter,,village-of-beginnings,,,0.0166666667,0,0,0,0,0,0,0,0,0
+4-013,BaoHuckmon,BaoHuckmon,4,regional,1,1,1,dragon,,village-of-beginnings|digital-city,,,0,0,0,0,0,0.111111111,0,0,0,0
+4-014,Birdramon,Birdramon,4,regional,7,4,3,savannah|forest|nightmare,,gear-savannah|digital-forest,,,0,0.1,0,0.0384615385,0,0,0,0.05,0,0
+4-015,Centalmon,Centarumon,4,classic,1,1,1,,,village-of-beginnings|gear-savannah,,,0,0,0,0,0,0,0,0,0,0
+4-016,Clockmon,Clockmon,4,regional,2,2,1,machine,,digital-city,,,0,0,0,0,0.08,0,0,0,0,0
+4-017,Coelamon,Coelamon,4,regional,4,5,4,starter|aquatic|forest,,digital-ocean,,wide,0.00666666667,0,0.0555555556,0.0192307692,0,0,0,0,0,0
+4-018,Coredramon (Blue),Coredramon (Blue),4,regional,2,2,1,dragon,,ancient-dino-region,,,0,0,0,0,0,0.222222222,0,0,0,0
+4-019,Coredramon (Green),Coredramon (Green),4,regional,2,2,1,dragon,,ancient-dino-region,,,0,0,0,0,0,0.277777778,0,0,0,0
+4-020,Cyclomon,Cyclonemon,4,regional,1,1,1,mystery,,gear-savannah|upside-down-pyramid,,,0,0,0,0,0,0,0,0,0,0
+4-021,Damemon,Damemon,4,classic,6,5,5,,,digital-city|upside-down-pyramid,,wide,0,0,0,0,0,0,0,0,0,0
+4-022,Darcmon,Darcmon,4,classic,1,1,1,,,village-of-beginnings|digital-forest,,,0,0,0,0,0,0,0,0,0,0
+4-023,DarkTyranomon,DarkTyrannomon,4,regional,3,6,6,starter|mystery,,wasteland|upside-down-pyramid,,wide,0.0316666667,0,0,0,0,0,0,0,0,0
+4-024,DarkTyranomon X,DarkTyrannomon X,4,unlinked,1,2,2,,,ancient-dino-region,,,0,0,0,0,0,0,0,0,0,0
+4-025,Deltamon,Deltamon,4,regional,2,4,4,starter,,wasteland|upside-down-pyramid,,,0.00833333333,0,0,0,0,0,0,0,0,0
+4-026,Revolmon,Deputymon,4,regional,2,2,1,machine,,village-of-beginnings|digital-city,,,0,0,0,0,0.08,0,0,0,0,0
+4-027,Devidramon,Devidramon,4,regional,4,2,1,starter|dragon|mystery,,digital-forest|ancient-dino-region|wasteland|vamdemon-castle|upside-down-pyramid,,,0.025,0,0,0,0,0.166666667,0,0,0,0
+4-028,Devimon,Devimon,4,regional,7,5,4,starter|jungle|nightmare,,wasteland|vamdemon-castle,,wide,0.0266666667,0,0,0,0,0,0,0.08,0,0
+4-029,Diatrymon,Diatrymon,4,classic,1,1,1,,,digital-forest,,,0,0,0,0,0,0,0,0,0,0
+4-030,Dobermon,Dobermon,4,classic,1,2,2,,,gear-savannah|wasteland,,,0,0,0,0,0,0,0,0,0,0
+4-031,Dokugumon,Dokugumon,4,regional,4,5,4,savannah|nightmare,,gear-savannah|tropical-jungle|wasteland|upside-down-pyramid,,wide,0,0.0416666667,0,0,0,0,0,0.04,0,0
+4-032,Rukamon,Dolphmon,4,regional,2,2,1,aquatic,,digital-ocean,,,0,0,0.0555555556,0,0,0,0,0,0,0
+4-033,DORUgamon,Dorugamon,4,classic,2,3,3,,,gear-savannah|ancient-dino-region|wasteland,,,0,0,0,0,0,0,0,0,0,0
+4-034,Drimogemon,Drimogemon,4,regional,2,3,3,savannah,,gear-savannah,,,0,0.0416666667,0,0,0,0,0,0,0,0
+4-035,Duskmon,Duskmon,4,regional,1,1,1,mystery,,wasteland|vamdemon-castle,3-018,variant,0,0,0,0,0,0,0,0,0,0
+4-036,Ebidramon,Ebidramon,4,regional,3,3,2,starter|aquatic,,digital-ocean,,,0.00833333333,0,0.0555555556,0,0,0,0,0,0,0
+4-037,Eosmon,Eosmon,4,regional,1,1,1,dragon,,digital-city|upside-down-pyramid,,,0,0,0,0,0,0,0,0,0,0
+4-038,XV-mon,ExVeemon,4,classic,1,4,4,,,gear-savannah|digital-forest|digital-city|ancient-dino-region,,,0,0,0,0,0,0,0,0,0,0
+4-039,Filmon,Filmon,4,classic,1,6,6,,,gear-savannah,,wide,0,0,0,0,0,0,0,0,0,0
+4-040,Firamon,Firamon,4,regional,2,2,2,starter|aquatic,,ancient-dino-region,,,0.0444444444,0,0.0555555556,0,0,0,0,0,0,0
+4-041,FlareLizamon,Flarerizamon,4,regional,1,1,1,nightmare,,gear-savannah|wasteland,,,0,0,0,0,0,0,0,0,0,0
+4-042,Flymon,Flymon,4,regional,1,1,1,starter,,digital-forest|tropical-jungle|upside-down-pyramid,,,0.00833333333,0,0,0,0,0,0,0,0,0
+4-043,Yukidarumon,Frigimon,4,regional,4,4,4,starter|savannah,,gear-savannah|digital-ocean|wasteland,,,0.00833333333,0.141666667,0,0,0,0,0,0,0,0
+4-044,Gaogamon,Gaogamon,4,regional,3,2,2,starter|aquatic,,gear-savannah,,,0.0861111111,0,0.138888889,0,0,0,0,0,0,0
+4-045,Galgomon,Gargomon,4,classic,1,2,1,,,wasteland,,,0,0,0,0,0,0,0,0,0,0
+4-046,Garurumon,Garurumon,4,regional,5,6,4,starter|savannah|nightmare,,village-of-beginnings|gear-savannah|digital-forest|digital-city|wasteland,,wide,0.00666666667,0.0416666667,0,0,0,0,0,0.09,0,0
+4-047,Tailmon,Gatomon,4,regional,5,2,1,savannah|jungle,,village-of-beginnings|gear-savannah|wasteland,3-025,variant,0,0.0416666667,0,0,0,0,0.0714285714,0,0,0
+4-048,Tailmon X,Gatomon X,4,classic,1,2,2,,,village-of-beginnings|gear-savannah,,,0,0,0,0,0,0,0,0,0,0
+4-049,Gekomon,Gekomon,4,regional,3,2,1,jungle|nightmare,,gear-savannah|digital-ocean,,,0,0,0,0,0,0,0.133928571,0.05,0,0
+4-050,GeoGreymon,GeoGreymon,4,regional,2,2,2,starter|dragon,,village-of-beginnings|gear-savannah|ancient-dino-region,,,0.0166666667,0,0,0,0,0.111111111,0,0,0,0
+4-051,Gesomon,Gesomon,4,regional,3,2,1,aquatic,,digital-ocean,,,0,0,0.0972222222,0,0,0,0,0,0,0
+4-052,Ginryumon,Ginryumon,4,classic,3,5,5,,,gear-savannah|ancient-dino-region,,wide,0,0,0,0,0,0,0,0,0,0
+4-053,Golemon,Golemon,4,regional,2,2,2,starter,,gear-savannah|digital-city|upside-down-pyramid,,,0.0166666667,0,0,0,0,0,0,0,0,0
+4-054,Greymon,Greymon,4,regional,5,6,6,starter|machine,,village-of-beginnings|gear-savannah|digital-ocean|digital-city|ancient-dino-region|wasteland,,wide,0.0316666667,0,0,0,0.0733333333,0,0,0,0,0
+4-055,Growmon,Growlmon,4,regional,1,1,1,starter,,village-of-beginnings|gear-savannah|digital-city|ancient-dino-region,,,0.0166666667,0,0,0,0,0,0,0,0,0
+4-056,Growmon X,Growlmon X,4,unlinked,0,2,2,,,gear-savannah|ancient-dino-region,,no-parent,0,0,0,0,0,0,0,0,0,0
+4-057,Guardromon,Guardromon,4,regional,2,1,1,machine,,digital-city,,,0,0,0,0,0.0733333333,0,0,0,0,0
+4-058,Hookmon,Hookmon,4,regional,1,1,1,aquatic,,digital-ocean,,,0,0,0.0277777778,0,0,0,0,0,0,0
+4-059,Hudiemon,Hudiemon,4,regional,2,4,4,starter|jungle,,gear-savannah|tropical-jungle,,,0.0277777778,0,0,0,0,0,0,0,0,0
+4-060,Ikkakumon,Ikkakumon,4,regional,2,3,2,aquatic,,digital-ocean,,,0,0,0.0694444444,0,0,0,0,0,0,0
+4-061,Jazardmon,Jazardmon,4,classic,1,2,2,,,digital-city|ancient-dino-region,,,0,0,0,0,0,0,0,0,0,0
+4-062,Kabuterimon,Kabuterimon,4,regional,2,3,2,savannah|jungle,,gear-savannah|digital-forest|tropical-jungle,,,0,0.0416666667,0,0,0,0,0.0357142857,0,0,0
+4-063,Kiwimon,Kiwimon,4,regional,3,1,1,forest,,digital-forest|tropical-jungle,,,0,0,0,0.0384615385,0,0,0,0,0,0
+4-064,Cockatrimon,Kokatorimon,4,regional,4,2,2,forest,,digital-forest,,,0,0,0,0.165064103,0,0,0,0,0,0
+4-065,Komondomon,Komondomon,4,regional,3,2,2,machine,,digital-city,,,0,0,0,0,0,0,0,0,0,0
+4-066,Kuwagamon,Kuwagamon,4,regional,4,4,3,forest|jungle,,gear-savannah|digital-forest|tropical-jungle,,,0,0,0,0.0384615385,0,0,0.0714285714,0,0,0
+4-067,Kuwagamon X,Kuwagamon X,4,regional,4,3,3,dark,,gear-savannah|digital-city|tropical-jungle,,,0,0,0,0,0,0,0,0,0.285714286,0
+4-068,Lavorvomon,Lavorvomon,4,regional,1,2,1,nightmare,,ancient-dino-region,,,0,0,0,0,0,0,0,0.05,0,0
+4-069,Lekismon,Lekismon,4,regional,2,2,2,starter|aquatic,,digital-ocean,,,0.0583333333,0,0.0833333333,0,0,0,0,0,0,0
+4-070,Leomon,Leomon,4,regional,6,4,3,starter|savannah|aquatic|forest|machine,,village-of-beginnings|gear-savannah,,,0.0344444444,0.0416666667,0.0555555556,0.0384615385,0.05,0,0,0,0,0
+4-071,Leomon X,Leomon X,4,unlinked,0,1,1,,,village-of-beginnings|gear-savannah,,no-parent,0,0,0,0,0,0,0,0,0,0
+4-072,Wolfmon,Lobomon,4,unlinked,0,2,2,,,village-of-beginnings|gear-savannah|digital-forest|digital-city|wasteland,,no-parent,0,0,0,0,0,0,0,0,0,0
+4-073,Machmon,Machmon,4,regional,2,3,3,machine,,digital-city,,,0,0,0,0,0.0333333333,0,0,0,0,0
+4-074,MadLeomon,MadLeomon,4,regional,2,2,1,machine|dark|mystery,,wasteland,,,0,0,0,0,0.05,0,0,0,0.0357142857,0
+4-075,Manbomon,Manbomon,4,regional,2,2,1,starter,,village-of-beginnings|digital-ocean|digital-city,,,0.05,0,0,0,0,0,0,0,0,0
+4-076,Mantaraymon X,Mantaraymon X,4,unlinked,0,2,2,,,digital-ocean,,no-parent,0,0,0,0,0,0,0,0,0,0
+4-077,Meicoomon,Meicoomon,4,classic,1,2,1,,,gear-savannah,,,0,0,0,0,0,0,0,0,0,0
+4-078,Mechanorimon,Mekanorimon,4,regional,2,2,1,machine,,digital-city,,,0,0,0,0,0.0733333333,0,0,0,0,0
+4-079,Meramon,Meramon,4,regional,6,6,5,starter|nightmare,,gear-savannah|ancient-dino-region|wasteland,,wide,0.0266666667,0,0,0,0,0,0,0.18,0,0
+4-080,Meramon X,Meramon X,4,classic,1,1,1,,,wasteland,,,0,0,0,0,0,0,0,0,0,0
+4-081,Mimicmon,Mimicmon,4,classic,2,1,1,,,village-of-beginnings,,,0,0,0,0,0,0,0,0,0,0
+4-082,Minotaurmon,Minotarumon,4,regional,2,1,1,machine,,upside-down-pyramid,,,0,0,0,0,0,0,0,0,0,0
+4-083,Mojyamon,Mojyamon,4,regional,3,3,3,forest,,gear-savannah|wasteland,,,0,0,0,0.0192307692,0,0,0,0,0,0
+4-084,Monochromon,Monochromon,4,regional,5,7,6,starter|forest|jungle|nightmare,,gear-savannah|ancient-dino-region,,wide,0.0316666667,0,0,0.0192307692,0,0,0.0982142857,0.05,0,0
+4-085,Nanimon,Nanimon,4,regional,2,1,1,forest,,wasteland|upside-down-pyramid,,,0,0,0,0.0384615385,0,0,0,0,0,0
+4-086,Nefertimon X,Nefertimon X,4,classic,1,2,2,,,village-of-beginnings|gear-savannah,,,0,0,0,0,0,0,0,0,0,0
+4-087,Igamon,Ninjamon,4,regional,3,2,1,starter|savannah,,village-of-beginnings|gear-savannah|tropical-jungle|upside-down-pyramid,,,0.00666666667,0.0416666667,0,0,0,0,0,0,0,0
+4-088,Numemon,Numemon,4,regional,3,3,3,starter,,gear-savannah|digital-city|wasteland|upside-down-pyramid,,,0.0266666667,0,0,0,0,0,0,0,0,0
+4-089,Numemon X,Numemon X,4,classic,2,2,2,,,upside-down-pyramid,,,0,0,0,0,0,0,0,0,0,0
+4-090,Octmon,Octomon,4,regional,4,4,3,aquatic,,digital-ocean,,,0,0,0.125,0,0,0,0,0,0,0
+4-091,Orgemon,Ogremon,4,regional,3,4,4,starter,,gear-savannah|wasteland|vamdemon-castle,,,0.00666666667,0,0,0,0,0,0,0,0,0
+4-092,Orgemon X,Ogremon X,4,unlinked,1,2,2,,,wasteland|vamdemon-castle,,,0,0,0,0,0,0,0,0,0,0
+4-093,Omekamon,Omekamon,4,classic,6,0,0,,,digital-city|upside-down-pyramid,,early-end,0,0,0,0,0,0,0,0,0,0
+4-094,Paledramon,Paledramon,4,classic,1,2,2,,,digital-ocean|ancient-dino-region,,,0,0,0,0,0,0,0,0,0,0
+4-095,Parasaurmon,Parasaurmon,4,regional,3,2,2,forest,,digital-forest,,,0,0,0,0.165064103,0,0,0,0,0,0
+4-096,Peckmon,Peckmon,4,regional,4,1,1,forest,,digital-forest,,,0,0,0,0.0192307692,0,0,0,0,0,0
+4-097,Pegasmon X,Pegasusmon X,4,classic,1,1,1,,,village-of-beginnings|gear-savannah|digital-forest,,,0,0,0,0,0,0,0,0,0,0
+4-098,Petermon,Petermon,4,regional,1,1,1,forest,,digital-forest,,,0,0,0,0.0625,0,0,0,0,0,0
+4-099,Porcupamon,Porcupamon,4,regional,1,2,1,machine,,wasteland|vamdemon-castle,,,0,0,0,0,0.05,0,0,0,0,0
+4-100,Pteranomon X,Pteramon X,4,classic,2,2,2,,,digital-forest,,,0,0,0,0,0,0,0,0,0,0
+4-101,Raremon,Raremon,4,regional,6,5,5,starter|machine|dragon|mystery,,digital-city|wasteland|upside-down-pyramid,,wide,0.00833333333,0,0,0,0.0333333333,0,0,0,0,0
+4-102,RedVegimon,RedVegiemon,4,regional,4,2,1,forest,,digital-forest|tropical-jungle,,,0,0,0,0.0384615385,0,0,0,0,0,0
+4-103,Reppamon,Reppamon,4,regional,3,4,3,starter,,village-of-beginnings|digital-forest,,,0.0333333333,0,0,0,0,0,0,0,0,0
+4-104,Rhinomon X,Rhinomon X,4,unlinked,0,1,1,,,digital-city,,no-parent,0,0,0,0,0,0,0,0,0,0
+4-105,Gokimon,Roachmon,4,regional,4,2,2,starter|jungle,,gear-savannah|tropical-jungle|wasteland|upside-down-pyramid,,,0.0611111111,0,0,0,0,0,0,0,0,0
+4-106,Sangloupmon,Sangloupmon,4,regional,3,2,2,dark,,wasteland|vamdemon-castle,,,0,0,0,0,0,0,0,0,0,0
+4-107,Seadramon,Seadramon,4,regional,4,4,3,starter|aquatic,,digital-ocean,,,0.02,0,0.0972222222,0,0,0,0,0,0,0
+4-108,Seadramon X,Seadramon X,4,regional,3,3,3,dark,,digital-ocean,,,0,0,0,0,0,0,0,0,0.285714286,0
+4-109,Siesamon X,Seasarmon X,4,classic,1,2,2,,,village-of-beginnings,,,0,0,0,0,0,0,0,0,0,0
+4-110,Shadramon,Shadramon,4,regional,3,2,1,machine|jungle|dark,,gear-savannah|tropical-jungle|wasteland,,,0,0,0,0,0.1,0,0,0,0.0357142857,0
+4-111,Shellmon,Shellmon,4,regional,4,6,6,starter|aquatic,,digital-ocean,,wide,0.00833333333,0,0.0277777778,0,0,0,0,0,0,0
+4-112,KaratukiNumemon,ShellNumemon,4,regional,4,2,2,starter|aquatic|jungle,,gear-savannah|digital-ocean|upside-down-pyramid,,,0.00833333333,0,0.0277777778,0,0,0,0.0357142857,0,0,0
+4-113,Shoutmon X3,Shoutmon X3,4,classic,2,1,1,,,village-of-beginnings|gear-savannah|wasteland,,,0,0,0,0,0,0,0,0,0,0
+4-114,Sistermon Ciel,Sistermon Ciel,4,classic,2,2,2,,,village-of-beginnings,,,0,0,0,0,0,0,0,0,0,0
+4-115,Starmon,Starmon,4,regional,3,5,4,jungle|nightmare,,gear-savannah|digital-ocean|digital-city|wasteland,,wide,0,0,0,0,0,0,0.133928571,0.05,0,0
+4-116,Stingmon,Stingmon,4,regional,1,5,5,jungle,,gear-savannah|digital-forest|tropical-jungle|wasteland,,wide,0,0,0,0,0,0,0,0,0,0
+4-117,Strikedramon,Strikedramon,4,regional,1,1,1,dragon,,gear-savannah|digital-city,,,0,0,0,0,0,0,0,0,0,0
+4-118,Submarimon,Submarimon,4,regional,2,2,2,aquatic,,digital-ocean,,,0,0,0,0,0,0,0,0,0,0
+4-119,Scumon,Sukamon,4,classic,2,2,2,,,digital-city|upside-down-pyramid,,,0,0,0,0,0,0,0,0,0,0
+4-120,Sunflowmon,Sunflowmon,4,regional,3,5,4,forest|jungle,,tropical-jungle,,wide,0,0,0,0.0192307692,0,0,0.285714286,0,0,0
+4-121,Tankmon,Tankmon,4,regional,2,2,1,machine,,digital-city,,,0,0,0,0,0.0733333333,0,0,0,0,0
+4-122,Targetmon,Targetmon,4,regional,2,1,1,dragon,,upside-down-pyramid,,,0,0,0,0,0,0.111111111,0,0,0,0
+4-123,Thunderballmon,Thundermon,4,regional,3,4,3,machine,,digital-city,,,0,0,0,0,0.08,0,0,0,0,0
+4-124,TiaLudomon,TiaLudomon,4,classic,1,2,1,,,digital-city,,,0,0,0,0,0,0,0,0,0,0
+4-125,Tobiumon,Tobiumon,4,regional,3,6,6,starter|aquatic,,digital-ocean,,wide,0.00833333333,0,0.0277777778,0,0,0,0,0,0,0
+4-126,Tobucatmon,TobuCatmon,4,classic,2,3,3,,,gear-savannah,,,0,0,0,0,0,0,0,0,0,0
+4-127,Togemon,Togemon,4,regional,5,3,2,starter|forest,,gear-savannah|digital-forest|tropical-jungle,,,0.0166666667,0,0,0.0384615385,0,0,0,0,0,0
+4-128,Togemon X,Togemon X,4,classic,3,2,2,,,gear-savannah|tropical-jungle,,,0,0,0,0,0,0,0,0,0,0
+4-129,Tortamon,Tortomon,4,regional,4,4,3,starter|jungle|nightmare,,gear-savannah,,,0.0166666667,0,0,0,0,0,0.133928571,0.05,0,0
+4-130,Troopmon,Troopmon,4,regional,2,1,1,machine|dark,,wasteland,,,0,0,0,0,0.1,0,0,0,0.0357142857,0
+4-131,Turuiemon,Turuiemon,4,regional,2,2,1,savannah,,gear-savannah|upside-down-pyramid,,,0,0,0,0,0,0,0,0,0,0
+4-132,Tuskmon,Tuskmon,4,regional,2,1,1,starter|mystery,,gear-savannah|upside-down-pyramid,,,0.00833333333,0,0,0,0,0,0,0,0,0
+4-133,Tylomon,Tylomon,4,unlinked,0,0,0,,,digital-ocean,,no-parent|early-end,0,0,0,0,0,0,0,0,0,0
+4-134,Tylomon X,Tylomon X,4,classic,2,1,1,,,digital-ocean,,,0,0,0,0,0,0,0,0,0,0
+4-135,Tyranomon,Tyrannomon,4,regional,2,3,3,starter|nightmare,,gear-savannah|digital-city|ancient-dino-region|wasteland|upside-down-pyramid,,,0.00666666667,0,0,0,0,0,0,0.05,0,0
+4-136,Tyranomon X,Tyrannomon X,4,unlinked,0,1,1,,,ancient-dino-region,,no-parent,0,0,0,0,0,0,0,0,0,0
+4-137,Unimon,Unimon,4,regional,3,3,3,starter,,village-of-beginnings|gear-savannah|digital-forest,,,0.0277777778,0,0,0,0,0,0,0,0,0
+4-138,V-dramon,Veedramon,4,regional,4,1,1,forest,,village-of-beginnings|gear-savannah|digital-forest|ancient-dino-region,,,0,0,0,0.0192307692,0,0,0,0,0,0
+4-139,Vegimon,Vegiemon,4,regional,6,3,3,savannah|forest,,gear-savannah|digital-forest|tropical-jungle|upside-down-pyramid,,,0,0.141666667,0,0.165064103,0,0,0,0,0,0
+4-140,Velgrmon,Velgrmon,4,unlinked,1,6,6,,,wasteland,5-134,wide|variant,0,0,0,0,0,0,0,0,0,0
+4-141,Whamon,Whamon,4,regional,1,1,1,savannah,,digital-ocean,5-141,variant,0,0.1,0,0,0,0,0,0,0,0
+4-142,Witchmon,Witchmon,4,regional,2,1,1,jungle|nightmare,,wasteland,,,0,0,0,0,0,0,0,0,0,0
+4-143,Wizarmon,Wizardmon,4,regional,5,3,2,machine|nightmare|dark,,gear-savannah|wasteland,,,0,0,0,0,0.05,0,0,0.13,0.0357142857,0
+4-144,Wizarmon X,Wizardmon X,4,classic,1,1,1,,,wasteland,,,0,0,0,0,0,0,0,0,0,0
+4-145,Woodmon,Woodmon,4,regional,4,1,1,forest,,gear-savannah|digital-forest|tropical-jungle,,,0,0,0,0.0384615385,0,0,0,0,0,0
+4-146,Zubaeagermon,ZubaEagermon,4,classic,1,2,1,,,digital-city,,,0,0,0,0,0,0,0,0,0,0
+4-147,Bulkmon,Bulkmon,4,classic,2,1,1,,,ancient-dino-region,,,0,0,0,0,0,0,0,0,0,0
+4-148,Fugamon,Fugamon,4,classic,1,0,0,,,wasteland|vamdemon-castle,,early-end,0,0,0,0,0,0,0,0,0,0
+4-149,Hyougamon,Hyogamon,4,classic,1,1,1,,,digital-ocean|wasteland,,,0,0,0,0,0,0,0,0,0,0
+4-150,Pidmon,Piddomon,4,regional,1,1,1,forest,,village-of-beginnings|digital-forest,,,0,0,0,0.0192307692,0,0,0,0,0,0
+4-151,Rhinomon,Rhinomon,4,unlinked,0,0,0,,,village-of-beginnings|digital-city,,no-parent|early-end,0,0,0,0,0,0,0,0,0,0
+4-152,Saberdramon,Saberdramon,4,regional,1,2,2,nightmare,,digital-forest|wasteland,,,0,0,0,0,0,0,0,0,0,0
+5-001,AeroV-dramon,AeroVeedramon,5,regional,2,2,1,savannah|forest|nightmare,,village-of-beginnings|gear-savannah|digital-forest|ancient-dino-region,,,0,0.0333333333,0,0.0320512821,0,0,0,0.0166666667,0,0
+5-002,Aldamon,Aldamon,5,unlinked,1,2,2,,,village-of-beginnings|gear-savannah|digital-ocean|ancient-dino-region|wasteland,,,0,0,0,0,0,0,0,0,0,0
+5-003,Andromon,Andromon,5,regional,8,3,3,starter|aquatic|forest|machine,,village-of-beginnings|digital-city,,convergence,0.0139814815,0,0.0185185185,0.00480769231,0.16,0,0,0,0,0
+5-004,Angewomon,Angewomon,5,regional,2,4,3,savannah|jungle,,village-of-beginnings|gear-savannah|digital-forest,,,0,0.0416666667,0,0,0,0,0.0714285714,0,0,0
+5-005,Angewomon X,Angewomon X,5,unlinked,0,3,3,,,village-of-beginnings,,no-parent,0,0,0,0,0,0,0,0,0,0
+5-006,Andiramon,Antylamon,5,regional,2,1,1,savannah,,wasteland,,,0,0,0,0,0,0,0,0,0,0
+5-007,Algomon,Argomon,5,regional,2,1,1,starter|savannah|nightmare,,tropical-jungle|wasteland,,,0.000952380952,0.00595238095,0,0,0,0,0,0,0,0
+5-008,Archnemon,Arukenimon,5,regional,2,1,1,starter|jungle,,gear-savannah|tropical-jungle|wasteland|upside-down-pyramid,,,0.0375,0,0,0,0,0,0,0,0,0
+5-009,Astamon,Astamon,5,regional,1,2,1,machine,,wasteland|vamdemon-castle,,goal-only,0,0,0,0,0,0,0,0,0,0
+5-010,Asuramon,Asuramon,5,regional,2,2,1,starter|savannah|aquatic|forest|machine,,village-of-beginnings|wasteland|upside-down-pyramid,,,0.0114814815,0.0138888889,0.0185185185,0.0128205128,0.0166666667,0,0,0,0,0
+5-011,Baalmon,Baalmon,5,regional,3,3,2,starter|machine|jungle|nightmare|dark|mystery,,wasteland,,,0.00666666667,0,0,0,0.025,0,0,0.085,0.0178571429,0
+5-012,Beowolfmon,Beowolfmon,5,regional,2,3,2,starter,,village-of-beginnings|digital-forest|digital-city,,,0,0,0,0,0,0,0,0,0,0
+5-013,BigMamemon,BigMamemon,5,regional,3,2,2,starter|savannah|machine|nightmare,,village-of-beginnings|digital-city,,,0.000952380952,0.0163690476,0,0,0.0266666667,0,0,0.01,0,0
+5-014,Blossomon,Blossomon,5,regional,2,1,1,savannah|forest,,digital-forest|tropical-jungle,,,0,0.0472222222,0,0.093482906,0,0,0,0,0,0
+5-015,Valvemon,Bulbmon,5,regional,1,2,2,starter|savannah|nightmare,,digital-city,,,0.00166666667,0.0104166667,0,0,0,0,0,0.0225,0,0
+5-016,Vritramon,BurningGreymon,5,regional,3,2,2,starter|nightmare,,gear-savannah|digital-ocean|ancient-dino-region|wasteland,,,0.012,0,0,0,0,0,0,0.036,0,0
+5-017,CannonBeemon,CannonBeemon,5,regional,6,5,5,starter|forest|jungle,,digital-forest|digital-city,,wide,0.00694444444,0,0,0.0176282051,0,0,0.0952380952,0,0,0
+5-018,Cerberumon,Cerberusmon,5,regional,3,2,2,savannah|forest,,gear-savannah|wasteland|vamdemon-castle|upside-down-pyramid,,,0,0.0138888889,0,0.00641025641,0,0,0,0,0,0
+5-019,Cerberumon X,Cerberusmon X,5,unlinked,0,2,2,,,gear-savannah|wasteland,,no-parent,0,0,0,0,0,0,0,0,0,0
+5-020,Jyureimon,Cherrymon,5,regional,2,1,1,forest,,gear-savannah|digital-forest|tropical-jungle,,,0,0,0,0.0384615385,0,0,0,0,0,0
+5-021,Cho-Hakkaimon,Cho-Hakkaimon,5,classic,4,2,2,,,gear-savannah,,,0,0,0,0,0,0,0,0,0,0
+5-022,Crescemon,Crescemon,5,regional,3,3,3,starter|savannah|aquatic,,digital-ocean,,,0.0743055556,0.0354166667,0.111111111,0,0,0,0,0,0,0
+5-023,Yatagaramon,Crowmon,5,regional,8,4,4,forest,,wasteland,,convergence,0,0,0,0.101762821,0,0,0,0,0,0
+5-024,CrysPaledramon,CrysPaledramon,5,classic,2,4,4,,,digital-ocean|ancient-dino-region,,,0,0,0,0,0,0,0,0,0,0
+5-025,Cyberdramon,Cyberdramon,5,regional,1,1,1,dragon,,village-of-beginnings|gear-savannah|digital-forest|digital-city|ancient-dino-region,,,0,0,0,0,0,0,0,0,0,0
+5-026,Cyberdramon X,Cyberdramon X,5,unlinked,0,3,3,,,digital-city|ancient-dino-region,,no-parent,0,0,0,0,0,0,0,0,0,0
+5-027,DarkKnightmon,DarkKnightmon,5,regional,2,2,1,machine|jungle|dark,,wasteland,,,0,0,0,0,0.1,0,0,0,0.0357142857,0
+5-028,Nanomon,Datamon,5,regional,4,0,0,starter|forest|mystery,,digital-city|upside-down-pyramid,,early-end,0.0104166667,0,0,0.00641025641,0,0,0,0,0,0
+5-029,Delumon,Deramon,5,unlinked,0,2,1,,,gear-savannah|digital-forest,,no-parent,0,0,0,0,0,0,0,0,0,0
+5-030,Digitamamon,Digitamamon,5,regional,1,4,4,forest,,wasteland|upside-down-pyramid,,,0,0,0,0.0384615385,0,0,0,0,0,0
+5-031,Dinobeemon,Dinobeemon,5,regional,5,4,4,starter|forest|machine|jungle|dark,,gear-savannah|digital-forest|digital-city|tropical-jungle|wasteland,,,0.0305555556,0,0,0,0.1,0,0,0,0.0357142857,0
+5-032,Hangyomon,Divermon,5,regional,3,3,3,starter|aquatic,,digital-ocean,,,0.0541666667,0,0.125,0,0,0,0,0,0,0
+5-033,DoneDevimon,DoneDevimon,6,regional,2,0,0,starter|savannah|aquatic|forest|jungle|nightmare,,wasteland|vamdemon-castle,,,0.00685185185,0,0.00694444444,0.00240384615,0,0,0.0148809524,0.0155555556,0,0
+5-034,DORUguremon,DoruGreymon,5,classic,3,5,4,,,gear-savannah|ancient-dino-region,5-146,wide|variant,0,0,0,0,0,0,0,0,0,0
+5-035,Dagomon,Dragomon,5,regional,2,2,2,starter|aquatic,,digital-ocean,,,0.00138888889,0,0.0462962963,0,0,0,0,0,0,0
+5-036,Duramon,Duramon,5,classic,3,2,2,,,village-of-beginnings|digital-city,,,0,0,0,0,0,0,0,0,0,0
+5-037,Entmon,Entmon,5,unlinked,0,1,1,,,digital-forest|tropical-jungle,,no-parent,0,0,0,0,0,0,0,0,0,0
+5-038,Eosmon,Eosmon,5,regional,1,2,2,dragon,,digital-city,,,0,0,0,0,0,0,0,0,0,0
+5-039,Etemon,Etemon,5,regional,4,3,3,starter|dragon,gear-savannah,,,,0.0109722222,0,0,0,0,0.111111111,0,0,0,0
+5-040,Ex-Tyranomon,ExTyrannomon,5,regional,3,3,3,starter|forest|machine|dragon|jungle|nightmare|mystery,,gear-savannah|wasteland|upside-down-pyramid,,,0.0122222222,0,0,0.00320512821,0.00666666667,0,0.0163690476,0.00833333333,0,0
+5-041,Flaremon,Flaremon,5,regional,4,3,3,starter|savannah|aquatic|forest|machine|nightmare,,ancient-dino-region,,,0.039037037,0.0138888889,0.0462962963,0.0128205128,0.0166666667,0,0,0.086,0,0
+5-042,Gerbemon,Garbagemon,5,regional,1,0,0,forest,,digital-forest|upside-down-pyramid,,early-end,0,0,0,0.0384615385,0,0,0,0,0,0
+5-043,Garudamon,Garudamon,5,regional,2,1,1,savannah|forest|nightmare,,village-of-beginnings|digital-forest,,,0,0,0,0.0192307692,0,0,0,0,0,0
+5-044,Garudamon X,Garudamon X,5,unlinked,0,3,3,,,digital-forest,,no-parent,0,0,0,0,0,0,0,0,0,0
+5-045,Giromon,Giromon,5,regional,5,0,0,starter|savannah|machine|nightmare,,digital-city,,early-end,0.0111111111,0.0138888889,0,0,0.0266666667,0,0,0.01,0,0
+5-046,Gogmamon,Gogmamon,5,regional,3,2,2,starter|jungle|nightmare,,gear-savannah,,,0.0472222222,0,0,0,0,0,0.0446428571,0.0166666667,0,0
+5-047,Grademon,Grademon,5,classic,4,5,5,,,gear-savannah|digital-city,,wide,0,0,0,0,0,0,0,0,0,0
+5-048,Groundramon,Groundramon,5,regional,3,2,2,starter|dragon|nightmare,,ancient-dino-region,,,0.00755555556,0,0,0,0,0,0,0.0526666667,0,0
+5-049,Gusokumon,Gusokumon,5,regional,2,1,1,starter|aquatic,,digital-ocean,,,0.00277777778,0,0.00925925926,0,0,0,0,0,0,0
+5-050,Hippogriffomon,HippoGryphonmon,5,unlinked,0,1,1,,,gear-savannah|digital-forest,,no-parent,0,0,0,0,0,0,0,0,0,0
+5-051,Hisyaryumon,Hisyaryumon,5,regional,4,5,5,starter|savannah|nightmare,,gear-savannah|ancient-dino-region,,wide,0.00888888889,0.0104166667,0,0,0,0,0,0.01,0,0
+5-052,Jyagamon,Jagamon,5,regional,1,0,0,starter|forest,,gear-savannah|tropical-jungle|wasteland,,early-end,0.00833333333,0,0,0.0192307692,0,0,0,0,0,0
+5-053,KaiserLeomon,JagerLoweemon,5,unlinked,1,7,7,,,village-of-beginnings|gear-savannah,,wide,0,0,0,0,0,0,0,0,0,0
+5-054,Jazarichmon,Jazarichmon,5,classic,1,7,7,,,digital-city|ancient-dino-region,,wide,0,0,0,0,0,0,0,0,0,0
+5-055,Jewelbeemon,JewelBeemon,5,regional,3,3,3,starter|forest|jungle,,village-of-beginnings|gear-savannah|tropical-jungle,,,0.00694444444,0,0,0.00480769231,0,0,0.0714285714,0,0,0
+5-056,Garummon,KendoGarurumon,5,regional,3,2,2,savannah,,village-of-beginnings|gear-savannah|digital-forest|digital-city,,,0,0.0416666667,0,0,0,0,0,0,0,0
+5-057,Chimairamon,Kimeramon,5,regional,4,6,6,starter|aquatic,,wasteland|upside-down-pyramid,,wide,0.0123148148,0,0.00462962963,0,0,0,0,0,0,0
+5-058,Knightmon,Knightmon,5,regional,3,1,1,machine,,village-of-beginnings|digital-city,,goal-only,0,0,0,0,0,0,0,0,0,0
+5-059,LadyDevimon,LadyDevimon,5,regional,2,1,1,savannah|nightmare,,wasteland|vamdemon-castle|upside-down-pyramid,,,0,0,0,0,0,0,0,0.01,0,0
+5-060,LadyDevimon X,LadyDevimon X,5,unlinked,1,1,1,,,wasteland|vamdemon-castle,,,0,0,0,0,0,0,0,0,0,0
+5-061,Lavogaritamon,Lavogaritamon,5,regional,2,1,1,savannah|forest|nightmare,,ancient-dino-region,,,0,0.0333333333,0,0.0128205128,0,0,0,0.0166666667,0,0
+5-062,Lilamon,Lilamon,5,regional,3,3,2,savannah|forest|jungle,,gear-savannah|digital-forest|tropical-jungle,,,0,0.0208333333,0,0.0625,0,0,0.0178571429,0,0,0
+5-063,Lilimon,Lillymon,5,regional,3,2,1,starter|forest|jungle,,gear-savannah|digital-forest|tropical-jungle,,,0,0,0,0.0873397436,0,0,0.0714285714,0,0,0
+5-064,Lilimon X,Lillymon X,5,classic,2,3,3,,,digital-forest,,,0,0,0,0,0,0,0,0,0,0
+5-065,LoaderLeomon,LoaderLeomon,5,regional,4,4,4,starter|machine|dragon|dark|mystery,,digital-city,,,0.00166666667,0,0,0,0.0677777778,0,0,0,0.0357142857,0
+5-066,Locomon,Locomon,5,regional,1,1,1,machine,,gear-savannah|digital-city,,,0,0,0,0,0,0,0,0,0,0
+5-067,Lucemon: Falldown Mode,Lucemon: Chaos Mode,5,regional,2,2,2,dark,,wasteland|vamdemon-castle|upside-down-pyramid,,,0,0,0,0,0,0,0,0,0,0
+5-068,MachGaogamon,MachGaogamon,5,regional,4,2,2,starter|aquatic,,gear-savannah,,,0.103703704,0,0.138888889,0,0,0,0,0,0,0
+5-069,HolyAngemon,MagnaAngemon,5,regional,2,3,3,starter|savannah,village-of-beginnings,,,,0.00333333333,0.0708333333,0,0,0,0,0,0,0,0
+5-070,Mamemon,Mamemon,5,regional,5,2,2,starter|savannah|aquatic|nightmare,,village-of-beginnings|digital-city|upside-down-pyramid,,,0.0168412698,0.00595238095,0.0324074074,0,0,0,0,0.0526666667,0,0
+5-071,Mamemon X,Mamemon X,5,classic,5,2,2,,,upside-down-pyramid,,,0,0,0,0,0,0,0,0,0,0
+5-072,Mametyramon,Mametyramon,5,regional,11,2,2,starter|forest|jungle|nightmare|dark|mystery,,upside-down-pyramid,,convergence,0.0105555556,0,0,0.00320512821,0,0,0.0163690476,0.00833333333,0.333333333,0
+5-073,Mammon,Mammothmon,5,regional,3,1,1,starter|savannah|nightmare,,village-of-beginnings|gear-savannah|wasteland,,,0.00208333333,0.0354166667,0,0,0,0,0,0.09,0,0
+5-074,Mammon X,Mammothmon X,5,regional,5,3,3,dark,,gear-savannah,,,0,0,0,0,0,0,0,0,0.333333333,0
+5-075,Manticoremon,Manticoremon,5,regional,3,1,1,starter,,village-of-beginnings,,,0.0277777778,0,0,0,0,0,0,0,0,0
+5-076,MarinChimairamon,MarineChimairamon,5,regional,6,4,4,starter|savannah|aquatic,,digital-ocean,,,0.0101388889,0.0354166667,0.113425926,0,0,0,0,0,0,0
+5-077,MarinDevimon,MarineDevimon,5,regional,2,2,2,aquatic,,digital-ocean|vamdemon-castle,,goal-only,0,0,0,0,0,0,0,0,0,0
+5-078,Meicrackmon,Maycrackmon,5,classic,1,1,1,,,gear-savannah,,,0,0,0,0,0,0,0,0,0,0
+5-079,Meicrackmon: Vicious Mode,Maycrackmon: Vicious Mode,5,classic,1,1,1,,,upside-down-pyramid,,goal-only,0,0,0,0,0,0,0,0,0,0
+5-080,Megadramon,Megadramon,5,regional,8,4,4,starter|savannah|aquatic|forest|machine|dragon|jungle|nightmare|mystery,,digital-forest|digital-city|ancient-dino-region,,convergence,0.0349537037,0.0138888889,0.0324074074,0.0208333333,0.09,0,0.0163690476,0.00833333333,0,0
+5-081,AtlurKabuterimon,MegaKabuterimon (Red),5,regional,3,2,1,starter|savannah|forest|jungle|nightmare,,gear-savannah|tropical-jungle,,,0.00527777778,0,0,0.00320512821,0,0,0.0163690476,0.00833333333,0,0
+5-082,MegaSeadramon,MegaSeadramon,5,regional,4,2,1,starter|aquatic|forest,digital-ocean,,,,0,0,0.0416666667,0,0,0,0,0,0,0
+5-083,MegaSeadramon X,MegaSeadramon X,5,regional,3,2,2,dark,,digital-ocean,,,0,0,0,0,0,0,0,0,0.0952380952,0
+5-084,Mephismon X,Mephistomon X,5,unlinked,1,1,1,,,wasteland|vamdemon-castle,,,0,0,0,0,0,0,0,0,0,0
+5-085,Mermaimon,Mermaimon,5,regional,2,2,2,starter|aquatic,,digital-ocean,,,0.00277777778,0,0.00925925926,0,0,0,0,0,0,0
+5-086,MetalGreymon,MetalGreymon,5,regional,5,2,2,starter|savannah|aquatic|forest|machine|jungle|nightmare,,village-of-beginnings|gear-savannah|digital-ocean|digital-city|ancient-dino-region|wasteland,,,0.0231944444,0,0,0,0.0122222222,0,0,0.02,0,0
+5-087,MetalGreymon (Vaccine),MetalGreymon (Vaccine),5,regional,4,2,2,starter|savannah|machine|nightmare|mystery,,village-of-beginnings|gear-savannah|digital-ocean|digital-city|ancient-dino-region|wasteland,,,0.0115079365,0.00595238095,0,0,0.0855555556,0,0,0,0,0
+5-088,MetalGreymon (Virus),MetalGreymon (Virus),5,regional,4,2,2,starter|forest|machine|jungle|nightmare,,digital-city,,,0.0284722222,0,0,0.00320512821,0.0122222222,0,0.0163690476,0.0283333333,0,0
+5-089,MetalGreymon (Virus) X,MetalGreymon (Virus) X,5,classic,1,2,2,,,digital-city|ancient-dino-region,,,0,0,0,0,0,0,0,0,0,0
+5-090,MetalGreymon X,MetalGreymon X,5,unlinked,0,2,2,,,digital-city,,no-parent,0,0,0,0,0,0,0,0,0,0
+5-091,MetalMamemon,MetalMamemon,5,regional,6,2,2,starter|savannah|machine|dragon|nightmare|mystery,,village-of-beginnings|digital-city,,,0.0120833333,0.1875,0,0,0.0177777778,0,0,0.0225,0,0
+5-092,MetalFantomon,MetalPhantomon,5,unlinked,1,3,3,,,digital-city|wasteland,,,0,0,0,0,0,0,0,0,0,0
+5-093,MetalTyranomon,MetalTyrannomon,5,regional,8,5,5,starter|savannah|machine|dragon|nightmare|mystery,,digital-city|ancient-dino-region|upside-down-pyramid,,wide|convergence,0.0577579365,0.00595238095,0,0,0.0188888889,0.166666667,0,0,0,0
+5-094,MetalTyranomon X,MetalTyrannomon X,5,unlinked,0,2,2,,,digital-city,,no-parent,0,0,0,0,0,0,0,0,0,0
+5-095,Monzaemon,Monzaemon,5,regional,2,2,2,starter,,digital-city|upside-down-pyramid,,,0.0109722222,0,0,0,0,0,0,0,0,0
+5-096,Monzaemon X,Monzaemon X,5,unlinked,0,3,3,,,village-of-beginnings|upside-down-pyramid,,no-parent,0,0,0,0,0,0,0,0,0,0
+5-097,Mummymon,Mummymon,5,regional,2,3,3,starter|savannah|jungle|nightmare,,wasteland|upside-down-pyramid,,,0.00555555556,0,0,0,0,0,0.0446428571,0.0166666667,0,0
+5-098,Vamdemon,Myotismon,5,regional,3,2,1,starter|jungle|nightmare,,wasteland|vamdemon-castle,,,0,0,0,0,0,0,0,0,0,0
+5-099,Vamdemon X,Myotismon X,5,classic,1,1,1,,,wasteland|vamdemon-castle,,,0,0,0,0,0,0,0,0,0,0
+5-100,NeoDevimon,NeoDevimon,5,regional,5,2,2,starter|aquatic|forest|jungle|nightmare,,wasteland|vamdemon-castle,,,0.01,0,0.0138888889,0.00480769231,0,0,0,0.02,0,0
+5-101,Okuwamon,Okuwamon,5,regional,2,3,2,forest|jungle|nightmare,,gear-savannah|tropical-jungle|wasteland,,,0,0,0,0,0,0,0.133928571,0.05,0,0
+5-102,Okuwamon X,Okuwamon X,5,regional,4,2,2,dark,,gear-savannah|digital-city|tropical-jungle,,,0,0,0,0,0,0,0,0,0.0952380952,0
+5-103,OmegaShoutmon X,OmniShoutmon X,5,unlinked,0,3,3,,,village-of-beginnings|ancient-dino-region,,no-parent,0,0,0,0,0,0,0,0,0,0
+5-104,Orochimon,Orochimon,5,regional,3,4,4,starter|savannah|nightmare,,gear-savannah|wasteland|upside-down-pyramid,,,0.00208333333,0.0104166667,0,0,0,0,0,0.01,0,0
+5-105,Paildramon,Paildramon,5,regional,5,3,3,starter|aquatic|jungle,,,,,0.00694444444,0,0,0,0,0,0,0,0,0
+5-106,Parrotmon,Parrotmon,5,regional,1,2,2,savannah|nightmare,,digital-forest,,,0,0.0104166667,0,0,0,0,0,0.01,0,0
+5-107,Fantomon,Phantomon,5,regional,2,2,2,nightmare,,wasteland|vamdemon-castle,,,0,0,0,0,0,0,0,0.01,0,0
+5-108,Piranimon,Piranimon,5,regional,2,2,2,starter|aquatic,,digital-ocean,,,0.00805555556,0,0.037037037,0,0,0,0,0,0,0
+5-109,Piccolomon,Piximon,5,regional,4,1,1,forest|jungle|nightmare,,gear-savannah|digital-forest|tropical-jungle,,,0,0,0,0.101762821,0,0,0.0572916667,0.0125,0,0
+5-110,Pumpmon,Pumpkinmon,5,regional,4,5,5,machine|nightmare|dark,,wasteland|upside-down-pyramid,,wide,0,0,0,0,0.025,0,0,0.075,0.0178571429,0
+5-111,RaijiLudomon,RaijiLudomon,5,regional,2,2,1,starter,,village-of-beginnings,,,0.0111111111,0,0,0,0,0,0,0,0,0
+5-112,Rapidmon,Rapidmon,5,regional,2,1,1,savannah,,digital-forest|digital-city,,,0,0,0,0,0,0,0,0,0,0
+5-113,Rebellimon,Rebellimon,5,regional,2,2,2,starter|machine|dragon|mystery,,digital-city,,,0.00166666667,0,0,0,0.0177777778,0,0,0,0,0
+5-114,Raihimon,Rhihimon,5,unlinked,0,2,2,,,wasteland,6-122,no-parent|variant,0,0,0,0,0,0,0,0,0,0
+5-115,RizeGreymon,RizeGreymon,5,regional,4,4,2,starter|dragon,,village-of-beginnings|digital-city|ancient-dino-region,,,0.00833333333,0,0,0,0,0.277777778,0,0,0,0
+5-116,RizeGreymon X,RizeGreymon X,5,unlinked,0,4,4,,,digital-city|ancient-dino-region,,no-parent,0,0,0,0,0,0,0,0,0,0
+5-117,SaviorHackmon,SaviorHuckmon,5,regional,3,2,2,starter|dragon,,village-of-beginnings|digital-city,,,0.05,0,0,0,0,0.388888889,0,0,0,0
+5-118,Anomalocarimon,Scorpiomon,5,regional,2,2,2,starter|aquatic|forest|machine,,gear-savannah,,,0.00694444444,0,0.0138888889,0.00480769231,0.0122222222,0,0,0,0,0
+5-119,Anomalocarimon X,Scorpiomon X,5,regional,4,4,4,starter|aquatic,,digital-ocean,,,0.00138888889,0,0.0393518519,0,0,0,0,0,0,0
+5-120,Shakkoumon,Shakkoumon,5,unlinked,0,2,2,,,,,no-parent,0,0,0,0,0,0,0,0,0,0
+5-121,TonosamaGekomon,ShogunGekomon,5,regional,1,1,1,jungle|nightmare,,gear-savannah,,goal-only,0,0,0,0,0,0,0,0,0,0
+5-122,Shoutmon X5,Shoutmon X5,5,classic,1,1,1,,,village-of-beginnings|gear-savannah,,,0,0,0,0,0,0,0,0,0,0
+5-123,Silphymon,Silphymon,5,unlinked,0,2,2,,,,,no-parent,0,0,0,0,0,0,0,0,0,0
+5-124,Sirenmon,Sirenmon,5,regional,3,2,2,starter|aquatic|jungle,,digital-ocean,,,0.00833333333,0,0.0694444444,0,0,0,0.0178571429,0,0,0
+5-125,SkullBaluchimon,SkullBaluchimon,5,regional,4,4,4,machine|dark,,gear-savannah|wasteland,,,0,0,0,0,0.05,0,0,0,0,0
+5-126,SkullGreymon,SkullGreymon,5,regional,6,2,2,starter|savannah|forest|machine|jungle|nightmare|mystery,,ancient-dino-region|wasteland,,,0.0191666667,0.125,0,0.016025641,0.0122222222,0,0.0342261905,0.025,0,0
+5-127,DeathMeramon,SkullMeramon,5,regional,3,2,1,starter|machine|nightmare|dark,,wasteland,,,0.00222222222,0,0,0,0,0,0,0.0166666667,0,0
+5-128,Stiffilmon,Stefilmon,5,classic,1,6,6,,,gear-savannah,,wide,0,0,0,0,0,0,0,0,0,0
+5-129,Tekkamon,Tekkamon,5,regional,3,0,0,starter|aquatic|forest|jungle|nightmare,,digital-city,,early-end,0.00416666667,0,0.0138888889,0.0128205128,0,0,0.0751488095,0.0125,0,0
+5-130,Toropiamon,Toropiamon,5,regional,4,2,2,savannah|forest|jungle,,digital-forest|tropical-jungle,,,0,0.0472222222,0,0.142361111,0,0,0.0714285714,0,0,0
+5-131,Triceramon,Triceramon,5,regional,4,2,2,starter|forest|jungle|nightmare,,gear-savannah|ancient-dino-region|wasteland,,,0.0166666667,0,0,0.0192307692,0,0,0,0,0,0
+5-132,Triceramon X,Triceramon X,5,classic,1,3,3,,,gear-savannah,,,0,0,0,0,0,0,0,0,0,0
+5-133,Vademon,Vademon,5,regional,1,0,0,savannah|forest,,vamdemon-castle|upside-down-pyramid,,early-end,0,0.0472222222,0,0.0550213675,0,0,0,0,0,0
+5-134,Velgrmon,Velgrmon,5,regional,1,2,2,mystery,,wasteland,4-140,variant,0,0,0,0,0,0,0,0,0,0
+5-135,MegaloGrowmon,WarGrowlmon,5,regional,1,2,2,starter,,village-of-beginnings|gear-savannah|digital-city|ancient-dino-region,,,0.0166666667,0,0,0,0,0,0,0,0,0
+5-136,MegaloGrowmon X,WarGrowlmon X,5,unlinked,0,2,2,,,digital-city|ancient-dino-region,,no-parent,0,0,0,0,0,0,0,0,0,0
+5-137,WaruMonzaemon,WaruMonzaemon,5,regional,2,3,3,machine,,digital-city|vamdemon-castle,,,0,0,0,0,0.0733333333,0,0,0,0,0
+5-138,WaruSeadramon,WaruSeadramon,5,regional,5,5,5,starter|savannah|aquatic|nightmare,,digital-ocean,,wide,0.0053968254,0.0163690476,0.00925925926,0,0,0,0,0.0225,0,0
+5-139,WereGarurumon,WereGarurumon,5,regional,3,4,3,starter|savannah|nightmare,,village-of-beginnings|gear-savannah|digital-forest|digital-city|wasteland,,,0.000952380952,0.00595238095,0,0,0,0,0,0,0,0
+5-140,WereGarurumon X,WereGarurumon X,5,unlinked,0,2,2,,,gear-savannah|digital-city|wasteland,,no-parent,0,0,0,0,0,0,0,0,0,0
+5-141,Whamon,Whamon,5,regional,1,2,2,aquatic,,digital-ocean,4-141,variant,0,0,0.0555555556,0,0,0,0,0,0,0
+5-142,Wingdramon,Wingdramon,5,regional,2,2,2,starter|dragon,,digital-forest|ancient-dino-region,,,0.00833333333,0,0,0,0,0.0555555556,0,0,0,0
+5-143,Zudomon,Zudomon,5,regional,2,3,2,aquatic,,digital-ocean,,goal-only,0,0,0,0,0,0,0,0,0,0
+5-144,Boutmon,Boutmon,5,regional,2,1,1,machine,,gear-savannah,,,0,0,0,0,0.0266666667,0,0,0,0,0
+5-145,DarkSuperStarmon,DarkSuperStarmon,5,regional,2,2,2,starter|jungle|nightmare,,digital-city,,,0.00533333333,0,0,0,0,0,0.0334821429,0.0485,0,0
+5-146,DORUguremon,Doruguremon,5,unlinked,0,5,4,,,gear-savannah|ancient-dino-region,5-034,no-parent|wide|variant,0,0,0,0,0,0,0,0,0,0
+5-147,Pandamon,Pandamon,5,regional,2,1,1,starter|savannah|nightmare,,digital-city|upside-down-pyramid,,,0.00166666667,0.0243055556,0,0,0,0,0,0.0225,0,0
+5-148,Scorpiomon,SkullScorpiomon,5,regional,1,1,1,starter|jungle|nightmare,,gear-savannah|tropical-jungle,,,0.00555555556,0,0,0,0,0,0.0446428571,0.0166666667,0,0
+5-149,SuperStarmon,SuperStarmon,5,regional,1,2,2,jungle|nightmare,,gear-savannah|digital-city,,,0,0,0,0,0,0,0.0334821429,0.0125,0,0
+6-001,Aegisdramon,Aegisdramon,6,regional,1,0,0,starter|savannah|aquatic|forest|machine|dragon|jungle|nightmare|mystery,,digital-ocean,,,0.00873842593,0.00347222222,0.00810185185,0.00520833333,0.0225,0,0.0040922619,0.00208333333,0,0
+6-002,Alphamon,Alphamon,6,classic,4,0,0,,,village-of-beginnings,,,0,0,0,0,0,0,0,0,0,0
+6-003,AncientBeatmon,AncientBeetlemon,6,regional,3,0,0,starter|forest|jungle|nightmare,,gear-savannah|upside-down-pyramid,,,0.0453703704,0,0,0.0016025641,0,0,0.068452381,0.0166666667,0,0
+6-004,AncientGarurumon,AncientGarurumon,6,regional,4,0,0,starter|savannah|aquatic|jungle,,village-of-beginnings|wasteland|upside-down-pyramid,,,0.00416666667,0.0208333333,0.0347222222,0,0,0,0.00892857143,0,0,0
+6-005,AncientGreymon,AncientGreymon,6,regional,4,0,0,starter|jungle|nightmare,,village-of-beginnings|gear-savannah|upside-down-pyramid,,,0.0364444444,0,0,0,0,0,0.0167410714,0.04225,0,0
+6-006,AncientIrismon,AncientKazemon,6,regional,2,0,0,savannah|forest|jungle,,digital-forest|upside-down-pyramid,,,0,0.0340277778,0,0.102430556,0,0,0.0446428571,0,0,0
+6-007,AncientMegatheriumon,AncientMegatheriummon,6,unlinked,0,0,0,,,digital-ocean|upside-down-pyramid,,no-parent,0,0,0,0,0,0,0,0,0,0
+6-008,AncientMermaimon,AncientMermaimon,6,regional,4,0,0,starter|aquatic|jungle,,digital-ocean|upside-down-pyramid,,,0.0236111111,0,0.0810185185,0,0,0,0.00892857143,0,0,0
+6-009,AncientSphinxmon,AncientSphinxmon,6,regional,3,0,0,starter|machine|dragon|dark|mystery,,wasteland|upside-down-pyramid,,,0.000416666667,0,0,0,0.0169444444,0,0,0,0.00892857143,0
+6-010,AncientTroiamon,AncientTroymon,6,unlinked,0,0,0,,,gear-savannah|digital-forest|upside-down-pyramid,,no-parent,0,0,0,0,0,0,0,0,0,0
+6-011,AncientVolcamon,AncientVolcanomon,6,regional,3,0,0,starter|jungle|nightmare,,gear-savannah|digital-city|upside-down-pyramid,,,0.0262777778,0,0,0,0,0,0.0558035714,0.0388333333,0,0
+6-012,AncientWisemon,AncientWisemon,6,unlinked,0,0,0,,,digital-city|wasteland|upside-down-pyramid,,no-parent,0,0,0,0,0,0,0,0,0,0
+6-013,Anubimon,Anubismon,6,regional,5,0,0,starter|savannah|forest|machine|dragon|jungle|nightmare|dark|mystery,,wasteland|upside-down-pyramid,,,0.00439153439,0.00892857143,0,0.00427350427,0.0391666667,0,0.00545634921,0.00277777778,0,0
+6-014,Apoclymon,Apocalymon,6,unlinked,0,0,0,,,gear-savannah|digital-ocean|wasteland|vamdemon-castle,,no-parent,0,0,0,0,0,0,0,0,0,0
+6-015,Apollomon,Apollomon,6,regional,1,0,0,starter|savannah|aquatic|forest|machine|nightmare,,gear-savannah|ancient-dino-region,,,0.0130123457,0.00462962963,0.0154320988,0.00427350427,0.00555555556,0,0,0.0286666667,0,0
+6-016,Algomon,Argomon,6,regional,1,0,0,starter|savannah|nightmare,,tropical-jungle|wasteland,,,0.000952380952,0.00595238095,0,0,0,0,0,0,0,0
+6-017,Armagemon,Armageddemon,6,unlinked,0,0,0,,digital-ocean,,7-002,no-parent|variant,0,0,0,0,0,0,0,0,0,0
+6-018,Qinglongmon,Azulongmon,6,regional,1,0,0,starter,,village-of-beginnings|digital-forest|ancient-dino-region|upside-down-pyramid,,,0.0111111111,0,0,0,0,0,0,0,0,0
+6-019,Bagramon,Bagramon,6,classic,2,2,2,,,wasteland|vamdemon-castle,,,0,0,0,0,0,0,0,0,0,0
+6-020,Baihumon,Baihumon,6,unlinked,0,0,0,,,gear-savannah|digital-city|upside-down-pyramid,,no-parent,0,0,0,0,0,0,0,0,0,0
+6-021,BanchoLeomon,BanchoLeomon,6,regional,2,0,0,starter|aquatic|dragon,,village-of-beginnings|gear-savannah,,,0.00570987654,0,0.000771604938,0,0,0.037037037,0,0,0,0
+6-022,BanchoMamemon,BanchoMamemon,6,regional,1,0,0,starter|savannah|aquatic|nightmare,,upside-down-pyramid,,,0.00842063492,0.00297619048,0.0162037037,0,0,0,0,0.0263333333,0,0
+6-023,Barbamon,Barbamon,6,unlinked,0,0,0,,,wasteland|vamdemon-castle,,no-parent,0,0,0,0,0,0,0,0,0,0
+6-024,BeelStarmon X,BeelStarmon X,6,regional,2,2,1,dark,,wasteland|vamdemon-castle,,,0,0,0,0,0,0,0,0,0.111111111,0
+6-025,Beelzebumon,Beelzemon,6,regional,2,0,0,starter|machine|jungle|nightmare|dark|mystery,,gear-savannah|digital-forest|digital-city|wasteland|vamdemon-castle,,,0,0,0,0,0.1,0,0,0,0.0357142857,0
+6-026,Belphemon: Rage Mode,Belphemon: Rage Mode,6,regional,2,0,0,machine|jungle|dark,,wasteland|vamdemon-castle,,goal-only,0,0,0,0,0,0,0,0,0,0
+6-027,BlackWarGreymon X,BlackWarGreymon X,6,classic,1,1,1,,,ancient-dino-region,,,0,0,0,0,0,0,0,0,0,0
+6-028,BlitzGreymon,BlitzGreymon,6,regional,7,0,0,starter|savannah|aquatic|forest|machine|dragon|jungle|nightmare|mystery,,digital-city,,,0.060031746,0.00714285714,0.0300925926,0.00641025641,0.0648888889,0.0333333333,0.00818452381,0.0605,0,0
+6-029,Boltmon,Boltmon,6,regional,1,0,0,starter|machine|nightmare|dark,,digital-city|wasteland,,,0.00222222222,0,0,0,0,0,0,0.0166666667,0,0
+6-030,Breakdramon,Breakdramon,6,regional,2,0,0,starter|dragon|nightmare,,digital-city|ancient-dino-region,,,0.0287777778,0,0,0,0,0.194444444,0,0.0263333333,0,0
+6-031,BryweLudramon,BryweLudramon,6,regional,2,0,0,starter|forest|jungle|nightmare,,digital-city,,,0,0,0,0.101762821,0,0,0.0572916667,0.0125,0,0
+6-032,Chaosdramon X,Chaosdramon X,6,regional,3,0,0,dark,,digital-city,,,0,0,0,0,0,0,0,0,0.0476190476,0
+6-033,Cherubimon (Virtue),Cherubimon (Virtue),6,regional,1,0,0,savannah,,village-of-beginnings|digital-forest,,,0,0,0,0,0,0,0,0,0,0
+6-034,Cherubimon (Virtue) X,Cherubimon (Virtue) X,6,regional,1,1,1,machine|nightmare|dark,,village-of-beginnings,,,0,0,0,0,0.005,0,0,0.015,0.00357142857,0
+6-035,Cherubimon (Vice) X,Cherubimon (Vice) X,6,unlinked,1,1,1,,,wasteland|vamdemon-castle,,,0,0,0,0,0,0,0,0,0,0
+6-036,Craniummon,Craniamon,6,unlinked,0,0,0,,,village-of-beginnings,,no-parent,0,0,0,0,0,0,0,0,0,0
+6-037,Demon,Creepymon,6,regional,1,0,0,nightmare,,wasteland|vamdemon-castle|upside-down-pyramid,,,0,0,0,0,0,0,0,0.005,0,0
+6-038,CresGarurumon,CresGarurumon,6,regional,6,0,0,starter|savannah|aquatic|machine|dragon|nightmare|mystery,,digital-city,,,0.00926884921,0.11500496,0.00185185185,0,0.0222222222,0,0,0.0345,0,0
+6-039,Darkdramon,Darkdramon,6,regional,1,0,0,starter|savannah|aquatic|forest|machine|dragon|jungle|nightmare|mystery,,digital-city|vamdemon-castle,,,0.00873842593,0.00347222222,0.00810185185,0.00520833333,0.0225,0,0.0040922619,0.00208333333,0,0
+6-040,DarkKnightmon X,DarkKnightmon X,6,classic,1,1,1,,,wasteland|vamdemon-castle,,,0,0,0,0,0,0,0,0,0,0
+6-041,Dianamon,Dianamon,6,regional,2,0,0,starter|savannah|aquatic,,gear-savannah|digital-ocean,,,0.0766203704,0.0118055556,0.106481481,0,0,0,0,0,0,0
+6-042,Dinorexmon,Dinorexmon,6,regional,2,1,1,starter|forest|jungle|nightmare,,gear-savannah,,,0.0319444444,0,0,0.00961538462,0,0,0.0223214286,0.00833333333,0,0
+6-043,Dinotigermon,Dinotigermon,6,regional,10,4,4,starter|forest|machine|dragon|jungle|nightmare|dark|mystery,,gear-savannah|wasteland,,convergence,0.00180555556,0,0,0.00352564103,0.0219444444,0,0.019047619,0.015,0.0125,0
+6-044,Durandamon,Durandamon,6,regional,2,0,0,starter|savannah|aquatic|forest|machine,,digital-city,,,0.0114814815,0.0138888889,0.0185185185,0.0128205128,0.0166666667,0,0,0,0,0
+6-045,Dynasmon,Dynasmon,6,unlinked,0,0,0,,ancient-dino-region,,,no-parent,0,0,0,0,0,0,0,0,0,0
+6-046,Ebemon X,Ebemon X,6,regional,11,0,0,starter|aquatic|forest|jungle,,upside-down-pyramid,,convergence,0.00173611111,0,0.00983796296,0.00352564103,0,0,0.019047619,0,0,0
+6-047,Xuanwumon,Ebonwumon,6,unlinked,1,0,0,,,gear-savannah|digital-ocean|digital-forest|tropical-jungle|upside-down-pyramid,,,0,0,0,0,0,0,0,0,0,0
+6-048,KaiserGreymon,EmperorGreymon,6,regional,3,0,0,starter|jungle|nightmare,,gear-savannah|digital-ocean|digital-forest|wasteland,,,0.006,0,0,0,0,0,0.0167410714,0.02425,0,0
+6-049,Eosmon,Eosmon,6,regional,1,0,0,dragon,digital-city,,,,0,0,0,0,0,0,0,0,0,0
+6-050,Huanglongmon,Fanglongmon,6,unlinked,0,0,0,,,village-of-beginnings|gear-savannah|digital-forest|digital-city|wasteland,,no-parent,0,0,0,0,0,0,0,0,0,0
+6-051,Gaioumon,Gaiomon,6,regional,10,2,2,starter|savannah|aquatic|forest|machine|dragon|jungle|nightmare|dark|mystery,,gear-savannah|ancient-dino-region,,convergence,0.0210601852,0.0645833333,0.00983796296,0.0106837607,0.00833333333,0,0.0307539683,0.0214444444,0.166666667,0
+6-052,Dukemon,Gallantmon,6,regional,2,0,0,starter|dragon,,village-of-beginnings|digital-forest|digital-city|ancient-dino-region,,,0.00833333333,0,0,0,0,0,0,0,0,0
+6-053,Dukemon X,Gallantmon X,6,unlinked,0,0,0,,,village-of-beginnings|digital-city|wasteland,7-016,no-parent|variant,0,0,0,0,0,0,0,0,0,0
+6-054,Gankoomon,Gankoomon,6,regional,1,0,0,forest,,village-of-beginnings,,,0,0,0,0.00961538462,0,0,0,0,0,0
+6-055,Deathmon,Ghoulmon,6,regional,2,0,0,mystery,,wasteland|vamdemon-castle,,,0,0,0,0,0,0,0,0,0,0
+6-056,GigaSeadramon,GigaSeadramon,6,regional,4,1,1,starter|savannah|aquatic|nightmare,,digital-ocean,,,0.00396130952,0.0121279762,0.0400462963,0,0,0,0,0.0045,0,0
+6-057,Goddramon,Goldramon,6,unlinked,0,0,0,,,village-of-beginnings|digital-forest|ancient-dino-region|upside-down-pyramid,,no-parent,0,0,0,0,0,0,0,0,0,0
+6-058,Goddramon X,Goldramon X,6,classic,1,1,1,,,village-of-beginnings,,,0,0,0,0,0,0,0,0,0,0
+6-059,GrandisKuwagamon,GrandisKuwagamon,6,unlinked,0,1,1,,,gear-savannah|digital-city|tropical-jungle,,no-parent,0,0,0,0,0,0,0,0,0,0
+6-060,GrandDracumon,GranDracmon,6,regional,1,0,0,savannah|forest,,wasteland,,,0,0.00694444444,0,0.00320512821,0,0,0,0,0,0
+6-061,GranKuwagamon,GranKuwagamon,6,regional,4,0,0,starter|forest|machine|jungle|nightmare|dark,,gear-savannah|digital-forest|tropical-jungle|wasteland,,,0.0113425926,0,0,0.00512820513,0.025,0,0.109821429,0.025,0.00892857143,0
+6-062,GrandLocomon,GroundLocomon,6,regional,2,0,0,starter|machine|dragon|dark|mystery,,gear-savannah|digital-city|wasteland,,,0.000416666667,0,0,0,0.0169444444,0,0,0,0.00892857143,0
+6-063,Griffomon,Gryphonmon,6,regional,2,0,0,machine|dark,,digital-forest|wasteland,,,0,0,0,0,0.0125,0,0,0,0,0
+6-064,Gundramon,Gundramon,6,regional,2,1,1,starter|savannah|machine|dragon|nightmare|mystery,,digital-city,,,0.0123849206,0.00119047619,0,0,0.0126666667,0.0333333333,0,0,0,0
+6-065,HeavyLeomon,HeavyLeomon,6,regional,5,0,0,starter|savannah|aquatic|forest|machine|dragon|nightmare|dark|mystery,,digital-city,,,0.0203040123,0.0983796296,0.0154320988,0.00427350427,0.0402777778,0,0,0.0399166667,0.00892857143,0
+6-066,HerakleKabuterimon,HerculesKabuterimon,6,regional,3,0,0,starter|savannah|forest|jungle|nightmare,,gear-savannah|tropical-jungle,,,0.00138888889,0,0,0.00352564103,0,0,0.019047619,0,0,0
+6-067,Hexeblaumon,Hexeblaumon,6,regional,2,6,6,starter|savannah|aquatic,,digital-ocean,,wide,0.0247685185,0.0118055556,0.037037037,0,0,0,0,0,0,0
+6-068,HiAndromon,HiAndromon,6,regional,1,0,0,starter|aquatic|forest|machine,,digital-city,,,0.00466049383,0,0.00617283951,0.0016025641,0.0533333333,0,0,0,0,0
+6-069,Jesmon,Jesmon,6,regional,2,0,0,starter|dragon|nightmare,,village-of-beginnings,,,0.0287777778,0,0,0,0,0.194444444,0,0.0263333333,0,0
+6-070,Justimon X,Justimon X,6,classic,1,1,1,,,village-of-beginnings|digital-city,,,0,0,0,0,0,0,0,0,0,0
+6-071,Justimon: Blitz Arm,Justimon: Blitz Arm,6,regional,1,0,0,dragon,,village-of-beginnings|digital-forest|digital-city,,,0,0,0,0,0,0,0,0,0,0
+6-072,Sleipmon,Kentaurosmon,6,unlinked,0,0,0,,,village-of-beginnings|digital-forest,,no-parent,0,0,0,0,0,0,0,0,0,0
+6-073,KingEtemon,KingEtemon,6,regional,2,0,0,starter|dragon,,digital-city|wasteland,,,0.00914351852,0,0,0,0,0.037037037,0,0,0,0
+6-074,Duftmon,Leopardmon,6,regional,2,0,0,starter|dragon,,village-of-beginnings|gear-savannah,,goal-only,0,0,0,0,0,0,0,0,0,0
+6-075,Leviamon,Leviamon,6,regional,2,1,1,starter|savannah|aquatic|nightmare,,digital-ocean|wasteland|vamdemon-castle,,,0.00510714286,0.00327380952,0.0203703704,0,0,0,0,0.0045,0,0
+6-076,Lilithmon,Lilithmon,6,unlinked,0,0,0,,,wasteland|vamdemon-castle,,no-parent,0,0,0,0,0,0,0,0,0,0
+6-077,LordKnightmon,LordKnightmon,6,unlinked,0,0,0,,digital-forest,,,no-parent,0,0,0,0,0,0,0,0,0,0
+6-078,Lotusmon,Lotosmon,6,regional,1,0,0,savannah|forest|jungle,,upside-down-pyramid,,goal-only,0,0,0,0,0,0,0,0,0,0
+6-079,Lucemon: Satan Mode,Lucemon: Satan Mode,6,unlinked,0,0,0,,,village-of-beginnings|digital-forest|digital-city|wasteland|vamdemon-castle,,no-parent,0,0,0,0,0,0,0,0,0,0
+6-080,Mugendramon,Machinedramon,6,regional,2,0,0,starter|savannah|aquatic|forest|machine|dragon|jungle|nightmare|mystery,digital-city,,,,0.0202900132,0.00466269841,0.00810185185,0.00520833333,0.0262777778,0.0333333333,0.0040922619,0.00208333333,0,0
+6-081,Holydramon,Magnadramon,6,regional,3,0,0,starter|savannah|forest|machine|jungle|dark,,village-of-beginnings|gear-savannah|digital-forest|ancient-dino-region|upside-down-pyramid,,,0.00763888889,0,0,0,0.025,0,0,0,0.00892857143,0
+6-082,Holydramon X,Magnadramon X,6,regional,10,0,0,starter|savannah|nightmare,,gear-savannah,,convergence,0.00177777778,0.00208333333,0,0,0,0,0,0.002,0,0
+6-083,MagnaGarurumon,MagnaGarurumon,6,regional,2,0,0,starter|savannah,,village-of-beginnings|digital-forest|digital-city,,,0,0.0208333333,0,0,0,0,0,0,0,0
+6-084,Magnamon,Magnamon,6,regional,3,0,0,starter|savannah|aquatic|forest|jungle,,village-of-beginnings|digital-city,,,0.00342592593,0.0236111111,0,0.00961538462,0,0,0,0,0,0
+6-085,BelialVamdemon,MaloMyotismon,6,regional,6,0,0,forest|dark,,wasteland|vamdemon-castle,,,0,0,0,0.0254407051,0,0,0,0,0,0
+6-086,MarinAngemon,MarineAngemon,6,regional,4,0,0,starter|aquatic|forest,,village-of-beginnings|digital-ocean,,,0,0,0.0277777778,0,0,0,0,0,0,0
+6-087,SaintGalgomon,MegaGargomon,6,regional,1,0,0,savannah,,digital-city,,,0,0,0,0,0,0,0,0,0,0
+6-088,Megidramon,Megidramon,6,regional,2,1,1,starter|aquatic,,digital-city|ancient-dino-region|wasteland|vamdemon-castle,,,0.0103858025,0,0.000771604938,0,0,0,0,0,0,0
+6-089,Megidramon X,Megidramon X,6,unlinked,0,0,0,,,wasteland,,no-parent,0,0,0,0,0,0,0,0,0,0
+6-090,MetalEtemon,MetalEtemon,6,regional,3,0,0,starter|savannah|dragon|jungle|nightmare,gear-savannah,,,,0.00417824074,0.00260416667,0,0,0,0.037037037,0,0.0025,0,0
+6-091,MetalGarurumon,MetalGarurumon,6,regional,6,1,1,starter|savannah|aquatic|machine|nightmare,,village-of-beginnings|gear-savannah|digital-forest|digital-city,,,0.00437301587,0.0481646825,0.00185185185,0,0.0133333333,0,0,0.04825,0,0
+6-092,MetalGarurumon X,MetalGarurumon X,6,unlinked,0,0,0,,,digital-city|wasteland,,no-parent,0,0,0,0,0,0,0,0,0,0
+6-093,Metallicdramon,Metallicdramon,6,classic,1,6,6,,,digital-city|ancient-dino-region,,wide,0,0,0,0,0,0,0,0,0,0
+6-094,MetalPiranimon,MetalPiranimon,6,regional,5,0,0,starter|forest|jungle|nightmare|dark|mystery,,digital-ocean,,,0.00527777778,0,0,0.0016025641,0,0,0.00818452381,0.00416666667,0.166666667,0
+6-095,MetalSeadramon,MetalSeadramon,6,regional,4,0,0,starter|savannah|aquatic|forest|machine|dragon|jungle|nightmare|mystery,,digital-ocean|digital-city,,,0.0108217593,0.00347222222,0.0775462963,0.00520833333,0.0225,0,0.0040922619,0.00208333333,0,0
+6-096,MirageGaogamon,MirageGaogamon,6,regional,3,0,0,starter|savannah|aquatic|forest|machine|nightmare,,gear-savannah,,,0.089632716,0.0164351852,0.12191358,0.00427350427,0.00555555556,0,0,0.0286666667,0,0
+6-097,Murmukusmon,Murmukusmon,6,unlinked,0,0,0,,tropical-jungle,,,no-parent,0,0,0,0,0,0,0,0,0,0
+6-098,Nidhoggmon,Nidhoggmon,6,regional,2,0,0,starter|savannah|nightmare,,gear-savannah,,,0.00229861111,0.0046875,0,0,0,0,0,0.0045,0,0
+6-099,NoblePumpmon,NoblePumpkinmon,6,regional,3,2,2,starter|machine|jungle|nightmare|dark|mystery,,wasteland,,,0.00333333333,0,0,0,0.0175,0,0,0.0625,0.0125,0
+6-100,Ofanimon,Ophanimon,6,regional,1,0,0,savannah|jungle,,village-of-beginnings|gear-savannah,,,0,0.0138888889,0,0,0,0,0.0238095238,0,0,0
+6-101,Ofanimon X,Ophanimon X,6,classic,1,1,1,,,village-of-beginnings,,,0,0,0,0,0,0,0,0,0,0
+6-102,Ofanimon: Falldown Mode X,Ophanimon: Falldown Mode X,6,unlinked,1,1,1,,,wasteland|vamdemon-castle,,,0,0,0,0,0,0,0,0,0,0
+6-103,Ornismon,Ornismon,6,unlinked,1,0,0,,tropical-jungle,,,,0,0,0,0,0,0,0,0,0,0
+6-104,Ouryumon,Ouryumon,6,regional,3,1,1,starter|savannah|nightmare,,gear-savannah|ancient-dino-region,,,0.00177777778,0.00208333333,0,0,0,0,0,0.002,0,0
+6-105,Hououmon,Phoenixmon,6,regional,4,0,0,savannah|forest|nightmare,,village-of-beginnings|digital-forest,,,0,0.0333333333,0,0.0512820513,0,0,0,0.0166666667,0,0
+6-106,Hououmon X,Phoenixmon X,6,unlinked,0,1,1,,,village-of-beginnings|digital-forest,,no-parent,0,0,0,0,0,0,0,0,0,0
+6-107,Piemon,Piedmon,6,regional,3,0,0,starter|savannah|machine|jungle|nightmare|dark,,wasteland,,,0,0,0,0,0.005,0,0,0.025,0.00357142857,0
+6-108,PlatinumNumemon,PlatinumNumemon,6,regional,12,0,0,starter|savannah|aquatic|forest|machine|nightmare|dark,,digital-city|wasteland|upside-down-pyramid,,convergence,0.0036140873,0.0121279762,0.0302083333,0.0254407051,0.0125,0,0,0.0045,0,0
+6-109,Plesiomon,Plesiomon,6,regional,1,0,0,starter|aquatic,,digital-ocean,,,0.0180555556,0,0.0416666667,0,0,0,0,0,0,0
+6-110,Plesiomon X,Plesiomon X,6,regional,3,0,0,starter|savannah|aquatic|nightmare,,digital-ocean,,,0.002125,0.00208333333,0.00983796296,0,0,0,0,0.002,0,0
+6-111,PrinceMamemon X,PrinceMamemon X,6,classic,1,0,0,,,upside-down-pyramid,,,0,0,0,0,0,0,0,0,0,0
+6-112,Pukumon,Pukumon,6,regional,3,0,0,starter|aquatic,,digital-ocean,,,0.01875,0,0.0925925926,0,0,0,0,0,0,0
+6-113,Pinochimon,Puppetmon,6,regional,2,0,0,starter|forest|machine|dragon|jungle|nightmare|mystery,digital-forest,,,,0.00407407407,0,0,0.0395299145,0.00222222222,0,0.00545634921,0.00277777778,0,0
+6-114,Rafflesimon,Rafflesimon,6,regional,4,0,0,starter|savannah|forest|jungle,,digital-forest,7-036,variant,0.00231481481,0.0472222222,0,0.182425214,0,0,0.0952380952,0,0,0
+6-115,Raguelmon,Raguelmon,6,classic,1,0,0,,,wasteland|vamdemon-castle,,,0,0,0,0,0,0,0,0,0,0
+6-116,Rapidmon X,Rapidmon X,6,regional,2,1,1,machine|nightmare|dark,,village-of-beginnings,,,0,0,0,0,0.005,0,0,0.015,0.00357142857,0
+6-117,Rasenmon,Rasenmon,6,classic,1,0,0,,,gear-savannah,7-038,variant,0,0,0,0,0,0,0,0,0,0
+6-118,Rasenmon: Fury Mode,Rasenmon: Fury Mode,6,classic,1,2,2,,,gear-savannah,,,0,0,0,0,0,0,0,0,0,0
+6-119,Rasielmon,Rasielmon,6,classic,1,0,0,,,village-of-beginnings,,,0,0,0,0,0,0,0,0,0,0
+6-120,Ravmon,Ravemon,6,regional,2,0,0,savannah|forest|nightmare,,digital-forest,,,0,0.00520833333,0,0.0254407051,0,0,0,0.005,0,0
+6-121,Regalecusmon,Regalecusmon,6,regional,3,0,0,starter|savannah|aquatic,,digital-ocean,,,0.00934027778,0.00885416667,0.0561342593,0,0,0,0,0,0,0
+6-122,Raihimon,Rhihimon,6,unlinked,1,1,1,,,wasteland,5-114,variant,0,0,0,0,0,0,0,0,0,0
+6-123,Rosemon,Rosemon,6,regional,3,0,0,starter|savannah|forest|jungle|nightmare,,gear-savannah|digital-forest|tropical-jungle|wasteland,,,0.00527777778,0.0104166667,0,0.0344551282,0,0,0.025297619,0.00833333333,0,0
+6-124,Rosemon X,Rosemon X,6,regional,5,0,0,dark,,gear-savannah|digital-forest|tropical-jungle,,,0,0,0,0,0,0,0,0,0.158730159,0
+6-125,RustTyranomon,RustTyrannomon,6,regional,1,0,0,starter|aquatic|forest|machine,,digital-city,7-039,variant,0.00466049383,0,0.00617283951,0.0016025641,0.0533333333,0,0,0,0,0
+6-126,SaberLeomon,SaberLeomon,6,regional,2,0,0,starter|forest|machine|jungle|nightmare,,village-of-beginnings|gear-savannah,,,0.00833333333,0,0,0.00961538462,0.0244444444,0,0,0,0,0
+6-127,Sakuyamon X,Sakuyamon X,6,unlinked,0,0,0,,,village-of-beginnings|digital-forest,,no-parent,0,0,0,0,0,0,0,0,0,0
+6-128,Seraphimon,Seraphimon,6,regional,2,0,0,starter|savannah|aquatic|jungle,village-of-beginnings,,,,0.00342592593,0.0236111111,0,0,0,0,0,0,0,0
+6-129,ShineGreymon,ShineGreymon,6,regional,3,0,0,starter|dragon,,village-of-beginnings|gear-savannah|ancient-dino-region,,,0.00833333333,0,0,0,0,0.166666667,0,0,0,0
+6-130,SkullMammon,SkullMammothmon,6,regional,5,0,0,starter|savannah|forest|machine|jungle|nightmare|dark|mystery,,gear-savannah|wasteland,,,0.0116666667,0.0979166667,0,0.00801282051,0.00611111111,0,0.0171130952,0.1025,0,0
+6-131,SkullMammon X,SkullMammothmon X,6,regional,5,0,0,dark,,wasteland,,,0,0,0,0,0,0,0,0,0.206349206,0
+6-132,SlashAngemon,SlashAngemon,6,unlinked,1,0,0,,,village-of-beginnings|digital-ocean,,,0,0,0,0,0,0,0,0,0,0
+6-133,Slayerdramon,Slayerdramon,6,regional,2,0,0,starter|dragon,,ancient-dino-region,,,0.00833333333,0,0,0,0,0.166666667,0,0,0,0
+6-134,Susanoomon,Susanomon,6,unlinked,0,0,0,,,village-of-beginnings|gear-savannah|digital-ocean|digital-forest|digital-city|wasteland,,no-parent,0,0,0,0,0,0,0,0,0,0
+6-135,TigerVespamon,TigerVespamon,6,regional,5,0,0,starter|forest|dragon|jungle|nightmare,,digital-forest|digital-city|tropical-jungle,,,0.00138888889,0,0,0.00352564103,0,0,0.0860119048,0.025,0,0
+6-136,Titamon,Titamon,6,regional,1,0,0,forest,,wasteland|vamdemon-castle,,,0,0,0,0.00961538462,0,0,0,0,0,0
+6-137,UlforceV-dramon,UlforceVeedramon,6,regional,2,0,0,savannah|forest|nightmare,,village-of-beginnings|gear-savannah|digital-forest|ancient-dino-region,,,0,0,0,0.00961538462,0,0,0,0,0,0
+6-138,UltimateBrachiomon,UltimateBrachiomon,6,regional,1,1,1,starter|aquatic,ancient-dino-region,,,,0.00205246914,0,0.000771604938,0,0,0,0,0,0,0
+6-139,Valkyrimon,Valkyrimon,6,regional,3,0,0,starter|savannah|aquatic|jungle,,village-of-beginnings|gear-savannah|digital-forest,,,0.00205246914,0.0138888889,0.000771604938,0,0,0,0.0238095238,0,0,0
+6-140,Valdurmon,Varodurumon,6,regional,5,0,0,forest|machine|dark,,digital-forest,,,0,0,0,0.0254407051,0.0125,0,0,0,0,0
+6-141,VenomVamdemon,VenomMyotismon,6,regional,1,0,0,machine,,digital-city|wasteland|vamdemon-castle,,,0,0,0,0,0.0244444444,0,0,0,0,0
+6-142,Volcanicdramon,Volcanicdramon,6,regional,1,0,0,savannah|forest|nightmare,,ancient-dino-region,,,0,0.0333333333,0,0.0128205128,0,0,0,0.0166666667,0,0
+6-143,WarGreymon,WarGreymon,6,regional,8,1,1,starter|savannah|aquatic|forest|machine|dragon|jungle|nightmare|mystery,,village-of-beginnings|gear-savannah|digital-ocean|digital-city|ancient-dino-region|wasteland,,convergence,0.0512716049,0.00416666667,0.013117284,0.00560897436,0.118222222,0.0333333333,0.00818452381,0.0241666667,0,0
+6-144,WarGreymon X,WarGreymon X,6,unlinked,0,0,0,,,digital-city|ancient-dino-region,,no-parent,0,0,0,0,0,0,0,0,0,0
+6-145,Zhuqiaomon,Zhuqiaomon,6,unlinked,0,0,0,,,digital-forest|wasteland|upside-down-pyramid,,no-parent,0,0,0,0,0,0,0,0,0,0
+6-146,Vikemon,Vikemon,6,regional,5,0,0,starter|savannah|aquatic|forest|jungle,,gear-savannah|digital-ocean,,,0.00364583333,0.0560763889,0.0283564815,0.0711805556,0,0,0.0357142857,0,0,0
+6-147,ShinMonzaemon,ShinMonzaemon,6,regional,2,0,0,starter|savannah|nightmare,,gear-savannah|upside-down-pyramid,,,0.00600694444,0.00260416667,0,0,0,0,0,0.0025,0,0
+6-148,Kazuchimon,Kazuchimon,6,regional,1,0,0,machine,,village-of-beginnings|digital-forest,,,0,0,0,0,0.0266666667,0,0,0,0,0
+6-149,BanchoLilimon,BanchoLillymon,6,unlinked,0,0,0,,,digital-forest,,no-parent,0,0,0,0,0,0,0,0,0,0
+6-150,DORUgoramon,Dorugoramon,6,classic,3,0,0,,,gear-savannah|ancient-dino-region,,,0,0,0,0,0,0,0,0,0,0
+7-001,Alphamon: Ouryuken,Alphamon: Ouryuken,7,unlinked,0,0,0,,,village-of-beginnings|tropical-jungle,,no-parent,0,0,0,0,0,0,0,0,0,0
+7-002,Armagemon,Armageddemon,7,regional,3,0,0,starter|savannah|aquatic|machine|dragon|nightmare|mystery,,digital-ocean|digital-city|tropical-jungle|wasteland|vamdemon-castle,6-017,variant,0.027877866,0.00446428571,0.0211419753,0,0.0126666667,0.0333333333,0,0.0045,0,0
+7-003,Barbamon X,Barbamon X,7,regional,9,0,0,starter|savannah|aquatic|forest|jungle|nightmare,,tropical-jungle|wasteland|vamdemon-castle,,convergence,0.0379582231,0.0121279762,0.0408179012,0.00961538462,0,0,0.0223214286,0.0128333333,0,0
+7-004,Beelzebumon X,Beelzemon X,7,regional,2,0,0,dark,,tropical-jungle|wasteland|vamdemon-castle,,,0,0,0,0,0,0,0,0,0,0
+7-005,Beelzebumon: Blast Mode,Beelzemon: Blast Mode,7,regional,1,0,0,starter|machine|jungle|nightmare|dark|mystery,,digital-forest|tropical-jungle|wasteland|vamdemon-castle,,,0.00333333333,0,0,0,0.0125,0,0,0.0425,0.00892857143,0
+7-006,Belphemon X,Belphemon X,7,unlinked,0,0,0,,,tropical-jungle|wasteland|vamdemon-castle,,no-parent,0,0,0,0,0,0,0,0,0,0
+7-007,Voltobautamon,Boltboutamon,7,unlinked,0,0,0,,vamdemon-castle,,,no-parent,0,0,0,0,0,0,0,0,0,0
+7-008,Chaosmon,Chaosmon,7,unlinked,0,0,0,,,village-of-beginnings|tropical-jungle|upside-down-pyramid,,no-parent,0,0,0,0,0,0,0,0,0,0
+7-009,Craniummon X,Craniamon X,7,regional,5,0,0,starter|savannah|aquatic|forest|machine|dragon|jungle|nightmare|dark|mystery,,village-of-beginnings|tropical-jungle,,,0.0151095679,0.0342592593,0.011091821,0.0062232906,0.0146527778,0,0.0201388889,0.0294722222,0.0900297619,0
+7-010,Demon X,Creepymon X,7,unlinked,0,0,0,,,tropical-jungle|wasteland|vamdemon-castle|upside-down-pyramid,,no-parent,0,0,0,0,0,0,0,0,0,0
+7-011,DarknessBagramon,DarknessBagramon,7,classic,1,0,0,,wasteland,,,,0,0,0,0,0,0,0,0,0,0
+7-012,Diablomon X,Diaboromon X,7,regional,3,0,0,dark|mystery,,tropical-jungle|upside-down-pyramid,,,0,0,0,0,0,0,0,0,0.111111111,1
+7-013,Dynasmon X,Dynasmon X,7,classic,1,0,0,,,village-of-beginnings|tropical-jungle,,,0,0,0,0,0,0,0,0,0,0
+7-014,Examon,Examon,7,unlinked,0,0,0,,,village-of-beginnings|ancient-dino-region|tropical-jungle,,no-parent,0,0,0,0,0,0,0,0,0,0
+7-015,Examon X,Examon X,7,classic,1,0,0,,,village-of-beginnings|ancient-dino-region|tropical-jungle,,,0,0,0,0,0,0,0,0,0,0
+7-016,Dukemon X,Gallantmon X,7,unlinked,0,0,0,,,village-of-beginnings|digital-city|tropical-jungle|wasteland,6-053,no-parent|variant,0,0,0,0,0,0,0,0,0,0
+7-017,Gankoomon X,Gankoomon X,7,regional,1,0,0,starter|savannah|aquatic,,village-of-beginnings|tropical-jungle,,,0.00412808642,0.00196759259,0.00617283951,0,0,0,0,0,0,0
+7-018,GraceNovamon,GraceNovamon,7,unlinked,0,0,0,,,,,no-parent,0,0,0,0,0,0,0,0,0,0
+7-019,Imperialdramon: Fighter Mode,Imperialdramon: Fighter Mode,7,regional,4,0,0,starter|savannah|aquatic|forest|machine|jungle|nightmare|dark,,gear-savannah|digital-forest|digital-city|ancient-dino-region|tropical-jungle|vamdemon-castle,,,0.0138580247,0,0.000771604938,0,0.025,0,0.0148809524,0.00555555556,0.00892857143,0
+7-020,Imperialdramon: Paladin Mode,Imperialdramon: Paladin Mode,7,regional,3,0,0,starter|savannah|forest|machine|jungle|nightmare|dark,,village-of-beginnings|gear-savannah|digital-ocean|digital-forest|digital-city|tropical-jungle|wasteland,,,0.00949074074,0.0138888889,0,0,0.025,0,0.0386904762,0.00555555556,0.00892857143,0
+7-021,Jesmon X,Jesmon X,7,regional,5,0,0,starter|savannah|aquatic|forest|machine|dragon|jungle|nightmare|dark|mystery,,village-of-beginnings|tropical-jungle,,,0.0168873457,0.0363425926,0.011091821,0.0062232906,0.00965277778,0,0.0201388889,0.0164722222,0.0864583333,0
+7-022,Sleipmon X,Kentaurosmon X,7,regional,4,0,0,starter|forest|machine|dragon|jungle|nightmare|dark|mystery,,village-of-beginnings|tropical-jungle,,,0.000451388889,0,0,0.000881410256,0.0104861111,0,0.00476190476,0.01875,0.00669642857,0
+7-023,Duftmon X,Leopardmon X,7,regional,2,0,0,starter|savannah|aquatic|machine|jungle|nightmare|dark|mystery,,gear-savannah|tropical-jungle,,,0.00579475309,0.00196759259,0.00617283951,0,0.00875,0,0,0.03125,0.00625,0
+7-024,Leviamon X,Leviamon X,7,unlinked,0,0,0,,,digital-ocean|tropical-jungle|wasteland|vamdemon-castle,,no-parent,0,0,0,0,0,0,0,0,0,0
+7-025,Lilithmon X,Lilithmon X,7,unlinked,0,0,0,,vamdemon-castle,,,no-parent,0,0,0,0,0,0,0,0,0,0
+7-026,LordKnightmon X,LordKnightmon X,7,regional,4,0,0,starter|forest|machine|dragon|jungle|nightmare|dark|mystery,,village-of-beginnings|tropical-jungle,,,0.00211805556,0,0,0.000881410256,0.0142361111,0,0.00476190476,0.035,0.009375,0
+7-027,Lucemon X,Lucemon X,7,unlinked,0,0,0,,upside-down-pyramid,,,no-parent,0,0,0,0,0,0,0,0,0,0
+7-028,Magnamon X,Magnamon X,7,regional,2,0,0,starter|savannah|aquatic,,village-of-beginnings|digital-city|tropical-jungle,,,0.00412808642,0.00196759259,0.00617283951,0,0,0,0,0,0,0
+7-029,Mastemon,Mastemon,7,unlinked,0,0,0,,,gear-savannah|tropical-jungle|wasteland|upside-down-pyramid,,no-parent,0,0,0,0,0,0,0,0,0,0
+7-030,Minervamon X,Minervamon X,7,unlinked,0,0,0,,,village-of-beginnings|tropical-jungle,,no-parent,0,0,0,0,0,0,0,0,0,0
+7-031,Ogudomon,Ogudomon,7,unlinked,0,0,0,,wasteland,,,no-parent,0,0,0,0,0,0,0,0,0,0
+7-032,Omegamon,Omnimon,7,regional,2,0,0,starter|savannah|aquatic|forest|machine|dragon|jungle|nightmare|mystery,,,,,0.0556446208,0.0523313492,0.0149691358,0.00560897436,0.131555556,0.0333333333,0.00818452381,0.0724166667,0,0
+7-033,Omegamon Alter-S,Omnimon Alter-S,7,unlinked,0,0,0,,,,,no-parent,0,0,0,0,0,0,0,0,0,0
+7-034,Omegamon X,Omnimon X,7,unlinked,0,0,0,,,village-of-beginnings|digital-forest|digital-city|tropical-jungle,,no-parent,0,0,0,0,0,0,0,0,0,0
+7-035,Ordinemon,Ordinemon,7,unlinked,0,0,0,,,tropical-jungle|wasteland|vamdemon-castle|upside-down-pyramid,,no-parent,0,0,0,0,0,0,0,0,0,0
+7-036,Rafflesimon,Rafflesimon,7,unlinked,0,0,0,,,digital-forest|tropical-jungle,6-114,no-parent|variant,0,0,0,0,0,0,0,0,0,0
+7-037,RagnaLordmon,RagnaLoardmon,7,unlinked,0,0,0,,,village-of-beginnings|digital-city|tropical-jungle,,no-parent,0,0,0,0,0,0,0,0,0,0
+7-038,Rasenmon,Rasenmon,7,classic,1,0,0,,,gear-savannah|tropical-jungle,6-117,variant,0,0,0,0,0,0,0,0,0,0
+7-039,RustTyranomon,RustTyrannomon,7,unlinked,0,0,0,,,digital-city|tropical-jungle,6-125,no-parent|variant,0,0,0,0,0,0,0,0,0,0
+7-040,UlforceV-dramon X,UlforceVeedramon X,7,regional,2,0,0,starter|savannah|aquatic,,village-of-beginnings|digital-forest|tropical-jungle,,,0.00412808642,0.00196759259,0.00617283951,0,0,0,0,0,0,0
+7-041,Agumon (Bond of Bravery),Agumon (Bond of Bravery),7,regional,1,0,0,starter,,village-of-beginnings|gear-savannah|digital-ocean|tropical-jungle|wasteland,,goal-only,0,0,0,0,0,0,0,0,0,0
+7-042,Gabumon (Bond of Friendship),Gabumon (Bond of Friendship),7,regional,1,0,0,savannah,,village-of-beginnings|digital-forest|digital-city|tropical-jungle,,goal-only,0,0,0,0,0,0,0,0,0,0
+7-043,Jesmon GX,Jesmon GX,7,unlinked,0,0,0,,,village-of-beginnings|tropical-jungle,,no-parent,0,0,0,0,0,0,0,0,0,0
+7-044,Ogudomon X,Ogudomon X,7,unlinked,0,0,0,,upside-down-pyramid,,,no-parent,0,0,0,0,0,0,0,0,0,0
+7-045,Chaosdramon,Chaosdramon,7,regional,2,0,0,starter|savannah|aquatic|machine|dragon|nightmare|mystery,,digital-city|ancient-dino-region|tropical-jungle,,,0.0136040564,0.00119047619,0.000771604938,0,0.00377777778,0.0333333333,0,0,0,0

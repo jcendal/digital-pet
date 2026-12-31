@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" shape-rendering="crispEdges">
+  <title>Victory</title>
+  <path fill="#101e39" fill-rule="evenodd" d="M3 0H13V2H16V7H15V8H12V9H11V10H9V12H12V13H13V16H3V13H4V12H7V10H5V9H4V8H1V7H0V2H3ZM2 4V6H3V4ZM13 4V6H14V4Z"/>
+  <path fill="#e4771b" d="M4 1H12V7H11V8H10V9H6V8H5V7H4ZM5 13H11V14H5Z"/>
+  <path fill="#ffce39" d="M4 1H11V6H10V7H9V8H6V7H5V6H4ZM4 13H10V14H4Z"/>
+  <path fill="#fff5be" d="M4 1H11V2H4ZM5 3H7V6H5Z"/>
+</svg>

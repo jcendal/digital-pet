@@ -182,7 +182,7 @@ test("a full journey evolves the partner, keeps the trip and awards the boss sta
         await store.restorePreviousSave()
         return file.version
       })
-      expect(version).toBe(6)
+      expect(version).toBe(8)
       await page.reload()
       await frame.locator("#adventure-toggle").click()
     }

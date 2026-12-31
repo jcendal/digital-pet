@@ -980,3 +980,39 @@
     font-size: var(--ui-type-body);
   }
 }
+
+#regional-badges {
+  margin-block: 12px 20px;
+}
+#regional-badges ul {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  list-style: none;
+  padding: 0;
+  margin: 10px 0;
+  gap: 6px;
+}
+#regional-badges li {
+  min-width: 0;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 6px;
+  padding: 8px 1px;
+  border: 2px solid var(--line);
+  color: var(--muted);
+  font-size: 9px;
+  line-height: 1.5;
+  letter-spacing: 0.6px;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+#regional-badges li.earned {
+  border-color: var(--display-blue, var(--ink));
+  color: var(--ink);
+  background: color-mix(in srgb, var(--display-blue, var(--ink)) 8%, var(--lcd));
+}
+#regional-badges svg {
+  width: 32px;
+  height: 36px;
+}

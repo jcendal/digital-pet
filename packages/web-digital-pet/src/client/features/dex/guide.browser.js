@@ -1,8 +1,21 @@
 import { DIGIMON_CATALOG } from "@jcendal/digital-pet-core/data/catalog.ts"
-import { evolutionRoutes, freshRoutes, PYRAMID } from "../../../domain/pet/evolution-routes.ts"
-import { WEB_EXPERIENCE } from "../../../domain/pet/web-experience.ts"
+import { fusionFor, fusionThreshold } from "@jcendal/digital-pet-core/domain/fusion.ts"
+import { getRegion } from "@jcendal/digital-pet-fields/application/world.ts"
+import { REGIONAL_EGG_DISCOVERIES } from "@jcendal/digital-pet-fields/data/egg-discoveries.ts"
+import {
+  canAdoptRoutes,
+  evolutionRoutes,
+  freshRoutes,
+  PYRAMID,
+  previousRoutes,
+  regionalBranches,
+} from "../../../domain/pet/evolution-routes.ts"
+import { fusionBlocked } from "../../../domain/pet/fusion.ts"
+import { regionalBadges } from "../../../domain/pet/regional-badges.ts"
+import { routeDecision, WEB_EXPERIENCE } from "../../../domain/pet/web-experience.ts"
 import { IntlModule } from "../../../shared/i18n.ts"
-import { changeEvolutionRoute } from "../../persistence/progress-store.ts"
+import { changeEvolutionRoute, commitFusion } from "../../persistence/progress-store.ts"
+import { badgeIcon, badgeName } from "../../presentation/regional-badge.ts"
 import { catalog } from "./catalog.browser.js"
 import {
   action,
@@ -27,9 +40,33 @@ import {
 import { hatchlings } from "./hatchlings.browser.js"
 import "./guide.css"
 
+// Display order only. These immediate choices never change the draw or reveal a name.
+const highlights = {
+  "3-001": ["4-054", "4-135"],
+  "3-022": ["4-046"],
+  "3-008": ["4-014"],
+  "3-029": ["4-060"],
+  "3-056": ["4-127"],
+  "3-058": ["4-004"],
+  "3-063": ["4-047"],
+  "3-073": ["4-062"],
+}
+const priority = (source, id) => {
+  const choices = highlights[source] ?? []
+  const index = choices.indexOf(id)
+  return index < 0 ? choices.length : index
+}
 const pair = (n, total) => n + " / " + total
 const amount = (c) => pair(Math.min(c.count, c.required), c.required)
-const goalName = (route) => t(route.goal === "finales" ? "distinct" : route.goal)
+const goalName = (route) => {
+  if (route.conditions.length === 1) {
+    const c = route.conditions[0]
+    if (c.region) return getRegion(c.region).name
+    if (c.kind === "wins") return t("explore")
+    if (c.kind === "finales") return t("finales")
+  }
+  return t(route.goal)
+}
 const summary = (route, label) =>
   el(
     "div",
@@ -39,17 +76,67 @@ const summary = (route, label) =>
     el("span", "count", route.count || goalName(route)),
   )
 const help = (c) =>
-  c.kind === "finales" ? t(c.count ? "finalHint" : "finalStart") : t(c.kind === "wins" ? "winHint" : c.kind + "Hint")
+  ["badge", "otherWin", "hunt"].includes(c.kind)
+    ? t(c.kind + "Hint")
+    : c.region
+      ? t("winHere")
+      : c.kind === "finales"
+        ? t(c.count ? "finalHint" : "finalStart")
+        : t(c.kind === "wins" ? "winHint" : c.kind + "Hint")
 const nextTask = (route) => route.conditions.find((c) => c.count < c.required)
-const tasks = (route, progress, isPartner) => {
+const regionalTask = (c, byId, active) => {
+  const boss = c.boss && byId.get(c.boss)
+  const zone = c.region && regionTile(c.region, Boolean(c.count))
+  const art = c.badge
+    ? badgeIcon(c.badge, Boolean(c.count))
+    : boss?.discovered
+      ? sprite(boss)
+      : (zone?.querySelector(".zone") ?? icon("map"))
+  const title = c.badge
+    ? badgeName(c.badge)
+    : c.boss
+      ? boss?.discovered
+        ? boss.name
+        : DIGIMON_CATALOG.byId.get(c.boss)[IntlModule.locale === "en" ? "nameEn" : "nameJp"]
+      : c.kind === "otherWin"
+        ? t("otherWin")
+        : getRegion(c.region).name
+  const subtitle = c.badge
+    ? getRegion(REGIONAL_EGG_DISCOVERIES.find((family) => family.familyId === c.badge).regionId).name
+    : c.boss
+      ? t("team")
+      : c.kind === "otherWin"
+        ? c.region
+          ? getRegion(c.region).name
+          : t("missing")
+        : t("winWith") + " " + active
+  return el(
+    "div",
+    "tile objective",
+    el("span", "objective-art", art),
+    el("span", "lead", el("b", "entry-name", title), el("small", "", subtitle)),
+    c.count
+      ? el("span", "ok", icon("check"), el("span", "sr", t("done")))
+      : el("span", "unchecked", el("span", "sr", t("missing"))),
+  )
+}
+const tasks = (route, progress, isPartner, byId, name) => {
   const group = el("div")
   const objectives = route.conditions
-  if (!objectives.length) return note(t("naturalHint"))
+  if (["regionalWin", "hunt", "badge"].includes(route.goal)) {
+    const total = objectives.filter((c) => c.count >= c.required).length
+    group.append(heading(t("goals"), isPartner ? pair(total, objectives.length) : ""))
+    for (const c of objectives) group.append(regionalTask(c, byId, name))
+    if (route.goal === "badge") group.append(note(t("badgeHint")))
+    return group
+  }
+  if (!objectives.length) return note(t(route.goal === "regional" ? "regionalHint" : "naturalHint"))
   if (objectives.length === 1) {
     const c = objectives[0]
     group.append(heading(t(c.kind === "wins" ? "explore" : c.kind), isPartner ? amount(c) : String(c.required)))
     if (c.kind === "star") group.append(regionTile(PYRAMID, c.count > 0))
-    else if (isPartner) {
+    else if (c.region) group.append(regionTile(c.region, c.count > 0))
+    else if (isPartner && c.kind !== "care") {
       for (const region of progress[c.kind].slice(0, c.required)) group.append(regionTile(region))
       if (c.kind === "finales" && c.count < c.required)
         group.append(
@@ -92,10 +179,12 @@ export const createGuide = ({ navigate, refresh, active }) => {
     writing = false,
     problem = false
   const expandedEggs = new Set()
+  const expandedRoutes = new Set()
   let stack = []
   const reset = (k, id, stale = false) => {
     stack = []
     expandedEggs.clear()
+    expandedRoutes.clear()
     selected = id
     target = undefined
     view = k
@@ -147,9 +236,13 @@ export const createGuide = ({ navigate, refresh, active }) => {
         revision: state.webXP.revision,
         teamRevision: state.teamRevision,
       }
-      const ok = await changeEvolutionRoute(expected, { kind, target: id }, active)
+      const ok =
+        kind === "fuse"
+          ? await commitFusion({ ...expected, target: id }, active)
+          : await changeEvolutionRoute(expected, { kind, target: id }, active)
       if (!ok) throw new Error("Save changed")
-      if (kind === "evolve" && active()) navigate("/")
+      if ((kind === "evolve" || kind === "fuse" || (kind === "releaseFusion" && state.webXP.xp.completion)) && active())
+        navigate("/")
       reset("main", state.currentNodeId)
       window.parent.postMessage({ type: "digital-pet:save-changed" }, location.origin)
     } catch {
@@ -175,14 +268,32 @@ export const createGuide = ({ navigate, refresh, active }) => {
       pet.currentNodeId === currentNodeId &&
       !state.pendingEvolution &&
       !state.routeLocked
-    const progress = (main && pet?.currentNodeId === selected && pet.routes) || freshRoutes()
-    const legacy = playable && !pet.routes
+    const owner = [state, state.reserve].find((item) => item?.currentNodeId === selected)
+    const saved = owner?.webXP?.routes
+    const adopt = owner && node && canAdoptRoutes(node, saved)
+    const progress = adopt
+      ? { ...freshRoutes(), ...saved, version: 4 }
+      : (saved ?? (owner?.webXP ? previousRoutes() : freshRoutes()))
+    const legacy = playable && (!pet.routes || adopt)
     const full = playable && Boolean(pet.xp.completion)
     const xp = main && pet ? pair(state.gauge, WEB_EXPERIENCE.goals[node.stage]) : ""
+    const recipe = entry?.discovered && pet && fusionFor(selected)
+    const other = recipe && byId.get(recipe.other)
+    const threshold = recipe && fusionThreshold(WEB_EXPERIENCE.goals[node.stage])
+    const canFuse =
+      recipe &&
+      playable &&
+      !model.fusionBusy &&
+      !state.onRoute &&
+      !state.reserve?.onRoute &&
+      !fusionBlocked(pet, state.reserve?.webXP)
+    const ready = canFuse && other?.discovered && state.gauge >= threshold
+    const badges = regionalBadges(state)
+    const decision = full && routeDecision(pet, state.bossVictories ?? [], badges)
     const routes = []
     let unknown = 0
     if (view !== "index" && entry?.discovered && node?.stage) {
-      for (const route of evolutionRoutes(node, progress, state.bossVictories)) {
+      for (const route of evolutionRoutes(node, progress, state.bossVictories, owner?.originEggId, badges)) {
         const dest = byId.get(route.id)
         const name = dest?.discovered
           ? dest.name
@@ -198,11 +309,9 @@ export const createGuide = ({ navigate, refresh, active }) => {
         routes.push({ ...route, entry: dest, name, count: main ? count : "" })
       }
     }
+    const hasReady = routes.some((r) => r.ready)
     const tracked = routes.find((r) => r.id === progress.target)
     const route = routes.find((r) => r.id === target)
-    const extra = [...new Set(entry?.specialNextIds ?? [])].filter((id) => !routes.some((r) => r.id === id))
-    const fusions = node?.evolutionRoutes?.filter((r) => r.kind === "jogress").map((r) => r.targetId) ?? []
-    const archive = extra.every((id) => fusions.includes(id)) ? "archive" : "other"
     const block = el("div", "block")
     block.dataset.view = view
     if (route) block.dataset.goal = route.goal
@@ -220,16 +329,43 @@ export const createGuide = ({ navigate, refresh, active }) => {
       window.parent.postMessage(
         {
           type: "digital-pet:map-open",
-          region: (view === "ready" ? tracked : route)?.goal === "star" ? PYRAMID : undefined,
+          region:
+            (view === "ready" ? tracked : route)?.goal === "star"
+              ? PYRAMID
+              : nextTask(view === "ready" ? tracked : route)?.region,
         },
         location.origin,
       )
     }
     const mapAction = (r) =>
-      state.onRoute
-        ? action("continue", () => navigate("/"), "next")
-        : action(r.goal === "star" ? "view" : "map", move, "map")
-    const alternatives = () => go("ready")
+      r.goal === "badge"
+        ? button(
+            "profile",
+            () => navigate("/#profile"),
+            "btn",
+            badgeIcon(r.conditions[0].badge, false),
+            IntlModule.translate("social.profile"),
+          )
+        : state.onRoute
+          ? action("continue", () => navigate("/"), "next")
+          : action(r.goal === "star" ? "view" : "map", move, "map")
+    const medal = (r) => {
+      const branch = r.goal === "regional" && regionalBranches.find((b) => b.from === selected && b.to === r.id)
+      if (!branch) return null
+      const earned = badges.has(branch.origin)
+      const mark = el("span", "token", badgeIcon(branch.origin, earned))
+      const label =
+        badgeName(branch.origin) + " · " + IntlModule.translate(earned ? "breeding.earned" : "breeding.locked")
+      mark.title = label
+      mark.append(el("span", "sr", label))
+      return mark
+    }
+    const alternatives = () => (decision ? navigate("/") : go("ready"))
+    const meter = (value) => {
+      const bar = el("div", "gauge", el("div"))
+      bar.firstChild.style.width = Math.min(100, (100 * value) / WEB_EXPERIENCE.goals[node.stage]) + "%"
+      return bar
+    }
     const showProfile = () => {
       const egg = !node.stage && [state, state.reserve].find((partner) => partner?.currentNodeId === entry.id)
       panel.append(hero(entry, entry.name, stageName(entry) + " · " + entry.id, "", egg?.originEggId))
@@ -257,45 +393,154 @@ export const createGuide = ({ navigate, refresh, active }) => {
         )
       } else {
         showProfile()
+        if (recipe)
+          panel.append(
+            button(
+              "fusion",
+              () => go("fusion"),
+              "link fusion-link",
+              token("fusion", t("fusion")),
+              el(
+                "span",
+                "token",
+                ready ? token("check", t("ready")) : progress.fusion ? t("reserved") : "80% XP",
+                icon("next"),
+              ),
+            ),
+          )
         if (!node.stage) panel.append(note(t("hatch")), hatchlings(node, state, expandedEggs))
-        if (full) panel.append(action("review", alternatives, "flag"))
+        if (full && !progress.fusion)
+          panel.append(hasReady ? action("review", alternatives, "flag") : note(t("pending")))
         if (main && state.routeLocked && routes.length) panel.append(note(t("busy")))
         if (legacy && routes.length) panel.append(note(t(full ? "legacyFull" : "legacy")))
         if (routes.length) {
           const ordered = routes.toSorted(
             (a, b) =>
               Number(b === tracked) - Number(a === tracked) ||
+              Number(b.goal === "regional") - Number(a.goal === "regional") ||
               Number(a.goal === "natural") - Number(b.goal === "natural") ||
+              priority(selected, a.id) - priority(selected, b.id) ||
               Number(b.entry?.discovered) - Number(a.entry?.discovered),
           )
           const items = ordered.map((r) =>
-            row(r.entry, r.name, goalName(r), () => go("detail", selected, r.id), r.count, r === tracked),
+            row(r.entry, r.name, goalName(r), () => go("detail", selected, r.id), medal(r) ?? r.count, r === tracked),
           )
-          panel.append(el("div", "", heading(t("routes"), String(routes.length).padStart(2, "0")), list(...items)))
+          const section = el(
+            "div",
+            "",
+            heading(t("routes"), String(routes.length).padStart(2, "0")),
+            list(...items.slice(0, 4)),
+          )
+          if (items.length > 4) {
+            const summary = el("summary", "", t("other") + " · " + (items.length - 4))
+            const rest = el("details", "more-routes", summary, list(...items.slice(4)))
+            rest.open = expandedRoutes.has(entry.id)
+            rest.ontoggle = () => {
+              if (!rest.isConnected) return
+              if (rest.open) expandedRoutes.add(entry.id)
+              else expandedRoutes.delete(entry.id)
+            }
+            section.append(rest)
+          }
+          panel.append(section)
         }
-        if (extra.length) panel.append(link(archive, () => go("archive"), String(extra.length).padStart(2, "0")))
         panel.append(link("history", () => go("history")))
       }
-    } else if (view === "history" || view === "archive") {
-      const history = view === "history"
-      nav(t("back"), t(history ? "history" : archive))
-      if (history) {
-        showProfile()
-        panel.append(
-          line(text("dexClient.generations"), String(entry.generations)),
-          line(
-            text("dexClient.firstRegistered"),
-            entry.firstSeen ? new Date(entry.firstSeen).toLocaleDateString(IntlModule.locale) : "—",
-          ),
+    } else if (recipe && (view === "fusion" || view === "fuseConfirm")) {
+      const confirm = view === "fuseConfirm"
+      const result = byId.get(recipe.result)
+      nav(t("back"), t("fusion"))
+      const parent = (form, caption) =>
+        el(
+          "div",
+          "fusion-parent",
+          el("small", "", caption),
+          sprite(form),
+          el("b", "", form?.discovered ? form.name : "???"),
         )
-      } else panel.append(note(t("inactive")))
-      const ids = history ? [...new Set(entry.previousIds)] : extra
+      panel.append(
+        el("div", "fusion-pair", parent(entry, t("primary")), el("b", "", "+"), parent(other, "Dex")),
+        el(
+          "div",
+          "fusion-result",
+          icon("fusion"),
+          result?.discovered ? sprite(result) : null,
+          result?.discovered ? result.name : "???",
+        ),
+      )
+      if (confirm && ready) {
+        panel.append(heading(t("fusionQuestion")), note(t("fusionImpact")))
+        if (tracked) panel.append(note(t("fusionRoute")))
+        foot.append(
+          action("confirmFusion", () => save("fuse", recipe.result), "check"),
+          button("cancel", back, "btn", t("cancel")),
+        )
+      } else {
+        const meter = el("div", "gauge fusion-meter", el("div"))
+        meter.firstChild.style.width =
+          (main ? Math.min(100, (100 * state.gauge) / WEB_EXPERIENCE.goals[node.stage]) : 0) + "%"
+        panel.append(
+          el(
+            "div",
+            "xpbox",
+            line(t("xp"), main ? xp : "—"),
+            meter,
+            line("80% XP", main && state.gauge >= threshold ? token("check", threshold + " XP") : threshold + " XP"),
+          ),
+          line(t("dexPartner"), other?.discovered ? token("check", t("ready")) : token("lock", t("missing"))),
+        )
+        if (!other?.discovered) panel.append(note(t("fusionDex")))
+        if (!canFuse) panel.append(note(t(main ? "fusionBusy" : "fusionPrimary")))
+        if (ready) foot.append(action("fuse", () => go("fuseConfirm"), "fusion"))
+        if (progress.fusion && playable && !model.fusionBusy) {
+          panel.append(note(t(full ? "releaseHint" : "reserveHint")))
+          foot.append(button("releaseFusion", () => save("releaseFusion"), "btn", t("releaseFusion")))
+        } else if (
+          playable &&
+          !model.fusionBusy &&
+          other?.discovered &&
+          !full &&
+          !tracked &&
+          (!ready || state.onRoute || state.reserve?.onRoute)
+        ) {
+          panel.append(note(t("reserveHint")))
+          foot.append(action("reserveFusion", () => save("reserveFusion"), "flag"))
+        }
+      }
+    } else if (view === "history") {
+      nav(t("back"), t("history"))
+      showProfile()
+      panel.append(
+        line(text("dexClient.generations"), String(entry.generations)),
+        line(
+          text("dexClient.firstRegistered"),
+          entry.firstSeen ? new Date(entry.firstSeen).toLocaleDateString(IntlModule.locale) : "—",
+        ),
+      )
+      const joined = [state, state.reserve, ...(state.retiredPartners ?? [])]
+        .flatMap((p) => p?.events ?? [])
+        .find((e) => e.currentNodeId === entry.id && e.fusionPartner)
+      if (joined) {
+        const partner = byId.get(joined.fusionPartner)
+        panel.append(line(t("fusion"), partner?.discovered ? partner.name : "???"))
+      }
+      const sources = new Set(
+        DIGIMON_CATALOG.nodes
+          .filter((parent) =>
+            parent.stage
+              ? evolutionRoutes(parent).some((r) => r.id === entry.id)
+              : entry.previousIds.includes(parent.id),
+          )
+          .map((parent) => parent.id),
+      )
+      for (const branch of regionalBranches) if (branch.to === entry.id) sources.add(branch.from)
+      const ids = [...sources]
       if (ids.length)
         panel.append(
           el(
             "div",
             "",
-            heading(history ? text("dexClient.evolvesFrom") : t(archive), String(ids.length)),
+            heading(text("dexClient.evolvesFrom"), String(ids.length)),
             list(
               ...ids.map((id) => {
                 const other = byId.get(id)
@@ -306,7 +551,7 @@ export const createGuide = ({ navigate, refresh, active }) => {
             ),
           ),
         )
-      if (history && entry.url)
+      if (entry.url)
         panel.append(
           button(
             "reference",
@@ -330,24 +575,23 @@ export const createGuide = ({ navigate, refresh, active }) => {
           route.entry,
           route.name,
           route.entry?.discovered ? stageName(route.entry) : text("dexClient.undiscovered"),
-          caption,
+          route.goal === "regional" ? el("span", "token", medal(route), caption) : caption,
         ),
-        tasks(route, progress, main),
+        tasks(route, progress, main, byId, entry.name),
       )
       if (xp) {
-        const meter = el("div", "gauge", el("div"))
-        meter.firstChild.style.width = Math.min(100, (100 * state.gauge) / WEB_EXPERIENCE.goals[node.stage]) + "%"
-        panel.append(el("div", "xpbox", line(t("xp"), xp), meter))
+        panel.append(el("div", "xpbox", line(t("xp"), xp), meter(state.gauge)))
       }
       if (!playable) panel.append(note(t(main ? "busy" : "inactiveForm")))
-      else if (full) {
-        if (route.ready) foot.append(action("now", () => go("confirm"), "check"))
+      else if (progress.fusion) foot.append(action("fusion", () => go("fusion"), "fusion"))
+      else if (full && hasReady) {
+        if (route.ready && !decision) foot.append(action("now", () => go("confirm"), "check"))
         else foot.append(action("review", alternatives, "flag"))
       } else if (following) {
         if (nextTask(route) && nextTask(route).kind !== "care") foot.append(mapAction(route))
         foot.append(button("stop", () => save("stop"), "btn", t("stop")))
       } else {
-        const hint = note(t("benefit"))
+        const hint = note(t(route.goal === "hunt" && !route.conditions[1].count ? "huntTrack" : "benefit"))
         hint.classList.add("benefit")
         panel.append(hint)
         foot.append(action("follow", () => (legacy || tracked ? go("switch") : save("follow", route.id)), "flag"))
@@ -363,7 +607,7 @@ export const createGuide = ({ navigate, refresh, active }) => {
       }
     } else if (view === "ready" && full) {
       nav(entry.name, xp + " XP")
-      if (tracked && nextTask(tracked)) {
+      if (!decision && tracked && nextTask(tracked)) {
         panel.append(el("div", "", heading(t("pending")), summary(tracked, t("goal")), note(help(nextTask(tracked)))))
         if (nextTask(tracked)?.kind !== "care") panel.append(mapAction(tracked))
       }
@@ -387,7 +631,7 @@ export const createGuide = ({ navigate, refresh, active }) => {
       panel.append(heading(t(confirm ? "confirm" : legacy ? "adopt" : "switch")))
       if (tracked && tracked !== route) panel.append(list(summary(tracked, t("current")), summary(route, t("new"))))
       else panel.append(hero(route.entry, route.name, t("new"), goalName(route)))
-      panel.append(note(t(confirm ? "permanent" : legacy ? "adoptHint" : "keep")))
+      panel.append(note(t(confirm ? "permanent" : legacy && !saved ? "adoptHint" : "keep")))
       foot.append(
         action(
           confirm ? "evolve" : "change",
@@ -424,6 +668,9 @@ export const createGuide = ({ navigate, refresh, active }) => {
         state.onRoute,
         state.pendingEvolution,
         next.discovered,
+        next.fusionBusy,
+        state.reserve?.onRoute,
+        state.reserve?.webXP?.revision,
         state.routeLocked,
         state.bossVictories,
         IntlModule.locale,
@@ -438,7 +685,10 @@ export const createGuide = ({ navigate, refresh, active }) => {
           selection && selection !== "index" && next.entries.some((e) => e.id === selection && e.discovered)
         const keepProfile = !selection && view !== "index"
         reset(direct || keepProfile ? "main" : "index", direct ? selection : next.currentNodeId, problem && !selection)
-      } else if ((view === "switch" || view === "confirm" || view === "ready") && signature !== stamp)
+      } else if (
+        (view === "switch" || view === "confirm" || view === "fuseConfirm" || view === "ready") &&
+        signature !== stamp
+      )
         reset("main", next.currentNodeId)
       model = next
       signature = stamp

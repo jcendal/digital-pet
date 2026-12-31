@@ -135,12 +135,12 @@ it("prices a local lake preview without starting a cooldown, filters effects and
   }
 })
 
-it("draws a single regional boss below 15%, prioritizes missing stars and otherwise ends in a chest", () => {
+it("draws a single regional boss below 25%, prioritizes missing stars and otherwise ends in a chest", () => {
   const stars = [{ regionId: DEFAULT_WORLD_VISIT.regionId, nodeId: "6-095", defeatedAt: "2026-01-01" }]
   for (const [roll, expected] of [
     [0, "boss"],
-    [0.149999, "boss"],
-    [0.15, "reward"],
+    [0.249999, "boss"],
+    [0.25, "reward"],
     [0.99, "reward"],
   ] as const) {
     const result = drawTrip(partner(), DEFAULT_WORLD_VISIT, stars, () => roll)
@@ -150,4 +150,23 @@ it("draws a single regional boss below 15%, prioritizes missing stars and otherw
       expected === "reward" ? [{ kind: "reward" }] : [{ kind: "fight", role: "boss", nodeId: "6-017" }],
     )
   }
+})
+
+it("targets only a missing named boss for the active or reserve route without converting chests", () => {
+  const tracked = {
+    ...partner(0, "5-085"),
+    routes: { version: 4 as const, care: 0, finales: [], wins: [], target: "6-095" },
+  }
+  const draw = (first: number, active = partner(), reserve?: typeof tracked, earned = false) => {
+    const rolls = [first, 0.95]
+    const seen = earned ? [{ regionId: DEFAULT_WORLD_VISIT.regionId, nodeId: "6-095", defeatedAt: "2026-01-01" }] : []
+    const preview = drawTrip(active, DEFAULT_WORLD_VISIT, seen, () => rolls.shift() ?? 0.35, reserve)
+    if (preview.kind !== "ready") throw new Error("Missing route")
+    return preview.plan.stops.at(-1)?.options[0]
+  }
+  expect(draw(0.2)).toMatchObject({ nodeId: "6-017" })
+  expect(draw(0.2, tracked)).toMatchObject({ nodeId: "5-082" })
+  expect(draw(0.2, partner(), tracked)).toMatchObject({ nodeId: "5-082" })
+  expect(draw(0.25, tracked)).toMatchObject({ kind: "reward" })
+  expect(draw(0.2, tracked, undefined, true)).toMatchObject({ nodeId: "6-017" })
 })

@@ -74,6 +74,7 @@ export type ProgressContext = Readonly<{
   now: number
   poops: number
   random: () => number
+  canEvolve?: (node: DigimonNode, first: boolean) => boolean
   eligibleTargets?: (node: DigimonNode, first: boolean) => readonly string[] | undefined
 }>
 export type ProgressResult = Readonly<{ ledger: ExperienceLedger; changes: readonly FormChange[]; spentGoals: number }>
@@ -92,10 +93,13 @@ const resolveThresholds = (
     const goal = context.policy.goals[node.stage]
     const excess = ledger.gauge - goal + ledger.excess
     if (!Number.isSafeInteger(excess + ledger.held)) throw new Error("Invalid XP surplus")
-    if (!hasNormalBranch(node)) {
-      const cycles = Math.floor(ledger.gauge / goal)
+    if (!(context.canEvolve?.(node, changes.length === 0) ?? hasNormalBranch(node))) {
+      // Releasing a paused threshold can return a terminal form to mastery.
+      const total = ledger.gauge + ledger.excess + ledger.held
+      const cycles = Math.floor(total / goal)
       spentGoals += cycles * goal
-      ledger = { ...ledger, gauge: ledger.gauge % goal, mastery: ledger.mastery + cycles }
+      const { completion: _completion, ...rest } = ledger
+      ledger = { ...rest, gauge: total % goal, excess: 0, held: 0, mastery: ledger.mastery + cycles }
       break
     }
     const completion: Completion = ledger.completion ?? { source, trial: source === "social" ? "queued" : "none" }

@@ -1,0 +1,1510 @@
+﻿id_origen,origen,etapa,id_destino,destino,etapa_destino,antes,propuesta,web_v3,cuidados,regiones_con_victoria,region_concreta,regiones_completadas,estrella,huevo,cambio
+1-001,Algomon,1,2-001,Algomon,2,natural,natural,natural,,,,,,,Conservada
+1-002,Botamon,1,2-013,Koromon,2,natural,natural,natural,,,,,,,Conservada
+1-002,Botamon,1,2-026,Wanyamon,2,natural,natural,care,2,,,,,,Ajustada
+1-002,Botamon,1,2-021,Tokomon,2,,natural,natural,,,,,,,Añadida
+1-003,Chicomon,1,2-006,Chibimon,2,natural,natural,natural,,,,,,,Conservada
+1-004,Choromon,1,2-011,Capromon,2,natural,natural,natural,,,,,,,Conservada
+1-005,Cocomon,1,2-012,Chocomon,2,natural,natural,natural,,,,,,,Conservada
+1-006,Cotsucomon,1,2-010,Kakkinmon,2,natural,natural,natural,,,,,,,Conservada
+1-007,Dodomon,1,2-007,Dorimon,2,natural,natural,natural,,,,,,,Conservada
+1-008,Fufumon,1,2-014,Kyokyomon,2,natural,natural,natural,,,,,,,Conservada
+1-009,Kiimon,1,2-027,Yarmon,2,natural,natural,natural,,,,,,,Conservada
+1-010,Ketomon,1,2-009,Hopmon,2,natural,natural,natural,,,,,,,Conservada
+1-011,Kuramon,1,2-023,Tsumemon,2,natural,natural,natural,,,,,,,Conservada
+1-011,Kuramon,1,2-017,Pagumon,2,,natural,care,2,,,,,,Añadida
+1-012,Mokumon,1,2-005,PetiMeramon,2,natural,natural,natural,,,,,,,Conservada
+1-012,Mokumon,1,2-037,Sunmon,2,,natural,care,2,,,,,,Añadida
+1-013,Nyokimon,1,2-003,Budmon,2,natural,natural,natural,,,,,,,Conservada
+1-013,Nyokimon,1,2-028,Pyocomon,2,natural,natural,care,2,,,,,,Ajustada
+1-014,Bubbmon,1,2-015,Mochimon,2,natural,natural,natural,,,,,,,Conservada
+1-014,Bubbmon,1,2-028,Pyocomon,2,,natural,care,2,,,,,,Añadida
+1-015,Petitmon,1,2-002,Babydmon,2,natural,natural,natural,,,,,,,Conservada
+1-016,Pitchmon,1,2-004,Pukamon,2,natural,natural,natural,,,,,,,Conservada
+1-016,Pitchmon,1,2-025,Upamon,2,,pick,care,2,,,,,,Añadida
+1-017,Poyomon,1,2-021,Tokomon,2,natural,natural,natural,,,,,,,Conservada
+1-018,Punimon,1,2-024,Tunomon,2,natural,natural,natural,,,,,,,Conservada
+1-018,Punimon,1,2-016,Nyaromon,2,,natural,care,2,,,,,,Añadida
+1-019,Pururumon,1,2-018,Poromon,2,natural,natural,natural,,,,,,,Conservada
+1-020,Puttimon,1,2-022,Tokomon X,2,natural,natural,natural,,,,,,,Conservada
+1-021,Sakumon,1,2-019,Sakuttomon,2,natural,natural,natural,,,,,,,Conservada
+1-022,Tsubumon,1,2-025,Upamon,2,natural,natural,natural,,,,,,,Conservada
+1-023,Yukimibotamon,1,2-016,Nyaromon,2,natural,natural,natural,,,,,,,Conservada
+1-023,Yukimibotamon,1,2-032,Hiyarimon,2,natural,natural,care,2,,,,,,Ajustada
+1-023,Yukimibotamon,1,2-034,Moonmon,2,,pick,care,2,,,,,,Añadida
+1-024,Yuramon,1,2-020,Tanemon,2,natural,natural,natural,,,,,,,Conservada
+1-024,Yuramon,1,2-003,Budmon,2,,natural,care,2,,,,,,Añadida
+1-025,Zerimon,1,2-008,Gummymon,2,natural,natural,natural,,,,,,,Conservada
+1-026,Zurumon,1,2-017,Pagumon,2,natural,natural,natural,,,,,,,Conservada
+1-027,Chibickmon,1,2-035,Pickmon,2,natural,natural,natural,,,,,,,Conservada
+1-028,Dokimon,1,2-029,Bibimon,2,natural,natural,natural,,,,,,,Conservada
+1-029,Jyarimon,1,2-030,Gigimon,2,natural,natural,natural,,,,,,,Conservada
+1-030,Relemon,1,2-036,Pokomon,2,natural,natural,natural,,,,,,,Conservada
+1-031,Sunamon,1,2-031,Goromon,2,natural,natural,natural,,,,,,,Conservada
+2-001,Algomon,2,3-005,Algomon,3,natural,natural,natural,,,,,,,Conservada
+2-001,Algomon,2,3-027,Ghostmon,3,natural,natural,care,3,,,,,,Ajustada
+2-001,Algomon,2,3-045,Labramon,3,natural,pick,care,3,,,,,,Ajustada
+2-002,Babydmon,2,3-016,Dracomon,3,natural,natural,natural,,,,,,,Conservada
+2-002,Babydmon,2,3-036,Hackmon,3,natural,natural,care,3,,,,,,Ajustada
+2-002,Babydmon,2,3-003,Agumon Hakase,3,natural,natural,natural,,,,,,,Conservada
+2-002,Babydmon,2,3-051,Monodramon,3,regional,regional,regional,,,,,,dragon,Conservada
+2-003,Budmon,2,3-046,Lalamon,3,natural,natural,natural,,,,,,,Conservada
+2-003,Budmon,2,3-053,Mushmon,3,,natural,care,3,,,,,,Añadida
+2-003,Budmon,2,3-077,ToyAgumon,3,,natural,natural,,,,,,,Añadida
+2-004,Pukamon,2,3-029,Gomamon,3,natural,natural,natural,,,,,,,Conservada
+2-004,Pukamon,2,3-030,Gomamon X,3,,pick,care,3,,,,,,Añadida
+2-004,Pukamon,2,3-070,Shakomon,3,natural,natural,natural,,,,,,,Conservada
+2-004,Pukamon,2,3-069,Swimmon,3,regional,regional,regional,,,,,,aquatic,Conservada
+2-005,PetiMeramon,2,3-011,Candmon,3,natural,natural,natural,,,,,,,Conservada
+2-005,PetiMeramon,2,3-079,Vorvomon,3,natural,natural,care,3,,,,,,Ajustada
+2-005,PetiMeramon,2,3-014,PicoDevimon,3,natural,natural,natural,,,,,,,Conservada
+2-005,PetiMeramon,2,3-027,Ghostmon,3,regional,regional,regional,,,,,,nightmare,Conservada
+2-006,Chibimon,2,3-078,V-mon,3,natural,natural,natural,,,,,,,Conservada
+2-007,Dorimon,2,3-015,DORUmon,3,natural,natural,natural,,,,,,,Conservada
+2-007,Dorimon,2,3-082,Agumon (Black),3,natural,natural,care,3,,,,,,Ajustada
+2-008,Gummymon,2,3-074,Terriermon,3,natural,natural,natural,,,,,,,Conservada
+2-008,Gummymon,2,3-075,Terriermon X,3,natural,pick,care,3,,,,,,Ajustada
+2-008,Gummymon,2,3-057,Palmon X,3,natural,pick,care,3,,,,,,Ajustada
+2-009,Hopmon,2,3-051,Monodramon,3,natural,natural,natural,,,,,,,Conservada
+2-009,Hopmon,2,3-039,Jazamon,3,natural,natural,care,3,,,,,,Ajustada
+2-009,Hopmon,2,3-040,Junkmon,3,natural,natural,natural,,,,,,,Conservada
+2-010,Kakkinmon,2,3-049,Ludomon,3,natural,natural,natural,,,,,,,Conservada
+2-011,Capromon,2,3-033,Hagurumon,3,natural,natural,natural,,,,,,,Conservada
+2-011,Capromon,2,3-042,Kokuwamon,3,natural,natural,care,3,,,,,,Ajustada
+2-011,Capromon,2,3-043,Kokuwamon X,3,,pick,care,3,,,,,,Añadida
+2-011,Capromon,2,3-040,Junkmon,3,regional,regional,regional,,,,,,machine,Conservada
+2-012,Chocomon,2,3-047,Lopmon,3,natural,natural,natural,,,,,,,Conservada
+2-012,Chocomon,2,3-048,Lopmon X,3,natural,pick,care,3,,,,,,Ajustada
+2-012,Chocomon,2,3-071,Shakomon X,3,natural,pick,care,3,,,,,,Ajustada
+2-013,Koromon,2,3-001,Agumon,3,natural,natural,natural,,,,,,,Conservada
+2-013,Koromon,2,3-032,Guilmon,3,natural,natural,care,3,,,,,,Ajustada
+2-013,Koromon,2,3-007,Betamon,3,natural,natural,natural,,,,,,,Conservada
+2-013,Koromon,2,3-010,BushiAgumon,3,natural,pick,care,3,,,,,,Ajustada
+2-014,Kyokyomon,2,3-062,Ryudamon,3,natural,natural,natural,,,,,,,Conservada
+2-015,Mochimon,2,3-073,Tentomon,3,natural,natural,natural,,,,,,,Conservada
+2-015,Mochimon,2,3-054,Otamamon,3,natural,natural,care,3,,,,,,Ajustada
+2-015,Mochimon,2,3-055,Otamamon X,3,,pick,care,3,,,,,,Añadida
+2-015,Mochimon,2,3-080,Wormmon,3,regional,regional,regional,,,,,,jungle,Conservada
+2-016,Nyaromon,2,3-063,Plotmon,3,natural,natural,natural,,,,,,,Conservada
+2-016,Nyaromon,2,3-050,Lunamon,3,,natural,care,3,,,,,,Añadida
+2-016,Nyaromon,2,3-072,Bakumon,3,,natural,natural,,,,,,,Añadida
+2-016,Nyaromon,2,3-064,Plotmon X,3,,pick,care,3,,,,,,Añadida
+2-017,Pagumon,2,3-028,Gizamon,3,natural,natural,natural,,,,,,,Conservada
+2-017,Pagumon,2,3-031,Gottsumon,3,,natural,care,3,,,,,,Añadida
+2-017,Pagumon,2,3-054,Otamamon,3,,natural,natural,,,,,,,Añadida
+2-018,Poromon,2,3-034,Hawkmon,3,natural,natural,natural,,,,,,,Conservada
+2-018,Poromon,2,3-020,Falcomon,3,natural,natural,care,3,,,,,,Ajustada
+2-018,Poromon,2,3-025,Tailmon,3,natural,pick,care,3,,,,,,Ajustada
+2-018,Poromon,2,3-060,Pomumon,3,natural,natural,natural,,,,,,,Conservada
+2-019,Sakuttomon,2,3-081,Zubamon,3,natural,natural,natural,,,,,,,Conservada
+2-019,Sakuttomon,2,3-036,Hackmon,3,natural,natural,care,3,,,,,,Ajustada
+2-019,Sakuttomon,2,3-062,Ryudamon,3,natural,natural,natural,,,,,,,Conservada
+2-020,Tanemon,2,3-056,Palmon,3,natural,natural,natural,,,,,,,Conservada
+2-020,Tanemon,2,3-060,Pomumon,3,natural,natural,care,3,,,,,,Ajustada
+2-020,Tanemon,2,3-076,Tinkermon,3,natural,natural,natural,,,,,,,Conservada
+2-020,Tanemon,2,3-034,Hawkmon,3,regional,regional,regional,,,,,,forest,Conservada
+2-021,Tokomon,2,3-058,Patamon,3,natural,natural,natural,,,,,,,Conservada
+2-021,Tokomon,2,3-044,Kunemon,3,natural,natural,care,3,,,,,,Ajustada
+2-021,Tokomon,2,3-066,Shoutmon,3,natural,natural,natural,,,,,,,Conservada
+2-021,Tokomon,2,3-013,Ganimon,3,,natural,natural,,,,,,,Añadida
+2-022,Tokomon X,2,3-004,Agumon X,3,natural,natural,natural,,,,,,,Conservada
+2-022,Tokomon X,2,3-023,Gabumon X,3,natural,natural,care,3,,,,,,Ajustada
+2-022,Tokomon X,2,3-035,Herissmon,3,natural,natural,natural,,,,,,,Conservada
+2-022,Tokomon X,2,3-067,Sistermon Blanc,3,natural,natural,natural,,,,,,,Conservada
+2-022,Tokomon X,2,3-061,Renamon X,3,,care,care,3,,,,,,Añadida
+2-022,Tokomon X,2,3-017,Dracomon X,3,,win,win,,1,,,,,Añadida
+2-023,Tsumemon,2,3-041,Keramon X,3,natural,natural,natural,,,,,,,Conservada
+2-023,Tsumemon,2,3-082,Agumon (Black),3,,natural,care,3,,,,,,Añadida
+2-023,Tsumemon,2,3-002,Agumon (Black) X,3,,pick,care,3,,,,,,Añadida
+2-023,Tsumemon,2,3-026,Gazimon,3,regional,regional,regional,,,,,,mystery,Conservada
+2-024,Tunomon,2,3-022,Gabumon,3,natural,natural,natural,,,,,,,Conservada
+2-024,Tunomon,2,3-019,Elecmon,3,natural,natural,care,3,,,,,,Ajustada
+2-024,Tunomon,2,3-078,V-mon,3,,natural,natural,,,,,,,Añadida
+2-024,Tunomon,2,3-047,Lopmon,3,regional,regional,regional,,,,,,savannah,Conservada
+2-025,Upamon,2,3-006,Armadimon,3,natural,natural,natural,,,,,,,Conservada
+2-025,Upamon,2,3-065,Sangomon,3,natural,natural,care,3,,,,,,Ajustada
+2-025,Upamon,2,3-028,Gizamon,3,natural,natural,natural,,,,,,,Conservada
+2-026,Wanyamon,2,3-024,Gaomon,3,natural,natural,natural,,,,,,,Conservada
+2-026,Wanyamon,2,3-068,Sunarizamon,3,natural,natural,care,3,,,,,,Ajustada
+2-026,Wanyamon,2,3-052,Morphomon,3,natural,natural,natural,,,,,,,Conservada
+2-026,Wanyamon,2,3-059,Phascomon,3,,natural,natural,,,,,,,Añadida
+2-027,Yarmon,2,3-037,Impmon,3,natural,natural,natural,,,,,,,Conservada
+2-027,Yarmon,2,3-038,Impmon X,3,natural,natural,care,3,,,,,,Ajustada
+2-027,Yarmon,2,3-015,DORUmon,3,,natural,natural,,,,,,,Añadida
+2-027,Yarmon,2,3-083,Dracumon,3,regional,regional,regional,,,,,,dark,Conservada
+2-028,Pyocomon,2,3-008,Piyomon,3,natural,natural,natural,,,,,,,Conservada
+2-028,Pyocomon,2,3-021,Floramon,3,natural,natural,care,3,,,,,,Ajustada
+2-028,Pyocomon,2,3-044,Kunemon,3,,natural,natural,,,,,,,Añadida
+2-028,Pyocomon,2,3-053,Mushmon,3,natural,natural,natural,,,,,,,Conservada
+2-029,Bibimon,2,3-084,Pulsemon,3,natural,natural,natural,,,,,,,Conservada
+2-030,Gigimon,2,3-032,Guilmon,3,natural,natural,natural,,,,,,,Conservada
+2-031,Goromon,2,3-068,Sunarizamon,3,natural,natural,natural,,,,,,,Conservada
+2-032,Hiyarimon,2,3-009,Blucomon,3,natural,natural,natural,,,,,,,Conservada
+2-033,Minomon,2,3-080,Wormmon,3,natural,natural,natural,,,,,,,Conservada
+2-034,Moonmon,2,3-050,Lunamon,3,,natural,natural,,,,,,,Añadida
+2-035,Pickmon,2,3-066,Shoutmon,3,natural,natural,natural,,,,,,,Conservada
+2-036,Pokomon,2,3-085,Renamon,3,natural,natural,natural,,,,,,,Conservada
+2-037,Sunmon,2,3-012,Coronamon,3,,natural,natural,,,,,,,Añadida
+3-001,Agumon,3,4-054,Greymon,4,natural,natural,natural,,,,,,,Conservada
+3-001,Agumon,3,4-050,GeoGreymon,4,,natural,win,,1,,,,,Añadida
+3-001,Agumon,3,4-135,Tyranomon,4,natural,natural,care,4,,,,,,Ajustada
+3-001,Agumon,3,7-041,Agumon (Bond of Bravery),7,valor,valor,valor,8,,,2,,,Conservada
+3-002,Agumon (Black) X,3,4-024,DarkTyranomon X,4,,natural,natural,,,,,,,Añadida
+3-002,Agumon (Black) X,3,4-003,Allomon X,4,natural,natural,win,,1,,,,,Ajustada
+3-003,Agumon Hakase,3,4-019,Coredramon (Green),4,natural,natural,natural,,,,,,,Conservada
+3-003,Agumon Hakase,3,4-027,Devidramon,4,natural,natural,win,,1,,,,,Ajustada
+3-004,Agumon X,3,4-136,Tyranomon X,4,,natural,natural,,,,,,,Añadida
+3-004,Agumon X,3,4-054,Greymon,4,,natural,natural,,,,,,,Añadida
+3-005,Algomon,3,4-008,Algomon,4,natural,natural,natural,,,,,,,Conservada
+3-005,Algomon,3,4-028,Devimon,4,natural,natural,win,,1,,,,,Ajustada
+3-006,Armadimon,3,4-005,Ankylomon,4,natural,natural,natural,,,,,,,Conservada
+3-006,Armadimon,3,4-118,Submarimon,4,natural,natural,natural,,,,,,,Conservada
+3-006,Armadimon,3,4-111,Shellmon,4,natural,natural,care,4,,,,,,Ajustada
+3-007,Betamon,3,4-107,Seadramon,4,natural,natural,natural,,,,,,,Conservada
+3-007,Betamon,3,4-002,Airdramon,4,natural,natural,natural,,,,,,,Conservada
+3-007,Betamon,3,4-088,Numemon,4,natural,pick,win,,1,,,,,Ajustada
+3-007,Betamon,3,4-034,Drimogemon,4,,pick,win,,1,,,,,Añadida
+3-008,Piyomon,3,4-014,Birdramon,4,natural,natural,natural,,,,,,,Conservada
+3-008,Piyomon,3,4-064,Cockatrimon,4,natural,natural,natural,,,,,,,Conservada
+3-008,Piyomon,3,4-096,Peckmon,4,natural,natural,care,4,,,,,,Ajustada
+3-008,Piyomon,3,4-150,Pidmon,4,natural,pick,win,,1,,,,,Ajustada
+3-009,Blucomon,3,4-094,Paledramon,4,natural,natural,natural,,,,,,,Conservada
+3-009,Blucomon,3,4-043,Yukidarumon,4,natural,natural,natural,,,,,,,Conservada
+3-009,Blucomon,3,4-149,Hyougamon,4,natural,natural,care,4,,,,,,Ajustada
+3-010,BushiAgumon,3,4-009,Arresterdramon,4,natural,natural,natural,,,,,,,Conservada
+3-010,BushiAgumon,3,4-103,Reppamon,4,natural,natural,care,4,,,,,,Ajustada
+3-011,Candmon,3,4-079,Meramon,4,natural,natural,natural,,,,,,,Conservada
+3-011,Candmon,3,4-143,Wizarmon,4,natural,pick,win,,1,,,,,Ajustada
+3-011,Candmon,3,4-041,FlareLizamon,4,,natural,care,4,,,,,,Añadida
+3-012,Coronamon,3,4-040,Firamon,4,natural,natural,natural,,,,,,,Conservada
+3-012,Coronamon,3,4-070,Leomon,4,natural,natural,natural,,,,,,,Conservada
+3-012,Coronamon,3,4-044,Gaogamon,4,natural,pick,win,,1,,,,,Ajustada
+3-013,Ganimon,3,4-036,Ebidramon,4,natural,natural,natural,,,,,,,Conservada
+3-013,Ganimon,3,4-111,Shellmon,4,,natural,natural,,,,,,,Añadida
+3-013,Ganimon,3,4-051,Gesomon,4,natural,natural,care,4,,,,,,Ajustada
+3-013,Ganimon,3,4-090,Octmon,4,natural,natural,win,,1,,,,,Ajustada
+3-014,PicoDevimon,3,4-028,Devimon,4,natural,natural,natural,,,,,,,Conservada
+3-014,PicoDevimon,3,4-011,Bakemon,4,natural,natural,natural,,,,,,,Conservada
+3-014,PicoDevimon,3,4-143,Wizarmon,4,natural,natural,care,4,,,,,,Ajustada
+3-014,PicoDevimon,3,4-031,Dokugumon,4,natural,natural,win,,1,,,,,Ajustada
+3-015,DORUmon,3,4-033,DORUgamon,4,natural,natural,natural,,,,,,,Conservada
+3-015,DORUmon,3,4-093,Omekamon,4,natural,pick,win,,1,,,,,Ajustada
+3-015,DORUmon,3,4-080,Meramon X,4,,pick,win,,1,,,,,Añadida
+3-016,Dracomon,3,4-018,Coredramon (Blue),4,natural,natural,natural,,,,,,,Conservada
+3-016,Dracomon,3,4-019,Coredramon (Green),4,natural,natural,natural,,,,,,,Conservada
+3-016,Dracomon,3,4-050,GeoGreymon,4,natural,natural,care,4,,,,,,Ajustada
+3-017,Dracomon X,3,4-056,Growmon X,4,,natural,natural,,,,,,,Añadida
+3-017,Dracomon X,3,4-021,Damemon,4,natural,pick,win,,1,,,,,Ajustada
+3-018,Duskmon,3,4-140,Velgrmon,4,natural,natural,natural,,,,,,,Conservada
+3-018,Duskmon,3,4-092,Orgemon X,4,natural,pick,win,,1,,,,,Ajustada
+3-019,Elecmon,3,4-070,Leomon,4,,natural,natural,,,,,,,Añadida
+3-019,Elecmon,3,4-043,Yukidarumon,4,natural,natural,natural,,,,,,,Conservada
+3-019,Elecmon,3,4-115,Starmon,4,,pick,win,,1,,,,,Añadida
+3-019,Elecmon,3,4-085,Nanimon,4,,pick,win,,1,,,,,Añadida
+3-020,Falcomon,3,4-029,Diatrymon,4,natural,natural,natural,,,,,,,Conservada
+3-020,Falcomon,3,4-096,Peckmon,4,natural,natural,natural,,,,,,,Conservada
+3-021,Floramon,3,4-102,RedVegimon,4,natural,natural,natural,,,,,,,Conservada
+3-021,Floramon,3,4-127,Togemon,4,natural,natural,natural,,,,,,,Conservada
+3-021,Floramon,3,4-145,Woodmon,4,natural,natural,care,4,,,,,,Ajustada
+3-021,Floramon,3,4-063,Kiwimon,4,natural,natural,win,,1,,,,,Ajustada
+3-022,Gabumon,3,4-046,Garurumon,4,natural,natural,natural,,,,,,,Conservada
+3-022,Gabumon,3,4-030,Dobermon,4,,natural,care,4,,,,,,Añadida
+3-022,Gabumon,3,4-070,Leomon,4,natural,pick,win,,1,,,,,Ajustada
+3-022,Gabumon,3,7-042,Gabumon (Bond of Friendship),7,friendship,friendship,friendship,8,,,2,,,Conservada
+3-023,Gabumon X,3,4-046,Garurumon,4,,natural,natural,,,,,,,Añadida
+3-023,Gabumon X,3,4-104,Rhinomon X,4,,pick,win,,1,,,,,Añadida
+3-023,Gabumon X,3,4-126,Tobucatmon,4,natural,pick,win,,1,,,,,Ajustada
+3-024,Gaomon,3,4-044,Gaogamon,4,natural,natural,natural,,,,,,,Conservada
+3-024,Gaomon,3,4-010,Baboongamon,4,natural,natural,natural,,,,,,,Conservada
+3-024,Gaomon,3,4-069,Lekismon,4,natural,natural,care,4,,,,,,Ajustada
+3-025,Tailmon,3,4-047,Tailmon,4,natural,natural,natural,,,,,,,Conservada
+3-026,Gazimon,3,4-074,MadLeomon,4,natural,natural,natural,,,,,,,Conservada
+3-026,Gazimon,3,4-027,Devidramon,4,natural,natural,natural,,,,,,,Conservada
+3-026,Gazimon,3,4-035,Duskmon,4,natural,pick,win,,1,,,,,Ajustada
+3-026,Gazimon,3,4-020,Cyclomon,4,natural,pick,win,,1,,,,,Ajustada
+3-027,Ghostmon,3,4-011,Bakemon,4,natural,natural,natural,,,,,,,Conservada
+3-027,Ghostmon,3,4-142,Witchmon,4,natural,natural,natural,,,,,,,Conservada
+3-027,Ghostmon,3,4-008,Algomon,4,natural,pick,win,,1,,,,,Ajustada
+3-027,Ghostmon,3,4-152,Saberdramon,4,natural,natural,care,4,,,,,,Ajustada
+3-028,Gizamon,3,4-025,Deltamon,4,natural,natural,natural,,,,,,,Conservada
+3-028,Gizamon,3,4-036,Ebidramon,4,natural,natural,natural,,,,,,,Conservada
+3-028,Gizamon,3,4-125,Tobiumon,4,natural,natural,care,4,,,,,,Ajustada
+3-028,Gizamon,3,4-132,Tuskmon,4,natural,natural,win,,1,,,,,Ajustada
+3-029,Gomamon,3,4-060,Ikkakumon,4,natural,natural,natural,,,,,,,Conservada
+3-029,Gomamon,3,4-032,Rukamon,4,natural,natural,natural,,,,,,,Conservada
+3-029,Gomamon,3,4-017,Coelamon,4,natural,natural,care,4,,,,,,Ajustada
+3-029,Gomamon,3,4-083,Mojyamon,4,,natural,win,,1,,,,,Añadida
+3-030,Gomamon X,3,4-076,Mantaraymon X,4,,natural,natural,,,,,,,Añadida
+3-030,Gomamon X,3,4-134,Tylomon X,4,,pick,win,,1,,,,,Añadida
+3-031,Gottsumon,3,4-084,Monochromon,4,natural,natural,natural,,,,,,,Conservada
+3-031,Gottsumon,3,4-115,Starmon,4,natural,natural,natural,,,,,,,Conservada
+3-031,Gottsumon,3,4-129,Tortamon,4,natural,natural,care,4,,,,,,Ajustada
+3-031,Gottsumon,3,4-091,Orgemon,4,,pick,win,,1,,,,,Añadida
+3-032,Guilmon,3,4-055,Growmon,4,natural,natural,natural,,,,,,,Conservada
+3-032,Guilmon,3,4-027,Devidramon,4,natural,pick,win,,1,,,,,Ajustada
+3-032,Guilmon,3,4-012,Baluchimon,4,natural,pick,win,,1,,,,,Ajustada
+3-033,Hagurumon,3,4-057,Guardromon,4,natural,natural,natural,,,,,,,Conservada
+3-033,Hagurumon,3,4-078,Mechanorimon,4,natural,natural,natural,,,,,,,Conservada
+3-033,Hagurumon,3,4-073,Machmon,4,natural,natural,win,,1,,,,,Ajustada
+3-033,Hagurumon,3,4-121,Tankmon,4,natural,natural,care,4,,,,,,Ajustada
+3-034,Hawkmon,3,4-007,Aquilamon,4,natural,natural,natural,,,,,,,Conservada
+3-034,Hawkmon,3,4-064,Cockatrimon,4,natural,natural,natural,,,,,,,Conservada
+3-034,Hawkmon,3,4-096,Peckmon,4,natural,natural,care,4,,,,,,Ajustada
+3-035,Herissmon,3,4-039,Filmon,4,natural,natural,natural,,,,,,,Conservada
+3-035,Herissmon,3,4-106,Sangloupmon,4,natural,natural,natural,,,,,,,Conservada
+3-035,Herissmon,3,4-021,Damemon,4,natural,natural,care,4,,,,,,Ajustada
+3-036,Hackmon,3,4-013,BaoHuckmon,4,natural,natural,natural,,,,,,,Conservada
+3-036,Hackmon,3,4-018,Coredramon (Blue),4,natural,natural,natural,,,,,,,Conservada
+3-036,Hackmon,3,4-122,Targetmon,4,natural,natural,care,4,,,,,,Ajustada
+3-037,Impmon,3,4-143,Wizarmon,4,natural,natural,natural,,,,,,,Conservada
+3-037,Impmon,3,4-074,MadLeomon,4,natural,natural,natural,,,,,,,Conservada
+3-037,Impmon,3,4-110,Shadramon,4,natural,natural,care,4,,,,,,Ajustada
+3-037,Impmon,3,4-130,Troopmon,4,natural,natural,win,,1,,,,,Ajustada
+3-038,Impmon X,3,4-092,Orgemon X,4,,natural,natural,,,,,,,Añadida
+3-038,Impmon X,3,4-003,Allomon X,4,natural,pick,win,,1,,,,,Ajustada
+3-039,Jazamon,3,4-061,Jazardmon,4,natural,natural,natural,,,,,,,Conservada
+3-039,Jazamon,3,4-073,Machmon,4,natural,natural,win,,1,,,,,Ajustada
+3-039,Jazamon,3,4-100,Pteranomon X,4,natural,pick,win,,1,,,,,Ajustada
+3-039,Jazamon,3,4-093,Omekamon,4,natural,natural,care,4,,,,,,Ajustada
+3-040,Junkmon,3,4-065,Komondomon,4,natural,natural,natural,,,,,,,Conservada
+3-040,Junkmon,3,4-101,Raremon,4,natural,natural,natural,,,,,,,Conservada
+3-040,Junkmon,3,4-082,Minotaurmon,4,natural,natural,care,4,,,,,,Ajustada
+3-041,Keramon X,3,7-012,Diablomon X,7,natural,natural,bond,4,,,2,,,Ajustada
+3-042,Kokuwamon,3,4-016,Clockmon,4,natural,natural,natural,,,,,,,Conservada
+3-042,Kokuwamon,3,4-026,Revolmon,4,natural,natural,natural,,,,,,,Conservada
+3-042,Kokuwamon,3,4-057,Guardromon,4,natural,natural,care,4,,,,,,Ajustada
+3-042,Kokuwamon,3,4-123,Thunderballmon,4,natural,natural,win,,1,,,,,Ajustada
+3-042,Kokuwamon,3,4-121,Tankmon,4,natural,gear,gear,,1,gear-savannah,,,,Ajustada
+3-043,Kokuwamon X,3,4-067,Kuwagamon X,4,natural,natural,natural,,,,,,,Conservada
+3-044,Kunemon,3,4-066,Kuwagamon,4,,natural,natural,,,,,,,Añadida
+3-044,Kunemon,3,4-034,Drimogemon,4,natural,natural,natural,,,,,,,Conservada
+3-044,Kunemon,3,4-119,Scumon,4,natural,pick,win,,1,,,,,Ajustada
+3-045,Labramon,3,4-030,Dobermon,4,natural,natural,natural,,,,,,,Conservada
+3-045,Labramon,3,4-083,Mojyamon,4,natural,natural,care,4,,,,,,Ajustada
+3-046,Lalamon,3,4-120,Sunflowmon,4,natural,natural,natural,,,,,,,Conservada
+3-047,Lopmon,3,4-131,Turuiemon,4,natural,natural,natural,,,,,,,Conservada
+3-048,Lopmon X,3,4-048,Tailmon X,4,natural,natural,natural,,,,,,,Conservada
+3-048,Lopmon X,3,4-052,Ginryumon,4,natural,natural,natural,,,,,,,Conservada
+3-048,Lopmon X,3,4-097,Pegasmon X,4,,natural,win,,1,,,,,Añadida
+3-048,Lopmon X,3,4-144,Wizarmon X,4,,natural,win,,1,,,,,Añadida
+3-049,Ludomon,3,4-124,TiaLudomon,4,natural,natural,natural,,,,,,,Conservada
+3-049,Ludomon,3,4-103,Reppamon,4,natural,natural,care,4,,,,,,Ajustada
+3-050,Lunamon,3,4-069,Lekismon,4,natural,natural,natural,,,,,,,Conservada
+3-050,Lunamon,3,4-044,Gaogamon,4,natural,pick,win,,1,,,,,Ajustada
+3-051,Monodramon,3,4-117,Strikedramon,4,natural,natural,natural,,,,,,,Conservada
+3-051,Monodramon,3,4-037,Eosmon,4,natural,pick,win,,1,,,,,Ajustada
+3-051,Monodramon,3,4-101,Raremon,4,natural,pick,win,,1,,,,,Ajustada
+3-052,Morphomon,3,4-059,Hudiemon,4,natural,natural,natural,,,,,,,Conservada
+3-052,Morphomon,3,4-105,Gokimon,4,natural,natural,natural,,,,,,,Conservada
+3-052,Morphomon,3,4-137,Unimon,4,natural,natural,care,4,,,,,,Ajustada
+3-053,Mushmon,3,4-145,Woodmon,4,natural,natural,natural,,,,,,,Conservada
+3-053,Mushmon,3,4-102,RedVegimon,4,natural,natural,natural,,,,,,,Conservada
+3-053,Mushmon,3,4-127,Togemon,4,natural,natural,care,4,,,,,,Ajustada
+3-053,Mushmon,3,4-087,Igamon,4,,natural,win,,1,,,,,Añadida
+3-054,Otamamon,3,4-049,Gekomon,4,natural,natural,natural,,,,,,,Conservada
+3-054,Otamamon,3,4-129,Tortamon,4,natural,natural,natural,,,,,,,Conservada
+3-054,Otamamon,3,4-112,KaratukiNumemon,4,natural,pick,win,,1,,,,,Ajustada
+3-054,Otamamon,3,4-141,Whamon,4,,pick,win,,1,,,,,Añadida
+3-054,Otamamon,3,4-075,Manbomon,4,,coela,coela,,1,digital-ocean,,,,Añadida
+3-055,Otamamon X,3,4-108,Seadramon X,4,natural,natural,natural,,,,,,,Conservada
+3-055,Otamamon X,3,4-089,Numemon X,4,,natural,win,,1,,,,,Añadida
+3-056,Palmon,3,4-127,Togemon,4,natural,natural,natural,,,,,,,Conservada
+3-056,Palmon,3,4-139,Vegimon,4,natural,natural,natural,,,,,,,Conservada
+3-056,Palmon,3,4-145,Woodmon,4,natural,natural,care,4,,,,,,Ajustada
+3-056,Palmon,3,4-102,RedVegimon,4,natural,pick,win,,1,,,,,Ajustada
+3-057,Palmon X,3,4-128,Togemon X,4,natural,natural,natural,,,,,,,Conservada
+3-058,Patamon,3,4-004,Angemon,4,natural,natural,natural,,,,,,,Conservada
+3-058,Patamon,3,4-137,Unimon,4,natural,natural,natural,,,,,,,Conservada
+3-058,Patamon,3,4-150,Pidmon,4,,natural,care,4,,,,,,Añadida
+3-058,Patamon,3,4-015,Centalmon,4,natural,pick,win,,1,,,,,Ajustada
+3-058,Patamon,3,4-075,Manbomon,4,,coela,coela,,1,digital-ocean,,,,Añadida
+3-058,Patamon,3,4-151,Rhinomon,4,,finales,finales,,,,2,,,Añadida
+3-059,Phascomon,3,4-099,Porcupamon,4,natural,natural,natural,,,,,,,Conservada
+3-059,Phascomon,3,4-110,Shadramon,4,natural,natural,natural,,,,,,,Conservada
+3-059,Phascomon,3,4-130,Troopmon,4,natural,natural,care,4,,,,,,Ajustada
+3-060,Pomumon,3,4-095,Parasaurmon,4,natural,natural,natural,,,,,,,Conservada
+3-060,Pomumon,3,4-064,Cockatrimon,4,natural,natural,natural,,,,,,,Conservada
+3-060,Pomumon,3,4-139,Vegimon,4,natural,natural,care,4,,,,,,Ajustada
+3-061,Renamon X,3,4-071,Leomon X,4,,natural,natural,,,,,,,Añadida
+3-061,Renamon X,3,4-106,Sangloupmon,4,natural,natural,win,,1,,,,,Ajustada
+3-062,Ryudamon,3,4-052,Ginryumon,4,natural,natural,natural,,,,,,,Conservada
+3-062,Ryudamon,3,4-025,Deltamon,4,natural,pick,win,,1,,,,,Ajustada
+3-063,Plotmon,3,4-047,Tailmon,4,natural,natural,natural,,,,,,,Conservada
+3-063,Plotmon,3,4-077,Meicoomon,4,natural,natural,natural,,,,,,,Conservada
+3-063,Plotmon,3,4-004,Angemon,4,natural,pick,care,4,,,,,,Ajustada
+3-064,Plotmon X,3,4-048,Tailmon X,4,,natural,natural,,,,,,,Añadida
+3-064,Plotmon X,3,4-086,Nefertimon X,4,,pick,win,,1,,,,,Añadida
+3-065,Sangomon,3,4-090,Octmon,4,natural,natural,natural,,,,,,,Conservada
+3-065,Sangomon,3,4-107,Seadramon,4,natural,natural,natural,,,,,,,Conservada
+3-065,Sangomon,3,4-111,Shellmon,4,natural,natural,care,4,,,,,,Ajustada
+3-065,Sangomon,3,4-058,Hookmon,4,natural,natural,win,,1,,,,,Ajustada
+3-066,Shoutmon,3,4-113,Shoutmon X3,4,natural,natural,natural,,,,,,,Conservada
+3-066,Shoutmon,3,4-081,Mimicmon,4,natural,pick,win,,1,,,,,Ajustada
+3-066,Shoutmon,3,4-022,Darcmon,4,natural,pick,win,,1,,,,,Ajustada
+3-067,Sistermon Blanc,3,4-114,Sistermon Ciel,4,natural,natural,natural,,,,,,,Conservada
+3-067,Sistermon Blanc,3,4-021,Damemon,4,natural,natural,care,4,,,,,,Ajustada
+3-068,Sunarizamon,3,4-053,Golemon,4,natural,natural,natural,,,,,,,Conservada
+3-068,Sunarizamon,3,4-129,Tortamon,4,natural,natural,natural,,,,,,,Conservada
+3-068,Sunarizamon,3,4-010,Baboongamon,4,natural,natural,care,4,,,,,,Ajustada
+3-069,Swimmon,3,4-125,Tobiumon,4,natural,natural,natural,,,,,,,Conservada
+3-069,Swimmon,3,4-118,Submarimon,4,natural,natural,natural,,,,,,,Conservada
+3-069,Swimmon,3,4-112,KaratukiNumemon,4,natural,natural,care,4,,,,,,Ajustada
+3-070,Shakomon,3,4-051,Gesomon,4,natural,natural,natural,,,,,,,Conservada
+3-070,Shakomon,3,4-090,Octmon,4,natural,natural,natural,,,,,,,Conservada
+3-070,Shakomon,3,4-107,Seadramon,4,natural,natural,care,4,,,,,,Ajustada
+3-070,Shakomon,3,4-133,Tylomon,4,,pick,win,,1,,,,,Añadida
+3-071,Shakomon X,3,4-134,Tylomon X,4,natural,natural,natural,,,,,,,Conservada
+3-072,Bakumon,3,4-006,Hanumon,4,natural,natural,natural,,,,,,,Conservada
+3-072,Bakumon,3,4-143,Wizarmon,4,natural,natural,care,4,,,,,,Ajustada
+3-073,Tentomon,3,4-062,Kabuterimon,4,natural,natural,natural,,,,,,,Conservada
+3-073,Tentomon,3,4-066,Kuwagamon,4,natural,natural,natural,,,,,,,Conservada
+3-073,Tentomon,3,4-042,Flymon,4,,natural,care,4,,,,,,Añadida
+3-073,Tentomon,3,4-116,Stingmon,4,,pick,win,,1,,,,,Añadida
+3-074,Terriermon,3,4-045,Galgomon,4,natural,natural,natural,,,,,,,Conservada
+3-074,Terriermon,3,4-131,Turuiemon,4,natural,natural,care,4,,,,,,Ajustada
+3-075,Terriermon X,3,4-109,Siesamon X,4,,natural,natural,,,,,,,Añadida
+3-075,Terriermon X,3,4-033,DORUgamon,4,natural,natural,natural,,,,,,,Conservada
+3-075,Terriermon X,3,4-128,Togemon X,4,natural,natural,win,,1,,,,,Ajustada
+3-076,Tinkermon,3,4-098,Petermon,4,natural,natural,natural,,,,,,,Conservada
+3-076,Tinkermon,3,4-064,Cockatrimon,4,natural,natural,care,4,,,,,,Ajustada
+3-077,ToyAgumon,3,4-016,Clockmon,4,natural,natural,natural,,,,,,,Conservada
+3-077,ToyAgumon,3,4-026,Revolmon,4,natural,natural,natural,,,,,,,Conservada
+3-077,ToyAgumon,3,4-078,Mechanorimon,4,natural,natural,care,4,,,,,,Ajustada
+3-077,ToyAgumon,3,4-054,Greymon,4,natural,natural,win,,1,,,,,Ajustada
+3-078,V-mon,3,4-038,XV-mon,4,natural,natural,natural,,,,,,,Conservada
+3-078,V-mon,3,4-138,V-dramon,4,natural,natural,natural,,,,,,,Conservada
+3-079,Vorvomon,3,4-068,Lavorvomon,4,natural,natural,natural,,,,,,,Conservada
+3-079,Vorvomon,3,4-079,Meramon,4,natural,natural,natural,,,,,,,Conservada
+3-079,Vorvomon,3,4-135,Tyranomon,4,natural,natural,care,4,,,,,,Ajustada
+3-079,Vorvomon,3,4-014,Birdramon,4,natural,natural,win,,1,,,,,Ajustada
+3-080,Wormmon,3,4-116,Stingmon,4,natural,natural,natural,,,,,,,Conservada
+3-080,Wormmon,3,4-110,Shadramon,4,natural,natural,natural,,,,,,,Conservada
+3-080,Wormmon,3,4-059,Hudiemon,4,natural,natural,care,4,,,,,,Ajustada
+3-080,Wormmon,3,4-105,Gokimon,4,natural,natural,win,,1,,,,,Ajustada
+3-081,Zubamon,3,4-146,Zubaeagermon,4,natural,natural,natural,,,,,,,Conservada
+3-081,Zubamon,3,4-122,Targetmon,4,natural,natural,win,,1,,,,,Ajustada
+3-082,Agumon (Black),3,4-023,DarkTyranomon,4,natural,natural,natural,,,,,,,Conservada
+3-082,Agumon (Black),3,4-054,Greymon,4,natural,natural,natural,,,,,,,Conservada
+3-082,Agumon (Black),3,4-084,Monochromon,4,natural,natural,care,4,,,,,,Ajustada
+3-082,Agumon (Black),3,4-002,Airdramon,4,natural,natural,win,,1,,,,,Ajustada
+3-083,Dracumon,3,4-106,Sangloupmon,4,natural,natural,natural,,,,,,,Conservada
+3-084,Pulsemon,3,4-147,Bulkmon,4,natural,natural,natural,,,,,,,Conservada
+3-084,Pulsemon,3,4-123,Thunderballmon,4,natural,natural,win,,1,,,,,Ajustada
+3-085,Renamon,3,4-103,Reppamon,4,,natural,natural,,,,,,,Añadida
+3-085,Renamon,3,4-069,Lekismon,4,,natural,natural,,,,,,,Añadida
+3-085,Renamon,3,4-148,Fugamon,4,natural,pick,win,,1,,,,,Ajustada
+4-001,Agnimon,4,5-002,Aldamon,5,natural,natural,natural,,,,,,,Conservada
+4-001,Agnimon,4,5-016,Vritramon,5,natural,natural,natural,,,,,,,Conservada
+4-002,Airdramon,4,5-001,AeroV-dramon,5,,natural,natural,,,,,,,Añadida
+4-002,Airdramon,4,5-080,Megadramon,5,natural,natural,natural,,,,,,,Conservada
+4-002,Airdramon,4,5-093,MetalTyranomon,5,natural,natural,care,5,,,,,,Ajustada
+4-003,Allomon X,4,5-072,Mametyramon,5,natural,natural,natural,,,,,,,Conservada
+4-003,Allomon X,4,5-074,Mammon X,5,natural,natural,win,,2,,,,,Ajustada
+4-004,Angemon,4,5-069,HolyAngemon,5,natural,natural,natural,,,,,,,Conservada
+4-004,Angemon,4,5-004,Angewomon,5,,pick,care,5,,,,,,Añadida
+4-004,Angemon,4,5-100,NeoDevimon,5,,pick,journey,,,,1,,,Añadida
+4-005,Ankylomon,4,5-131,Triceramon,5,,natural,natural,,,,,,,Añadida
+4-005,Ankylomon,4,5-073,Mammon,5,,natural,care,5,,,,,,Añadida
+4-006,Hanumon,4,5-073,Mammon,5,natural,natural,natural,,,,,,,Conservada
+4-007,Aquilamon,4,5-023,Yatagaramon,5,natural,natural,natural,,,,,,,Conservada
+4-007,Aquilamon,4,5-043,Garudamon,5,,natural,natural,,,,,,,Añadida
+4-007,Aquilamon,4,5-050,Hippogriffomon,5,,pick,journey,,,,1,,,Añadida
+4-007,Aquilamon,4,5-106,Parrotmon,5,,natural,care,5,,,,,,Añadida
+4-008,Algomon,4,5-007,Algomon,5,natural,natural,natural,,,,,,,Conservada
+4-008,Algomon,4,5-070,Mamemon,5,natural,natural,care,5,,,,,,Ajustada
+4-009,Arresterdramon,4,5-115,RizeGreymon,5,finales,finales,finales,,,,2,,,Conservada
+4-009,Arresterdramon,4,5-117,SaviorHackmon,5,natural,natural,natural,,,,,,,Conservada
+4-010,Baboongamon,4,5-046,Gogmamon,5,natural,natural,natural,,,,,,,Conservada
+4-011,Bakemon,4,5-107,Fantomon,5,natural,natural,natural,,,,,,,Conservada
+4-011,Bakemon,4,5-110,Pumpmon,5,natural,natural,natural,,,,,,,Conservada
+4-011,Bakemon,4,5-098,Vamdemon,5,finales,finales,finales,,,,2,,,Conservada
+4-011,Bakemon,4,5-059,LadyDevimon,5,natural,natural,care,5,,,,,,Ajustada
+4-012,Baluchimon,4,5-075,Manticoremon,5,natural,natural,natural,,,,,,,Conservada
+4-013,BaoHuckmon,4,5-117,SaviorHackmon,5,natural,natural,natural,,,,,,,Conservada
+4-014,Birdramon,4,5-043,Garudamon,5,finales,natural,natural,,,,,,,Ajustada
+4-014,Birdramon,4,5-044,Garudamon X,5,,pick,win,,2,,,,,Añadida
+4-014,Birdramon,4,5-061,Lavogaritamon,5,natural,pick,journey,,,,1,,,Ajustada
+4-015,Centalmon,4,5-045,Giromon,5,natural,natural,natural,,,,,,,Conservada
+4-016,Clockmon,4,5-003,Andromon,5,natural,natural,natural,,,,,,,Conservada
+4-016,Clockmon,4,5-058,Knightmon,5,explore,explore,explore,,3,,,,,Conservada
+4-017,Coelamon,4,5-082,MegaSeadramon,5,explore,explore,explore,,3,,,,,Conservada
+4-017,Coelamon,4,5-118,Anomalocarimon,5,natural,natural,natural,,,,,,,Conservada
+4-018,Coredramon (Blue),4,5-142,Wingdramon,5,finales,natural,natural,,,,,,,Ajustada
+4-019,Coredramon (Green),4,5-048,Groundramon,5,finales,natural,natural,,,,,,,Ajustada
+4-020,Cyclomon,4,5-028,Nanomon,5,natural,natural,natural,,,,,,,Conservada
+4-021,Damemon,4,5-003,Andromon,5,natural,natural,natural,,,,,,,Conservada
+4-021,Damemon,4,5-021,Cho-Hakkaimon,5,natural,natural,natural,,,,,,,Conservada
+4-021,Damemon,4,5-125,SkullBaluchimon,5,natural,natural,win,,2,,,,,Ajustada
+4-022,Darcmon,4,5-036,Duramon,5,natural,natural,natural,,,,,,,Conservada
+4-023,DarkTyranomon,4,5-093,MetalTyranomon,5,natural,natural,natural,,,,,,,Conservada
+4-023,DarkTyranomon,4,5-126,SkullGreymon,5,natural,natural,win,,2,,,,,Ajustada
+4-023,DarkTyranomon,4,5-080,Megadramon,5,natural,natural,care,5,,,,,,Ajustada
+4-023,DarkTyranomon,4,5-040,Ex-Tyranomon,5,natural,natural,care,5,,,,,,Ajustada
+4-024,DarkTyranomon X,4,5-089,MetalGreymon (Virus) X,5,,natural,natural,,,,,,,Añadida
+4-024,DarkTyranomon X,4,5-072,Mametyramon,5,natural,natural,care,5,,,,,,Ajustada
+4-025,Deltamon,4,5-104,Orochimon,5,natural,natural,natural,,,,,,,Conservada
+4-025,Deltamon,4,5-028,Nanomon,5,natural,natural,natural,,,,,,,Conservada
+4-025,Deltamon,4,5-039,Etemon,5,natural,natural,care,5,,,,,,Ajustada
+4-026,Revolmon,4,5-003,Andromon,5,natural,natural,natural,,,,,,,Conservada
+4-026,Revolmon,4,5-086,MetalGreymon,5,explore,explore,explore,,3,,,,,Conservada
+4-027,Devidramon,4,5-080,Megadramon,5,finales,finales,finales,,,,2,,,Conservada
+4-027,Devidramon,4,5-093,MetalTyranomon,5,natural,natural,natural,,,,,,,Conservada
+4-028,Devimon,4,5-100,NeoDevimon,5,natural,natural,natural,,,,,,,Conservada
+4-028,Devimon,4,5-098,Vamdemon,5,finales,finales,finales,,,,2,,,Conservada
+4-028,Devimon,4,5-011,Baalmon,5,natural,pick,journey,,,,1,,,Ajustada
+4-028,Devimon,4,5-059,LadyDevimon,5,,pick,care,5,,,,,,Añadida
+4-029,Diatrymon,4,5-130,Toropiamon,5,natural,natural,natural,,,,,,,Conservada
+4-030,Dobermon,4,5-018,Cerberumon,5,natural,natural,natural,,,,,,,Conservada
+4-030,Dobermon,4,5-056,Garummon,5,natural,natural,win,,2,,,,,Ajustada
+4-031,Dokugumon,4,5-059,LadyDevimon,5,explore,explore,explore,,3,,,,,Conservada
+4-031,Dokugumon,4,5-104,Orochimon,5,natural,natural,natural,,,,,,,Conservada
+4-031,Dokugumon,4,5-051,Hisyaryumon,5,natural,pick,journey,,,,1,,,Ajustada
+4-032,Rukamon,4,5-141,Whamon,5,natural,natural,natural,,,,,,,Conservada
+4-032,Rukamon,4,5-143,Zudomon,5,explore,explore,explore,,3,,,,,Conservada
+4-033,DORUgamon,4,5-034,DORUguremon,5,natural,natural,natural,,,,,,,Conservada
+4-033,DORUgamon,4,5-071,Mamemon X,5,natural,pick,win,,2,,,,,Ajustada
+4-034,Drimogemon,4,5-018,Cerberumon,5,natural,natural,natural,,,,,,,Conservada
+4-034,Drimogemon,4,5-045,Giromon,5,natural,natural,natural,,,,,,,Conservada
+4-034,Drimogemon,4,5-147,Pandamon,5,natural,natural,care,5,,,,,,Ajustada
+4-035,Duskmon,4,5-134,Velgrmon,5,natural,natural,natural,,,,,,,Conservada
+4-036,Ebidramon,4,5-032,Hangyomon,5,natural,natural,natural,,,,,,,Conservada
+4-036,Ebidramon,4,5-082,MegaSeadramon,5,explore,explore,explore,,3,,,,,Conservada
+4-036,Ebidramon,4,5-124,Sirenmon,5,natural,natural,care,5,,,,,,Ajustada
+4-037,Eosmon,4,5-038,Eosmon,5,natural,natural,natural,,,,,,,Conservada
+4-038,XV-mon,4,5-105,Paildramon,5,natural,natural,,,,,,,,Retirada
+4-038,XV-mon,4,5-031,Dinobeemon,5,natural,pick,journey,,,,1,,,Ajustada
+4-038,XV-mon,4,5-001,AeroV-dramon,5,,natural,natural,,,,,,,Añadida
+4-039,Filmon,4,5-128,Stiffilmon,5,natural,natural,natural,,,,,,,Conservada
+4-039,Filmon,4,5-072,Mametyramon,5,natural,natural,natural,,,,,,,Conservada
+4-039,Filmon,4,5-132,Triceramon X,5,natural,pick,win,,2,,,,,Ajustada
+4-040,Firamon,4,5-041,Flaremon,5,natural,natural,natural,,,,,,,Conservada
+4-041,FlareLizamon,4,5-127,DeathMeramon,5,,natural,natural,,,,,,,Añadida
+4-041,FlareLizamon,4,5-016,Vritramon,5,,natural,natural,,,,,,,Añadida
+4-041,FlareLizamon,4,5-131,Triceramon,5,,natural,care,5,,,,,,Añadida
+4-042,Flymon,4,5-101,Okuwamon,5,,natural,natural,,,,,,,Añadida
+4-042,Flymon,4,5-055,Jewelbeemon,5,,natural,natural,,,,,,,Añadida
+4-042,Flymon,4,5-017,CannonBeemon,5,,natural,care,5,,,,,,Añadida
+4-043,Yukidarumon,4,5-073,Mammon,5,natural,natural,natural,,,,,,,Conservada
+4-043,Yukidarumon,4,5-022,Crescemon,5,natural,natural,natural,,,,,,,Conservada
+4-043,Yukidarumon,4,5-091,MetalMamemon,5,natural,pick,win,,2,,,,,Ajustada
+4-043,Yukidarumon,4,5-147,Pandamon,5,,natural,care,5,,,,,,Añadida
+4-044,Gaogamon,4,5-068,MachGaogamon,5,natural,natural,natural,,,,,,,Conservada
+4-044,Gaogamon,4,5-022,Crescemon,5,natural,natural,care,5,,,,,,Ajustada
+4-045,Galgomon,4,5-112,Rapidmon,5,finales,natural,natural,,,,,,,Ajustada
+4-045,Galgomon,4,5-006,Andiramon,5,natural,pick,journey,,,,1,,,Ajustada
+4-046,Garurumon,4,5-139,WereGarurumon,5,finales,natural,natural,,,,,,,Ajustada
+4-046,Garurumon,4,5-018,Cerberumon,5,,natural,natural,,,,,,,Añadida
+4-046,Garurumon,4,5-068,MachGaogamon,5,,pick,win,,2,,,,,Añadida
+4-047,Tailmon,4,5-004,Angewomon,5,natural,natural,natural,,,,,,,Conservada
+4-047,Tailmon,4,5-059,LadyDevimon,5,,pick,care,5,,,,,,Añadida
+4-047,Tailmon,4,5-097,Mummymon,5,star,star,star,,,,,upside-down-pyramid,,Conservada
+4-048,Tailmon X,4,5-005,Angewomon X,5,,natural,natural,,,,,,,Añadida
+4-048,Tailmon X,4,5-096,Monzaemon X,5,,pick,win,,2,,,,,Añadida
+4-049,Gekomon,4,5-121,TonosamaGekomon,5,finales,natural,natural,,,,,,,Ajustada
+4-050,GeoGreymon,4,5-115,RizeGreymon,5,natural,natural,natural,,,,,,,Conservada
+4-050,GeoGreymon,4,5-142,Wingdramon,5,natural,natural,journey,,,,1,,,Ajustada
+4-051,Gesomon,4,5-032,Hangyomon,5,natural,natural,natural,,,,,,,Conservada
+4-051,Gesomon,4,5-077,MarinDevimon,5,explore,explore,explore,,3,,,,,Conservada
+4-052,Ginryumon,4,5-051,Hisyaryumon,5,natural,natural,natural,,,,,,,Conservada
+4-052,Ginryumon,4,5-047,Grademon,5,natural,natural,natural,,,,,,,Conservada
+4-052,Ginryumon,4,5-104,Orochimon,5,natural,natural,care,5,,,,,,Ajustada
+4-053,Golemon,4,5-046,Gogmamon,5,natural,natural,natural,,,,,,,Conservada
+4-053,Golemon,4,5-131,Triceramon,5,natural,natural,win,,2,,,,,Ajustada
+4-054,Greymon,4,5-087,MetalGreymon (Vaccine),5,natural,natural,natural,,,,,,,Conservada
+4-054,Greymon,4,5-088,MetalGreymon (Virus),5,natural,pick,win,,2,,,,,Ajustada
+4-054,Greymon,4,5-126,SkullGreymon,5,natural,pick,win,,2,,,,,Ajustada
+4-055,Growmon,4,5-135,MegaloGrowmon,5,natural,natural,natural,,,,,,,Conservada
+4-056,Growmon X,4,5-136,MegaloGrowmon X,5,,natural,natural,,,,,,,Añadida
+4-057,Guardromon,4,5-003,Andromon,5,,natural,natural,,,,,,,Añadida
+4-057,Guardromon,4,5-080,Megadramon,5,natural,natural,natural,,,,,,,Conservada
+4-057,Guardromon,4,5-028,Nanomon,5,,pick,journey,,,,1,,,Añadida
+4-058,Hookmon,4,5-124,Sirenmon,5,natural,natural,natural,,,,,,,Conservada
+4-059,Hudiemon,4,5-055,Jewelbeemon,5,natural,natural,natural,,,,,,,Conservada
+4-059,Hudiemon,4,5-017,CannonBeemon,5,natural,natural,natural,,,,,,,Conservada
+4-059,Hudiemon,4,5-008,Archnemon,5,natural,pick,journey,,,,1,,,Ajustada
+4-060,Ikkakumon,4,5-143,Zudomon,5,explore,natural,natural,,,,,,,Ajustada
+4-060,Ikkakumon,4,5-082,MegaSeadramon,5,,natural,natural,,,,,,,Añadida
+4-060,Ikkakumon,4,5-076,MarinChimairamon,5,natural,natural,care,5,,,,,,Ajustada
+4-061,Jazardmon,4,5-054,Jazarichmon,5,natural,natural,natural,,,,,,,Conservada
+4-062,Kabuterimon,4,5-081,AtlurKabuterimon,5,explore,natural,natural,,,,,,,Ajustada
+4-062,Kabuterimon,4,5-101,Okuwamon,5,,natural,natural,,,,,,,Añadida
+4-062,Kabuterimon,4,5-055,Jewelbeemon,5,,pick,journey,,,,1,,,Añadida
+4-063,Kiwimon,4,5-014,Blossomon,5,natural,natural,natural,,,,,,,Conservada
+4-063,Kiwimon,4,5-029,Delumon,5,,natural,care,5,,,,,,Añadida
+4-064,Cockatrimon,4,5-023,Yatagaramon,5,natural,natural,natural,,,,,,,Conservada
+4-064,Cockatrimon,4,5-109,Piccolomon,5,natural,natural,care,5,,,,,,Ajustada
+4-065,Komondomon,4,5-066,Locomon,5,natural,natural,natural,,,,,,,Conservada
+4-065,Komondomon,4,5-137,WaruMonzaemon,5,natural,natural,win,,2,,,,,Ajustada
+4-066,Kuwagamon,4,5-101,Okuwamon,5,explore,natural,natural,,,,,,,Ajustada
+4-066,Kuwagamon,4,5-017,CannonBeemon,5,natural,natural,win,,2,,,,,Ajustada
+4-067,Kuwagamon X,4,5-102,Okuwamon X,5,natural,natural,natural,,,,,,,Conservada
+4-068,Lavorvomon,4,5-061,Lavogaritamon,5,finales,natural,natural,,,,,,,Ajustada
+4-068,Lavorvomon,4,5-041,Flaremon,5,natural,natural,journey,,,,1,,,Ajustada
+4-069,Lekismon,4,5-022,Crescemon,5,natural,natural,natural,,,,,,,Conservada
+4-070,Leomon,4,5-065,LoaderLeomon,5,,natural,natural,,,,,,,Añadida
+4-070,Leomon,4,5-041,Flaremon,5,natural,natural,natural,,,,,,,Conservada
+4-070,Leomon,4,5-010,Asuramon,5,natural,natural,care,5,,,,,,Ajustada
+4-070,Leomon,4,5-139,WereGarurumon,5,,pick,journey,,,,1,,,Añadida
+4-071,Leomon X,4,5-019,Cerberumon X,5,,natural,natural,,,,,,,Añadida
+4-071,Leomon X,4,5-140,WereGarurumon X,5,,natural,win,,2,,,,,Añadida
+4-072,Wolfmon,4,5-012,Beowolfmon,5,natural,natural,natural,,,,,,,Conservada
+4-072,Wolfmon,4,5-056,Garummon,5,natural,natural,natural,,,,,,,Conservada
+4-073,Machmon,4,5-065,LoaderLeomon,5,natural,natural,natural,,,,,,,Conservada
+4-073,Machmon,4,5-091,MetalMamemon,5,natural,natural,win,,2,,,,,Ajustada
+4-073,Machmon,4,5-113,Rebellimon,5,natural,natural,care,5,,,,,,Ajustada
+4-074,MadLeomon,4,5-065,LoaderLeomon,5,natural,natural,natural,,,,,,,Conservada
+4-074,MadLeomon,4,5-011,Baalmon,5,finales,finales,finales,,,,2,,,Conservada
+4-075,Manbomon,4,5-032,Hangyomon,5,natural,natural,natural,,,,,,,Conservada
+4-076,Mantaraymon X,4,5-119,Anomalocarimon X,5,,natural,natural,,,,,,,Añadida
+4-076,Mantaraymon X,4,5-035,Dagomon,5,,pick,journey,,,,1,,,Añadida
+4-077,Meicoomon,4,5-078,Meicrackmon,5,natural,natural,natural,,,,,,,Conservada
+4-077,Meicoomon,4,5-079,Meicrackmon: Vicious Mode,5,finales,finales,finales,,,,2,,,Conservada
+4-078,Mechanorimon,4,5-080,Megadramon,5,explore,explore,explore,,3,,,,,Conservada
+4-078,Mechanorimon,4,5-015,Valvemon,5,,natural,natural,,,,,,,Añadida
+4-078,Mechanorimon,4,5-137,WaruMonzaemon,5,natural,natural,win,,2,,,,,Ajustada
+4-079,Meramon,4,5-127,DeathMeramon,5,explore,explore,explore,,3,,,,,Conservada
+4-079,Meramon,4,5-016,Vritramon,5,natural,natural,natural,,,,,,,Conservada
+4-079,Meramon,4,5-041,Flaremon,5,natural,natural,care,5,,,,,,Ajustada
+4-080,Meramon X,4,5-047,Grademon,5,natural,natural,natural,,,,,,,Conservada
+4-080,Meramon X,4,5-026,Cyberdramon X,5,,natural,win,,2,,,,,Añadida
+4-081,Mimicmon,4,5-036,Duramon,5,natural,natural,natural,,,,,,,Conservada
+4-082,Minotaurmon,4,5-065,LoaderLeomon,5,natural,natural,natural,,,,,,,Conservada
+4-083,Mojyamon,4,5-018,Cerberumon,5,natural,natural,natural,,,,,,,Conservada
+4-083,Mojyamon,4,5-109,Piccolomon,5,natural,natural,care,5,,,,,,Ajustada
+4-084,Monochromon,4,5-131,Triceramon,5,explore,explore,explore,,3,,,,,Conservada
+4-084,Monochromon,4,5-072,Mametyramon,5,natural,natural,natural,,,,,,,Conservada
+4-084,Monochromon,4,5-080,Megadramon,5,natural,natural,care,5,,,,,,Ajustada
+4-084,Monochromon,4,5-040,Ex-Tyranomon,5,natural,natural,care,5,,,,,,Ajustada
+4-085,Nanimon,4,5-030,Digitamamon,5,natural,natural,natural,,,,,,,Conservada
+4-086,Nefertimon X,4,5-004,Angewomon,5,,natural,natural,,,,,,,Añadida
+4-086,Nefertimon X,4,5-050,Hippogriffomon,5,,natural,journey,,,,1,,,Añadida
+4-087,Igamon,4,5-091,MetalMamemon,5,natural,natural,natural,,,,,,,Conservada
+4-087,Igamon,4,5-139,WereGarurumon,5,explore,explore,explore,,3,,,,,Conservada
+4-088,Numemon,4,5-095,Monzaemon,5,natural,natural,natural,,,,,,,Conservada
+4-088,Numemon,4,5-039,Etemon,5,natural,natural,natural,,,,,,,Conservada
+4-088,Numemon,4,5-042,Gerbemon,5,,natural,care,5,,,,,,Añadida
+4-089,Numemon X,4,5-083,MegaSeadramon X,5,natural,natural,natural,,,,,,,Conservada
+4-089,Numemon X,4,5-102,Okuwamon X,5,natural,natural,win,,2,,,,,Ajustada
+4-090,Octmon,4,5-035,Dagomon,5,natural,natural,natural,,,,,,,Conservada
+4-090,Octmon,4,5-076,MarinChimairamon,5,natural,natural,natural,,,,,,,Conservada
+4-090,Octmon,4,5-077,MarinDevimon,5,explore,explore,explore,,3,,,,,Conservada
+4-090,Octmon,4,5-082,MegaSeadramon,5,natural,natural,care,5,,,,,,Ajustada
+4-091,Orgemon,4,5-113,Rebellimon,5,,natural,natural,,,,,,,Añadida
+4-091,Orgemon,4,5-010,Asuramon,5,,natural,natural,,,,,,,Añadida
+4-091,Orgemon,4,5-030,Digitamamon,5,,natural,care,5,,,,,,Añadida
+4-091,Orgemon,4,5-070,Mamemon,5,natural,pick,journey,,,,1,,,Ajustada
+4-092,Orgemon X,4,5-099,Vamdemon X,5,,natural,natural,,,,,,,Añadida
+4-092,Orgemon X,4,5-072,Mametyramon,5,natural,natural,natural,,,,,,,Conservada
+4-092,Orgemon X,4,5-074,Mammon X,5,natural,natural,win,,2,,,,,Ajustada
+4-093,Omekamon,4,5-047,Grademon,5,,natural,natural,,,,,,,Añadida
+4-093,Omekamon,4,5-103,OmegaShoutmon X,5,,pick,win,,2,,,,,Añadida
+4-094,Paledramon,4,5-024,CrysPaledramon,5,natural,natural,natural,,,,,,,Conservada
+4-095,Parasaurmon,4,5-130,Toropiamon,5,natural,natural,natural,,,,,,,Conservada
+4-095,Parasaurmon,4,5-063,Lilimon,5,natural,natural,care,5,,,,,,Ajustada
+4-096,Peckmon,4,5-023,Yatagaramon,5,natural,natural,natural,,,,,,,Conservada
+4-097,Pegasmon X,4,5-051,Hisyaryumon,5,natural,natural,natural,,,,,,,Conservada
+4-098,Petermon,4,5-062,Lilamon,5,natural,natural,natural,,,,,,,Conservada
+4-099,Porcupamon,4,5-009,Astamon,5,finales,finales,finales,,,,2,,,Conservada
+4-099,Porcupamon,4,5-125,SkullBaluchimon,5,natural,natural,natural,,,,,,,Conservada
+4-100,Pteranomon X,4,5-017,CannonBeemon,5,natural,natural,natural,,,,,,,Conservada
+4-100,Pteranomon X,4,5-071,Mamemon X,5,natural,natural,win,,2,,,,,Ajustada
+4-101,Raremon,4,5-040,Ex-Tyranomon,5,natural,natural,natural,,,,,,,Conservada
+4-101,Raremon,4,5-065,LoaderLeomon,5,natural,natural,natural,,,,,,,Conservada
+4-101,Raremon,4,5-113,Rebellimon,5,natural,natural,care,5,,,,,,Ajustada
+4-101,Raremon,4,5-093,MetalTyranomon,5,natural,natural,care,5,,,,,,Ajustada
+4-102,RedVegimon,4,5-020,Jyureimon,5,explore,explore,explore,,3,,,,,Conservada
+4-102,RedVegimon,4,5-042,Gerbemon,5,natural,natural,natural,,,,,,,Conservada
+4-103,Reppamon,4,5-075,Manticoremon,5,natural,natural,natural,,,,,,,Conservada
+4-103,Reppamon,4,5-012,Beowolfmon,5,finales,finales,finales,,,,2,,,Conservada
+4-103,Reppamon,4,5-111,RaijiLudomon,5,natural,natural,care,5,,,,,,Ajustada
+4-104,Rhinomon X,4,5-140,WereGarurumon X,5,,natural,natural,,,,,,,Añadida
+4-105,Gokimon,4,5-008,Archnemon,5,natural,natural,natural,,,,,,,Conservada
+4-105,Gokimon,4,5-031,Dinobeemon,5,natural,natural,win,,2,,,,,Ajustada
+4-106,Sangloupmon,4,5-067,Lucemon: Falldown Mode,5,natural,natural,natural,,,,,,,Conservada
+4-106,Sangloupmon,4,5-125,SkullBaluchimon,5,natural,natural,win,,2,,,,,Ajustada
+4-107,Seadramon,4,5-082,MegaSeadramon,5,explore,natural,natural,,,,,,,Ajustada
+4-107,Seadramon,4,5-076,MarinChimairamon,5,natural,natural,natural,,,,,,,Conservada
+4-107,Seadramon,4,5-108,Piranimon,5,natural,natural,care,5,,,,,,Ajustada
+4-108,Seadramon X,4,5-083,MegaSeadramon X,5,natural,natural,natural,,,,,,,Conservada
+4-109,Siesamon X,4,5-034,DORUguremon,5,natural,natural,natural,,,,,,,Conservada
+4-109,Siesamon X,4,5-047,Grademon,5,natural,natural,win,,2,,,,,Ajustada
+4-110,Shadramon,4,5-027,DarkKnightmon,5,finales,finales,finales,,,,2,,,Conservada
+4-110,Shadramon,4,5-031,Dinobeemon,5,natural,natural,natural,,,,,,,Conservada
+4-111,Shellmon,4,5-035,Dagomon,5,natural,natural,natural,,,,,,,Conservada
+4-111,Shellmon,4,5-049,Gusokumon,5,natural,natural,natural,,,,,,,Conservada
+4-111,Shellmon,4,5-085,Mermaimon,5,natural,natural,care,5,,,,,,Ajustada
+4-111,Shellmon,4,5-138,WaruSeadramon,5,natural,natural,win,,2,,,,,Ajustada
+4-112,KaratukiNumemon,4,5-124,Sirenmon,5,natural,natural,natural,,,,,,,Conservada
+4-112,KaratukiNumemon,4,5-129,Tekkamon,5,natural,natural,win,,2,,,,,Ajustada
+4-113,Shoutmon X3,4,5-122,Shoutmon X5,5,natural,natural,natural,,,,,,,Conservada
+4-114,Sistermon Ciel,4,5-021,Cho-Hakkaimon,5,natural,natural,natural,,,,,,,Conservada
+4-114,Sistermon Ciel,4,5-064,Lilimon X,5,natural,pick,win,,2,,,,,Ajustada
+4-115,Starmon,4,5-149,SuperStarmon,5,natural,natural,natural,,,,,,,Conservada
+4-115,Starmon,4,5-145,DarkSuperStarmon,5,natural,natural,win,,2,,,,,Ajustada
+4-115,Starmon,4,5-129,Tekkamon,5,natural,natural,care,5,,,,,,Ajustada
+4-116,Stingmon,4,5-105,Paildramon,5,natural,pick,,,,,,,,Retirada
+4-116,Stingmon,4,5-031,Dinobeemon,5,natural,natural,natural,,,,,,,Conservada
+4-116,Stingmon,4,5-055,Jewelbeemon,5,natural,natural,care,5,,,,,,Ajustada
+4-117,Strikedramon,4,5-025,Cyberdramon,5,natural,natural,natural,,,,,,,Conservada
+4-118,Submarimon,4,5-138,WaruSeadramon,5,natural,natural,natural,,,,,,,Conservada
+4-119,Scumon,4,5-039,Etemon,5,natural,natural,natural,,,,,,,Conservada
+4-119,Scumon,4,5-057,Chimairamon,5,natural,natural,journey,,,,1,,,Ajustada
+4-120,Sunflowmon,4,5-062,Lilamon,5,finales,finales,finales,,,,2,,,Conservada
+4-120,Sunflowmon,4,5-063,Lilimon,5,natural,natural,natural,,,,,,,Conservada
+4-120,Sunflowmon,4,5-130,Toropiamon,5,natural,natural,care,5,,,,,,Ajustada
+4-121,Tankmon,4,5-058,Knightmon,5,explore,explore,explore,,3,,,,,Conservada
+4-121,Tankmon,4,5-087,MetalGreymon (Vaccine),5,natural,natural,natural,,,,,,,Conservada
+4-122,Targetmon,4,5-039,Etemon,5,natural,natural,natural,,,,,,,Conservada
+4-123,Thunderballmon,4,5-013,BigMamemon,5,natural,natural,natural,,,,,,,Conservada
+4-123,Thunderballmon,4,5-045,Giromon,5,natural,natural,natural,,,,,,,Conservada
+4-123,Thunderballmon,4,5-058,Knightmon,5,explore,explore,explore,,3,,,,,Conservada
+4-123,Thunderballmon,4,5-144,Boutmon,5,natural,natural,care,5,,,,,,Ajustada
+4-124,TiaLudomon,4,5-111,RaijiLudomon,5,finales,natural,natural,,,,,,,Ajustada
+4-124,TiaLudomon,4,5-075,Manticoremon,5,natural,natural,journey,,,,1,,,Ajustada
+4-125,Tobiumon,4,5-049,Gusokumon,5,natural,natural,natural,,,,,,,Conservada
+4-125,Tobiumon,4,5-108,Piranimon,5,natural,natural,natural,,,,,,,Conservada
+4-125,Tobiumon,4,5-119,Anomalocarimon X,5,natural,pick,win,,2,,,,,Ajustada
+4-125,Tobiumon,4,5-138,WaruSeadramon,5,natural,natural,win,,2,,,,,Ajustada
+4-126,Tobucatmon,4,5-021,Cho-Hakkaimon,5,natural,natural,natural,,,,,,,Conservada
+4-126,Tobucatmon,4,5-023,Yatagaramon,5,natural,natural,natural,,,,,,,Conservada
+4-126,Tobucatmon,4,5-125,SkullBaluchimon,5,natural,natural,win,,2,,,,,Ajustada
+4-127,Togemon,4,5-063,Lilimon,5,finales,natural,natural,,,,,,,Ajustada
+4-127,Togemon,4,5-014,Blossomon,5,,natural,natural,,,,,,,Añadida
+4-127,Togemon,4,5-052,Jyagamon,5,natural,natural,care,5,,,,,,Ajustada
+4-128,Togemon X,4,5-064,Lilimon X,5,,natural,natural,,,,,,,Añadida
+4-128,Togemon X,4,5-014,Blossomon,5,,pick,journey,,,,1,,,Añadida
+4-129,Tortamon,4,5-046,Gogmamon,5,natural,natural,natural,,,,,,,Conservada
+4-129,Tortamon,4,5-148,Scorpiomon,5,natural,natural,natural,,,,,,,Conservada
+4-129,Tortamon,4,5-081,AtlurKabuterimon,5,explore,explore,explore,,3,,,,,Conservada
+4-130,Troopmon,4,5-027,DarkKnightmon,5,natural,natural,natural,,,,,,,Conservada
+4-131,Turuiemon,4,5-006,Andiramon,5,finales,natural,natural,,,,,,,Ajustada
+4-131,Turuiemon,4,5-112,Rapidmon,5,natural,natural,journey,,,,1,,,Ajustada
+4-132,Tuskmon,4,5-028,Nanomon,5,natural,natural,natural,,,,,,,Conservada
+4-133,Tylomon,4,5-082,MegaSeadramon,5,,natural,natural,,,,,,,Añadida
+4-134,Tylomon X,4,5-071,Mamemon X,5,natural,natural,natural,,,,,,,Conservada
+4-135,Tyranomon,4,5-093,MetalTyranomon,5,,natural,natural,,,,,,,Añadida
+4-135,Tyranomon,4,5-131,Triceramon,5,,natural,natural,,,,,,,Añadida
+4-135,Tyranomon,4,5-040,Ex-Tyranomon,5,,pick,care,5,,,,,,Añadida
+4-135,Tyranomon,4,5-048,Groundramon,5,natural,pick,journey,,,,1,,,Ajustada
+4-136,Tyranomon X,4,5-094,MetalTyranomon X,5,,natural,natural,,,,,,,Añadida
+4-136,Tyranomon X,4,5-090,MetalGreymon X,5,,natural,win,,2,,,,,Añadida
+4-137,Unimon,4,5-050,Hippogriffomon,5,,natural,natural,,,,,,,Añadida
+4-137,Unimon,4,5-069,HolyAngemon,5,,natural,care,5,,,,,,Añadida
+4-138,V-dramon,4,5-001,AeroV-dramon,5,natural,natural,natural,,,,,,,Conservada
+4-139,Vegimon,4,5-014,Blossomon,5,natural,natural,natural,,,,,,,Conservada
+4-139,Vegimon,4,5-130,Toropiamon,5,natural,natural,natural,,,,,,,Conservada
+4-139,Vegimon,4,5-133,Vademon,5,natural,natural,care,5,,,,,,Ajustada
+4-140,Velgrmon,4,5-053,KaiserLeomon,5,natural,natural,natural,,,,,,,Conservada
+4-140,Velgrmon,4,5-060,LadyDevimon X,5,natural,pick,care,5,,,,,,Ajustada
+4-140,Velgrmon,4,5-084,Mephismon X,5,natural,pick,win,,2,,,,,Ajustada
+4-140,Velgrmon,4,5-092,MetalFantomon,5,natural,natural,win,,2,,,,,Ajustada
+4-141,Whamon,4,5-082,MegaSeadramon,5,,natural,natural,,,,,,,Añadida
+4-141,Whamon,4,5-032,Hangyomon,5,,pick,journey,,,,1,,,Añadida
+4-142,Witchmon,4,5-100,NeoDevimon,5,natural,natural,natural,,,,,,,Conservada
+4-143,Wizarmon,4,5-011,Baalmon,5,natural,natural,natural,,,,,,,Conservada
+4-143,Wizarmon,4,5-098,Vamdemon,5,,natural,natural,,,,,,,Añadida
+4-143,Wizarmon,4,5-107,Fantomon,5,,pick,journey,,,,1,,,Añadida
+4-143,Wizarmon,4,5-127,DeathMeramon,5,explore,explore,explore,,3,,,,,Conservada
+4-144,Wizarmon X,4,5-116,RizeGreymon X,5,,natural,natural,,,,,,,Añadida
+4-144,Wizarmon X,4,5-119,Anomalocarimon X,5,natural,natural,win,,2,,,,,Ajustada
+4-145,Woodmon,4,5-020,Jyureimon,5,natural,natural,natural,,,,,,,Conservada
+4-145,Woodmon,4,5-014,Blossomon,5,,natural,care,5,,,,,,Añadida
+4-146,Zubaeagermon,4,5-036,Duramon,5,finales,natural,natural,,,,,,,Ajustada
+4-146,Zubaeagermon,4,5-010,Asuramon,5,natural,natural,win,,2,,,,,Ajustada
+4-147,Bulkmon,4,5-144,Boutmon,5,natural,natural,natural,,,,,,,Conservada
+4-148,Fugamon,4,5-068,MachGaogamon,5,,natural,natural,,,,,,,Añadida
+4-149,Hyougamon,4,5-024,CrysPaledramon,5,natural,natural,natural,,,,,,,Conservada
+4-150,Pidmon,4,5-069,HolyAngemon,5,,natural,natural,,,,,,,Añadida
+4-150,Pidmon,4,5-004,Angewomon,5,,pick,care,5,,,,,,Añadida
+4-151,Rhinomon,4,5-091,MetalMamemon,5,,natural,natural,,,,,,,Añadida
+4-152,Saberdramon,4,5-098,Vamdemon,5,natural,natural,natural,,,,,,,Conservada
+4-152,Saberdramon,4,5-107,Fantomon,5,natural,natural,win,,2,,,,,Ajustada
+5-001,AeroV-dramon,5,6-137,UlforceV-dramon,6,finales,natural,natural,,,,,,,Ajustada
+5-001,AeroV-dramon,5,6-057,Goddramon,6,,pick,journey,,,,2,,,Añadida
+5-002,Aldamon,5,6-048,KaiserGreymon,6,natural,natural,natural,,,,,,,Conservada
+5-002,Aldamon,5,6-005,AncientGreymon,6,natural,natural,journey,,,,2,,,Ajustada
+5-003,Andromon,5,6-068,HiAndromon,6,natural,natural,natural,,,,,,,Conservada
+5-003,Andromon,5,6-125,RustTyranomon,6,natural,natural,care,6,,,,,,Ajustada
+5-004,Angewomon,5,6-100,Ofanimon,6,natural,natural,natural,,,,,,,Conservada
+5-004,Angewomon,5,6-081,Holydramon,6,finales,finales,finales,,,,3,,,Conservada
+5-004,Angewomon,5,6-139,Valkyrimon,6,natural,natural,care,6,,,,,,Ajustada
+5-005,Angewomon X,5,6-101,Ofanimon X,6,,natural,natural,,,,,,,Añadida
+5-005,Angewomon X,5,6-082,Holydramon X,6,natural,natural,care,6,,,,,,Ajustada
+5-006,Andiramon,5,6-033,Cherubimon (Virtue),6,natural,natural,natural,,,,,,,Conservada
+5-007,Algomon,5,6-016,Algomon,6,natural,natural,natural,,,,,,,Conservada
+5-008,Archnemon,5,6-003,AncientBeatmon,6,natural,natural,natural,,,,,,,Conservada
+5-009,Astamon,5,6-026,Belphemon: Rage Mode,6,finales,natural,natural,,,,,,,Ajustada
+5-010,Asuramon,5,6-044,Durandamon,6,natural,natural,natural,,,,,,,Conservada
+5-010,Asuramon,5,6-143,WarGreymon,6,explore,explore,explore,,3,,,,,Conservada
+5-011,Baalmon,5,6-025,Beelzebumon,6,finales,natural,natural,,,,,,,Ajustada
+5-011,Baalmon,5,6-099,NoblePumpmon,6,natural,natural,care,6,,,,,,Ajustada
+5-012,Beowolfmon,5,6-004,AncientGarurumon,6,natural,natural,natural,,,,,,,Conservada
+5-012,Beowolfmon,5,6-083,MagnaGarurumon,6,natural,natural,natural,,,,,,,Conservada
+5-012,Beowolfmon,5,6-074,Duftmon,6,finales,finales,finales,,,,3,,,Conservada
+5-013,BigMamemon,5,6-108,PlatinumNumemon,6,,natural,natural,,,,,,,Añadida
+5-013,BigMamemon,5,6-029,Boltmon,6,,pick,journey,,,,2,,,Añadida
+5-014,Blossomon,5,6-114,Rafflesimon,6,natural,natural,natural,,,,,,,Conservada
+5-015,Valvemon,5,6-038,CresGarurumon,6,natural,natural,natural,,,,,,,Conservada
+5-015,Valvemon,5,6-091,MetalGarurumon,6,natural,natural,journey,,,,2,,,Ajustada
+5-016,Vritramon,5,6-005,AncientGreymon,6,natural,natural,natural,,,,,,,Conservada
+5-016,Vritramon,5,6-048,KaiserGreymon,6,natural,natural,journey,,,,2,,,Ajustada
+5-017,CannonBeemon,5,6-135,TigerVespamon,6,natural,natural,natural,,,,,,,Conservada
+5-017,CannonBeemon,5,6-061,GranKuwagamon,6,natural,natural,natural,,,,,,,Conservada
+5-017,CannonBeemon,5,6-066,HerakleKabuterimon,6,natural,natural,care,6,,,,,,Ajustada
+5-018,Cerberumon,5,6-013,Anubimon,6,natural,natural,natural,,,,,,,Conservada
+5-018,Cerberumon,5,6-060,GrandDracumon,6,natural,natural,journey,,,,2,,,Ajustada
+5-019,Cerberumon X,5,6-085,BelialVamdemon,6,natural,natural,natural,,,,,,,Conservada
+5-019,Cerberumon X,5,6-020,Baihumon,6,,natural,natural,,,,,,,Añadida
+5-019,Cerberumon X,5,6-127,Sakuyamon X,6,,natural,journey,,,,2,,,Añadida
+5-020,Jyureimon,5,6-113,Pinochimon,6,natural,natural,natural,,,,,,,Conservada
+5-021,Cho-Hakkaimon,5,6-085,BelialVamdemon,6,natural,natural,natural,,,,,,,Conservada
+5-021,Cho-Hakkaimon,5,6-108,PlatinumNumemon,6,natural,natural,care,6,,,,,,Ajustada
+5-022,Crescemon,5,6-041,Dianamon,6,natural,natural,natural,,,,,,,Conservada
+5-022,Crescemon,5,6-067,Hexeblaumon,6,natural,natural,journey,,,,2,,,Ajustada
+5-023,Yatagaramon,5,6-120,Ravmon,6,natural,natural,natural,,,,,,,Conservada
+5-023,Yatagaramon,5,6-140,Valdurmon,6,natural,natural,journey,,,,2,,,Ajustada
+5-024,CrysPaledramon,5,6-067,Hexeblaumon,6,natural,natural,natural,,,,,,,Conservada
+5-024,CrysPaledramon,5,6-058,Goddramon X,6,natural,pick,journey,,,,2,,,Ajustada
+5-024,CrysPaledramon,5,6-082,Holydramon X,6,natural,pick,care,6,,,,,,Ajustada
+5-025,Cyberdramon,5,6-071,Justimon: Blitz Arm,6,natural,natural,natural,,,,,,,Conservada
+5-025,Cyberdramon,5,6-088,Megidramon,6,,natural,win,,2,,,,,Añadida
+5-026,Cyberdramon X,5,6-070,Justimon X,6,,natural,natural,,,,,,,Añadida
+5-026,Cyberdramon X,5,6-051,Gaioumon,6,natural,natural,journey,,,,2,,,Ajustada
+5-027,DarkKnightmon,5,6-025,Beelzebumon,6,natural,natural,natural,,,,,,,Conservada
+5-027,DarkKnightmon,5,6-026,Belphemon: Rage Mode,6,finales,finales,finales,,,,3,,,Conservada
+5-028,Nanomon,5,6-080,Mugendramon,6,,natural,natural,,,,,,,Añadida
+5-029,Delumon,5,6-063,Griffomon,6,natural,natural,natural,,,,,,,Conservada
+5-029,Delumon,5,6-105,Hououmon,6,explore,explore,explore,,3,,,,,Conservada
+5-030,Digitamamon,5,6-054,Gankoomon,6,natural,natural,natural,,,,,,,Conservada
+5-030,Digitamamon,5,6-136,Titamon,6,natural,natural,win,,2,,,,,Ajustada
+5-031,Dinobeemon,5,6-061,GranKuwagamon,6,natural,natural,natural,,,,,,,Conservada
+5-031,Dinobeemon,5,7-019,Imperialdramon: Fighter Mode,7,natural,pick,journey,,,,2,,,Ajustada
+5-032,Hangyomon,5,6-008,AncientMermaimon,6,natural,natural,natural,,,,,,,Conservada
+5-032,Hangyomon,5,6-109,Plesiomon,6,natural,natural,natural,,,,,,,Conservada
+5-032,Hangyomon,5,6-112,Pukumon,6,natural,natural,care,6,,,,,,Ajustada
+5-034,DORUguremon,5,6-150,DORUgoramon,6,finales,finales,finales,,,,3,,,Conservada
+5-034,DORUguremon,5,6-002,Alphamon,6,natural,natural,natural,,,,,,,Conservada
+5-034,DORUguremon,5,6-051,Gaioumon,6,natural,natural,care,6,,,,,,Ajustada
+5-035,Dagomon,5,6-095,MetalSeadramon,6,natural,natural,natural,,,,,,,Conservada
+5-035,Dagomon,5,6-112,Pukumon,6,natural,natural,care,6,,,,,,Ajustada
+5-036,Duramon,5,6-044,Durandamon,6,natural,natural,natural,,,,,,,Conservada
+5-037,Entmon,5,6-047,Xuanwumon,6,natural,natural,natural,,,,,,,Conservada
+5-038,Eosmon,5,6-049,Eosmon,6,natural,natural,natural,,,,,,,Conservada
+5-038,Eosmon,5,6-135,TigerVespamon,6,natural,natural,journey,,,,2,,,Ajustada
+5-039,Etemon,5,6-073,KingEtemon,6,natural,natural,natural,,,,,,,Conservada
+5-039,Etemon,5,6-090,MetalEtemon,6,natural,natural,journey,,,,2,,,Ajustada
+5-040,Ex-Tyranomon,5,6-113,Pinochimon,6,natural,natural,natural,,,,,,,Conservada
+5-040,Ex-Tyranomon,5,6-051,Gaioumon,6,natural,natural,win,,2,,,,,Ajustada
+5-041,Flaremon,5,6-015,Apollomon,6,natural,natural,natural,,,,,,,Conservada
+5-042,Gerbemon,5,6-108,PlatinumNumemon,6,,natural,natural,,,,,,,Añadida
+5-043,Garudamon,5,6-105,Hououmon,6,natural,natural,natural,,,,,,,Conservada
+5-044,Garudamon X,5,6-106,Hououmon X,6,,natural,natural,,,,,,,Añadida
+5-044,Garudamon X,5,6-145,Zhuqiaomon,6,,natural,journey,,,,2,,,Añadida
+5-045,Giromon,5,6-036,Craniummon,6,,natural,natural,,,,,,,Añadida
+5-046,Gogmamon,5,6-011,AncientVolcamon,6,natural,natural,natural,,,,,,,Conservada
+5-046,Gogmamon,5,6-042,Dinorexmon,6,natural,natural,win,,2,,,,,Ajustada
+5-047,Grademon,5,6-002,Alphamon,6,natural,natural,natural,,,,,,,Conservada
+5-047,Grademon,5,6-104,Ouryumon,6,natural,natural,natural,,,,,,,Conservada
+5-047,Grademon,5,6-150,DORUgoramon,6,natural,natural,care,6,,,,,,Ajustada
+5-047,Grademon,5,6-051,Gaioumon,6,natural,natural,win,,2,,,,,Ajustada
+5-048,Groundramon,5,6-030,Breakdramon,6,natural,natural,natural,,,,,,,Conservada
+5-049,Gusokumon,5,6-121,Regalecusmon,6,natural,natural,natural,,,,,,,Conservada
+5-050,Hippogriffomon,5,6-103,Ornismon,6,natural,natural,natural,,,,,,,Conservada
+5-051,Hisyaryumon,5,6-104,Ouryumon,6,natural,natural,natural,,,,,,,Conservada
+5-051,Hisyaryumon,5,6-098,Nidhoggmon,6,natural,natural,natural,,,,,,,Conservada
+5-051,Hisyaryumon,5,6-051,Gaioumon,6,natural,natural,care,6,,,,,,Ajustada
+5-052,Jyagamon,5,6-009,AncientSphinxmon,6,,natural,natural,,,,,,,Añadida
+5-053,KaiserLeomon,5,6-122,Raihimon,6,natural,natural,natural,,,,,,,Conservada
+5-053,KaiserLeomon,5,6-009,AncientSphinxmon,6,natural,natural,natural,,,,,,,Conservada
+5-053,KaiserLeomon,5,6-055,Deathmon,6,natural,natural,care,6,,,,,,Ajustada
+5-053,KaiserLeomon,5,6-019,Bagramon,6,natural,natural,win,,2,,,,,Ajustada
+5-054,Jazarichmon,5,6-093,Metallicdramon,6,natural,natural,natural,,,,,,,Conservada
+5-054,Jazarichmon,5,6-105,Hououmon,6,natural,natural,natural,,,,,,,Conservada
+5-054,Jazarichmon,5,6-116,Rapidmon X,6,natural,pick,journey,,,,2,,,Ajustada
+5-055,Jewelbeemon,5,6-003,AncientBeatmon,6,natural,natural,natural,,,,,,,Conservada
+5-055,Jewelbeemon,5,6-061,GranKuwagamon,6,natural,natural,win,,2,,,,,Ajustada
+5-056,Garummon,5,6-004,AncientGarurumon,6,natural,natural,natural,,,,,,,Conservada
+5-056,Garummon,5,6-083,MagnaGarurumon,6,natural,natural,natural,,,,,,,Conservada
+5-057,Chimairamon,5,6-021,BanchoLeomon,6,natural,natural,natural,,,,,,,Conservada
+5-057,Chimairamon,5,6-088,Megidramon,6,natural,natural,natural,,,,,,,Conservada
+5-057,Chimairamon,5,6-138,UltimateBrachiomon,6,natural,natural,care,6,,,,,,Ajustada
+5-057,Chimairamon,5,6-139,Valkyrimon,6,natural,natural,win,,2,,,,,Ajustada
+5-058,Knightmon,5,6-077,LordKnightmon,6,,natural,natural,,,,,,,Añadida
+5-058,Knightmon,5,6-036,Craniummon,6,,natural,natural,,,,,,,Añadida
+5-058,Knightmon,5,6-074,Duftmon,6,,natural,care,6,,,,,,Añadida
+5-058,Knightmon,5,6-045,Dynasmon,6,,pick,journey,,,,2,,,Añadida
+5-059,LadyDevimon,5,6-076,Lilithmon,6,,natural,natural,,,,,,,Añadida
+5-059,LadyDevimon,5,6-107,Piemon,6,natural,natural,care,6,,,,,,Ajustada
+5-060,LadyDevimon X,5,6-102,Ofanimon: Falldown Mode X,6,,natural,natural,,,,,,,Añadida
+5-060,LadyDevimon X,5,6-124,Rosemon X,6,natural,natural,care,6,,,,,,Ajustada
+5-061,Lavogaritamon,5,6-142,Volcanicdramon,6,natural,natural,natural,,,,,,,Conservada
+5-062,Lilamon,5,6-006,AncientIrismon,6,natural,natural,natural,,,,,,,Conservada
+5-062,Lilamon,5,6-078,Lotusmon,6,finales,finales,finales,,,,3,,,Conservada
+5-062,Lilamon,5,6-123,Rosemon,6,natural,natural,care,6,,,,,,Ajustada
+5-063,Lilimon,5,6-123,Rosemon,6,finales,natural,natural,,,,,,,Ajustada
+5-063,Lilimon,5,6-114,Rafflesimon,6,natural,natural,natural,,,,,,,Conservada
+5-063,Lilimon,5,6-149,BanchoLilimon,6,,pick,journey,,,,2,,,Añadida
+5-063,Lilimon,5,6-124,Rosemon X,6,,pick,care,6,,,,,,Añadida
+5-064,Lilimon X,5,6-114,Rafflesimon,6,natural,natural,natural,,,,,,,Conservada
+5-064,Lilimon X,5,6-140,Valdurmon,6,natural,natural,journey,,,,2,,,Ajustada
+5-065,LoaderLeomon,5,6-065,HeavyLeomon,6,natural,natural,natural,,,,,,,Conservada
+5-065,LoaderLeomon,5,6-062,GrandLocomon,6,natural,natural,natural,,,,,,,Conservada
+5-065,LoaderLeomon,5,6-043,Dinotigermon,6,natural,natural,care,6,,,,,,Ajustada
+5-066,Locomon,5,6-062,GrandLocomon,6,natural,natural,natural,,,,,,,Conservada
+5-067,Lucemon: Falldown Mode,5,6-079,Lucemon: Satan Mode,6,,natural,natural,,,,,,,Añadida
+5-067,Lucemon: Falldown Mode,5,6-037,Demon,6,,pick,journey,,,,2,,,Añadida
+5-068,MachGaogamon,5,6-096,MirageGaogamon,6,natural,natural,natural,,,,,,,Conservada
+5-068,MachGaogamon,5,6-072,Sleipmon,6,,pick,journey,,,,2,,,Añadida
+5-069,HolyAngemon,5,6-128,Seraphimon,6,natural,natural,natural,,,,,,,Conservada
+5-069,HolyAngemon,5,6-084,Magnamon,6,natural,natural,journey,,,,2,,,Ajustada
+5-070,Mamemon,5,6-022,BanchoMamemon,6,natural,natural,natural,,,,,,,Conservada
+5-070,Mamemon,5,6-028,BlitzGreymon,6,natural,natural,journey,,,,2,,,Ajustada
+5-071,Mamemon X,5,6-046,Ebemon X,6,natural,natural,natural,,,,,,,Conservada
+5-071,Mamemon X,5,6-082,Holydramon X,6,natural,natural,care,6,,,,,,Ajustada
+5-072,Mametyramon,5,6-051,Gaioumon,6,natural,natural,natural,,,,,,,Conservada
+5-072,Mametyramon,5,6-032,Chaosdramon X,6,,pick,journey,,,,2,,,Añadida
+5-072,Mametyramon,5,6-094,MetalPiranimon,6,natural,pick,journey,,,,2,,,Ajustada
+5-073,Mammon,5,6-130,SkullMammon,6,natural,natural,natural,,,,,,,Conservada
+5-073,Mammon,5,6-007,AncientMegatheriumon,6,,natural,journey,,,,2,,,Añadida
+5-074,Mammon X,5,6-131,SkullMammon X,6,natural,natural,natural,,,,,,,Conservada
+5-074,Mammon X,5,6-024,BeelStarmon X,6,natural,natural,journey,,,,2,,,Ajustada
+5-075,Manticoremon,5,6-005,AncientGreymon,6,natural,natural,natural,,,,,,,Conservada
+5-076,MarinChimairamon,5,6-056,GigaSeadramon,6,natural,natural,natural,,,,,,,Conservada
+5-076,MarinChimairamon,5,6-121,Regalecusmon,6,natural,natural,natural,,,,,,,Conservada
+5-076,MarinChimairamon,5,6-146,Vikemon,6,natural,natural,care,6,,,,,,Ajustada
+5-077,MarinDevimon,5,6-008,AncientMermaimon,6,natural,natural,natural,,,,,,,Conservada
+5-077,MarinDevimon,5,6-086,MarinAngemon,6,natural,natural,care,6,,,,,,Ajustada
+5-078,Meicrackmon,5,6-119,Rasielmon,6,natural,natural,natural,,,,,,,Conservada
+5-079,Meicrackmon: Vicious Mode,5,6-115,Raguelmon,6,natural,natural,natural,,,,,,,Conservada
+5-080,Megadramon,5,6-001,Aegisdramon,6,natural,natural,natural,,,,,,,Conservada
+5-080,Megadramon,5,6-039,Darkdramon,6,natural,natural,journey,,,,2,,,Ajustada
+5-080,Megadramon,5,6-080,Mugendramon,6,natural,natural,care,6,,,,,,Ajustada
+5-080,Megadramon,5,6-095,MetalSeadramon,6,natural,natural,journey,,,,2,,,Ajustada
+5-081,AtlurKabuterimon,5,6-066,HerakleKabuterimon,6,explore,natural,natural,,,,,,,Ajustada
+5-082,MegaSeadramon,5,6-095,MetalSeadramon,6,natural,natural,natural,,,,,,,Conservada
+5-082,MegaSeadramon,5,6-086,MarinAngemon,6,finales,finales,finales,,,,3,,,Conservada
+5-083,MegaSeadramon X,5,6-056,GigaSeadramon,6,,natural,natural,,,,,,,Añadida
+5-083,MegaSeadramon X,5,6-095,MetalSeadramon,6,,natural,journey,,,,2,,,Añadida
+5-083,MegaSeadramon X,5,6-110,Plesiomon X,6,,pick,journey,,,,2,,,Añadida
+5-084,Mephismon X,5,6-035,Cherubimon (Vice) X,6,,natural,natural,,,,,,,Añadida
+5-084,Mephismon X,5,6-124,Rosemon X,6,natural,natural,care,6,,,,,,Ajustada
+5-085,Mermaimon,5,6-008,AncientMermaimon,6,natural,natural,natural,,,,,,,Conservada
+5-085,Mermaimon,5,6-095,MetalSeadramon,6,natural,natural,journey,,,,2,,,Ajustada
+5-086,MetalGreymon,5,6-143,WarGreymon,6,natural,natural,natural,,,,,,,Conservada
+5-086,MetalGreymon,5,6-028,BlitzGreymon,6,natural,natural,journey,,,,2,,,Ajustada
+5-087,MetalGreymon (Vaccine),5,6-143,WarGreymon,6,natural,natural,natural,,,,,,,Conservada
+5-087,MetalGreymon (Vaccine),5,6-028,BlitzGreymon,6,natural,pick,journey,,,,2,,,Ajustada
+5-088,MetalGreymon (Virus),5,6-028,BlitzGreymon,6,natural,natural,natural,,,,,,,Conservada
+5-088,MetalGreymon (Virus),5,6-143,WarGreymon,6,natural,pick,journey,,,,2,,,Ajustada
+5-089,MetalGreymon (Virus) X,5,6-027,BlackWarGreymon X,6,,natural,natural,,,,,,,Añadida
+5-089,MetalGreymon (Virus) X,5,6-138,UltimateBrachiomon,6,,natural,journey,,,,2,,,Añadida
+5-090,MetalGreymon X,5,6-144,WarGreymon X,6,,natural,natural,,,,,,,Añadida
+5-090,MetalGreymon X,5,6-140,Valdurmon,6,natural,natural,journey,,,,2,,,Ajustada
+5-091,MetalMamemon,5,6-038,CresGarurumon,6,natural,natural,natural,,,,,,,Conservada
+5-091,MetalMamemon,5,6-065,HeavyLeomon,6,natural,natural,win,,2,,,,,Ajustada
+5-092,MetalFantomon,5,6-032,Chaosdramon X,6,natural,natural,natural,,,,,,,Conservada
+5-092,MetalFantomon,5,6-094,MetalPiranimon,6,natural,natural,journey,,,,2,,,Ajustada
+5-092,MetalFantomon,5,6-131,SkullMammon X,6,natural,pick,journey,,,,2,,,Ajustada
+5-093,MetalTyranomon,5,6-125,RustTyranomon,6,,natural,natural,,,,,,,Añadida
+5-093,MetalTyranomon,5,6-080,Mugendramon,6,natural,natural,natural,,,,,,,Conservada
+5-093,MetalTyranomon,5,6-064,Gundramon,6,natural,pick,journey,,,,2,,,Ajustada
+5-093,MetalTyranomon,5,6-088,Megidramon,6,,pick,journey,,,,2,,,Añadida
+5-094,MetalTyranomon X,5,6-125,RustTyranomon,6,,natural,natural,,,,,,,Añadida
+5-094,MetalTyranomon X,5,6-089,Megidramon X,6,,natural,journey,,,,2,,,Añadida
+5-094,MetalTyranomon X,5,6-144,WarGreymon X,6,,natural,journey,,,,2,,,Añadida
+5-095,Monzaemon,5,6-147,ShinMonzaemon,6,natural,natural,natural,,,,,,,Conservada
+5-095,Monzaemon,5,6-073,KingEtemon,6,natural,natural,care,6,,,,,,Ajustada
+5-096,Monzaemon X,5,6-043,Dinotigermon,6,natural,natural,natural,,,,,,,Conservada
+5-096,Monzaemon X,5,6-046,Ebemon X,6,natural,natural,journey,,,,2,,,Ajustada
+5-097,Mummymon,5,5-033,DoneDevimon,6,natural,natural,natural,,,,,,,Conservada
+5-098,Vamdemon,5,6-141,VenomVamdemon,6,,natural,natural,,,,,,,Añadida
+5-098,Vamdemon,5,6-085,BelialVamdemon,6,,natural,natural,,,,,,,Añadida
+5-098,Vamdemon,5,6-107,Piemon,6,natural,pick,journey,,,,2,,,Ajustada
+5-098,Vamdemon,5,6-023,Barbamon,6,,pick,journey,,,,2,,,Añadida
+5-099,Vamdemon X,5,6-035,Cherubimon (Vice) X,6,,natural,natural,,,,,,,Añadida
+5-099,Vamdemon X,5,6-040,DarkKnightmon X,6,,natural,journey,,,,2,,,Añadida
+5-100,NeoDevimon,5,5-033,DoneDevimon,6,natural,natural,natural,,,,,,,Conservada
+5-101,Okuwamon,5,6-061,GranKuwagamon,6,natural,natural,natural,,,,,,,Conservada
+5-101,Okuwamon,5,6-066,HerakleKabuterimon,6,explore,explore,explore,,3,,,,,Conservada
+5-101,Okuwamon,5,6-135,TigerVespamon,6,natural,natural,care,6,,,,,,Ajustada
+5-102,Okuwamon X,5,6-059,GrandisKuwagamon,6,,natural,natural,,,,,,,Añadida
+5-103,OmegaShoutmon X,5,6-116,Rapidmon X,6,,natural,natural,,,,,,,Añadida
+5-103,OmegaShoutmon X,5,6-002,Alphamon,6,natural,natural,natural,,,,,,,Conservada
+5-103,OmegaShoutmon X,5,6-043,Dinotigermon,6,natural,natural,care,6,,,,,,Ajustada
+5-104,Orochimon,5,6-098,Nidhoggmon,6,natural,natural,natural,,,,,,,Conservada
+5-105,Paildramon,5,7-019,Imperialdramon: Fighter Mode,7,natural,natural,journey,,,,2,,,Ajustada
+5-105,Paildramon,5,6-084,Magnamon,6,natural,pick,natural,,,,,,,Conservada
+5-105,Paildramon,5,7-020,Imperialdramon: Paladin Mode,7,,pick,bond,8,,,3,,,Añadida
+5-106,Parrotmon,5,6-120,Ravmon,6,natural,natural,natural,,,,,,,Conservada
+5-107,Fantomon,5,6-037,Demon,6,natural,natural,natural,,,,,,,Conservada
+5-107,Fantomon,5,6-099,NoblePumpmon,6,natural,natural,natural,,,,,,,Conservada
+5-107,Fantomon,5,6-107,Piemon,6,,natural,care,6,,,,,,Añadida
+5-108,Piranimon,5,6-075,Leviamon,6,natural,natural,natural,,,,,,,Conservada
+5-108,Piranimon,5,6-121,Regalecusmon,6,natural,natural,journey,,,,2,,,Ajustada
+5-109,Piccolomon,5,6-063,Griffomon,6,,natural,natural,,,,,,,Añadida
+5-110,Pumpmon,5,6-099,NoblePumpmon,6,natural,natural,natural,,,,,,,Conservada
+5-110,Pumpmon,5,6-107,Piemon,6,natural,natural,natural,,,,,,,Conservada
+5-110,Pumpmon,5,6-034,Cherubimon (Virtue) X,6,natural,pick,care,6,,,,,,Ajustada
+5-111,RaijiLudomon,5,6-031,BryweLudramon,6,finales,natural,natural,,,,,,,Ajustada
+5-111,RaijiLudomon,5,6-018,Qinglongmon,6,natural,natural,journey,,,,2,,,Ajustada
+5-112,Rapidmon,5,6-087,SaintGalgomon,6,natural,natural,natural,,,,,,,Conservada
+5-113,Rebellimon,5,6-064,Gundramon,6,natural,natural,natural,,,,,,,Conservada
+5-113,Rebellimon,5,6-065,HeavyLeomon,6,natural,natural,win,,2,,,,,Ajustada
+5-114,Raihimon,5,6-009,AncientSphinxmon,6,natural,natural,natural,,,,,,,Conservada
+5-114,Raihimon,5,6-043,Dinotigermon,6,natural,natural,journey,,,,2,,,Ajustada
+5-115,RizeGreymon,5,6-129,ShineGreymon,6,natural,natural,natural,,,,,,,Conservada
+5-115,RizeGreymon,5,6-052,Dukemon,6,finales,finales,finales,,,,3,,,Conservada
+5-115,RizeGreymon,5,6-074,Duftmon,6,explore,explore,explore,,3,,,,,Conservada
+5-116,RizeGreymon X,5,6-051,Gaioumon,6,natural,natural,natural,,,,,,,Conservada
+5-116,RizeGreymon X,5,6-104,Ouryumon,6,natural,natural,journey,,,,2,,,Ajustada
+5-117,SaviorHackmon,5,6-069,Jesmon,6,natural,natural,natural,,,,,,,Conservada
+5-118,Anomalocarimon,5,6-109,Plesiomon,6,,natural,natural,,,,,,,Añadida
+5-118,Anomalocarimon,5,6-112,Pukumon,6,,natural,care,6,,,,,,Añadida
+5-119,Anomalocarimon X,5,6-056,GigaSeadramon,6,natural,natural,natural,,,,,,,Conservada
+5-119,Anomalocarimon X,5,6-110,Plesiomon X,6,natural,natural,journey,,,,2,,,Ajustada
+5-120,Shakkoumon,5,6-132,SlashAngemon,6,natural,natural,natural,,,,,,,Conservada
+5-120,Shakkoumon,5,6-146,Vikemon,6,natural,natural,natural,,,,,,,Conservada
+5-121,TonosamaGekomon,5,6-109,Plesiomon,6,,natural,natural,,,,,,,Añadida
+5-121,TonosamaGekomon,5,6-112,Pukumon,6,,natural,care,6,,,,,,Añadida
+5-122,Shoutmon X5,5,6-004,AncientGarurumon,6,natural,natural,natural,,,,,,,Conservada
+5-123,Silphymon,5,6-139,Valkyrimon,6,natural,natural,natural,,,,,,,Conservada
+5-123,Silphymon,5,6-081,Holydramon,6,natural,natural,care,6,,,,,,Ajustada
+5-124,Sirenmon,5,6-008,AncientMermaimon,6,natural,natural,natural,,,,,,,Conservada
+5-124,Sirenmon,5,6-004,AncientGarurumon,6,natural,natural,journey,,,,2,,,Ajustada
+5-125,SkullBaluchimon,5,6-013,Anubimon,6,natural,natural,natural,,,,,,,Conservada
+5-125,SkullBaluchimon,5,6-063,Griffomon,6,natural,natural,natural,,,,,,,Conservada
+5-125,SkullBaluchimon,5,6-140,Valdurmon,6,natural,natural,care,6,,,,,,Ajustada
+5-126,SkullGreymon,5,6-080,Mugendramon,6,,natural,natural,,,,,,,Añadida
+5-126,SkullGreymon,5,6-051,Gaioumon,6,natural,natural,natural,,,,,,,Conservada
+5-126,SkullGreymon,5,6-130,SkullMammon,6,natural,natural,journey,,,,2,,,Ajustada
+5-127,DeathMeramon,5,6-029,Boltmon,6,natural,natural,natural,,,,,,,Conservada
+5-127,DeathMeramon,5,6-130,SkullMammon,6,finales,finales,finales,,,,3,,,Conservada
+5-128,Stiffilmon,5,6-117,Rasenmon,6,natural,natural,natural,,,,,,,Conservada
+5-128,Stiffilmon,5,6-118,Rasenmon: Fury Mode,6,natural,natural,natural,,,,,,,Conservada
+5-128,Stiffilmon,5,6-040,DarkKnightmon X,6,natural,pick,journey,,,,2,,,Ajustada
+5-128,Stiffilmon,5,6-027,BlackWarGreymon X,6,natural,pick,journey,,,,2,,,Ajustada
+5-129,Tekkamon,5,6-029,Boltmon,6,,natural,natural,,,,,,,Añadida
+5-130,Toropiamon,5,6-006,AncientIrismon,6,natural,natural,natural,,,,,,,Conservada
+5-131,Triceramon,5,6-042,Dinorexmon,6,natural,natural,natural,,,,,,,Conservada
+5-131,Triceramon,5,6-126,SaberLeomon,6,natural,natural,win,,2,,,,,Ajustada
+5-132,Triceramon X,5,6-032,Chaosdramon X,6,natural,natural,natural,,,,,,,Conservada
+5-132,Triceramon X,5,6-094,MetalPiranimon,6,natural,natural,journey,,,,2,,,Ajustada
+5-132,Triceramon X,5,6-111,PrinceMamemon X,6,natural,natural,journey,,,,2,,,Ajustada
+5-133,Vademon,5,6-068,HiAndromon,6,,natural,natural,,,,,,,Añadida
+5-134,Velgrmon,5,6-043,Dinotigermon,6,natural,natural,natural,,,,,,,Conservada
+5-134,Velgrmon,5,6-055,Deathmon,6,natural,natural,win,,2,,,,,Ajustada
+5-135,MegaloGrowmon,5,6-052,Dukemon,6,natural,natural,natural,,,,,,,Conservada
+5-135,MegaloGrowmon,5,6-088,Megidramon,6,natural,pick,journey,,,,2,,,Ajustada
+5-136,MegaloGrowmon X,5,6-089,Megidramon X,6,,natural,natural,,,,,,,Añadida
+5-136,MegaloGrowmon X,5,6-085,BelialVamdemon,6,natural,natural,journey,,,,2,,,Ajustada
+5-137,WaruMonzaemon,5,6-013,Anubimon,6,natural,natural,natural,,,,,,,Conservada
+5-137,WaruMonzaemon,5,6-126,SaberLeomon,6,natural,natural,natural,,,,,,,Conservada
+5-137,WaruMonzaemon,5,6-141,VenomVamdemon,6,natural,natural,care,6,,,,,,Ajustada
+5-138,WaruSeadramon,5,6-056,GigaSeadramon,6,natural,natural,natural,,,,,,,Conservada
+5-138,WaruSeadramon,5,6-075,Leviamon,6,natural,natural,journey,,,,2,,,Ajustada
+5-139,WereGarurumon,5,6-091,MetalGarurumon,6,natural,natural,natural,,,,,,,Conservada
+5-139,WereGarurumon,5,6-038,CresGarurumon,6,natural,pick,journey,,,,2,,,Ajustada
+5-139,WereGarurumon,5,6-013,Anubimon,6,natural,pick,journey,,,,2,,,Ajustada
+5-140,WereGarurumon X,5,6-092,MetalGarurumon X,6,,natural,natural,,,,,,,Añadida
+5-140,WereGarurumon X,5,6-140,Valdurmon,6,natural,natural,journey,,,,2,,,Ajustada
+5-141,Whamon,5,6-086,MarinAngemon,6,natural,natural,natural,,,,,,,Conservada
+5-141,Whamon,5,6-112,Pukumon,6,natural,natural,care,6,,,,,,Ajustada
+5-142,Wingdramon,5,6-133,Slayerdramon,6,natural,natural,natural,,,,,,,Conservada
+5-143,Zudomon,5,6-146,Vikemon,6,natural,natural,natural,,,,,,,Conservada
+5-143,Zudomon,5,6-086,MarinAngemon,6,explore,explore,explore,,3,,,,,Conservada
+5-143,Zudomon,5,6-056,GigaSeadramon,6,natural,natural,care,6,,,,,,Ajustada
+5-144,Boutmon,5,6-148,Kazuchimon,6,natural,natural,natural,,,,,,,Conservada
+5-145,DarkSuperStarmon,5,6-005,AncientGreymon,6,natural,natural,natural,,,,,,,Conservada
+5-145,DarkSuperStarmon,5,6-011,AncientVolcamon,6,natural,natural,journey,,,,2,,,Ajustada
+5-146,DORUguremon,5,6-150,DORUgoramon,6,finales,finales,finales,,,,3,,,Conservada
+5-146,DORUguremon,5,6-002,Alphamon,6,natural,natural,natural,,,,,,,Conservada
+5-146,DORUguremon,5,6-051,Gaioumon,6,natural,natural,care,6,,,,,,Ajustada
+5-147,Pandamon,5,6-021,BanchoLeomon,6,,natural,natural,,,,,,,Añadida
+5-147,Pandamon,5,6-096,MirageGaogamon,6,,pick,journey,,,,2,,,Añadida
+5-148,Scorpiomon,5,6-003,AncientBeatmon,6,natural,natural,natural,,,,,,,Conservada
+5-149,SuperStarmon,5,6-011,AncientVolcamon,6,natural,natural,natural,,,,,,,Conservada
+5-149,SuperStarmon,5,6-048,KaiserGreymon,6,natural,natural,journey,,,,2,,,Ajustada
+6-019,Bagramon,6,7-011,DarknessBagramon,7,natural,natural,natural,,,,,,,Conservada
+6-023,Barbamon,6,7-003,Barbamon X,7,,pick,bond,8,,,3,,,Añadida
+6-024,BeelStarmon X,6,7-004,Beelzebumon X,7,finales,finales,finales,,,,3,,,Conservada
+6-024,BeelStarmon X,6,7-012,Diablomon X,7,natural,pick,bond,8,,,3,,,Ajustada
+6-025,Beelzebumon,6,7-005,Beelzebumon: Blast Mode,7,,pick,journey,,,,2,,,Añadida
+6-025,Beelzebumon,6,7-004,Beelzebumon X,7,,pick,bond,8,,,3,,,Añadida
+6-026,Belphemon: Rage Mode,6,7-006,Belphemon X,7,,pick,bond,8,,,3,,,Añadida
+6-036,Craniummon,6,7-009,Craniummon X,7,,pick,bond,8,,,3,,,Añadida
+6-037,Demon,6,7-010,Demon X,7,,pick,bond,8,,,3,,,Añadida
+6-045,Dynasmon,6,7-013,Dynasmon X,7,,pick,bond,8,,,3,,,Añadida
+6-052,Dukemon,6,7-016,Dukemon X,7,,pick,bond,8,,,3,,,Añadida
+6-054,Gankoomon,6,7-017,Gankoomon X,7,,pick,bond,8,,,3,,,Añadida
+6-064,Gundramon,6,7-002,Armagemon,7,natural,pick,journey,,,,2,,,Ajustada
+6-069,Jesmon,6,7-021,Jesmon X,7,,pick,bond,8,,,3,,,Añadida
+6-072,Sleipmon,6,7-022,Sleipmon X,7,,pick,bond,8,,,3,,,Añadida
+6-074,Duftmon,6,7-023,Duftmon X,7,,pick,bond,8,,,3,,,Añadida
+6-075,Leviamon,6,7-024,Leviamon X,7,,pick,bond,8,,,3,,,Añadida
+6-076,Lilithmon,6,7-025,Lilithmon X,7,,pick,bond,8,,,3,,,Añadida
+6-077,LordKnightmon,6,7-026,LordKnightmon X,7,,pick,bond,8,,,3,,,Añadida
+6-080,Mugendramon,6,7-045,Chaosdramon,7,,pick,journey,,,,2,,,Añadida
+6-084,Magnamon,6,7-028,Magnamon X,7,,pick,bond,8,,,3,,,Añadida
+6-091,MetalGarurumon,6,7-032,Omegamon,7,natural,natural,,,,,,,,Retirada
+6-092,MetalGarurumon X,6,7-034,Omegamon X,7,,pick,bond,8,,,3,,,Añadida
+6-093,Metallicdramon,6,7-015,Examon X,7,natural,pick,bond,8,,,3,,,Ajustada
+6-118,Rasenmon: Fury Mode,6,7-038,Rasenmon,7,natural,natural,natural,,,,,,,Conservada
+6-137,UlforceV-dramon,6,7-040,UlforceV-dramon X,7,,pick,bond,8,,,3,,,Añadida
+6-143,WarGreymon,6,7-032,Omegamon,7,natural,natural,,,,,,,,Retirada
+6-144,WarGreymon X,6,7-034,Omegamon X,7,,pick,bond,8,,,3,,,Añadida
+2-004,Pukamon,2,3-012,Coronamon,3,natural,,,,,,,,,Retirada
+2-004,Pukamon,2,3-013,Ganimon,3,natural,,,,,,,,,Retirada
+2-004,Pukamon,2,3-050,Lunamon,3,natural,,,,,,,,,Retirada
+2-004,Pukamon,2,3-065,Sangomon,3,natural,,,,,,,,,Retirada
+2-005,PetiMeramon,2,3-031,Gottsumon,3,natural,,,,,,,,,Retirada
+2-005,PetiMeramon,2,3-072,Bakumon,3,natural,,,,,,,,,Retirada
+2-008,Gummymon,2,3-015,DORUmon,3,natural,,,,,,,,,Retirada
+2-011,Capromon,2,3-037,Impmon,3,natural,,,,,,,,,Retirada
+2-011,Capromon,2,3-059,Phascomon,3,natural,,,,,,,,,Retirada
+2-011,Capromon,2,3-077,ToyAgumon,3,natural,,,,,,,,,Retirada
+2-012,Chocomon,2,3-062,Ryudamon,3,natural,,,,,,,,,Retirada
+2-013,Koromon,2,3-082,Agumon (Black),3,natural,,,,,,,,,Retirada
+2-015,Mochimon,2,3-031,Gottsumon,3,natural,,,,,,,,,Retirada
+2-015,Mochimon,2,3-046,Lalamon,3,natural,,,,,,,,,Retirada
+2-016,Nyaromon,2,3-001,Agumon,3,natural,,,,,,,,,Retirada
+2-016,Nyaromon,2,3-022,Gabumon,3,natural,,,,,,,,,Retirada
+2-017,Pagumon,2,3-026,Gazimon,3,natural,,,,,,,,,Retirada
+2-017,Pagumon,2,3-027,Ghostmon,3,natural,,,,,,,,,Retirada
+2-018,Poromon,2,3-076,Tinkermon,3,natural,,,,,,,,,Retirada
+2-018,Poromon,2,3-080,Wormmon,3,natural,,,,,,,,,Retirada
+2-020,Tanemon,2,3-008,Piyomon,3,natural,,,,,,,,,Retirada
+2-021,Tokomon,2,3-032,Guilmon,3,natural,,,,,,,,,Retirada
+2-025,Upamon,2,3-058,Patamon,3,natural,,,,,,,,,Retirada
+2-025,Upamon,2,3-069,Swimmon,3,natural,,,,,,,,,Retirada
+2-025,Upamon,2,3-078,V-mon,3,natural,,,,,,,,,Retirada
+2-026,Wanyamon,2,3-012,Coronamon,3,natural,,,,,,,,,Retirada
+2-026,Wanyamon,2,3-028,Gizamon,3,natural,,,,,,,,,Retirada
+2-026,Wanyamon,2,3-050,Lunamon,3,natural,,,,,,,,,Retirada
+2-027,Yarmon,2,3-002,Agumon (Black) X,3,natural,,,,,,,,,Retirada
+2-027,Yarmon,2,3-030,Gomamon X,3,natural,,,,,,,,,Retirada
+2-027,Yarmon,2,3-043,Kokuwamon X,3,natural,,,,,,,,,Retirada
+2-027,Yarmon,2,3-055,Otamamon X,3,natural,,,,,,,,,Retirada
+2-027,Yarmon,2,3-064,Plotmon X,3,natural,,,,,,,,,Retirada
+2-028,Pyocomon,2,3-056,Palmon,3,natural,,,,,,,,,Retirada
+3-001,Agumon,3,4-004,Angemon,4,natural,,,,,,,,,Retirada
+3-001,Agumon,3,4-008,Algomon,4,natural,,,,,,,,,Retirada
+3-001,Agumon,3,4-017,Coelamon,4,natural,,,,,,,,,Retirada
+3-001,Agumon,3,4-023,DarkTyranomon,4,natural,,,,,,,,,Retirada
+3-001,Agumon,3,4-028,Devimon,4,natural,,,,,,,,,Retirada
+3-001,Agumon,3,4-046,Garurumon,4,natural,,,,,,,,,Retirada
+3-001,Agumon,3,4-070,Leomon,4,natural,,,,,,,,,Retirada
+3-001,Agumon,3,4-079,Meramon,4,natural,,,,,,,,,Retirada
+3-001,Agumon,3,4-084,Monochromon,4,natural,,,,,,,,,Retirada
+3-001,Agumon,3,4-087,Igamon,4,natural,,,,,,,,,Retirada
+3-001,Agumon,3,4-088,Numemon,4,natural,,,,,,,,,Retirada
+3-001,Agumon,3,4-091,Orgemon,4,natural,,,,,,,,,Retirada
+3-001,Agumon,3,5-016,Vritramon,5,natural,,,,,,,,,Retirada
+3-002,Agumon (Black) X,3,4-067,Kuwagamon X,4,natural,,,,,,,,,Retirada
+3-004,Agumon X,3,4-021,Damemon,4,natural,,,,,,,,,Retirada
+3-004,Agumon X,3,4-126,Tobucatmon,4,natural,,,,,,,,,Retirada
+3-005,Algomon,3,4-083,Mojyamon,4,natural,,,,,,,,,Retirada
+3-007,Betamon,3,4-028,Devimon,4,natural,,,,,,,,,Retirada
+3-007,Betamon,3,4-079,Meramon,4,natural,,,,,,,,,Retirada
+3-008,Piyomon,3,4-063,Kiwimon,4,natural,,,,,,,,,Retirada
+3-008,Piyomon,3,4-066,Kuwagamon,4,natural,,,,,,,,,Retirada
+3-008,Piyomon,3,4-070,Leomon,4,natural,,,,,,,,,Retirada
+3-008,Piyomon,3,4-084,Monochromon,4,natural,,,,,,,,,Retirada
+3-008,Piyomon,3,4-085,Nanimon,4,natural,,,,,,,,,Retirada
+3-008,Piyomon,3,4-102,RedVegimon,4,natural,,,,,,,,,Retirada
+3-008,Piyomon,3,4-127,Togemon,4,natural,,,,,,,,,Retirada
+3-008,Piyomon,3,4-138,V-dramon,4,natural,,,,,,,,,Retirada
+3-008,Piyomon,3,4-145,Woodmon,4,natural,,,,,,,,,Retirada
+3-009,Blucomon,3,4-052,Ginryumon,4,natural,,,,,,,,,Retirada
+3-009,Blucomon,3,4-080,Meramon X,4,natural,,,,,,,,,Retirada
+3-009,Blucomon,3,4-093,Omekamon,4,natural,,,,,,,,,Retirada
+3-009,Blucomon,3,4-109,Siesamon X,4,natural,,,,,,,,,Retirada
+3-009,Blucomon,3,4-128,Togemon X,4,natural,,,,,,,,,Retirada
+3-009,Blucomon,3,4-144,Wizarmon X,4,natural,,,,,,,,,Retirada
+3-010,BushiAgumon,3,4-075,Manbomon,4,natural,,,,,,,,,Retirada
+3-011,Candmon,3,4-006,Hanumon,4,natural,,,,,,,,,Retirada
+3-011,Candmon,3,4-028,Devimon,4,natural,,,,,,,,,Retirada
+3-011,Candmon,3,4-046,Garurumon,4,natural,,,,,,,,,Retirada
+3-013,Ganimon,3,4-017,Coelamon,4,natural,,,,,,,,,Retirada
+3-013,Ganimon,3,4-032,Rukamon,4,natural,,,,,,,,,Retirada
+3-013,Ganimon,3,4-107,Seadramon,4,natural,,,,,,,,,Retirada
+3-014,PicoDevimon,3,4-079,Meramon,4,natural,,,,,,,,,Retirada
+3-017,Dracomon X,3,4-114,Sistermon Ciel,4,natural,,,,,,,,,Retirada
+3-018,Duskmon,3,4-024,DarkTyranomon X,4,natural,,,,,,,,,Retirada
+3-018,Duskmon,3,4-089,Numemon X,4,natural,,,,,,,,,Retirada
+3-019,Elecmon,3,4-004,Angemon,4,natural,,,,,,,,,Retirada
+3-019,Elecmon,3,4-014,Birdramon,4,natural,,,,,,,,,Retirada
+3-019,Elecmon,3,4-139,Vegimon,4,natural,,,,,,,,,Retirada
+3-019,Elecmon,3,4-141,Whamon,4,natural,,,,,,,,,Retirada
+3-020,Falcomon,3,4-139,Vegimon,4,natural,,,,,,,,,Retirada
+3-021,Floramon,3,4-014,Birdramon,4,natural,,,,,,,,,Retirada
+3-021,Floramon,3,4-138,V-dramon,4,natural,,,,,,,,,Retirada
+3-022,Gabumon,3,4-004,Angemon,4,natural,,,,,,,,,Retirada
+3-022,Gabumon,3,4-008,Algomon,4,natural,,,,,,,,,Retirada
+3-022,Gabumon,3,4-031,Dokugumon,4,natural,,,,,,,,,Retirada
+3-022,Gabumon,3,4-034,Drimogemon,4,natural,,,,,,,,,Retirada
+3-022,Gabumon,3,4-043,Yukidarumon,4,natural,,,,,,,,,Retirada
+3-022,Gabumon,3,4-047,Tailmon,4,natural,,,,,,,,,Retirada
+3-022,Gabumon,3,4-062,Kabuterimon,4,natural,,,,,,,,,Retirada
+3-022,Gabumon,3,4-087,Igamon,4,natural,,,,,,,,,Retirada
+3-022,Gabumon,3,4-139,Vegimon,4,natural,,,,,,,,,Retirada
+3-022,Gabumon,3,5-056,Garummon,5,natural,,,,,,,,,Retirada
+3-023,Gabumon X,3,4-021,Damemon,4,natural,,,,,,,,,Retirada
+3-024,Gaomon,3,4-040,Firamon,4,natural,,,,,,,,,Retirada
+3-024,Gaomon,3,4-105,Gokimon,4,natural,,,,,,,,,Retirada
+3-025,Tailmon,3,4-007,Aquilamon,4,natural,,,,,,,,,Retirada
+3-026,Gazimon,3,4-023,DarkTyranomon,4,natural,,,,,,,,,Retirada
+3-026,Gazimon,3,4-101,Raremon,4,natural,,,,,,,,,Retirada
+3-026,Gazimon,3,4-132,Tuskmon,4,natural,,,,,,,,,Retirada
+3-027,Ghostmon,3,4-028,Devimon,4,natural,,,,,,,,,Retirada
+3-027,Ghostmon,3,4-041,FlareLizamon,4,natural,,,,,,,,,Retirada
+3-027,Ghostmon,3,4-143,Wizarmon,4,natural,,,,,,,,,Retirada
+3-028,Gizamon,3,4-027,Devidramon,4,natural,,,,,,,,,Retirada
+3-028,Gizamon,3,4-042,Flymon,4,natural,,,,,,,,,Retirada
+3-028,Gizamon,3,4-043,Yukidarumon,4,natural,,,,,,,,,Retirada
+3-028,Gizamon,3,4-101,Raremon,4,natural,,,,,,,,,Retirada
+3-028,Gizamon,3,4-111,Shellmon,4,natural,,,,,,,,,Retirada
+3-028,Gizamon,3,4-112,KaratukiNumemon,4,natural,,,,,,,,,Retirada
+3-029,Gomamon,3,4-036,Ebidramon,4,natural,,,,,,,,,Retirada
+3-029,Gomamon,3,4-051,Gesomon,4,natural,,,,,,,,,Retirada
+3-029,Gomamon,3,4-090,Octmon,4,natural,,,,,,,,,Retirada
+3-030,Gomamon X,3,4-003,Allomon X,4,natural,,,,,,,,,Retirada
+3-030,Gomamon X,3,4-067,Kuwagamon X,4,natural,,,,,,,,,Retirada
+3-031,Gottsumon,3,4-049,Gekomon,4,natural,,,,,,,,,Retirada
+3-032,Guilmon,3,4-009,Arresterdramon,4,natural,,,,,,,,,Retirada
+3-032,Guilmon,3,4-050,GeoGreymon,4,natural,,,,,,,,,Retirada
+3-032,Guilmon,3,4-075,Manbomon,4,natural,,,,,,,,,Retirada
+3-033,Hagurumon,3,4-054,Greymon,4,natural,,,,,,,,,Retirada
+3-033,Hagurumon,3,4-101,Raremon,4,natural,,,,,,,,,Retirada
+3-035,Herissmon,3,4-067,Kuwagamon X,4,natural,,,,,,,,,Retirada
+3-035,Herissmon,3,4-086,Nefertimon X,4,natural,,,,,,,,,Retirada
+3-035,Herissmon,3,4-089,Numemon X,4,natural,,,,,,,,,Retirada
+3-038,Impmon X,3,4-108,Seadramon X,4,natural,,,,,,,,,Retirada
+3-039,Jazamon,3,4-014,Birdramon,4,natural,,,,,,,,,Retirada
+3-039,Jazamon,3,4-065,Komondomon,4,natural,,,,,,,,,Retirada
+3-039,Jazamon,3,4-097,Pegasmon X,4,natural,,,,,,,,,Retirada
+3-039,Jazamon,3,4-101,Raremon,4,natural,,,,,,,,,Retirada
+3-039,Jazamon,3,4-134,Tylomon X,4,natural,,,,,,,,,Retirada
+3-044,Kunemon,3,4-011,Bakemon,4,natural,,,,,,,,,Retirada
+3-044,Kunemon,3,4-091,Orgemon,4,natural,,,,,,,,,Retirada
+3-044,Kunemon,3,4-111,Shellmon,4,natural,,,,,,,,,Retirada
+3-045,Labramon,3,4-008,Algomon,4,natural,,,,,,,,,Retirada
+3-053,Mushmon,3,4-014,Birdramon,4,natural,,,,,,,,,Retirada
+3-053,Mushmon,3,4-138,V-dramon,4,natural,,,,,,,,,Retirada
+3-054,Otamamon,3,4-047,Tailmon,4,natural,,,,,,,,,Retirada
+3-054,Otamamon,3,4-066,Kuwagamon,4,natural,,,,,,,,,Retirada
+3-054,Otamamon,3,4-084,Monochromon,4,natural,,,,,,,,,Retirada
+3-054,Otamamon,3,4-115,Starmon,4,natural,,,,,,,,,Retirada
+3-056,Palmon,3,4-014,Birdramon,4,natural,,,,,,,,,Retirada
+3-056,Palmon,3,4-017,Coelamon,4,natural,,,,,,,,,Retirada
+3-056,Palmon,3,4-063,Kiwimon,4,natural,,,,,,,,,Retirada
+3-056,Palmon,3,4-066,Kuwagamon,4,natural,,,,,,,,,Retirada
+3-056,Palmon,3,4-070,Leomon,4,natural,,,,,,,,,Retirada
+3-056,Palmon,3,4-083,Mojyamon,4,natural,,,,,,,,,Retirada
+3-056,Palmon,3,4-085,Nanimon,4,natural,,,,,,,,,Retirada
+3-056,Palmon,3,4-095,Parasaurmon,4,natural,,,,,,,,,Retirada
+3-056,Palmon,3,4-120,Sunflowmon,4,natural,,,,,,,,,Retirada
+3-057,Palmon X,3,4-093,Omekamon,4,natural,,,,,,,,,Retirada
+3-057,Palmon X,3,4-100,Pteranomon X,4,natural,,,,,,,,,Retirada
+3-058,Patamon,3,4-005,Ankylomon,4,natural,,,,,,,,,Retirada
+3-058,Patamon,3,4-011,Bakemon,4,natural,,,,,,,,,Retirada
+3-058,Patamon,3,4-081,Mimicmon,4,natural,,,,,,,,,Retirada
+3-058,Patamon,3,4-091,Orgemon,4,natural,,,,,,,,,Retirada
+3-058,Patamon,3,4-113,Shoutmon X3,4,natural,,,,,,,,,Retirada
+3-058,Patamon,3,4-119,Scumon,4,natural,,,,,,,,,Retirada
+3-059,Phascomon,3,4-070,Leomon,4,natural,,,,,,,,,Retirada
+3-061,Renamon X,3,4-021,Damemon,4,natural,,,,,,,,,Retirada
+3-062,Ryudamon,3,4-031,Dokugumon,4,natural,,,,,,,,,Retirada
+3-062,Ryudamon,3,4-088,Numemon,4,natural,,,,,,,,,Retirada
+3-062,Ryudamon,3,4-093,Omekamon,4,natural,,,,,,,,,Retirada
+3-063,Plotmon,3,4-046,Garurumon,4,natural,,,,,,,,,Retirada
+3-063,Plotmon,3,4-053,Golemon,4,natural,,,,,,,,,Retirada
+3-063,Plotmon,3,4-054,Greymon,4,natural,,,,,,,,,Retirada
+3-063,Plotmon,3,4-087,Igamon,4,natural,,,,,,,,,Retirada
+3-063,Plotmon,3,4-137,Unimon,4,natural,,,,,,,,,Retirada
+3-064,Plotmon X,3,4-003,Allomon X,4,natural,,,,,,,,,Retirada
+3-064,Plotmon X,3,4-108,Seadramon X,4,natural,,,,,,,,,Retirada
+3-065,Sangomon,3,4-112,KaratukiNumemon,4,natural,,,,,,,,,Retirada
+3-065,Sangomon,3,4-125,Tobiumon,4,natural,,,,,,,,,Retirada
+3-066,Shoutmon,3,4-103,Reppamon,4,natural,,,,,,,,,Retirada
+3-066,Shoutmon,3,4-147,Bulkmon,4,natural,,,,,,,,,Retirada
+3-068,Sunarizamon,3,4-105,Gokimon,4,natural,,,,,,,,,Retirada
+3-068,Sunarizamon,3,4-127,Togemon,4,natural,,,,,,,,,Retirada
+3-070,Shakomon,3,4-060,Ikkakumon,4,natural,,,,,,,,,Retirada
+3-071,Shakomon X,3,4-093,Omekamon,4,natural,,,,,,,,,Retirada
+3-072,Bakumon,3,4-046,Garurumon,4,natural,,,,,,,,,Retirada
+3-072,Bakumon,3,4-079,Meramon,4,natural,,,,,,,,,Retirada
+3-073,Tentomon,3,4-047,Tailmon,4,natural,,,,,,,,,Retirada
+3-073,Tentomon,3,4-049,Gekomon,4,natural,,,,,,,,,Retirada
+3-073,Tentomon,3,4-115,Starmon,4,natural,,,,,,,,,Retirada
+3-073,Tentomon,3,4-120,Sunflowmon,4,natural,,,,,,,,,Retirada
+3-073,Tentomon,3,4-129,Tortamon,4,natural,,,,,,,,,Retirada
+3-076,Tinkermon,3,4-095,Parasaurmon,4,natural,,,,,,,,,Retirada
+3-076,Tinkermon,3,4-139,Vegimon,4,natural,,,,,,,,,Retirada
+3-077,ToyAgumon,3,4-123,Thunderballmon,4,natural,,,,,,,,,Retirada
+3-078,V-mon,3,4-065,Komondomon,4,natural,,,,,,,,,Retirada
+3-078,V-mon,3,4-082,Minotaurmon,4,natural,,,,,,,,,Retirada
+3-080,Wormmon,3,4-028,Devimon,4,natural,,,,,,,,,Retirada
+3-080,Wormmon,3,4-142,Witchmon,4,natural,,,,,,,,,Retirada
+3-081,Zubamon,3,4-031,Dokugumon,4,natural,,,,,,,,,Retirada
+3-085,Renamon,3,4-096,Peckmon,4,natural,,,,,,,,,Retirada
+4-002,Airdramon,4,5-086,MetalGreymon,5,natural,,,,,,,,,Retirada
+4-002,Airdramon,4,5-088,MetalGreymon (Virus),5,natural,,,,,,,,,Retirada
+4-004,Angemon,4,5-126,SkullGreymon,5,natural,,,,,,,,,Retirada
+4-005,Ankylomon,4,5-076,MarinChimairamon,5,natural,,,,,,,,,Retirada
+4-005,Ankylomon,4,5-105,Paildramon,5,natural,,,,,,,,,Retirada
+4-007,Aquilamon,4,5-031,Dinobeemon,5,natural,,,,,,,,,Retirada
+4-008,Algomon,4,5-013,BigMamemon,5,natural,,,,,,,,,Retirada
+4-008,Algomon,4,5-087,MetalGreymon (Vaccine),5,natural,,,,,,,,,Retirada
+4-008,Algomon,4,5-093,MetalTyranomon,5,natural,,,,,,,,,Retirada
+4-008,Algomon,4,5-138,WaruSeadramon,5,natural,,,,,,,,,Retirada
+4-008,Algomon,4,5-139,WereGarurumon,5,natural,,,,,,,,,Retirada
+4-011,Bakemon,4,5-045,Giromon,5,natural,,,,,,,,,Retirada
+4-014,Birdramon,4,5-001,AeroV-dramon,5,natural,,,,,,,,,Retirada
+4-014,Birdramon,4,5-126,SkullGreymon,5,natural,,,,,,,,,Retirada
+4-017,Coelamon,4,5-003,Andromon,5,natural,,,,,,,,,Retirada
+4-017,Coelamon,4,5-080,Megadramon,5,natural,,,,,,,,,Retirada
+4-017,Coelamon,4,5-100,NeoDevimon,5,natural,,,,,,,,,Retirada
+4-018,Coredramon (Blue),4,5-115,RizeGreymon,5,natural,,,,,,,,,Retirada
+4-019,Coredramon (Green),4,5-117,SaviorHackmon,5,natural,,,,,,,,,Retirada
+4-021,Damemon,4,5-064,Lilimon X,5,natural,,,,,,,,,Retirada
+4-021,Damemon,4,5-067,Lucemon: Falldown Mode,5,natural,,,,,,,,,Retirada
+4-023,DarkTyranomon,4,5-072,Mametyramon,5,natural,,,,,,,,,Retirada
+4-023,DarkTyranomon,4,5-087,MetalGreymon (Vaccine),5,natural,,,,,,,,,Retirada
+4-024,DarkTyranomon X,4,5-074,Mammon X,5,natural,,,,,,,,,Retirada
+4-025,Deltamon,4,5-095,Monzaemon,5,natural,,,,,,,,,Retirada
+4-028,Devimon,4,5-086,MetalGreymon,5,natural,,,,,,,,,Retirada
+4-028,Devimon,4,5-088,MetalGreymon (Virus),5,natural,,,,,,,,,Retirada
+4-031,Dokugumon,4,5-013,BigMamemon,5,natural,,,,,,,,,Retirada
+4-031,Dokugumon,4,5-106,Parrotmon,5,natural,,,,,,,,,Retirada
+4-033,DORUgamon,4,5-017,CannonBeemon,5,natural,,,,,,,,,Retirada
+4-038,XV-mon,4,5-069,HolyAngemon,5,natural,,,,,,,,,Retirada
+4-038,XV-mon,4,5-093,MetalTyranomon,5,natural,,,,,,,,,Retirada
+4-039,Filmon,4,5-003,Andromon,5,natural,,,,,,,,,Retirada
+4-039,Filmon,4,5-089,MetalGreymon (Virus) X,5,natural,,,,,,,,,Retirada
+4-039,Filmon,4,5-099,Vamdemon X,5,natural,,,,,,,,,Retirada
+4-040,Firamon,4,5-068,MachGaogamon,5,natural,,,,,,,,,Retirada
+4-041,FlareLizamon,4,5-007,Algomon,5,natural,,,,,,,,,Retirada
+4-042,Flymon,4,5-093,MetalTyranomon,5,natural,,,,,,,,,Retirada
+4-043,Yukidarumon,4,5-076,MarinChimairamon,5,natural,,,,,,,,,Retirada
+4-046,Garurumon,4,5-015,Valvemon,5,natural,,,,,,,,,Retirada
+4-046,Garurumon,4,5-073,Mammon,5,explore,,,,,,,,,Retirada
+4-046,Garurumon,4,5-091,MetalMamemon,5,natural,,,,,,,,,Retirada
+4-046,Garurumon,4,5-138,WaruSeadramon,5,natural,,,,,,,,,Retirada
+4-046,Garurumon,4,5-147,Pandamon,5,natural,,,,,,,,,Retirada
+4-048,Tailmon X,4,5-047,Grademon,5,natural,,,,,,,,,Retirada
+4-048,Tailmon X,4,5-071,Mamemon X,5,natural,,,,,,,,,Retirada
+4-049,Gekomon,4,5-101,Okuwamon,5,natural,,,,,,,,,Retirada
+4-052,Ginryumon,4,5-071,Mamemon X,5,natural,,,,,,,,,Retirada
+4-052,Ginryumon,4,5-119,Anomalocarimon X,5,natural,,,,,,,,,Retirada
+4-054,Greymon,4,5-086,MetalGreymon,5,natural,,,,,,,,,Retirada
+4-054,Greymon,4,5-093,MetalTyranomon,5,natural,,,,,,,,,Retirada
+4-054,Greymon,4,5-118,Anomalocarimon,5,natural,,,,,,,,,Retirada
+4-056,Growmon X,4,5-021,Cho-Hakkaimon,5,natural,,,,,,,,,Retirada
+4-056,Growmon X,4,5-023,Yatagaramon,5,natural,,,,,,,,,Retirada
+4-059,Hudiemon,4,5-105,Paildramon,5,natural,,,,,,,,,Retirada
+4-060,Ikkakumon,4,5-119,Anomalocarimon X,5,natural,,,,,,,,,Retirada
+4-061,Jazardmon,4,5-110,Pumpmon,5,natural,,,,,,,,,Retirada
+4-062,Kabuterimon,4,5-062,Lilamon,5,natural,,,,,,,,,Retirada
+4-062,Kabuterimon,4,5-126,SkullGreymon,5,natural,,,,,,,,,Retirada
+4-066,Kuwagamon,4,5-109,Piccolomon,5,natural,,,,,,,,,Retirada
+4-066,Kuwagamon,4,5-129,Tekkamon,5,natural,,,,,,,,,Retirada
+4-067,Kuwagamon X,4,5-072,Mametyramon,5,natural,,,,,,,,,Retirada
+4-067,Kuwagamon X,4,5-074,Mammon X,5,natural,,,,,,,,,Retirada
+4-069,Lekismon,4,5-068,MachGaogamon,5,natural,,,,,,,,,Retirada
+4-070,Leomon,4,5-080,Megadramon,5,natural,,,,,,,,,Retirada
+4-070,Leomon,4,5-086,MetalGreymon,5,explore,,,,,,,,,Retirada
+4-071,Leomon X,4,5-023,Yatagaramon,5,natural,,,,,,,,,Retirada
+4-075,Manbomon,4,5-115,RizeGreymon,5,finales,,,,,,,,,Retirada
+4-076,Mantaraymon X,4,5-072,Mametyramon,5,natural,,,,,,,,,Retirada
+4-076,Mantaraymon X,4,5-102,Okuwamon X,5,natural,,,,,,,,,Retirada
+4-079,Meramon,4,5-048,Groundramon,5,natural,,,,,,,,,Retirada
+4-079,Meramon,4,5-070,Mamemon,5,natural,,,,,,,,,Retirada
+4-079,Meramon,4,5-145,DarkSuperStarmon,5,natural,,,,,,,,,Retirada
+4-083,Mojyamon,4,5-028,Nanomon,5,natural,,,,,,,,,Retirada
+4-084,Monochromon,4,5-081,AtlurKabuterimon,5,natural,,,,,,,,,Retirada
+4-084,Monochromon,4,5-088,MetalGreymon (Virus),5,natural,,,,,,,,,Retirada
+4-084,Monochromon,4,5-126,SkullGreymon,5,natural,,,,,,,,,Retirada
+4-086,Nefertimon X,4,5-072,Mametyramon,5,natural,,,,,,,,,Retirada
+4-086,Nefertimon X,4,5-083,MegaSeadramon X,5,natural,,,,,,,,,Retirada
+4-088,Numemon,4,5-051,Hisyaryumon,5,natural,,,,,,,,,Retirada
+4-091,Orgemon,4,5-003,Andromon,5,natural,,,,,,,,,Retirada
+4-091,Orgemon,4,5-057,Chimairamon,5,natural,,,,,,,,,Retirada
+4-091,Orgemon,4,5-100,NeoDevimon,5,natural,,,,,,,,,Retirada
+4-094,Paledramon,4,5-110,Pumpmon,5,natural,,,,,,,,,Retirada
+4-101,Raremon,4,5-091,MetalMamemon,5,natural,,,,,,,,,Retirada
+4-103,Reppamon,4,5-045,Giromon,5,natural,,,,,,,,,Retirada
+4-104,Rhinomon X,4,5-023,Yatagaramon,5,natural,,,,,,,,,Retirada
+4-107,Seadramon,4,5-070,Mamemon,5,natural,,,,,,,,,Retirada
+4-108,Seadramon X,4,5-072,Mametyramon,5,natural,,,,,,,,,Retirada
+4-108,Seadramon X,4,5-074,Mammon X,5,natural,,,,,,,,,Retirada
+4-111,Shellmon,4,5-003,Andromon,5,natural,,,,,,,,,Retirada
+4-111,Shellmon,4,5-057,Chimairamon,5,natural,,,,,,,,,Retirada
+4-115,Starmon,4,5-109,Piccolomon,5,natural,,,,,,,,,Retirada
+4-115,Starmon,4,5-131,Triceramon,5,explore,,,,,,,,,Retirada
+4-116,Stingmon,4,5-004,Angewomon,5,natural,,,,,,,,,Retirada
+4-116,Stingmon,4,5-100,NeoDevimon,5,natural,,,,,,,,,Retirada
+4-118,Submarimon,4,5-105,Paildramon,5,natural,,,,,,,,,Retirada
+4-120,Sunflowmon,4,5-017,CannonBeemon,5,natural,,,,,,,,,Retirada
+4-120,Sunflowmon,4,5-055,Jewelbeemon,5,natural,,,,,,,,,Retirada
+4-125,Tobiumon,4,5-076,MarinChimairamon,5,natural,,,,,,,,,Retirada
+4-125,Tobiumon,4,5-085,Mermaimon,5,natural,,,,,,,,,Retirada
+4-127,Togemon,4,5-131,Triceramon,5,natural,,,,,,,,,Retirada
+4-128,Togemon X,4,5-017,CannonBeemon,5,natural,,,,,,,,,Retirada
+4-128,Togemon X,4,5-034,DORUguremon,5,natural,,,,,,,,,Retirada
+4-129,Tortamon,4,5-097,Mummymon,5,natural,,,,,,,,,Retirada
+4-135,Tyranomon,4,5-070,Mamemon,5,natural,,,,,,,,,Retirada
+4-135,Tyranomon,4,5-127,DeathMeramon,5,natural,,,,,,,,,Retirada
+4-136,Tyranomon X,4,5-023,Yatagaramon,5,natural,,,,,,,,,Retirada
+4-137,Unimon,4,5-003,Andromon,5,natural,,,,,,,,,Retirada
+4-137,Unimon,4,5-057,Chimairamon,5,natural,,,,,,,,,Retirada
+4-137,Unimon,4,5-068,MachGaogamon,5,natural,,,,,,,,,Retirada
+4-140,Velgrmon,4,5-072,Mametyramon,5,natural,,,,,,,,,Retirada
+4-140,Velgrmon,4,5-102,Okuwamon X,5,natural,,,,,,,,,Retirada
+4-141,Whamon,4,5-091,MetalMamemon,5,natural,,,,,,,,,Retirada
+4-143,Wizarmon,4,5-110,Pumpmon,5,natural,,,,,,,,,Retirada
+4-150,Pidmon,4,5-043,Garudamon,5,natural,,,,,,,,,Retirada
+5-001,AeroV-dramon,5,6-105,Hououmon,6,natural,,,,,,,,,Retirada
+5-003,Andromon,5,6-143,WarGreymon,6,natural,,,,,,,,,Retirada
+5-004,Angewomon,5,7-020,Imperialdramon: Paladin Mode,7,natural,,,,,,,,,Retirada
+5-005,Angewomon X,5,6-043,Dinotigermon,6,natural,,,,,,,,,Retirada
+5-005,Angewomon X,5,6-046,Ebemon X,6,natural,,,,,,,,,Retirada
+5-009,Astamon,5,6-065,HeavyLeomon,6,natural,,,,,,,,,Retirada
+5-011,Baalmon,5,7-005,Beelzebumon: Blast Mode,7,natural,,,,,,,,,Retirada
+5-013,BigMamemon,5,6-038,CresGarurumon,6,natural,,,,,,,,,Retirada
+5-013,BigMamemon,5,6-091,MetalGarurumon,6,natural,,,,,,,,,Retirada
+5-017,CannonBeemon,5,6-043,Dinotigermon,6,natural,,,,,,,,,Retirada
+5-017,CannonBeemon,5,6-046,Ebemon X,6,natural,,,,,,,,,Retirada
+5-019,Cerberumon X,5,6-108,PlatinumNumemon,6,natural,,,,,,,,,Retirada
+5-022,Crescemon,5,6-096,MirageGaogamon,6,natural,,,,,,,,,Retirada
+5-023,Yatagaramon,5,6-085,BelialVamdemon,6,natural,,,,,,,,,Retirada
+5-023,Yatagaramon,5,6-108,PlatinumNumemon,6,natural,,,,,,,,,Retirada
+5-024,CrysPaledramon,5,6-070,Justimon X,6,natural,,,,,,,,,Retirada
+5-026,Cyberdramon X,5,6-046,Ebemon X,6,natural,,,,,,,,,Retirada
+5-026,Cyberdramon X,5,6-082,Holydramon X,6,natural,,,,,,,,,Retirada
+5-030,Digitamamon,5,6-084,Magnamon,6,natural,,,,,,,,,Retirada
+5-030,Digitamamon,5,6-137,UlforceV-dramon,6,natural,,,,,,,,,Retirada
+5-031,Dinobeemon,5,6-081,Holydramon,6,natural,,,,,,,,,Retirada
+5-031,Dinobeemon,5,7-020,Imperialdramon: Paladin Mode,7,natural,,,,,,,,,Retirada
+5-034,DORUguremon,5,6-043,Dinotigermon,6,natural,,,,,,,,,Retirada
+5-034,DORUguremon,5,6-082,Holydramon X,6,natural,,,,,,,,,Retirada
+5-036,Duramon,5,6-129,ShineGreymon,6,natural,,,,,,,,,Retirada
+5-039,Etemon,5,6-021,BanchoLeomon,6,natural,,,,,,,,,Retirada
+5-040,Ex-Tyranomon,5,6-013,Anubimon,6,natural,,,,,,,,,Retirada
+5-041,Flaremon,5,6-065,HeavyLeomon,6,natural,,,,,,,,,Retirada
+5-041,Flaremon,5,6-096,MirageGaogamon,6,natural,,,,,,,,,Retirada
+5-044,Garudamon X,5,6-046,Ebemon X,6,natural,,,,,,,,,Retirada
+5-044,Garudamon X,5,6-082,Holydramon X,6,natural,,,,,,,,,Retirada
+5-044,Garudamon X,5,6-135,TigerVespamon,6,natural,,,,,,,,,Retirada
+5-047,Grademon,5,6-046,Ebemon X,6,natural,,,,,,,,,Retirada
+5-048,Groundramon,5,6-069,Jesmon,6,natural,,,,,,,,,Retirada
+5-051,Hisyaryumon,5,6-082,Holydramon X,6,natural,,,,,,,,,Retirada
+5-051,Hisyaryumon,5,6-110,Plesiomon X,6,natural,,,,,,,,,Retirada
+5-053,KaiserLeomon,5,6-024,BeelStarmon X,6,natural,,,,,,,,,Retirada
+5-053,KaiserLeomon,5,6-035,Cherubimon (Vice) X,6,natural,,,,,,,,,Retirada
+5-053,KaiserLeomon,5,6-102,Ofanimon: Falldown Mode X,6,natural,,,,,,,,,Retirada
+5-054,Jazarichmon,5,6-046,Ebemon X,6,natural,,,,,,,,,Retirada
+5-054,Jazarichmon,5,6-101,Ofanimon X,6,natural,,,,,,,,,Retirada
+5-054,Jazarichmon,5,6-110,Plesiomon X,6,natural,,,,,,,,,Retirada
+5-054,Jazarichmon,5,6-135,TigerVespamon,6,natural,,,,,,,,,Retirada
+5-055,Jewelbeemon,5,6-114,Rafflesimon,6,natural,,,,,,,,,Retirada
+5-057,Chimairamon,5,7-019,Imperialdramon: Fighter Mode,7,natural,,,,,,,,,Retirada
+5-057,Chimairamon,5,7-045,Chaosdramon,7,natural,,,,,,,,,Retirada
+5-058,Knightmon,5,6-143,WarGreymon,6,natural,,,,,,,,,Retirada
+5-064,Lilimon X,5,6-108,PlatinumNumemon,6,natural,,,,,,,,,Retirada
+5-065,LoaderLeomon,5,6-009,AncientSphinxmon,6,natural,,,,,,,,,Retirada
+5-067,Lucemon: Falldown Mode,5,6-085,BelialVamdemon,6,natural,,,,,,,,,Retirada
+5-067,Lucemon: Falldown Mode,5,6-108,PlatinumNumemon,6,natural,,,,,,,,,Retirada
+5-068,MachGaogamon,5,6-041,Dianamon,6,natural,,,,,,,,,Retirada
+5-069,HolyAngemon,5,6-146,Vikemon,6,natural,,,,,,,,,Retirada
+5-074,Mammon X,5,6-124,Rosemon X,6,natural,,,,,,,,,Retirada
+5-076,MarinChimairamon,5,6-108,PlatinumNumemon,6,natural,,,,,,,,,Retirada
+5-081,AtlurKabuterimon,5,6-123,Rosemon,6,natural,,,,,,,,,Retirada
+5-083,MegaSeadramon X,5,6-032,Chaosdramon X,6,natural,,,,,,,,,Retirada
+5-083,MegaSeadramon X,5,6-131,SkullMammon X,6,natural,,,,,,,,,Retirada
+5-089,MetalGreymon (Virus) X,5,6-094,MetalPiranimon,6,natural,,,,,,,,,Retirada
+5-089,MetalGreymon (Virus) X,5,6-131,SkullMammon X,6,natural,,,,,,,,,Retirada
+5-090,MetalGreymon X,5,6-108,PlatinumNumemon,6,natural,,,,,,,,,Retirada
+5-093,MetalTyranomon,5,6-028,BlitzGreymon,6,natural,,,,,,,,,Retirada
+5-093,MetalTyranomon,5,6-143,WarGreymon,6,natural,,,,,,,,,Retirada
+5-093,MetalTyranomon,5,7-045,Chaosdramon,7,natural,,,,,,,,,Retirada
+5-094,MetalTyranomon X,5,6-085,BelialVamdemon,6,natural,,,,,,,,,Retirada
+5-094,MetalTyranomon X,5,6-108,PlatinumNumemon,6,natural,,,,,,,,,Retirada
+5-096,Monzaemon X,5,6-082,Holydramon X,6,natural,,,,,,,,,Retirada
+5-097,Mummymon,5,7-019,Imperialdramon: Fighter Mode,7,natural,,,,,,,,,Retirada
+5-097,Mummymon,5,7-020,Imperialdramon: Paladin Mode,7,natural,,,,,,,,,Retirada
+5-098,Vamdemon,5,6-130,SkullMammon,6,finales,,,,,,,,,Retirada
+5-099,Vamdemon X,5,6-094,MetalPiranimon,6,natural,,,,,,,,,Retirada
+5-100,NeoDevimon,5,6-028,BlitzGreymon,6,natural,,,,,,,,,Retirada
+5-102,Okuwamon X,5,6-124,Rosemon X,6,natural,,,,,,,,,Retirada
+5-102,Okuwamon X,5,6-131,SkullMammon X,6,natural,,,,,,,,,Retirada
+5-103,OmegaShoutmon X,5,6-046,Ebemon X,6,natural,,,,,,,,,Retirada
+5-104,Orochimon,5,6-038,CresGarurumon,6,natural,,,,,,,,,Retirada
+5-104,Orochimon,5,6-090,MetalEtemon,6,natural,,,,,,,,,Retirada
+5-104,Orochimon,5,6-147,ShinMonzaemon,6,natural,,,,,,,,,Retirada
+5-105,Paildramon,5,6-128,Seraphimon,6,natural,,,,,,,,,Retirada
+5-106,Parrotmon,5,6-091,MetalGarurumon,6,natural,,,,,,,,,Retirada
+5-109,Piccolomon,5,6-031,BryweLudramon,6,natural,,,,,,,,,Retirada
+5-110,Pumpmon,5,6-043,Dinotigermon,6,natural,,,,,,,,,Retirada
+5-110,Pumpmon,5,6-116,Rapidmon X,6,natural,,,,,,,,,Retirada
+5-115,RizeGreymon,5,6-133,Slayerdramon,6,natural,,,,,,,,,Retirada
+5-116,RizeGreymon X,5,6-046,Ebemon X,6,natural,,,,,,,,,Retirada
+5-116,RizeGreymon X,5,6-082,Holydramon X,6,natural,,,,,,,,,Retirada
+5-117,SaviorHackmon,5,6-030,Breakdramon,6,natural,,,,,,,,,Retirada
+5-118,Anomalocarimon,5,6-028,BlitzGreymon,6,natural,,,,,,,,,Retirada
+5-118,Anomalocarimon,5,6-143,WarGreymon,6,natural,,,,,,,,,Retirada
+5-119,Anomalocarimon X,5,6-046,Ebemon X,6,natural,,,,,,,,,Retirada
+5-119,Anomalocarimon X,5,6-051,Gaioumon,6,natural,,,,,,,,,Retirada
+5-121,TonosamaGekomon,5,6-090,MetalEtemon,6,natural,,,,,,,,,Retirada
+5-125,SkullBaluchimon,5,6-108,PlatinumNumemon,6,natural,,,,,,,,,Retirada
+5-128,Stiffilmon,5,6-019,Bagramon,6,natural,,,,,,,,,Retirada
+5-128,Stiffilmon,5,6-124,Rosemon X,6,natural,,,,,,,,,Retirada
+5-130,Toropiamon,5,6-146,Vikemon,6,natural,,,,,,,,,Retirada
+5-136,MegaloGrowmon X,5,6-108,PlatinumNumemon,6,natural,,,,,,,,,Retirada
+5-138,WaruSeadramon,5,6-038,CresGarurumon,6,natural,,,,,,,,,Retirada
+5-138,WaruSeadramon,5,6-091,MetalGarurumon,6,natural,,,,,,,,,Retirada
+5-138,WaruSeadramon,5,6-108,PlatinumNumemon,6,natural,,,,,,,,,Retirada
+5-139,WereGarurumon,5,6-130,SkullMammon,6,finales,,,,,,,,,Retirada
+5-140,WereGarurumon X,5,6-108,PlatinumNumemon,6,natural,,,,,,,,,Retirada
+5-142,Wingdramon,5,6-129,ShineGreymon,6,natural,,,,,,,,,Retirada
+5-146,DORUguremon,5,6-043,Dinotigermon,6,natural,,,,,,,,,Retirada
+5-146,DORUguremon,5,6-082,Holydramon X,6,natural,,,,,,,,,Retirada
+5-147,Pandamon,5,6-091,MetalGarurumon,6,natural,,,,,,,,,Retirada
+6-019,Bagramon,6,7-003,Barbamon X,7,natural,,,,,,,,,Retirada
+6-027,BlackWarGreymon X,6,7-003,Barbamon X,7,natural,,,,,,,,,Retirada
+6-034,Cherubimon (Virtue) X,6,7-022,Sleipmon X,7,natural,,,,,,,,,Retirada
+6-035,Cherubimon (Vice) X,6,7-003,Barbamon X,7,natural,,,,,,,,,Retirada
+6-040,DarkKnightmon X,6,7-003,Barbamon X,7,natural,,,,,,,,,Retirada
+6-042,Dinorexmon,6,7-003,Barbamon X,7,natural,,,,,,,,,Retirada
+6-043,Dinotigermon,6,7-009,Craniummon X,7,natural,,,,,,,,,Retirada
+6-043,Dinotigermon,6,7-021,Jesmon X,7,natural,,,,,,,,,Retirada
+6-043,Dinotigermon,6,7-022,Sleipmon X,7,natural,,,,,,,,,Retirada
+6-043,Dinotigermon,6,7-026,LordKnightmon X,7,natural,,,,,,,,,Retirada
+6-051,Gaioumon,6,7-009,Craniummon X,7,natural,,,,,,,,,Retirada
+6-051,Gaioumon,6,7-021,Jesmon X,7,natural,,,,,,,,,Retirada
+6-056,GigaSeadramon,6,7-003,Barbamon X,7,natural,,,,,,,,,Retirada
+6-058,Goddramon X,6,7-021,Jesmon X,7,natural,,,,,,,,,Retirada
+6-059,GrandisKuwagamon,6,7-003,Barbamon X,7,natural,,,,,,,,,Retirada
+6-067,Hexeblaumon,6,7-009,Craniummon X,7,natural,,,,,,,,,Retirada
+6-067,Hexeblaumon,6,7-017,Gankoomon X,7,natural,,,,,,,,,Retirada
+6-067,Hexeblaumon,6,7-021,Jesmon X,7,natural,,,,,,,,,Retirada
+6-067,Hexeblaumon,6,7-023,Duftmon X,7,natural,,,,,,,,,Retirada
+6-067,Hexeblaumon,6,7-028,Magnamon X,7,natural,,,,,,,,,Retirada
+6-067,Hexeblaumon,6,7-040,UlforceV-dramon X,7,natural,,,,,,,,,Retirada
+6-070,Justimon X,6,7-026,LordKnightmon X,7,natural,,,,,,,,,Retirada
+6-075,Leviamon,6,7-002,Armagemon,7,natural,,,,,,,,,Retirada
+6-088,Megidramon,6,7-002,Armagemon,7,natural,,,,,,,,,Retirada
+6-093,Metallicdramon,6,7-009,Craniummon X,7,natural,,,,,,,,,Retirada
+6-093,Metallicdramon,6,7-013,Dynasmon X,7,natural,,,,,,,,,Retirada
+6-093,Metallicdramon,6,7-022,Sleipmon X,7,natural,,,,,,,,,Retirada
+6-093,Metallicdramon,6,7-028,Magnamon X,7,natural,,,,,,,,,Retirada
+6-093,Metallicdramon,6,7-040,UlforceV-dramon X,7,natural,,,,,,,,,Retirada
+6-099,NoblePumpmon,6,7-023,Duftmon X,7,natural,,,,,,,,,Retirada
+6-099,NoblePumpmon,6,7-026,LordKnightmon X,7,natural,,,,,,,,,Retirada
+6-101,Ofanimon X,6,7-022,Sleipmon X,7,natural,,,,,,,,,Retirada
+6-102,Ofanimon: Falldown Mode X,6,7-003,Barbamon X,7,natural,,,,,,,,,Retirada
+6-104,Ouryumon,6,7-021,Jesmon X,7,natural,,,,,,,,,Retirada
+6-106,Hououmon X,6,7-026,LordKnightmon X,7,natural,,,,,,,,,Retirada
+6-116,Rapidmon X,6,7-009,Craniummon X,7,natural,,,,,,,,,Retirada
+6-118,Rasenmon: Fury Mode,6,7-012,Diablomon X,7,natural,,,,,,,,,Retirada
+6-122,Raihimon,6,7-004,Beelzebumon X,7,natural,,,,,,,,,Retirada
+6-138,UltimateBrachiomon,6,7-003,Barbamon X,7,natural,,,,,,,,,Retirada

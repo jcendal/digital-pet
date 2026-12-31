@@ -17,6 +17,7 @@ function initWebBridge(page, locationIds) {
   const hostBrowser = document.documentElement.dataset.saveHost === "browser"
   let scenery
   let localPresenter
+  let companionPresenter
   let playerBattle = null
   let adventurePresenter
   const adventureActive = () =>
@@ -153,39 +154,43 @@ function initWebBridge(page, locationIds) {
         const local = await import("../presentation/browser-session.ts")
         if (page === "sidebar") {
           localPresenter = local
+          companionPresenter ??= await import("../features/partner/companion.browser.js")
           adventurePresenter = await import("../features/partner/adventure.ts")
           deliverCurrent(await adventurePresenter.refreshAdventure())
           const snapshot = await local.sidebar(width)
           if (playerBattle !== null || adventurePresenter?.isPresentingAdventure()) return
           if (!local.isPresentingEvolution()) {
-            const heading = document.querySelector(".pet-header .micro")
-            if (heading) {
-              let shortcut = document.getElementById("evolution-guide")
-              if (!shortcut) {
-                shortcut = document.createElement("button")
-                shortcut.type = "button"
-                shortcut.id = "evolution-guide"
-                heading.after(shortcut)
-              }
-              shortcut.onclick = () =>
-                navigate("/dex?selected=" + encodeURIComponent(snapshot.model.team.principal.nodeId))
-              heading.hidden = snapshot.canViewRoutes
-              shortcut.hidden = !snapshot.canViewRoutes
-              shortcut.textContent = IntlModule.translate("guide.routes") + " ›"
-              document.getElementById("progress-label")?.toggleAttribute("data-tracked", snapshot.tracking)
-            }
             deliverCurrent(snapshot.model)
             deliverCurrent(snapshot.frame)
+            companionPresenter.renderCompanion(snapshot.companion, navigate)
           }
           const active = () =>
             pageVisible() && window.top.document.hasFocus() && !window.top.document.querySelector("dialog[open]")
           const valid = () =>
             preferred === localStorage.getItem("digital-pet:preferred-source") &&
             localStorage.getItem("digital-pet:source") === "browser"
-          local.updateFoodButton(snapshot.food, width, deliverCurrent, active, valid, () => {
+          const changed = () => {
             window.parent.postMessage({ type: "digital-pet:save-changed" }, location.origin)
             refresh()
-          })
+          }
+          const showTrip = (id) =>
+            adventurePresenter.openRoute({ width, active: adventureActive, deliver, changed }, id)
+          if (!local.isPresentingEvolution()) {
+            local.renderHomeDecision(
+              snapshot.decision?.onRoute ? undefined : snapshot.decision,
+              adventureActive,
+              changed,
+            )
+            if (snapshot.decision?.onRoute && adventureActive()) await showTrip(true)
+          }
+          local.updateFoodButton(
+            snapshot.decision ? null : snapshot.food,
+            width,
+            deliverCurrent,
+            active,
+            valid,
+            changed,
+          )
           let retry = document.getElementById("trial-retry")
           if (!snapshot.retry) retry?.remove()
           else {
@@ -209,10 +214,15 @@ function initWebBridge(page, locationIds) {
               }
             }
           }
-          if (snapshot.pending)
+          if (snapshot.pending) {
+            let resumeTrip
             void local
-              .presentPendingEvolution(width, deliverCurrent, active, valid, () => {
+              .presentPendingEvolution(width, deliverCurrent, active, valid, (id) => {
+                resumeTrip = id
                 window.parent.postMessage({ type: "digital-pet:save-changed" }, location.origin)
+              })
+              .then(() => {
+                if (resumeTrip && adventureActive()) return showTrip(resumeTrip)
               })
               .catch((error) => {
                 const notice = document.getElementById("empty")
@@ -221,6 +231,7 @@ function initWebBridge(page, locationIds) {
                   notice.textContent = String(error)
                 }
               })
+          }
         } else if (page === "dex") {
           const { createGuide } = await import("../features/dex/guide.browser.js")
           const model = await local.dex()
@@ -239,6 +250,7 @@ function initWebBridge(page, locationIds) {
         }
       } else {
         document.getElementById("trial-retry")?.remove()
+        document.querySelector("#content .evolution-choice")?.remove()
         localPresenter?.cancelEvolutionPresentation()
         if (page === "sidebar")
           localPresenter?.updateFoodButton(
@@ -250,9 +262,7 @@ function initWebBridge(page, locationIds) {
             () => {},
           )
         deliverCurrent({ type: "presentation-state", state: { phase: "idle" } })
-        document.getElementById("evolution-guide")?.remove()
-        document.querySelector(".pet-header .micro")?.removeAttribute("hidden")
-        document.getElementById("progress-label")?.removeAttribute("data-tracked")
+        companionPresenter?.renderCompanion()
         guide?.dispose()
         guide = undefined
         localStorage.setItem("digital-pet:source", "sqlite")
@@ -331,6 +341,7 @@ function initWebBridge(page, locationIds) {
               const snapshot = await local.sidebar(width)
               deliver(snapshot.model)
               deliver(snapshot.frame)
+              companionPresenter?.renderCompanion(snapshot.companion, navigate)
             }
           })
           .catch((error) => {

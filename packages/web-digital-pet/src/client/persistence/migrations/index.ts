@@ -1,10 +1,13 @@
 import { migrationPath } from "../../../domain/migrations.ts"
+import { usesJourneyRules } from "../../../domain/pet/experience-upgrade.ts"
+import { upgradeFusionRoutes } from "../../../domain/pet/fusion-upgrade.ts"
 import { checkSavedProgress } from "../../../domain/pet/saved-progress.ts"
 import { IntlModule } from "../../../shared/i18n.ts"
+import type { Stored } from "../saved-owner.ts"
 import { migrateCompanionClocks } from "./v3-companion-clocks.ts"
 import { migrateJourneyCombat } from "./v5-journey-combat.ts"
 
-export const DATABASE_VERSION = 9
+export const DATABASE_VERSION = 12
 
 type Upgrade = {
   readonly from: number
@@ -74,6 +77,43 @@ const upgrades: readonly Upgrade[] = [
       next()
     },
   },
+  // Fence writers that cannot validate chest clears and regional goals. Preserve in-flight rolls.
+  {
+    from: 9,
+    run(_tx, next) {
+      next()
+    },
+  },
+  // Keep the current form's routes intact. Older writers cannot interpret the next form.
+  {
+    from: 10,
+    run(_tx, next) {
+      next()
+    },
+  },
+  // Move retired solo targets into fusion holds in both teams, including the rollback save.
+  {
+    from: 11,
+    run(tx, next) {
+      const store = tx.objectStore("pet")
+      const slots = ["current", "previous-save"].map((key) => ({ key, request: store.get(key) }))
+      const last = slots.at(-1)
+      if (!last) throw new Error("Missing migration requests")
+      last.request.onsuccess = () => {
+        try {
+          for (const { key, request } of slots) {
+            const saved: Stored | undefined = request.result
+            if (!saved || !usesJourneyRules(saved)) continue
+            const upgraded = upgradeFusionRoutes(saved)
+            if (saved !== upgraded) store.put(upgraded, key)
+          }
+          next()
+        } catch {
+          tx.abort()
+        }
+      }
+    },
+  },
 ]
 
 export const upgradeDatabase = (transaction: IDBTransaction, oldVersion: number, fail: (error: unknown) => void) => {
@@ -103,13 +143,15 @@ export const upgradeDatabase = (transaction: IDBTransaction, oldVersion: number,
         if (
           trip &&
           (("rules" in trip && trip.rules !== 2) ||
-            ("combat" in trip && (oldVersion < 5 || (trip.combat !== 1 && trip.combat !== 2))) ||
+            ("combat" in trip &&
+              (oldVersion < 5 ||
+                (trip.combat !== 1 && trip.combat !== 2 && !(oldVersion >= 9 && trip.combat === 3)))) ||
             (oldVersion < 6 && trip.effects?.lives !== undefined))
         )
           throw new Error(IntlModule.translate("petStore.newerVersion"))
       }
       for (const owner of [active.result, previous.result]) {
-        if (owner !== undefined) checkSavedProgress(owner)
+        if (owner !== undefined) checkSavedProgress(owner, true)
       }
       next()
     } catch (error) {

@@ -4,9 +4,11 @@ import { discoveredEggFamilies } from "@jcendal/digital-pet-fields/data/egg-disc
 import { IntlModule as ViewIntl } from "@jcendal/digital-pet-webviews/i18n.ts"
 import { buildEggCollectionModel } from "@jcendal/digital-pet-webviews/panels/team/egg-model.ts"
 import { buildTeamPanelModel } from "@jcendal/digital-pet-webviews/panels/team/team-model.ts"
+import { webHasBranch } from "../../../domain/pet/evolution-routes.ts"
 import { settingsFor } from "../../../domain/pet/models.ts"
 import type { LocalPartnerState } from "../../../domain/pet/progress.ts"
 import { localTeam } from "../../../domain/pet/team.ts"
+import { formOf } from "../../../domain/pet/web-experience.ts"
 import {
   applyBrowserTeamCommand,
   readAdventureState,
@@ -20,7 +22,10 @@ const progress = (partner: LocalPartnerState) => {
   const active = partner.webXP
   if (!active) return undefined
   return active.currentNodeId === partner.currentNodeId
-    ? { wins: active.xp.combatVictories, mastery: active.xp.mastery }
+    ? {
+        wins: active.xp.combatVictories,
+        mastery: webHasBranch(formOf(active), active.routes) ? undefined : active.xp.mastery,
+      }
     : {}
 }
 

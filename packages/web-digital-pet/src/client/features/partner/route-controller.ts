@@ -9,6 +9,7 @@ import { IntlModule } from "../../../shared/i18n.ts"
 import { currentJourney, requestJourney } from "../../persistence/journey-store.ts"
 import { readOnlineContext } from "../../persistence/online-store.ts"
 import { playDuel } from "./duel-controller.ts"
+import { evolutionChoice, renderChoice } from "./evolution-choice.ts"
 import { beginPresentation, endPresentation, presentationCurrent, presentationVersion } from "./presentation.ts"
 import { action, element, label, nameOf, positionRoute, routeMap, signed, stopName } from "./route-map.ts"
 import { choiceButton, receipt, showRecruit } from "./route-panel.ts"
@@ -48,11 +49,18 @@ const show = (save?: JourneySave) => {
   document.querySelector(".partner-device .screen")?.append(panel)
   return panel
 }
-export const openRoute = async (host: Host) => {
+export const openRoute = async (host: Host, resume?: string | true) => {
   if (pending || playing || panel || !host.active()) return
   const context = await readOnlineContext()
   const save = await currentJourney()
-  if (!save || !host.active() || panel) return
+  if (!save || !host.active() || panel || (resume && (!save.trip || (resume !== true && resume !== save.trip.id))))
+    return
+  // A stale sidebar refresh must never resume a trip the player paused manually.
+  if (
+    resume === true &&
+    (!save.trip?.paused || save.trip.phase.kind !== "choice" || !evolutionChoice(teamView(save), context.saveId))
+  )
+    return
   const { owner } = save
   const scope = { saveId: context.saveId, teamRevision: owner.teamRevision }
   const error = () => {
@@ -191,6 +199,35 @@ export const openRoute = async (host: Host) => {
     if (!trip || !state || !host.active()) {
       closeRoute()
       host.changed()
+      return
+    }
+    const decision =
+      trip.phase.kind === "choice" && trip.effects.lives !== 0
+        ? evolutionChoice(teamView(state), scope.saveId)
+        : undefined
+    if (decision) {
+      if (!trip.paused) {
+        await move(trip, { kind: "pause" })
+        return render()
+      }
+      const root = show(state)
+      root.dataset.phase = "decision"
+      routeMap(root, state.owner, trip)
+      const dock = element("div", "", "route-dock")
+      root.append(dock)
+      renderChoice(dock, decision, host.active, (kind) => {
+        if (kind === "drawRoute") {
+          closeRoute()
+          host.changed()
+        } else
+          void run(async () => {
+            await render()
+            host.changed()
+          })
+      })
+      const position = completedStops(trip).length
+      releaseMap = positionRoute(root, position > lastPosition ? trip.history.at(-1)?.option : undefined)
+      lastPosition = position
       return
     }
     if (trip.paused || (trip.effects.lives === 0 && trip.phase.kind !== "summary")) {
@@ -347,7 +384,7 @@ export const openRoute = async (host: Host) => {
     owner.adventureReadyAt,
   ])
   if (draft?.key !== key) {
-    const preview = drawTrip(owner, owner.worldVisit, owner.bossVictories, Math.random)
+    const preview = drawTrip(owner, owner.worldVisit, owner.bossVictories, Math.random, owner.reserve?.partner)
     if (preview.kind !== "ready") return error()
     draft = { key, preview }
   }

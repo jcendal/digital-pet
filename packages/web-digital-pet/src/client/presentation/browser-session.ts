@@ -3,18 +3,18 @@ import { renderPositionedArtwork } from "@jcendal/digital-pet-animation/render/p
 import { snapshotAnimation } from "@jcendal/digital-pet-animation/themes/artwork-snapshot.ts"
 import type { SidebarSnapshot } from "@jcendal/digital-pet-core/application/ports/sidebar-snapshot.ts"
 import { DIGIMON_CATALOG } from "@jcendal/digital-pet-core/data/catalog.ts"
-import { hasNormalBranch } from "@jcendal/digital-pet-core/domain/experience.ts"
 import { hygieneMood } from "@jcendal/digital-pet-core/domain/hygiene.ts"
 import { buildDexPanelModel } from "@jcendal/digital-pet-webviews/panels/dex/dex-model.ts"
 import { buildHistoryPanelModel } from "@jcendal/digital-pet-webviews/panels/history/history-model.ts"
 import { buildTeamPanelModel } from "@jcendal/digital-pet-webviews/panels/team/team-model.ts"
 import { buildWorldPanelModel } from "@jcendal/digital-pet-webviews/panels/world/world-model.ts"
 import { buildSidebarPresentation } from "@jcendal/digital-pet-webviews/sidebar/sidebar-presenter.ts"
-import { evolutionRoutes } from "../../domain/pet/evolution-routes.ts"
 import { archiveFor, settingsFor } from "../../domain/pet/models.ts"
 import { localTeam } from "../../domain/pet/team.ts"
 import { formOf } from "../../domain/pet/web-experience.ts"
 import { IntlModule } from "../../shared/i18n.ts"
+import { companion } from "../features/partner/companion.ts"
+import { evolutionChoice } from "../features/partner/evolution-choice.ts"
 import { isPresentingEvolution } from "../features/partner/presentation.ts"
 import {
   cleanPoop as persistCleanPoop,
@@ -22,9 +22,11 @@ import {
   readDexState,
   readLocalState,
   readPendingBattle,
+  readSidebarState,
 } from "../persistence/pet-store.ts"
 
 export { presentPendingEvolution } from "../features/partner/evolution.ts"
+export { renderHomeDecision } from "../features/partner/evolution-choice.ts"
 export { updateFoodButton } from "../features/partner/food.ts"
 export { cancelEvolutionPresentation, isPresentingEvolution } from "../features/partner/presentation.ts"
 export { requestTrialRetry } from "../persistence/progress-store.ts"
@@ -37,7 +39,7 @@ let currentPartner = ""
 export const isKnownNode = (id: string): boolean => DIGIMON_CATALOG.byId.has(id)
 
 const requirementLabel = (partner: Parameters<typeof formOf>[0]) => {
-  if (partner.routes?.target) return IntlModule.translate("guide.pending")
+  if (partner.routes) return IntlModule.translate("guide.pending")
   const wins = partner.xp.combatVictories
   const piles = partner.hygiene?.poops.length ?? 0
   const needed = formOf(partner)
@@ -56,7 +58,7 @@ const requirementLabel = (partner: Parameters<typeof formOf>[0]) => {
 }
 
 export const sidebar = async (requestedWidth: number) => {
-  const state = await readLocalState()
+  const { state, saveId } = await readSidebarState()
   const battle = await readPendingBattle()
   const snapshot: SidebarSnapshot = {
     currentNodeId: state.currentNodeId,
@@ -72,29 +74,11 @@ export const sidebar = async (requestedWidth: number) => {
   const presentation = buildSidebarPresentation(snapshot, settingsFor(state))
   const xp = state.webXP
   const retry = xp?.xp.completion?.trial === "retry"
-  const tracking =
-    xp?.routes?.target && xp.currentNodeId === state.currentNodeId && !state.pendingEvolution
-      ? evolutionRoutes(formOf(xp), xp.routes, state.bossVictories).find((item) => item.id === xp.routes?.target)
-      : undefined
-  const task = tracking?.conditions.find((c) => c.count < c.required)
-  const growthLabel =
-    !xp || xp.currentNodeId !== state.currentNodeId
-      ? "XP"
-      : retry
-        ? IntlModule.translate("route.draw")
-        : !hasNormalBranch(formOf(xp))
-          ? IntlModule.translate("route.mastery") + " " + xp.xp.mastery
-          : task
-            ? IntlModule.translate("guide." + (task.kind === "wins" ? "explore" : task.kind)) +
-              " · " +
-              task.count +
-              " / " +
-              task.required
-            : tracking
-              ? IntlModule.translate("guide." + (tracking.goal === "natural" ? "following" : "completed"))
-              : xp.xp.completion && !state.pendingEvolution
-                ? requirementLabel(xp)
-                : "XP"
+  const growthLabel = retry
+    ? IntlModule.translate("route.draw")
+    : xp?.xp.completion && !state.pendingEvolution
+      ? requirementLabel(xp)
+      : "XP"
   const mood = hygieneMood(state.hygiene, Date.now())
   const identity = presentation.partner
   const partnerKey = identity ? `${identity.sprite}:${identity.isDigitama}` : ""
@@ -107,17 +91,19 @@ export const sidebar = async (requestedWidth: number) => {
   animation.dispatch({ kind: "mood_changed", mood })
   const frame = isPresentingEvolution() ? animation.output() : animation.dispatch({ kind: "tick" })
   const adventuring = adventureTraveling() || adventureEncounterPending()
+  const decision =
+    saveId && !battle && !adventuring && !state.pendingEvolution && !state.routeLocked
+      ? evolutionChoice(state, saveId)
+      : undefined
   return {
-    canViewRoutes: Boolean(
-      xp && !battle && !adventuring && !state.pendingEvolution && formOf(xp).stage && hasNormalBranch(formOf(xp)),
-    ),
-    tracking: Boolean(tracking),
+    companion: !battle && !adventuring && !state.pendingEvolution ? companion(state, growthLabel) : undefined,
+    decision,
     pending: Boolean(state.pendingEvolution) && !battle && !retry,
     retry: retry && xp && !battle ? { partnerId: xp.partnerId, revision: xp.revision } : undefined,
     food: {
       partnerId: state.partnerId,
       available: state.food?.kind === "available" && !adventuring,
-      canEat: !state.pendingEvolution && !battle && !adventuring,
+      canEat: !decision && !state.pendingEvolution && !battle && !adventuring,
       givesExperience: !state.isTerminal,
       points: Boolean(state.webXP),
     },
@@ -139,7 +125,7 @@ export const sidebar = async (requestedWidth: number) => {
         poops: state.hygiene?.poops ?? [],
         mood,
         points: Boolean(state.webXP),
-        canClean: !state.pendingEvolution && !battle && !adventuring,
+        canClean: !decision && !state.pendingEvolution && !battle && !adventuring,
       },
       canPet:
         presentation.payload.kind === "partner" &&
@@ -210,11 +196,12 @@ export const petPartner = async (width: number, active: () => boolean) => {
 }
 
 export const dex = async () => {
-  const { saveId, state } = await readDexState()
+  const { saveId, state, fusionBusy } = await readDexState()
   const model = buildDexPanelModel(archiveFor(state), DIGIMON_CATALOG, settingsFor(state))
   return {
     ...model,
     saveId,
+    fusionBusy,
     state,
     currentNodeId: state.currentNodeId,
     message: IntlModule.translate("browserSession.discoveriesAreSavedInThisBrowser"),

@@ -143,9 +143,6 @@
   .team-member .team-heading {
     font-size: var(--ui-type-meta);
   }
-  .team-member .team-wins {
-    gap: 4px;
-  }
   .team-role {
     padding: 3px 6px;
   }
@@ -188,13 +185,6 @@
   .vacant .team-role,
   .team-member .team-detail {
     grid-column: 2;
-  }
-  .team-member .team-wins > span {
-    position: absolute;
-    clip-path: inset(50%);
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
   }
   #team-members .combat-stats,
   .team-member > p {
@@ -290,5 +280,32 @@
   .team-hatchling,
   .team-member > p {
     display: none;
+  }
+}
+.team-member .team-fusion {
+  white-space: nowrap;
+  flex-shrink: 0;
+  color: var(--blue);
+  font-size: var(--ui-type-meta);
+}
+
+.team-member .team-heading .care-indicator {
+  margin-left: auto;
+  flex: none;
+}
+.team-member .team-heading .care-indicator svg {
+  width: 16px;
+  height: 16px;
+}
+.team-member .team-heading .team-fusion {
+  gap: 5px;
+}
+@container roster (max-height: 360px) and (max-width: 310px) {
+  .team-member .team-fusion span {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
   }
 }

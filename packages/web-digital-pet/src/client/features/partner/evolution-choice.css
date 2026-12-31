@@ -1,0 +1,154 @@
+.pet-module #content:has(.evolution-choice) {
+  grid-template-rows: 40px minmax(0, 1fr) auto;
+}
+.pet-module #content:has(.evolution-choice) .progress,
+.pet-module:has(.evolution-choice) #adventure-actions {
+  display: none;
+}
+.evolution-choice {
+  grid-area: progress;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  font-size: var(--ui-type-label);
+  line-height: 1.55;
+}
+#content .evolution-choice {
+  padding-top: 6px;
+  border-top: 2px solid var(--muted);
+}
+.evo-heading,
+.evo-values,
+.evo-objective {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.evo-heading {
+  padding-bottom: 6px;
+  border-bottom: 2px solid var(--muted);
+}
+.evo-heading b {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.evo-heading .flag {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  color: var(--display-blue, var(--ink));
+  shape-rendering: crispEdges;
+}
+#content .evo-heading {
+  border-bottom: 0;
+  padding: 0;
+}
+.evolution-choice small {
+  font-size: var(--ui-type-meta);
+  color: var(--display-blue, var(--muted));
+}
+.evo-summary {
+  min-height: 46px;
+  display: grid;
+  align-content: center;
+  gap: 4px;
+}
+.evo-objective {
+  justify-content: flex-start;
+  gap: 10px;
+}
+.evo-objective > div {
+  display: grid;
+  gap: 2px;
+}
+.evo-objective svg,
+.evo-objective img,
+.evo-star {
+  width: 34px;
+  height: 34px;
+  flex: none;
+  image-rendering: pixelated;
+}
+.evo-star {
+  display: grid;
+  place-items: center;
+  font-size: 24px;
+}
+.evo-summary:has(.evo-objective + .evo-objective) .evo-objective > div,
+.evo-objective:only-child > div:only-child {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.evo-summary meter {
+  appearance: none;
+  width: 100%;
+  height: 8px;
+  border: 0;
+  background: var(--lcd-edge);
+}
+.evo-summary meter::-webkit-meter-bar {
+  background: var(--lcd-edge);
+  border: 0;
+  height: 100%;
+}
+.evo-summary meter::-webkit-meter-optimum-value {
+  background: repeating-linear-gradient(90deg, var(--display-blue, var(--ink)) 0 14px, var(--lcd) 14px 16px);
+}
+.evo-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.evolution-choice .evo-options button {
+  background: var(--lcd);
+  border: 2px solid var(--muted);
+  color: var(--ink);
+  font-family: inherit;
+  cursor: pointer;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  gap: 3px;
+  font-size: var(--ui-type-label);
+  padding: 5px 2px;
+  line-height: 1.4;
+  min-height: 46px;
+}
+.evolution-choice .evo-options button:is(.primary-action, :hover, :focus-visible) {
+  color: var(--lcd);
+  background: var(--ink);
+  border-color: var(--ink);
+}
+.evolution-choice .primary-action small,
+.evolution-choice button:hover small {
+  color: inherit;
+}
+[data-theme="color"] .evolution-choice .primary-action {
+  box-shadow: inset 0 -3px var(--signal);
+}
+[data-theme="color"] .evolution-choice .primary-action small {
+  color: var(--signal);
+}
+@media (max-height: 550px), (max-width: 300px) {
+  .evolution-choice,
+  .evo-options {
+    gap: 5px;
+  }
+  .evo-summary {
+    min-height: 36px;
+  }
+  .evolution-choice .evo-options button {
+    font-size: var(--ui-type-meta);
+    min-height: 44px;
+  }
+  .evo-objective svg,
+  .evo-objective img {
+    width: 28px;
+    height: 28px;
+  }
+}

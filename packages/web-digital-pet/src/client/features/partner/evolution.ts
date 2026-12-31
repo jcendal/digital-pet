@@ -15,7 +15,7 @@ export const presentPendingEvolution = async (
   deliver: (message: unknown) => void,
   active: () => boolean,
   valid: () => boolean,
-  updated: () => void,
+  updated: (resumeTrip?: string) => void,
 ): Promise<void> => {
   if (!active() || !valid() || !beginPresentation()) return
   const revision = presentationVersion()
@@ -26,14 +26,14 @@ export const presentPendingEvolution = async (
     const key = pendingEvolutionKey(state)
     if (!pending || !key) return
     if (state.webXP) {
-      await playProgress(state, width, deliver, async () => {
+      const resumeTrip = await playProgress(state, width, deliver, async () => {
         while (valid() && presentationCurrent(revision) && !active())
           await new Promise((resolve) => window.setTimeout(resolve, 100))
         const latest = await peekLocalState()
         if (!valid() || !presentationCurrent(revision) || !active() || !latest || pendingEvolutionKey(latest) !== key)
           throw new PresentationCancelled()
       })
-      updated()
+      updated(resumeTrip)
       return
     }
     const player = DIGIMON_CATALOG.byId.get(state.currentNodeId)

@@ -32,6 +32,7 @@ import { currentOnlineSession, onlineConfigured } from "../../platform/online-ap
 import { browserSaveSelected, refreshBrowserViews } from "../../platform/save-source.ts"
 import type { BrowserPairingControls } from "../pairing/controller.ts"
 import { paintExchangeColors, themedExchangeArtwork } from "../theme/controller.ts"
+import { renderBadges } from "./badges.ts"
 import { friendInvitations } from "./invitations.ts"
 import { companionCard, matchup, name, stage } from "./matchup.ts"
 import { SocialSession } from "./session.ts"
@@ -260,6 +261,11 @@ export const initBrowserSocial = async (
       if (document.activeElement !== field) field.value = state.profile?.alias ?? ""
       const friends = Object.values(state.friends)
       const pet = await readLocalState()
+      const album = el("regional-badges")
+      // Keep alias setup in sight when an invitation requires a player name.
+      const before = configured && !signedOut && !state.profile ? el("profile-friends") : el("social-alias-form")
+      if (album.nextElementSibling !== before) before.before(album)
+      renderBadges(album, pet)
       const fighter = await readArenaFighter(pet)
       const online = engine.online
       const usable = browserSaveSelected() && Boolean(state.profile) && !activeTrade && !otherBusy()

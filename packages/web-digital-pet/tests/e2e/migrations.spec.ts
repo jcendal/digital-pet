@@ -1,4 +1,5 @@
 import { expect, type Page, test } from "@playwright/test"
+import { DATABASE_VERSION } from "../../src/client/persistence/migrations/index.ts"
 
 type Fixture = "futureTrip" | "undoTrip" | "collision" | "future" | "reserve" | "negative" | "missing" | "undo" | "half"
 const seed = async (page: Page, version: number, fixture?: Fixture, dev = false) => {
@@ -94,7 +95,7 @@ for (const version of [1, 2])
     await expect(page.frameLocator('iframe[data-page="sidebar"]').locator("#name")).not.toBeEmpty()
     const after = await inspect(page)
     expect(after).toMatchObject({
-      version: 9,
+      version: DATABASE_VERSION,
       active: {
         partnerId: "legacy",
         rules: 2,
@@ -133,7 +134,7 @@ test("a v3 player keeps the previous save and a single pre-conversion snapshot",
   await expect(name).toHaveText("Agumon")
   const after = await inspect(page)
   expect(after).toMatchObject({
-    version: 9,
+    version: DATABASE_VERSION,
     active: {
       partnerId: "legacy",
       rules: 2,
@@ -223,7 +224,7 @@ for (const [version, fixture] of [
 
 for (const fixture of ["undo", "undoTrip"] as const)
   test(`undo rejects future data before rotating the save identity (${fixture})`, async ({ page }) => {
-    await seed(page, 9, fixture, true)
+    await seed(page, DATABASE_VERSION, fixture, true)
     const before = await inspect(page)
     const result = await page.evaluate(async () => {
       const pet = "/src/client/persistence/pet-store.ts"
@@ -243,7 +244,7 @@ for (const fixture of ["undo", "undoTrip"] as const)
 test("a failed conversion rolls back the snapshot and clock, retries once and preserves both XP fractions", async ({
   page,
 }) => {
-  await seed(page, 9, "half", true)
+  await seed(page, DATABASE_VERSION, "half", true)
   const before = await inspect(page)
   const failures = await page.evaluate(async () => {
     const pet = "/src/client/persistence/pet-store.ts"
@@ -287,7 +288,7 @@ test("a failed conversion rolls back the snapshot and clock, retries once and pr
   expect(await inspect(page)).toEqual(after)
 })
 
-test("two tabs crossing v2 to v9 retain one original and one converted team", async ({ page, context }) => {
+test("two tabs crossing v2 to v12 retain one original and one converted team", async ({ page, context }) => {
   await seed(page, 2, "half")
   const before = await inspect(page)
   const other = await context.newPage()
@@ -304,7 +305,7 @@ test("two tabs crossing v2 to v9 retain one original and one converted team", as
 })
 
 test("every supported legacy file upgrades once on export and undo keeps the original timer", async ({ page }) => {
-  await seed(page, 9, "half", true)
+  await seed(page, DATABASE_VERSION, "half", true)
   const before = await inspect(page)
   const results = await page.evaluate(async () => {
     const url = "/src/client/persistence/pet-store.ts"
@@ -377,30 +378,20 @@ test("v4 active and rollback encounters retain their exact plans and checkpoints
     upgraded.close()
   }, state)
   const after = await inspect(page)
-  expect(after.version).toBe(9)
+  expect(after.version).toBe(DATABASE_VERSION)
   for (const trip of [after.adventure, after.previousAdventure])
     expect(trip).toEqual({ partnerId: "legacy", state: { ...state, combat: 1 } })
 })
 
-for (const previousVersion of [5, 6, 7, 8])
-  test(`v${previousVersion} retains shields or lives, partial rounds and rollback slots on a v9 upgrade`, async ({
-    page,
-  }) => {
-    await seed(page, previousVersion, undefined, true)
-    const state = {
-      rules: 2,
-      combat: 2,
-      effects: { ...(previousVersion >= 6 ? { lives: 1 } : { shield: true }), boostRemaining: 1 },
-      phase: { kind: "battle", duel: { pending: { cursor: 1 } } },
-    }
-    const saved = { partnerId: "legacy", state }
-    await page.evaluate(async (stored) => {
+const upgradeWithSlots = async (page: Page, keys: string[], saved: unknown) =>
+  page.evaluate(
+    async ({ keys, stored }) => {
       const db = await new Promise<IDBDatabase>((resolve) => {
         const req = indexedDB.open("web-digital-pet")
         req.onsuccess = () => resolve(req.result)
       })
       const tx = db.transaction("pet", "readwrite")
-      for (const key of ["adventure", "previous-adventure"]) tx.objectStore("pet").put(stored, key)
+      for (const key of keys) tx.objectStore("pet").put(stored, key)
       await new Promise<void>((resolve) => {
         tx.oncomplete = () => resolve()
       })
@@ -408,9 +399,62 @@ for (const previousVersion of [5, 6, 7, 8])
       const module = "/src/client/persistence/database.ts"
       const upgraded = await (await import(module)).openDatabase()
       upgraded.close()
-    }, saved)
+    },
+    { keys, stored: saved },
+  )
+
+for (const previousVersion of [5, 6, 7, 8, 9, 10, 11])
+  test(`v${previousVersion} retains shields or lives, partial rounds and rollback slots on a v12 upgrade`, async ({
+    page,
+  }) => {
+    await seed(page, previousVersion, undefined, true)
+    const state = {
+      rules: 2,
+      combat: previousVersion >= 9 ? 3 : 2,
+      effects: { ...(previousVersion >= 6 ? { lives: 1 } : { shield: true }), boostRemaining: 1 },
+      phase: { kind: "battle", duel: { pending: { cursor: 1 } } },
+    }
+    const saved = { partnerId: "legacy", state }
+    await upgradeWithSlots(page, ["adventure", "previous-adventure"], saved)
     const after = await inspect(page)
-    expect(after.version).toBe(9)
+    expect(after.version).toBe(DATABASE_VERSION)
     expect(after.adventure).toEqual(saved)
     expect(after.previousAdventure).toEqual(saved)
   })
+
+test("v11 moves marked fusion routes in both teams to holds without changing XP or history", async ({ page }) => {
+  await seed(page, 11, undefined, true)
+  const createdAt = new Date().toISOString()
+  const pet = (currentNodeId: string, target: string) => ({
+    partnerId: currentNodeId,
+    currentNodeId,
+    createdAt,
+    events: [{ createdAt, currentNodeId }],
+    rules: 2,
+    revision: 3,
+    xp: {
+      gauge: 410,
+      passiveUsed: 0,
+      excess: 0,
+      held: 0,
+      mastery: 0,
+      combatVictories: 1,
+      lastTickAt: Date.parse(createdAt),
+    },
+    routes: { version: 3, care: 3, wins: [], finales: [], target },
+  })
+  const owner = {
+    ...pet("6-091", "7-032"),
+    teamRevision: 4,
+    bossVictories: [],
+    retiredPartners: [],
+    socialCredits: [],
+    reserve: { partner: pet("4-038", "5-105"), pausedAt: Date.parse(createdAt) },
+  }
+  await upgradeWithSlots(page, ["current", "previous-save"], owner)
+  const after = await inspect(page)
+  const routes = { version: 3, care: 3, wins: [], finales: [], fusion: true }
+  const expected = { ...owner, routes, reserve: { ...owner.reserve, partner: { ...owner.reserve.partner, routes } } }
+  expect(after.active).toEqual(expected)
+  expect(after.previous).toEqual(expected)
+})

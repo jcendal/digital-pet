@@ -2,10 +2,19 @@ import { DIGIMON_CATALOG } from "@jcendal/digital-pet-core/data/catalog.ts"
 import { type BattlePlan, planCombat } from "@jcendal/digital-pet-core/domain/combat.ts"
 import { pickRandomSameStageOpponent } from "@jcendal/digital-pet-core/domain/evolution-battle.ts"
 import { type FormChange, retryTrial } from "@jcendal/digital-pet-core/domain/experience.ts"
+import { fusionFor } from "@jcendal/digital-pet-core/domain/fusion.ts"
 import type { BattleRewardTarget } from "../../domain/battle/reward.ts"
 import { readCombatPlan } from "../../domain/battle/saved-battle.ts"
 import type { JourneyOwner } from "../../domain/pet/experience-upgrade.ts"
-import { applyPartnerAction, formOf, quoteSocialWin, type RouteAction } from "../../domain/pet/web-experience.ts"
+import { type FusionIntent, fuse, registeredPartner } from "../../domain/pet/fusion.ts"
+import { regionalBadges } from "../../domain/pet/regional-badges.ts"
+import {
+  applyPartnerAction,
+  formOf,
+  quoteSocialWin,
+  type RouteAction,
+  routeDecision,
+} from "../../domain/pet/web-experience.ts"
 import { needsTrial, type Reveal, teamView } from "../../domain/pet/web-team.ts"
 import { localMutationLocked, resultOf } from "./database.ts"
 import { readJourneySave, usesJourneyRules, writeJourneySave } from "./journey-store.ts"
@@ -19,9 +28,32 @@ export const browserView = async (store: IDBObjectStore, owner: JourneyOwner) =>
   const save = await readJourneySave(store, owner)
   return teamView(save, await readReveal(store))
 }
-const queueReveal = (store: IDBObjectStore, partnerId: string, changes: readonly FormChange[]) => {
-  if (changes.length) store.put({ partnerId, changes, index: 0, tick: 0 }, REVEAL)
+const queueReveal = (store: IDBObjectStore, partnerId: string, changes: readonly FormChange[], resumeTrip?: string) => {
+  if (changes.length)
+    store.put({ partnerId, changes, index: 0, tick: 0, ...(resumeTrip ? { resumeTrip } : {}) }, REVEAL)
 }
+export const commitFusion = (expected: FusionIntent & { saveId: string }, active: () => boolean) =>
+  onlineTransaction(async (store) => {
+    const owner = await readOwner(store)
+    const context = await resultOf<OnlineContext | undefined>(store.get(ONLINE_CONTEXT_KEY))
+    if (
+      !owner ||
+      !usesJourneyRules(owner) ||
+      context?.saveId !== expected.saveId ||
+      (await localMutationLocked(store)) ||
+      (await blockedProgress(store)) ||
+      (await resultOf(store.get("pending-battle")))
+    )
+      return false
+    const save = await readJourneySave(store, owner)
+    if (!active()) return false
+    const result = fuse(save, expected, Date.now())
+    if (!result) return false
+    store.put(result.owner, "current")
+    store.put(result.reveal, REVEAL)
+    return true
+  })
+
 export const changeEvolutionRoute = (
   expected: { partnerId: string; currentNodeId: string; revision: number; teamRevision: number; saveId: string },
   action: RouteAction,
@@ -42,6 +74,10 @@ export const changeEvolutionRoute = (
       (await blockedProgress(store))
     )
       return false
+    if (action.kind === "reserveFusion") {
+      const recipe = fusionFor(owner.currentNodeId)
+      if (!recipe || !registeredPartner(owner, recipe.other)) return false
+    }
     return care(store, owner, action, active)
   })
 
@@ -61,7 +97,10 @@ export const care = async (
   const { trip } = save
   if (trip && (!trip.paused || trip.phase.kind !== "choice")) return false
   if (!active()) return false
-  const result = applyPartnerAction(owner, owner, action, Date.now(), Math.random, owner.bossVictories)
+  const badges = regionalBadges(owner)
+  if ((action.kind === "food" || action.kind === "clean") && routeDecision(owner, owner.bossVictories, badges))
+    return false
+  const result = applyPartnerAction(owner, owner, action, Date.now(), Math.random, owner.bossVictories, badges)
   if (!result) return false
   const { partner, receipt } = result
   const next = { ...owner, ...partner }
@@ -69,6 +108,7 @@ export const care = async (
     const log = trip.care ?? []
     const entry = {
       beforeStep: trip.step,
+      ...(action.kind === "retryRoute" ? { retryTarget: action.target } : {}),
       ...(trip.effects.lives !== undefined ? { beforeReceipt: trip.history.length } : {}),
       spentGoals: receipt.spentGoals,
       changes: receipt.changes,
@@ -85,7 +125,7 @@ export const care = async (
       },
     })
   } else store.put(next, "current")
-  queueReveal(store, owner.partnerId, receipt.changes)
+  queueReveal(store, owner.partnerId, receipt.changes, action.kind === "drawRoute" ? trip?.id : undefined)
   return true
 }
 
@@ -115,6 +155,7 @@ export const awardSocial = async (
     reserve?.pausedAt ?? now,
     Math.random,
     owner.bossVictories,
+    regionalBadges(owner),
   )
   if (!result) return 0
   const update = reserve ? { reserve: { ...reserve, partner: result.partner } } : result.partner
@@ -209,6 +250,7 @@ export const checkpointTrial = (trial: Trial, shots: number | null) =>
       Date.now(),
       Math.random,
       owner.bossVictories,
+      regionalBadges(owner),
     )
     if (!result) return false
     store.delete(TRIAL)
@@ -223,6 +265,8 @@ export const checkpointReveal = (reveal: Reveal, tick: number | null) =>
       !saved ||
       saved.partnerId !== reveal.partnerId ||
       saved.index !== reveal.index ||
+      saved.fusion?.revision !== reveal.fusion?.revision ||
+      (tick !== null && tick < saved.tick) ||
       saved.changes[saved.index]?.from !== reveal.changes[reveal.index]?.from
     )
       return false

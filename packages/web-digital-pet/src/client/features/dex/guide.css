@@ -205,6 +205,12 @@
   justify-content: center;
   color: var(--blue);
 }
+.guide .block .more-routes summary {
+  min-height: 44px;
+  padding-inline: 5px;
+  font-size: var(--ui-type-label);
+  color: var(--blue);
+}
 .guide .block .egg-variant {
   border-bottom: 2px dotted var(--line);
 }
@@ -448,9 +454,6 @@
 [data-theme="color"] .guide .block .heart {
   color: var(--danger);
 }
-[data-theme="color"] .guide .block .cup {
-  color: var(--warning);
-}
 @media (max-height: 520px) {
   .guide .block .content {
     gap: 9px;
@@ -532,7 +535,7 @@
 }
 @media (max-height: 400px) {
   .guide .block .nav:has(.compact-xp) > span:not(.compact-xp),
-  .guide .block .xpbox {
+  .guide .block:not([data-view="fusion"]) .xpbox {
     display: none;
   }
   .guide .block .nav .compact-xp {
@@ -543,6 +546,9 @@
   .guide .block .content {
     gap: 6px;
     padding-top: 5px;
+  }
+  .guide .block[data-view="detail"] .content {
+    gap: 4px;
   }
   .guide .block .benefit {
     padding: 0;
@@ -575,5 +581,140 @@
   }
   .guide .block[data-goal="explore"] .content {
     gap: 4px;
+  }
+}
+.guide .block .link.fusion-link {
+  border: 2px solid var(--blue);
+  padding-inline: 12px;
+  background: var(--tint);
+}
+.guide .block .fusion-link > .token:first-child {
+  font-size: var(--ui-type-label);
+  color: var(--blue);
+}
+.guide .block .fusion-pair {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+}
+.guide .block .fusion-parent {
+  display: grid;
+  place-items: center;
+  align-self: stretch;
+  grid-template-rows: auto auto 1fr;
+  padding: 10px 4px;
+  gap: 8px;
+  color: var(--ink);
+  font-size: var(--ui-type-label);
+}
+.guide .block .fusion-parent small {
+  color: var(--muted);
+  font-size: var(--ui-type-meta);
+}
+.guide .block .fusion-parent .portrait-art {
+  --sz: clamp(48px, 11vh, 80px);
+}
+.guide .block .fusion-result {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  font-size: var(--ui-type-label);
+  background: var(--tint);
+  border-block: 2px solid var(--blue);
+  padding: 8px;
+}
+.guide .block .fusion-result .symbol {
+  color: var(--blue);
+}
+@media (max-height: 480px) {
+  .guide .block:is([data-view="fusion"], [data-view="fuseConfirm"]) .content {
+    gap: 7px;
+    padding-top: 6px;
+  }
+  .guide .block .fusion-parent b {
+    font-size: var(--ui-type-meta);
+    white-space: nowrap;
+  }
+  .guide .block .fusion-parent {
+    padding: 3px 1px;
+    gap: 3px;
+  }
+  .guide .block .fusion-parent .portrait-art {
+    --sz: 40px;
+  }
+  .guide .block[data-view="fusion"] .xpbox {
+    padding: 0;
+    gap: 4px;
+  }
+  .guide .block .fusion-result {
+    padding: 3px;
+  }
+}
+
+.guide .block[data-view="fusion"] .content > .line {
+  font-size: var(--ui-type-label);
+  padding-top: 8px;
+  border-top: 2px dotted var(--line);
+}
+.guide .block[data-view="fusion"] .line .token {
+  gap: 6px;
+  color: var(--ok);
+}
+.guide .block[data-view="fusion"] .line .token:has(.lock) {
+  color: var(--muted);
+}
+@media (max-height: 480px) {
+  .guide .block[data-view="fusion"] .content > .line {
+    padding-top: 4px;
+  }
+}
+.guide .block .fusion-meter {
+  position: relative;
+}
+.guide .block .fusion-meter::after {
+  content: "";
+  position: absolute;
+  left: 80%;
+  inset-block: -3px;
+  width: 2px;
+  background: var(--ink);
+}
+
+.guide .block .objective {
+  padding: 6px 2px;
+  min-height: 56px;
+}
+.guide .block .objective-art {
+  display: grid;
+  place-items: center;
+  flex: 0 0 40px;
+}
+.guide .block .objective-art .portrait-art {
+  width: 40px;
+  height: 40px;
+}
+.guide .block .objective-art .regional-medal {
+  width: 32px;
+  height: 36px;
+}
+.guide .block .unchecked {
+  flex: 0 0 13px;
+  height: 13px;
+  border: 2px solid var(--muted);
+}
+@media (max-height: 500px) {
+  .guide .block[data-goal="hunt"] .content {
+    gap: 6px;
+  }
+  .guide .block .objective-art .portrait-art {
+    width: 30px;
+    height: 30px;
+  }
+  .guide .block .objective {
+    padding: 4px 2px;
+    min-height: 44px;
   }
 }

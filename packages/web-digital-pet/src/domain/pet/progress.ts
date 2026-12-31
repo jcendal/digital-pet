@@ -16,6 +16,7 @@ import {
   feedingExperience,
   scheduleFood,
 } from "@jcendal/digital-pet-core/domain/feeding.ts"
+import { fusionOnly } from "@jcendal/digital-pet-core/domain/fusion.ts"
 import {
   advanceHygiene,
   cleanHygiene,
@@ -25,6 +26,7 @@ import {
 } from "@jcendal/digital-pet-core/domain/hygiene.ts"
 import type { WorldVisit } from "@jcendal/digital-pet-fields/domain/world.ts"
 import { IntlModule } from "../../shared/i18n.ts"
+import { soloForm } from "./evolution-routes.ts"
 
 export const EXPERIENCE_INTERVAL_MS = 2 * 60 * 60 * 1000
 export const BROWSER_FEEDING_POLICY = Object.freeze({ intervalMs: 60 * 60 * 1000, experienceFraction: 0.05 })
@@ -47,11 +49,30 @@ export const experienceThresholds = (level: ExperienceLevel = "high"): StageThre
     ),
   ) as StageThresholds
 
+type LocalFormEvent = { readonly currentNodeId: string; readonly createdAt: string; readonly fusionPartner?: string }
+
+export const archivePartner = (
+  {
+    partnerId,
+    createdAt,
+    events,
+    originEggId,
+  }: Pick<LocalPartnerState, "partnerId" | "createdAt" | "events" | "originEggId">,
+  retiredAt: string,
+): LocalArchivedPartner => ({
+  partnerId,
+  createdAt,
+  events,
+  retiredAt,
+  ...(originEggId ? { originEggId } : {}),
+})
+
 export type LocalArchivedPartner = {
+  readonly originEggId?: string
   readonly partnerId: string
   readonly createdAt: string
   readonly retiredAt: string
-  readonly events: readonly { readonly currentNodeId: string; readonly createdAt: string }[]
+  readonly events: readonly LocalFormEvent[]
 }
 
 export type LocalPartnerState = {
@@ -68,7 +89,7 @@ export type LocalPartnerState = {
   readonly gauge: number
   readonly isTerminal: boolean
   readonly lastTickAt: number
-  readonly events: readonly { readonly currentNodeId: string; readonly createdAt: string }[]
+  readonly events: readonly LocalFormEvent[]
   readonly food?: FoodState
   readonly hygiene?: HygieneState
   readonly pendingEvolution?: {
@@ -100,7 +121,7 @@ export const advanceLocalPet = (
   const catalogNode = DIGIMON_CATALOG.byId.get(initial.currentNodeId)
   if (!catalogNode)
     throw new Error(IntlModule.translate("progress.unknownBrowserPartner", { currentNodeId: initial.currentNodeId }))
-  const current = eggNodeForOrigin(catalogNode, initial.originEggId)
+  const current = soloForm(eggNodeForOrigin(catalogNode, initial.originEggId))
   // Old final forms stopped accruing EXP. Resume from now without awarding dormant time.
   if (initial.isTerminal && current.stage > 0) initial = { ...initial, isTerminal: false, lastTickAt: now }
   if (initial.reserve?.isTerminal && DIGIMON_CATALOG.byId.get(initial.reserve.currentNodeId)?.stage !== 0)
@@ -196,10 +217,11 @@ export const completeLocalEvolution = (
           })()
       : resolveEvolutionBattle(
           {
-            current,
+            current: soloForm(current),
             gauge: state.gauge,
             isTerminal: false,
-            pendingEvolutionTargetId: pending.targetNodeId,
+            pendingEvolutionTargetId:
+              pending.targetNodeId && fusionOnly(pending.targetNodeId) ? null : pending.targetNodeId,
             battleOpponentNodeId: pending.opponentNodeId,
             combatVictories: state.combatVictories ?? 0,
           },
@@ -292,9 +314,6 @@ export const replaceLocalPartner = (
     combatVictories: 0,
     adventureReadyAt: 0,
     events: [{ currentNodeId: nodeId, createdAt }],
-    retiredPartners: [
-      ...(settled.retiredPartners ?? []),
-      { partnerId: settled.partnerId, createdAt: settled.createdAt, retiredAt: createdAt, events: settled.events },
-    ],
+    retiredPartners: [...(settled.retiredPartners ?? []), archivePartner(settled, createdAt)],
   }
 }

@@ -18,6 +18,7 @@ import {
 } from "@jcendal/digital-pet-fields/application/world.ts"
 import { defeatedBossSlot } from "@jcendal/digital-pet-fields/data/bosses.ts"
 import type { WorldVisit } from "@jcendal/digital-pet-fields/domain/world.ts"
+import { regionalObjectives } from "../pet/regional-objectives.ts"
 import { formOf, type WebPartner } from "../pet/web-experience.ts"
 export type CombatVersion = 1 | 2 | 3
 export const isCombatVersion = (version: unknown): version is CombatVersion =>
@@ -84,19 +85,28 @@ export const previewTrip = (
   return describeTrip(partner, visit, slot, combat, proposeRoute(input, random, choice))
 }
 
-export const BOSS_CHANCE = 0.15
+export const BOSS_CHANCE = 0.25
+export const huntSlot = (pet: WebPartner | undefined, region: string) => {
+  if (pet?.routes?.version !== 4 || !pet.routes.target) return
+  const rule = regionalObjectives[pet.currentNodeId + "/" + pet.routes.target]
+  return rule && "region" in rule && rule.region === region ? rule.slot : undefined
+}
 export const drawTrip = (
   partner: WebPartner,
   visit: WorldVisit,
   victories: readonly BossVictory[],
   random: () => number,
+  reserve?: WebPartner,
 ) => {
   if (!isWorldVisit(visit)) throw new Error("Invalid destination")
   const boss = random() < BOSS_CHANCE
   const slots = regionalSlots(visit.regionId, victories)
   const pool = slots.filter((item) => !item.earned)
   const candidates = pool.length ? pool : slots
-  const chosen = candidates[Math.floor(random() * candidates.length)]
+  const rolled = candidates[Math.floor(random() * candidates.length)]
+  const tracked = boss && pool.find((s) => s.slot === huntSlot(partner, visit.regionId))
+  const backup = boss && pool.find((s) => s.slot === huntSlot(reserve, visit.regionId))
+  const chosen = tracked || backup || rolled
   if (!chosen) throw new Error("Invalid boss roll")
   const input = regionInput(partner, visit.regionId, chosen.slot)
   return describeTrip(partner, visit, chosen.slot, 3, expeditionRoute(input, random, boss ? "boss" : "reward"))
