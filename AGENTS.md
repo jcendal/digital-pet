@@ -24,3 +24,7 @@ For web adventure and XP work, start or resume after context compaction with
 the [implementation brief](docs/design/web-adventure/implementation-brief.md)
 and [review log](docs/design/web-adventure/review.md). Reconcile the available
 conversation, current specification and working tree before changing the game.
+
+For the web evolution audit and follow-up changes, start or resume after
+compaction with the [audit brief](docs/design/web-evolution-audit/implementation-brief.md)
+and [current specification](docs/design/web-evolution-audit/spec.md).

@@ -60,7 +60,8 @@
     font-size: var(--ui-type-name);
   }
 }
-:is(.guide .block, .team-member) .identity .portrait {
+:is(.guide .block, .team-member) .identity .portrait,
+.guide .block .fusion-parent {
   color: var(--ask);
   background: var(--tint);
   border: 2px solid var(--line);
@@ -71,6 +72,8 @@
   width: 90%;
   height: 90%;
 }
+.guide .block .fusion-parent::after,
+.guide .block .fusion-parent::before,
 :is(.guide .block, .team-member) .identity .portrait::after,
 :is(.guide .block, .team-member) .identity .portrait::before {
   content: "";
@@ -81,7 +84,68 @@
   border-top: 3px solid var(--blue);
   border-left: 3px solid var(--blue);
 }
+.guide .block .fusion-parent::after,
 :is(.guide .block, .team-member) .identity .portrait::after {
   inset: auto -2px -2px auto;
   transform: rotate(180deg);
+}
+
+:is(.guide .block, .team-member) .symbol.fusion {
+  --sz: 20px;
+}
+[data-theme="color"] .guide .block .cta .symbol.fusion {
+  filter: drop-shadow(0 1px 0 var(--signal));
+}
+
+:is(.guide .detail-name, .team-heading) .classification {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 3px 16px;
+  min-width: 0;
+  overflow: hidden;
+  font-size: 10px;
+  letter-spacing: 1px;
+  line-height: 1.55;
+}
+.guide .detail-name .species {
+  position: relative;
+  min-width: 0;
+  font-size: 9px;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+.guide .detail-name .species::before {
+  content: "";
+  position: absolute;
+  left: -9px;
+  top: calc(50% - 5px);
+  height: 10px;
+  border-left: 2px solid var(--line);
+}
+.team-member .team-heading .classification {
+  flex: 1;
+  min-width: 12px;
+  container: team-attribute / inline-size;
+  font-size: 9px;
+}
+/* Keep the accessible name when the attribute shares a narrow row with wins or fusion. */
+@container team-attribute (max-width: 102px) {
+  .attribute:has(.unknown) span {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+}
+@container team-attribute (max-width: 76px) {
+  .attribute span {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
 }

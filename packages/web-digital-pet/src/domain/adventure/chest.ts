@@ -1,9 +1,12 @@
 import { DIGIMON_CATALOG } from "@jcendal/digital-pet-core/data/catalog.ts"
 import type { DigimonNode } from "@jcendal/digital-pet-core/domain/digimon-node.ts"
+import { FUSIONS, ORIGINAL_FUSIONS } from "@jcendal/digital-pet-core/domain/fusion.ts"
 import { getRegion, getRegionResidents } from "@jcendal/digital-pet-fields/application/world.ts"
 import { REGION_BOSS_IDS } from "@jcendal/digital-pet-fields/data/bosses.ts"
 
 const bosses = new Set(Object.values(REGION_BOSS_IDS).flat())
+const previousResults = new Set<string>(ORIGINAL_FUSIONS.map((pair) => pair.result))
+const fusionResults = new Set<string>(FUSIONS.map((pair) => pair.result))
 const chestRates = {
   easy: { base: 18, cap: 4 },
   medium: { base: 36, cap: 5 },
@@ -16,9 +19,13 @@ export const chestXP = (regionId: string, stage: DigimonNode["stage"]) => {
   return base + (base / 6) * (Math.min(stage, cap) - 1)
 }
 
-export const chestCandidates = (regionId: string, current: DigimonNode, reserveId?: string) => {
+export const chestCandidates = (regionId: string, current: DigimonNode, reserveId?: string, policy: 1 | 2 | 3 = 3) => {
   const eligible = (node: DigimonNode) =>
-    node.stage === current.stage && node.id !== current.id && node.id !== reserveId && !bosses.has(node.id)
+    node.stage === current.stage &&
+    node.id !== current.id &&
+    node.id !== reserveId &&
+    !bosses.has(node.id) &&
+    (policy === 1 || !(policy === 2 ? previousResults : fusionResults).has(node.id))
   const local = getRegionResidents(regionId, DIGIMON_CATALOG).filter(eligible)
   return local.length ? local : DIGIMON_CATALOG.nodes.filter(eligible)
 }

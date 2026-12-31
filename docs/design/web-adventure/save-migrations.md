@@ -1,5 +1,17 @@
 # Web save migration contract
 
+## Database 12 and portable save 8
+
+Regional breeding reuses this unreleased format. Archiving either slot preserves its optional `originEggId`. An archive with an origin requires portable v8. The reader validates the family before retaining it. Existing archives without an origin stay unchanged. No second list of unlocks or separate transaction is necessary. A restored save and its undo slot each determine their own collection from visible form events.
+
+Step 11 → 12 checks and upgrades both partners in both current and rollback saves in one transaction. On import, validate the original file and historical trip receipts before normalizing the same records. The seven retired individual paths to Omegamon and Paildramon are accepted only as historical evidence. For an actual ingredient, replace its marked target with a releasable hold. Also hold a previously completed bar on either Omegamon parent so pending trials and surplus survive. Preserve all progress when clearing an obsolete Paildramon target from Ankylomon, Hudiemon or Submarimon. Never grant a missing Dex entry or fuse automatically. Older device-style battles finish using the filtered web destinations.
+
+## Database 11 and portable save 8
+
+Step 10 → 11 fences incompatible writers. It preserves current and rollback slots. Routes v1 and v2 remain valid through the current form, with v1 promoted to v2 when a new chest clear needs independent evidence. Existing forms without route data keep device requirements until opt-in or form change. Former terminals can explicitly adopt the new exits while retaining mastery. New forms use route policy v3. A hold and a tracked path are mutually exclusive.
+
+The portable reader accepts older files. Export v8 for v3 routes or a fusion hold in either slot. The decoder validates the current target against its own policy and accepts both historical and new transitions within a paused v8 adventure. New chest receipts use pool 3. Pool 2 retains its original six exclusions and unversioned receipts use the original pool. The backend imports this same decoder. Ship the updated reader before clients start uploading v8. See [verification](../web-evolution-audit/implementation.md).
+
 Scope: browser saves, undo, local files, pairing and manual cloud restores. The migration runs on the device. It never schedules a network call or modifies the user's file or S3 object.
 
 ## Audit and decision
@@ -34,7 +46,7 @@ Portable versions 5 and 6 retain their envelopes. Reconstruct the plan from its 
 
 The 6 → 7 step fences incompatible writers. Never infer regional wins from the number of fights. Keep the existing form under its previous policy until a player confirms a route or an evolution commits. Newly created forms start with version 1 route progress. An absent goal preserves automatic selection and an absent progress object preserves old rules. Trainer stars are derived on demand.
 
-Read portable versions 1–4 with the ordered adapter and 5–6 with the journey reader. Write v6 if either slot has route progress. A pair with neither slot converted can still export as v5. Pairing requires both clients to understand the v6 protocol. Validate both slots, the chosen destination, the set of unique region IDs and the subset of winning finales. Reject route data in older envelopes. Keep local undo and the migration snapshot independent.
+Database step 9 → 10 fences old writers and admits existing combat-3 checkpoints. Preserve every recorded win and finale. The first new chest clear switches that form to progress v2, which validates independent win and completion sets. Never infer past chests. Read portable versions 1–4 with the ordered adapter and 5–7 with the journey reader. Write v7 if either slot has route progress. A pair with neither slot converted can still export as v5. Pairing requires both clients to understand the v7 protocol. Validate both slots, chosen destination, egg origin on regional links and unique region IDs. Only progress v1 requires clears to be a subset of wins. Reject v2 records and regional goals in v6 and all route data before v6. Keep local undo and the migration snapshot independent.
 
 ## Acceptance
 
@@ -42,3 +54,7 @@ Read portable versions 1–4 with the ordered adapter and 5–6 with the journey
 - A stage 3 owner at 20,000,000 of 40,000,000 retains 180 of 360. Check both partners and the original snapshot. A large valid local history must survive.
 - Reject future rules on either slot, missing or negative XP, invalid undo and mixed envelopes. Assert unchanged records, including migration snapshots, the undo pair and the old clock.
 - No new storage service, package, app version bump or physical schema bump is necessary. A future incompatible writer must reserve a higher database version and ship compatible readers first.
+
+### Optional fusion provenance in v7
+
+A new fusion event carries `fusionPartner` alongside the result ID and timestamp. The decoder verifies the preceding form and recorded partner against the exact recipe, in both orders. It does not infer a fusion from a species ID. Existing saves require no backfill. The writer retains v7 if the last fusion survives only in a retired history. The pending reveal lives in the existing local presentation record. The team, events and presentation journal commit together.

@@ -1,0 +1,228 @@
+.switch-view,
+.fit-map {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0 12px;
+  height: 34px;
+  white-space: nowrap;
+  flex: none;
+  background: var(--display-blue);
+  color: white;
+  font:
+    bold 13px system-ui,
+    sans-serif;
+  border-radius: 4px;
+}
+.switch-view .symbol {
+  color: var(--signal);
+}
+.switch-view:hover,
+.fit-map:hover {
+  background: var(--console);
+  color: white;
+}
+.fit-map {
+  color: var(--display-blue);
+  background: var(--lcd);
+}
+.fit-map[hidden] {
+  display: none;
+}
+.atlas {
+  position: relative;
+  margin-inline: auto;
+}
+.atlas-stages {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  height: 38px;
+  background: var(--case);
+  color: white;
+  font: 13px var(--pixel);
+}
+.atlas-stages span {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+}
+.atlas-stages small {
+  color: var(--signal);
+}
+.atlas-graph {
+  position: relative;
+}
+.atlas-graph > svg {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  pointer-events: none;
+  fill: none;
+  stroke: var(--wire);
+  stroke-opacity: 0.26;
+  stroke-width: 1.4;
+}
+.atlas-graph .conditional {
+  stroke: #b56b06;
+  stroke-opacity: 0.65;
+}
+.atlas-graph .jump {
+  stroke-dasharray: 5 4;
+}
+.atlas-graph .active {
+  stroke: var(--accent);
+  stroke-opacity: 1;
+  stroke-width: 3;
+}
+.atlas-graph .active.conditional {
+  stroke: #bd6900;
+}
+.atlas-node {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 3px 7px;
+  text-align: left;
+  background: var(--paper);
+  border: 1px solid var(--lcd-edge);
+  border-radius: 4px;
+  box-shadow: 0 2px var(--line);
+  scroll-margin-top: 38px;
+}
+.atlas-node span {
+  display: grid;
+  gap: 1px;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+  font-size: 12px;
+}
+.atlas-node small {
+  font: 10px var(--pixel);
+}
+.atlas-node[data-state],
+.atlas-node:hover {
+  border: 2px solid var(--accent);
+  padding: 2px 6px;
+  background: #d7f5ff;
+}
+.atlas-node[data-state="selected"] {
+  background: var(--console);
+  color: white;
+  border-color: var(--signal);
+  box-shadow: 0 0 0 2px var(--console);
+}
+.atlas-node[data-state="selected"] small {
+  color: var(--signal);
+}
+.atlas-links,
+.atlas-links > div {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+.atlas-links {
+  overflow: auto;
+  scrollbar-width: thin;
+  gap: 14px;
+  font: 12px system-ui;
+}
+.atlas-links strong {
+  font: 13px var(--pixel);
+  color: var(--display-blue);
+}
+.atlas-links button {
+  flex: none;
+  padding: 0 3px;
+  border: 1px solid var(--line);
+  height: 34px;
+  border-radius: 4px;
+}
+.atlas-links .portrait-art {
+  width: 28px;
+  height: 28px;
+}
+.atlas-node[data-state="selected"] .portrait-art {
+  background: var(--lcd);
+  border-radius: 3px;
+}
+@media (max-width: 720px) {
+  .tools nav {
+    display: none;
+  }
+  .switch-view,
+  .fit-map {
+    padding: 0 7px;
+    font-size: 12px;
+  }
+  .tools .mobile {
+    font-size: 0;
+    gap: 0;
+  }
+  .tools .zoom button {
+    width: 29px;
+  }
+  .tools .zoom button:nth-child(2) {
+    width: 44px;
+  }
+}
+
+.overview .atlas-node {
+  background: var(--case-edge);
+  box-shadow: none;
+  border: 0;
+  padding: 0;
+  border-radius: 30px;
+  transform: scale(0.36, 0.6);
+}
+.overview .atlas-node > * {
+  opacity: 0;
+}
+.overview .atlas-stages {
+  height: calc(32px * var(--inverse));
+  font: bold calc(11px * var(--inverse)) system-ui;
+}
+.overview .atlas-stages span {
+  justify-content: center;
+  text-align: center;
+  overflow-wrap: normal;
+}
+.overview .atlas-stages small {
+  display: none;
+}
+.overview .atlas-graph path {
+  stroke-width: calc(0.55px * var(--inverse));
+  stroke-opacity: 0.28;
+}
+.overview .atlas-graph path.active {
+  stroke-width: calc(1.7px * var(--inverse));
+  stroke-opacity: 1;
+}
+.overview .atlas-node[data-state] {
+  background: var(--accent);
+  transform: scale(0.6, 1);
+}
+.overview .atlas-node[aria-current],
+.overview .atlas-node:hover {
+  background: var(--energy);
+  outline: 12px solid var(--console);
+  z-index: 1;
+  transform: scale(0.7, 1.8);
+}
+@media (max-width: 360px) {
+  .overview .atlas-stages {
+    font-size: calc(8px * var(--inverse));
+  }
+  .tools {
+    gap: 5px;
+    padding: 0 6px;
+  }
+  .switch-view,
+  .fit-map {
+    padding: 0 4px;
+  }
+}

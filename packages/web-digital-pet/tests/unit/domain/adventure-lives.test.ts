@@ -1,8 +1,11 @@
 import { expect, it } from "bun:test"
+import { DIGIMON_CATALOG } from "@jcendal/digital-pet-core/data/catalog.ts"
 import { afterFight, initialEffects, takeSupply } from "@jcendal/digital-pet-core/domain/adventure-rewards.ts"
 import { expeditionRoute } from "@jcendal/digital-pet-core/domain/adventure-route.ts"
+import { FUSIONS } from "@jcendal/digital-pet-core/domain/fusion.ts"
 import { DEFAULT_WORLD_VISIT as lake } from "@jcendal/digital-pet-fields/application/world.ts"
-import { chestXP, openChest } from "../../../src/domain/adventure/chest.ts"
+import { REGION_BOSS_IDS } from "@jcendal/digital-pet-fields/data/bosses.ts"
+import { chestCandidates, chestXP, openChest } from "../../../src/domain/adventure/chest.ts"
 import {
   acceptRecruit,
   advanceJourney,
@@ -62,7 +65,7 @@ const restore = (state: TravelState) => {
   const save = backup(state)
   const parsed = parsePortableSave(JSON.parse(JSON.stringify(save)))
   expect(parsed).toEqual(save)
-  if ((parsed.version !== 5 && parsed.version !== 6) || !parsed.principalAdventure) throw new Error("Missing trip")
+  if (!("principalAdventure" in parsed) || !parsed.principalAdventure) throw new Error("Missing trip")
   return run({ partner: parsed.state, trip: parsed.principalAdventure, victories: [] }, { kind: "resume" })
 }
 
@@ -266,4 +269,70 @@ it("commits a same-stage chest offer once, allows either slot and protects a bus
   expect(declined.trip.phase.kind).toBe("summary")
   expect(declined.partner).toEqual(offer.partner)
   expect(acceptRecruit(owner, declined.trip, phase.id, "reserve", "new", now)).toBeNull()
+})
+
+it("keeps every reviewed fusion out of both chest pools without blocking other device references", () => {
+  const blocked = new Set<string>()
+  for (const pair of FUSIONS) {
+    const target = node(pair.result)
+    for (const id of pair.parents) expect(node(id).stage).toBeLessThan(target.stage)
+    blocked.add(target.id)
+  }
+  const offered = new Set<string>()
+  const old = new Set<string>()
+  for (const region of Object.keys(REGION_BOSS_IDS)) {
+    for (const current of DIGIMON_CATALOG.nodes) {
+      if (!current.stage) continue
+      for (const candidate of chestCandidates(region, current)) offered.add(candidate.id)
+      for (const candidate of chestCandidates(region, current, undefined, 1)) old.add(candidate.id)
+    }
+  }
+  for (const recipe of FUSIONS) for (const id of recipe.parents) expect(offered.has(id)).toBe(true)
+  expect([...blocked].filter((id) => offered.has(id))).toEqual([])
+  expect([...old].filter((id) => !offered.has(id) && !blocked.has(id))).toEqual([])
+  expect(old.has("7-033")).toBe(true)
+  expect(offered.has("7-020")).toBe(true)
+})
+
+it("a chest clears the opening form before XP or recruitment, even at a held threshold", () => {
+  const trip = toFinal(start(0, 0.75))
+  const opener = {
+    ...trip.partner,
+    routes: { ...freshRoutes(), target: "7-041", care: 8, wins: ["gear-savannah"], finales: ["gear-savannah"] },
+    xp: {
+      ...trip.partner.xp,
+      gauge: 360,
+      excess: 11,
+      completion: { source: "adventure" as const, trial: "none" as const },
+    },
+  }
+  const initial = { ...trip, partner: opener }
+  for (const seed of [0, 0xffffffff]) {
+    const result = select(initial, 0, seed)
+    const gain = seed ? 0 : chestXP(lake.regionId, 3)
+    expect(result.victories).toEqual([])
+    expect(result.trip.history.at(-1)).toMatchObject({ applied: gain, star: false, offer: Boolean(seed) })
+    expect(result.partner).toMatchObject({ currentNodeId: "7-041", xp: { gauge: 11 + gain }, routes: freshRoutes() })
+    const reveal = ack(result)
+    const phase = reveal.trip.phase
+    if (phase.kind !== "reveal") throw new Error("Missing evolution")
+    const next = run(reveal, { kind: "ack", id: phase.id })
+    expect(next.trip.phase.kind).toBe(seed ? "offer" : "summary")
+    if (next.trip.phase.kind !== "offer") continue
+    const owner = {
+      ...next.partner,
+      worldVisit: lake,
+      teamRevision: 0,
+      bossVictories: [],
+      retiredPartners: [],
+      socialCredits: [],
+    }
+    expect(node(next.trip.phase.nodeId).stage).toBe(3)
+    const accepted = acceptRecruit(owner, next.trip, next.trip.phase.id, "reserve", "recruit", now)
+    expect(accepted?.reserve?.partner).toMatchObject({ currentNodeId: next.trip.phase.nodeId, routes: freshRoutes() })
+    expect(accepted?.currentNodeId).toBe("7-041")
+    expect(
+      advanceJourney(result, initial.trip, { kind: "choose", option: 0, price: null }, now, Math.random),
+    ).toBeNull()
+  }
 })

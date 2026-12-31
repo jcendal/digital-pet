@@ -24,11 +24,14 @@ import { tacticsFor } from "@jcendal/digital-pet-core/domain/adventure-tactics.t
 import type { BossVictory } from "@jcendal/digital-pet-core/domain/boss-victory.ts"
 import { type BattleOutcome, type BattlePlan, planCombat } from "@jcendal/digital-pet-core/domain/combat.ts"
 import { type FormChange, spendableXP } from "@jcendal/digital-pet-core/domain/experience.ts"
+import { fusionOnly } from "@jcendal/digital-pet-core/domain/fusion.ts"
 import type { TeamSlot } from "@jcendal/digital-pet-core/domain/partner-team.ts"
 import { defeatedBossSlot } from "@jcendal/digital-pet-fields/data/bosses.ts"
 import type { WorldVisit } from "@jcendal/digital-pet-fields/domain/world.ts"
 import { freshRoutes } from "../pet/evolution-routes.ts"
 import type { JourneyOwner } from "../pet/experience-upgrade.ts"
+import { archivePartner } from "../pet/progress.ts"
+import type { RegionOrigin } from "../pet/regional-badges.ts"
 import { applyPartnerAction, formOf, tickPartner, WEB_EXPERIENCE, type WebPartner } from "../pet/web-experience.ts"
 import { chestCandidates, openChest } from "./chest.ts"
 import { type CombatVersion, interactive, isCombatVersion, journeyOdds, type TripPreview } from "./preview.ts"
@@ -71,6 +74,7 @@ export type StopReceipt = Readonly<{
   boostUsed: boolean
   star: boolean
   chestRecruit?: string
+  chestPool?: { version: 2 | 3; reserveId?: string }
   offer: boolean
 }>
 export type Journey = Readonly<{
@@ -90,12 +94,19 @@ export type Journey = Readonly<{
   departureNodeId: string
   spentGoals: number
   effects: TripEffects
-  care?: readonly { beforeStep: number; beforeReceipt?: number; spentGoals: number; changes: readonly FormChange[] }[]
+  care?: readonly {
+    beforeStep: number
+    beforeReceipt?: number
+    retryTarget?: string
+    spentGoals: number
+    changes: readonly FormChange[]
+  }[]
   history: readonly StopReceipt[]
 }>
 export type TravelState = Readonly<{
   partner: WebPartner
   reserveNodeId?: string
+  badges?: Set<RegionOrigin>
   trip: Journey
   victories: readonly BossVictory[]
 }>
@@ -239,11 +250,18 @@ const settle = (
     option.role === "boss" &&
     outcome === "player" &&
     !defeatedBossSlot(trip.visit.regionId, trip.slot, state.victories)
-  const offer = Boolean(chest?.recruit) || (outcome === "player" && random() < ADVENTURE_POLICY.recruitmentChance)
+  const offer =
+    Boolean(chest?.recruit) ||
+    (outcome === "player" &&
+      option.kind === "fight" &&
+      !fusionOnly(option.nodeId) &&
+      random() < ADVENTURE_POLICY.recruitmentChance)
   const action =
-    delta <= 0
-      ? { kind: "penalty" as const, amount: Math.abs(delta) }
-      : { kind: battle ? ("adventure" as const) : ("data" as const), amount: delta }
+    chest && trip.combat === 3
+      ? { kind: "chest" as const, amount: delta, region: trip.visit.regionId }
+      : delta <= 0
+        ? { kind: "penalty" as const, amount: Math.abs(delta) }
+        : { kind: battle ? ("adventure" as const) : ("data" as const), amount: delta }
   const victories =
     star && option.kind === "fight"
       ? [
@@ -258,7 +276,7 @@ const settle = (
           victory: { region: trip.visit.regionId, final: option.role === "boss" || option.role === "guardian" },
         }
       : action
-  const result = applyPartnerAction(partner, partner, award, now, random, victories)
+  const result = applyPartnerAction(partner, partner, award, now, random, victories, state.badges)
   if (!result) throw new Error("Invalid settlement")
   let step = progress === "advance" ? trip.step + 1 : trip.step
   while (trip.plan.stops[step]?.kind === "view") step++
@@ -280,7 +298,12 @@ const settle = (
     shieldUsed: resolved?.consumedShield ?? false,
     boostUsed: Boolean(battle && trip.effects.boostRemaining),
     star,
-    ...(chest?.recruit ? { chestRecruit: chest.recruit } : {}),
+    ...(chest?.recruit
+      ? {
+          chestRecruit: chest.recruit,
+          chestPool: { version: 3 as const, ...(state.reserveNodeId ? { reserveId: state.reserveNodeId } : {}) },
+        }
+      : {}),
     offer,
   }
   return {
@@ -328,13 +351,20 @@ export const reserveUnavailable = (owner: JourneyOwner) => {
 
 const validRecruit = (owner: JourneyOwner, trip: Journey, last: StopReceipt, nodeId: string) => {
   if (last.option.kind === "fight") return last.outcome === "player" && last.option.nodeId === nodeId
+  // The clear itself can evolve the opener before placement. Old offers used the original pool.
+  const opener = DIGIMON_CATALOG.byId.get(last.nodeId)
+  const reserveId = owner.reserve?.partner.currentNodeId
   return (
+    !!opener &&
+    (last.changes.at(-1)?.to ?? last.nodeId) === owner.currentNodeId &&
+    (!last.chestPool ||
+      ((last.chestPool.version === 2 || last.chestPool.version === 3) && last.chestPool.reserveId === reserveId)) &&
     trip.combat === 3 &&
     last.option.kind === "reward" &&
     last.chestRecruit === nodeId &&
     last.applied === 0 &&
     trip.step === trip.plan.stops.length &&
-    chestCandidates(trip.visit.regionId, formOf(owner), owner.reserve?.partner.currentNodeId).some(
+    chestCandidates(trip.visit.regionId, opener, reserveId, last.chestPool?.version ?? 1).some(
       (node) => node.id === nodeId,
     )
   )
@@ -390,14 +420,10 @@ export const acceptRecruit = (
     retiredPartners: previous
       ? [
           ...owner.retiredPartners,
-          {
-            partnerId: previous.partnerId,
-            events: previous.events,
-            createdAt: previous.createdAt,
-            retiredAt: new Date(
-              Math.max(now, Date.parse(previous.events.at(-1)?.createdAt ?? previous.createdAt)),
-            ).toISOString(),
-          },
+          archivePartner(
+            previous,
+            new Date(Math.max(now, Date.parse(previous.events.at(-1)?.createdAt ?? previous.createdAt))).toISOString(),
+          ),
         ]
       : owner.retiredPartners,
   }

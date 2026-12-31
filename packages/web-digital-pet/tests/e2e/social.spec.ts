@@ -160,6 +160,7 @@ test("real social storage and transport: invitation, friendship, renaming, ratio
     await alice.locator("#profile-button").click()
     await expect.poll(() => alice.locator(".social-scroll").evaluate((element) => element.scrollTop)).toBe(0)
     await expect(alice.locator("#social-profile-companion .social-portrait")).toBeInViewport()
+    await expect(alice.locator("#regional-badges li")).toHaveCount(9)
     expect(errors).toEqual([])
     expect(largeResultReads).toBe(0)
     expect(network.transport.chunkedResponses).toBeGreaterThan(0)

@@ -119,7 +119,7 @@ it("P04 rejects forged journeys, mixed units, leaked context and over-limit snap
     }
     archive.partnerId = "é" + archive.partnerId.slice(2)
     expect(size()).toBe(limit)
-    expect(parsePortableSave(archived, limit).version).toBe(6)
+    expect(parsePortableSave(archived, limit).version).toBe(8)
     archive.partnerId += "x"
     expect(size()).toBe(limit + 1)
     expect(() => parsePortableSave(archived, limit)).toThrow()

@@ -24,7 +24,7 @@ export const checkLegacyTrip = (trip: unknown) => {
   if ("rules" in trip) invalid()
 }
 
-const checkPartner = (slot: Fields, journey: boolean) => {
+const checkPartner = (slot: Fields, journey: boolean, historical: boolean) => {
   checkRules(slot)
   const node = typeof slot.currentNodeId === "string" && DIGIMON_CATALOG.byId.get(slot.currentNodeId)
   if (
@@ -37,7 +37,14 @@ const checkPartner = (slot: Fields, journey: boolean) => {
     !Number.isFinite(Date.parse(slot.createdAt)) ||
     (slot.adventureReadyAt !== undefined && !natural(slot.adventureReadyAt)) ||
     "webXP" in slot ||
-    ("routes" in slot && (!journey || !validRoutes(slot.routes, node))) ||
+    ("routes" in slot &&
+      (!journey ||
+        !validRoutes(
+          slot.routes,
+          node,
+          typeof slot.originEggId === "string" ? slot.originEggId : undefined,
+          historical,
+        ))) ||
     journey !== (slot.rules === 2)
   )
     return invalid()
@@ -74,10 +81,10 @@ const checkPartner = (slot: Fields, journey: boolean) => {
 
 // On-device records can contain pending trials and histories larger than an export.
 // Inspect progress without projecting the record through the portable decoder.
-export const checkSavedProgress = (owner: unknown) => {
+export const checkSavedProgress = (owner: unknown, historical = false) => {
   if (!record(owner)) return invalid()
   const journey = owner.rules === 2
-  checkPartner(owner, journey)
+  checkPartner(owner, journey, historical)
   if (owner.experienceLevel !== undefined && !isExperienceLevel(owner.experienceLevel)) invalid()
   const reserve = owner.reserve
   if (reserve === undefined) return
@@ -100,5 +107,5 @@ export const checkSavedProgress = (owner: unknown) => {
   }
   const partner = journey ? reserve.partner : reserve
   if (!record(partner) || partner.partnerId === owner.partnerId) return invalid()
-  checkPartner(partner, journey)
+  checkPartner(partner, journey, historical)
 }

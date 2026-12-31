@@ -5,7 +5,7 @@ export const REVEAL_FRAME = 36
 export const EVOLUTION_FRAMES = 60
 export const REVEAL_SIZE = 96
 
-const palettes = {
+export const evolutionPalettes = {
   lcd: ["#bac79c", "#a7ba8a", "#879f72", "#627e59", "#364d30", "#26351e", "#deebbb"],
   color: ["#0c1937", "#103058", "#19598a", "#218cc5", "#53eff7", "#ffce46", "#fff7dc"],
 } as const
@@ -18,7 +18,7 @@ export const evolutionPixels = (
 ): readonly string[] => {
   const t = Math.max(0, Math.min(EVOLUTION_FRAMES - 1, Math.floor(tick)))
   const lcd = theme === "lcd"
-  const pal = palettes[theme]
+  const pal = evolutionPalettes[theme]
   const buf = Array<string>(REVEAL_SIZE * REVEAL_SIZE).fill(pal[0])
   const dot = (x: number, y: number, n: number) => {
     x = Math.round(x)

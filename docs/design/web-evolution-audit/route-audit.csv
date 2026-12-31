@@ -1,0 +1,1510 @@
+﻿id_origen,origen,etapa,id_destino,destino,etapa_destino,web_local,propuesta,sorteo_local_sin_marcar,sorteo_propuesto_sin_marcar,decisión,salto
+1-001,Algomon,1,2-001,Algomon,2,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+1-002,Botamon,1,2-013,Koromon,2,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+1-002,Botamon,1,2-021,Tokomon,2,,XP,,"Sí, al cumplir",Añadir,0
+1-002,Botamon,1,2-026,Wanyamon,2,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+1-003,Chicomon,1,2-006,Chibimon,2,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+1-004,Choromon,1,2-011,Capromon,2,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+1-005,Cocomon,1,2-012,Chocomon,2,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+1-006,Cotsucomon,1,2-010,Kakkinmon,2,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+1-007,Dodomon,1,2-007,Dorimon,2,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+1-008,Fufumon,1,2-014,Kyokyomon,2,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+1-009,Kiimon,1,2-027,Yarmon,2,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+1-010,Ketomon,1,2-009,Hopmon,2,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+1-011,Kuramon,1,2-017,Pagumon,2,,XP,,"Sí, al cumplir",Añadir,0
+1-011,Kuramon,1,2-023,Tsumemon,2,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+1-012,Mokumon,1,2-005,PetiMeramon,2,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+1-012,Mokumon,1,2-037,Sunmon,2,,XP,,"Sí, al cumplir",Añadir,0
+1-013,Nyokimon,1,2-003,Budmon,2,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+1-013,Nyokimon,1,2-028,Pyocomon,2,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+1-014,Bubbmon,1,2-015,Mochimon,2,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+1-014,Bubbmon,1,2-028,Pyocomon,2,,XP,,"Sí, al cumplir",Añadir,0
+1-015,Petitmon,1,2-002,Babydmon,2,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+1-016,Pitchmon,1,2-004,Pukamon,2,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+1-016,Pitchmon,1,2-025,Upamon,2,,Pendiente de definir,,Pendiente,Añadir,0
+1-017,Poyomon,1,2-021,Tokomon,2,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+1-018,Punimon,1,2-016,Nyaromon,2,,XP,,"Sí, al cumplir",Añadir,0
+1-018,Punimon,1,2-024,Tunomon,2,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+1-019,Pururumon,1,2-018,Poromon,2,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+1-020,Puttimon,1,2-022,Tokomon X,2,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+1-021,Sakumon,1,2-019,Sakuttomon,2,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+1-022,Tsubumon,1,2-025,Upamon,2,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+1-023,Yukimibotamon,1,2-016,Nyaromon,2,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+1-023,Yukimibotamon,1,2-032,Hiyarimon,2,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+1-023,Yukimibotamon,1,2-034,Moonmon,2,,Pendiente de definir,,Pendiente,Añadir,0
+1-024,Yuramon,1,2-003,Budmon,2,,XP,,"Sí, al cumplir",Añadir,0
+1-024,Yuramon,1,2-020,Tanemon,2,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+1-025,Zerimon,1,2-008,Gummymon,2,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+1-026,Zurumon,1,2-017,Pagumon,2,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+1-027,Chibickmon,1,2-035,Pickmon,2,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+1-028,Dokimon,1,2-029,Bibimon,2,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+1-029,Jyarimon,1,2-030,Gigimon,2,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+1-030,Relemon,1,2-036,Pokomon,2,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+1-031,Sunamon,1,2-031,Goromon,2,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+2-001,Algomon,2,3-005,Algomon,3,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+2-001,Algomon,2,3-027,Ghostmon,3,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+2-001,Algomon,2,3-045,Labramon,3,XP,Pendiente de definir,"Sí, al cumplir",Pendiente,Revisar requisito,0
+2-002,Babydmon,2,3-003,Agumon Hakase,3,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+2-002,Babydmon,2,3-016,Dracomon,3,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+2-002,Babydmon,2,3-036,Hackmon,3,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+2-002,Babydmon,2,3-051,Monodramon,3,Huevo de origen · dragon,Huevo de origen · dragon,Excluida aun cumpliendo,"Sí, al cumplir",Cambiar sorteo,0
+2-003,Budmon,2,3-046,Lalamon,3,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+2-003,Budmon,2,3-053,Mushmon,3,,XP,,"Sí, al cumplir",Añadir,0
+2-003,Budmon,2,3-077,ToyAgumon,3,,XP,,"Sí, al cumplir",Añadir,0
+2-004,Pukamon,2,3-012,Coronamon,3,XP,,"Sí, al cumplir",,Retirar,0
+2-004,Pukamon,2,3-013,Ganimon,3,XP,,"Sí, al cumplir",,Retirar,0
+2-004,Pukamon,2,3-029,Gomamon,3,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+2-004,Pukamon,2,3-030,Gomamon X,3,,Pendiente de definir,,Pendiente,Añadir,0
+2-004,Pukamon,2,3-050,Lunamon,3,XP,,"Sí, al cumplir",,Retirar,0
+2-004,Pukamon,2,3-065,Sangomon,3,XP,,"Sí, al cumplir",,Retirar,0
+2-004,Pukamon,2,3-069,Swimmon,3,Huevo de origen · aquatic,Huevo de origen · aquatic,Excluida aun cumpliendo,"Sí, al cumplir",Cambiar sorteo,0
+2-004,Pukamon,2,3-070,Shakomon,3,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+2-005,PetiMeramon,2,3-011,Candmon,3,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+2-005,PetiMeramon,2,3-014,PicoDevimon,3,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+2-005,PetiMeramon,2,3-027,Ghostmon,3,Huevo de origen · nightmare,Huevo de origen · nightmare,Excluida aun cumpliendo,"Sí, al cumplir",Cambiar sorteo,0
+2-005,PetiMeramon,2,3-031,Gottsumon,3,XP,,"Sí, al cumplir",,Retirar,0
+2-005,PetiMeramon,2,3-072,Bakumon,3,XP,,"Sí, al cumplir",,Retirar,0
+2-005,PetiMeramon,2,3-079,Vorvomon,3,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+2-006,Chibimon,2,3-078,V-mon,3,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+2-007,Dorimon,2,3-015,DORUmon,3,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+2-007,Dorimon,2,3-082,Agumon (Black),3,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+2-008,Gummymon,2,3-015,DORUmon,3,XP,,"Sí, al cumplir",,Retirar,0
+2-008,Gummymon,2,3-057,Palmon X,3,XP,Pendiente de definir,"Sí, al cumplir",Pendiente,Revisar requisito,0
+2-008,Gummymon,2,3-074,Terriermon,3,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+2-008,Gummymon,2,3-075,Terriermon X,3,XP,Pendiente de definir,"Sí, al cumplir",Pendiente,Revisar requisito,0
+2-009,Hopmon,2,3-039,Jazamon,3,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+2-009,Hopmon,2,3-040,Junkmon,3,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+2-009,Hopmon,2,3-051,Monodramon,3,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+2-010,Kakkinmon,2,3-049,Ludomon,3,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+2-011,Capromon,2,3-033,Hagurumon,3,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+2-011,Capromon,2,3-037,Impmon,3,XP,,"Sí, al cumplir",,Retirar,0
+2-011,Capromon,2,3-040,Junkmon,3,Huevo de origen · machine,Huevo de origen · machine,Excluida aun cumpliendo,"Sí, al cumplir",Cambiar sorteo,0
+2-011,Capromon,2,3-042,Kokuwamon,3,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+2-011,Capromon,2,3-043,Kokuwamon X,3,,Pendiente de definir,,Pendiente,Añadir,0
+2-011,Capromon,2,3-059,Phascomon,3,XP,,"Sí, al cumplir",,Retirar,0
+2-011,Capromon,2,3-077,ToyAgumon,3,XP,,"Sí, al cumplir",,Retirar,0
+2-012,Chocomon,2,3-047,Lopmon,3,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+2-012,Chocomon,2,3-048,Lopmon X,3,XP,Pendiente de definir,"Sí, al cumplir",Pendiente,Revisar requisito,0
+2-012,Chocomon,2,3-062,Ryudamon,3,XP,,"Sí, al cumplir",,Retirar,0
+2-012,Chocomon,2,3-071,Shakomon X,3,XP,Pendiente de definir,"Sí, al cumplir",Pendiente,Revisar requisito,0
+2-013,Koromon,2,3-001,Agumon,3,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+2-013,Koromon,2,3-007,Betamon,3,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+2-013,Koromon,2,3-010,BushiAgumon,3,XP,Pendiente de definir,"Sí, al cumplir",Pendiente,Revisar requisito,0
+2-013,Koromon,2,3-032,Guilmon,3,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+2-013,Koromon,2,3-082,Agumon (Black),3,XP,,"Sí, al cumplir",,Retirar,0
+2-014,Kyokyomon,2,3-062,Ryudamon,3,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+2-015,Mochimon,2,3-031,Gottsumon,3,XP,,"Sí, al cumplir",,Retirar,0
+2-015,Mochimon,2,3-046,Lalamon,3,XP,,"Sí, al cumplir",,Retirar,0
+2-015,Mochimon,2,3-054,Otamamon,3,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+2-015,Mochimon,2,3-055,Otamamon X,3,,Pendiente de definir,,Pendiente,Añadir,0
+2-015,Mochimon,2,3-073,Tentomon,3,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+2-015,Mochimon,2,3-080,Wormmon,3,Huevo de origen · jungle,Huevo de origen · jungle,Excluida aun cumpliendo,"Sí, al cumplir",Cambiar sorteo,0
+2-016,Nyaromon,2,3-001,Agumon,3,XP,,"Sí, al cumplir",,Retirar,0
+2-016,Nyaromon,2,3-022,Gabumon,3,XP,,"Sí, al cumplir",,Retirar,0
+2-016,Nyaromon,2,3-050,Lunamon,3,,XP,,"Sí, al cumplir",Añadir,0
+2-016,Nyaromon,2,3-063,Plotmon,3,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+2-016,Nyaromon,2,3-064,Plotmon X,3,,Pendiente de definir,,Pendiente,Añadir,0
+2-016,Nyaromon,2,3-072,Bakumon,3,,XP,,"Sí, al cumplir",Añadir,0
+2-017,Pagumon,2,3-026,Gazimon,3,XP,,"Sí, al cumplir",,Retirar,0
+2-017,Pagumon,2,3-027,Ghostmon,3,XP,,"Sí, al cumplir",,Retirar,0
+2-017,Pagumon,2,3-028,Gizamon,3,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+2-017,Pagumon,2,3-031,Gottsumon,3,,XP,,"Sí, al cumplir",Añadir,0
+2-017,Pagumon,2,3-054,Otamamon,3,,XP,,"Sí, al cumplir",Añadir,0
+2-018,Poromon,2,3-020,Falcomon,3,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+2-018,Poromon,2,3-025,Tailmon,3,XP,Pendiente de definir,"Sí, al cumplir",Pendiente,Revisar requisito,0
+2-018,Poromon,2,3-034,Hawkmon,3,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+2-018,Poromon,2,3-060,Pomumon,3,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+2-018,Poromon,2,3-076,Tinkermon,3,XP,,"Sí, al cumplir",,Retirar,0
+2-018,Poromon,2,3-080,Wormmon,3,XP,,"Sí, al cumplir",,Retirar,0
+2-019,Sakuttomon,2,3-036,Hackmon,3,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+2-019,Sakuttomon,2,3-062,Ryudamon,3,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+2-019,Sakuttomon,2,3-081,Zubamon,3,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+2-020,Tanemon,2,3-008,Piyomon,3,XP,,"Sí, al cumplir",,Retirar,0
+2-020,Tanemon,2,3-034,Hawkmon,3,Huevo de origen · forest,Huevo de origen · forest,Excluida aun cumpliendo,"Sí, al cumplir",Cambiar sorteo,0
+2-020,Tanemon,2,3-056,Palmon,3,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+2-020,Tanemon,2,3-060,Pomumon,3,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+2-020,Tanemon,2,3-076,Tinkermon,3,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+2-021,Tokomon,2,3-013,Ganimon,3,,XP,,"Sí, al cumplir",Añadir,0
+2-021,Tokomon,2,3-032,Guilmon,3,XP,,"Sí, al cumplir",,Retirar,0
+2-021,Tokomon,2,3-044,Kunemon,3,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+2-021,Tokomon,2,3-058,Patamon,3,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+2-021,Tokomon,2,3-066,Shoutmon,3,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+2-022,Tokomon X,2,3-004,Agumon X,3,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+2-022,Tokomon X,2,3-017,Dracomon X,3,,1 victoria de aventura con XP,,"Sí, al cumplir",Añadir,0
+2-022,Tokomon X,2,3-023,Gabumon X,3,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+2-022,Tokomon X,2,3-035,Herissmon,3,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+2-022,Tokomon X,2,3-061,Renamon X,3,,3 cuidados,,"Sí, al cumplir",Añadir,0
+2-022,Tokomon X,2,3-067,Sistermon Blanc,3,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+2-023,Tsumemon,2,3-002,Agumon (Black) X,3,,Pendiente de definir,,Pendiente,Añadir,0
+2-023,Tsumemon,2,3-026,Gazimon,3,Huevo de origen · mystery,Huevo de origen · mystery,Excluida aun cumpliendo,"Sí, al cumplir",Cambiar sorteo,0
+2-023,Tsumemon,2,3-041,Keramon X,3,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+2-023,Tsumemon,2,3-082,Agumon (Black),3,,XP,,"Sí, al cumplir",Añadir,0
+2-024,Tunomon,2,3-019,Elecmon,3,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+2-024,Tunomon,2,3-022,Gabumon,3,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+2-024,Tunomon,2,3-047,Lopmon,3,Huevo de origen · savannah,Huevo de origen · savannah,Excluida aun cumpliendo,"Sí, al cumplir",Cambiar sorteo,0
+2-024,Tunomon,2,3-078,V-mon,3,,XP,,"Sí, al cumplir",Añadir,0
+2-025,Upamon,2,3-006,Armadimon,3,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+2-025,Upamon,2,3-028,Gizamon,3,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+2-025,Upamon,2,3-058,Patamon,3,XP,,"Sí, al cumplir",,Retirar,0
+2-025,Upamon,2,3-065,Sangomon,3,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+2-025,Upamon,2,3-069,Swimmon,3,XP,,"Sí, al cumplir",,Retirar,0
+2-025,Upamon,2,3-078,V-mon,3,XP,,"Sí, al cumplir",,Retirar,0
+2-026,Wanyamon,2,3-012,Coronamon,3,XP,,"Sí, al cumplir",,Retirar,0
+2-026,Wanyamon,2,3-024,Gaomon,3,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+2-026,Wanyamon,2,3-028,Gizamon,3,XP,,"Sí, al cumplir",,Retirar,0
+2-026,Wanyamon,2,3-050,Lunamon,3,XP,,"Sí, al cumplir",,Retirar,0
+2-026,Wanyamon,2,3-052,Morphomon,3,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+2-026,Wanyamon,2,3-059,Phascomon,3,,XP,,"Sí, al cumplir",Añadir,0
+2-026,Wanyamon,2,3-068,Sunarizamon,3,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+2-027,Yarmon,2,3-002,Agumon (Black) X,3,XP,,"Sí, al cumplir",,Retirar,0
+2-027,Yarmon,2,3-015,DORUmon,3,,XP,,"Sí, al cumplir",Añadir,0
+2-027,Yarmon,2,3-030,Gomamon X,3,XP,,"Sí, al cumplir",,Retirar,0
+2-027,Yarmon,2,3-037,Impmon,3,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+2-027,Yarmon,2,3-038,Impmon X,3,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+2-027,Yarmon,2,3-043,Kokuwamon X,3,XP,,"Sí, al cumplir",,Retirar,0
+2-027,Yarmon,2,3-055,Otamamon X,3,XP,,"Sí, al cumplir",,Retirar,0
+2-027,Yarmon,2,3-064,Plotmon X,3,XP,,"Sí, al cumplir",,Retirar,0
+2-027,Yarmon,2,3-083,Dracumon,3,Huevo de origen · dark,Huevo de origen · dark,Excluida aun cumpliendo,"Sí, al cumplir",Cambiar sorteo,0
+2-028,Pyocomon,2,3-008,Piyomon,3,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+2-028,Pyocomon,2,3-021,Floramon,3,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+2-028,Pyocomon,2,3-044,Kunemon,3,,XP,,"Sí, al cumplir",Añadir,0
+2-028,Pyocomon,2,3-053,Mushmon,3,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+2-028,Pyocomon,2,3-056,Palmon,3,XP,,"Sí, al cumplir",,Retirar,0
+2-029,Bibimon,2,3-084,Pulsemon,3,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+2-030,Gigimon,2,3-032,Guilmon,3,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+2-031,Goromon,2,3-068,Sunarizamon,3,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+2-032,Hiyarimon,2,3-009,Blucomon,3,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+2-033,Minomon,2,3-080,Wormmon,3,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+2-034,Moonmon,2,3-050,Lunamon,3,,XP,,"Sí, al cumplir",Añadir,0
+2-035,Pickmon,2,3-066,Shoutmon,3,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+2-036,Pokomon,2,3-085,Renamon,3,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+2-037,Sunmon,2,3-012,Coronamon,3,,XP,,"Sí, al cumplir",Añadir,0
+3-001,Agumon,3,4-004,Angemon,4,XP,,"Sí, al cumplir",,Retirar,0
+3-001,Agumon,3,4-008,Algomon,4,XP,,"Sí, al cumplir",,Retirar,0
+3-001,Agumon,3,4-017,Coelamon,4,XP,,"Sí, al cumplir",,Retirar,0
+3-001,Agumon,3,4-023,DarkTyranomon,4,XP,,"Sí, al cumplir",,Retirar,0
+3-001,Agumon,3,4-028,Devimon,4,XP,,"Sí, al cumplir",,Retirar,0
+3-001,Agumon,3,4-046,Garurumon,4,XP,,"Sí, al cumplir",,Retirar,0
+3-001,Agumon,3,4-050,GeoGreymon,4,,XP,,"Sí, al cumplir",Añadir,0
+3-001,Agumon,3,4-054,Greymon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-001,Agumon,3,4-070,Leomon,4,XP,,"Sí, al cumplir",,Retirar,0
+3-001,Agumon,3,4-079,Meramon,4,XP,,"Sí, al cumplir",,Retirar,0
+3-001,Agumon,3,4-084,Monochromon,4,XP,,"Sí, al cumplir",,Retirar,0
+3-001,Agumon,3,4-087,Igamon,4,XP,,"Sí, al cumplir",,Retirar,0
+3-001,Agumon,3,4-088,Numemon,4,XP,,"Sí, al cumplir",,Retirar,0
+3-001,Agumon,3,4-091,Orgemon,4,XP,,"Sí, al cumplir",,Retirar,0
+3-001,Agumon,3,4-135,Tyranomon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-001,Agumon,3,5-016,Vritramon,5,XP,,"Sí, al cumplir",,Retirar,1
+3-001,Agumon,3,7-041,Agumon (Bond of Bravery),7,8 cuidados y terminar en 2 regiones,8 cuidados y terminar en 2 regiones,"Sí, al cumplir","Sí, al cumplir",Conservar,1
+3-002,Agumon (Black) X,3,4-003,Allomon X,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-002,Agumon (Black) X,3,4-024,DarkTyranomon X,4,,XP,,"Sí, al cumplir",Añadir,0
+3-002,Agumon (Black) X,3,4-067,Kuwagamon X,4,XP,,"Sí, al cumplir",,Retirar,0
+3-003,Agumon Hakase,3,4-019,Coredramon (Green),4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-003,Agumon Hakase,3,4-027,Devidramon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-004,Agumon X,3,4-021,Damemon,4,XP,,"Sí, al cumplir",,Retirar,0
+3-004,Agumon X,3,4-054,Greymon,4,,XP,,"Sí, al cumplir",Añadir,0
+3-004,Agumon X,3,4-126,Tobucatmon,4,XP,,"Sí, al cumplir",,Retirar,0
+3-004,Agumon X,3,4-136,Tyranomon X,4,,XP,,"Sí, al cumplir",Añadir,0
+3-005,Algomon,3,4-008,Algomon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-005,Algomon,3,4-028,Devimon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-005,Algomon,3,4-083,Mojyamon,4,XP,,"Sí, al cumplir",,Retirar,0
+3-006,Armadimon,3,4-005,Ankylomon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-006,Armadimon,3,4-111,Shellmon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-006,Armadimon,3,4-118,Submarimon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-007,Betamon,3,4-002,Airdramon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-007,Betamon,3,4-028,Devimon,4,XP,,"Sí, al cumplir",,Retirar,0
+3-007,Betamon,3,4-034,Drimogemon,4,,Pendiente de definir,,Pendiente,Añadir,0
+3-007,Betamon,3,4-079,Meramon,4,XP,,"Sí, al cumplir",,Retirar,0
+3-007,Betamon,3,4-088,Numemon,4,XP,Pendiente de definir,"Sí, al cumplir",Pendiente,Revisar requisito,0
+3-007,Betamon,3,4-107,Seadramon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-008,Piyomon,3,4-014,Birdramon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-008,Piyomon,3,4-063,Kiwimon,4,XP,,"Sí, al cumplir",,Retirar,0
+3-008,Piyomon,3,4-064,Cockatrimon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-008,Piyomon,3,4-066,Kuwagamon,4,XP,,"Sí, al cumplir",,Retirar,0
+3-008,Piyomon,3,4-070,Leomon,4,XP,,"Sí, al cumplir",,Retirar,0
+3-008,Piyomon,3,4-084,Monochromon,4,XP,,"Sí, al cumplir",,Retirar,0
+3-008,Piyomon,3,4-085,Nanimon,4,XP,,"Sí, al cumplir",,Retirar,0
+3-008,Piyomon,3,4-096,Peckmon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-008,Piyomon,3,4-102,RedVegimon,4,XP,,"Sí, al cumplir",,Retirar,0
+3-008,Piyomon,3,4-127,Togemon,4,XP,,"Sí, al cumplir",,Retirar,0
+3-008,Piyomon,3,4-138,V-dramon,4,XP,,"Sí, al cumplir",,Retirar,0
+3-008,Piyomon,3,4-145,Woodmon,4,XP,,"Sí, al cumplir",,Retirar,0
+3-008,Piyomon,3,4-150,Pidmon,4,XP,Pendiente de definir,"Sí, al cumplir",Pendiente,Revisar requisito,0
+3-009,Blucomon,3,4-043,Yukidarumon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-009,Blucomon,3,4-052,Ginryumon,4,XP,,"Sí, al cumplir",,Retirar,0
+3-009,Blucomon,3,4-080,Meramon X,4,XP,,"Sí, al cumplir",,Retirar,0
+3-009,Blucomon,3,4-093,Omekamon,4,XP,,"Sí, al cumplir",,Retirar,0
+3-009,Blucomon,3,4-094,Paledramon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-009,Blucomon,3,4-109,Siesamon X,4,XP,,"Sí, al cumplir",,Retirar,0
+3-009,Blucomon,3,4-128,Togemon X,4,XP,,"Sí, al cumplir",,Retirar,0
+3-009,Blucomon,3,4-144,Wizarmon X,4,XP,,"Sí, al cumplir",,Retirar,0
+3-009,Blucomon,3,4-149,Hyougamon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-010,BushiAgumon,3,4-009,Arresterdramon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-010,BushiAgumon,3,4-075,Manbomon,4,XP,,"Sí, al cumplir",,Retirar,0
+3-010,BushiAgumon,3,4-103,Reppamon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-011,Candmon,3,4-006,Hanumon,4,XP,,"Sí, al cumplir",,Retirar,0
+3-011,Candmon,3,4-028,Devimon,4,XP,,"Sí, al cumplir",,Retirar,0
+3-011,Candmon,3,4-041,FlareLizamon,4,,XP,,"Sí, al cumplir",Añadir,0
+3-011,Candmon,3,4-046,Garurumon,4,XP,,"Sí, al cumplir",,Retirar,0
+3-011,Candmon,3,4-079,Meramon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-011,Candmon,3,4-143,Wizarmon,4,XP,Pendiente de definir,"Sí, al cumplir",Pendiente,Revisar requisito,0
+3-012,Coronamon,3,4-040,Firamon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-012,Coronamon,3,4-044,Gaogamon,4,XP,Pendiente de definir,"Sí, al cumplir",Pendiente,Revisar requisito,0
+3-012,Coronamon,3,4-070,Leomon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-013,Ganimon,3,4-017,Coelamon,4,XP,,"Sí, al cumplir",,Retirar,0
+3-013,Ganimon,3,4-032,Rukamon,4,XP,,"Sí, al cumplir",,Retirar,0
+3-013,Ganimon,3,4-036,Ebidramon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-013,Ganimon,3,4-051,Gesomon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-013,Ganimon,3,4-090,Octmon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-013,Ganimon,3,4-107,Seadramon,4,XP,,"Sí, al cumplir",,Retirar,0
+3-013,Ganimon,3,4-111,Shellmon,4,,XP,,"Sí, al cumplir",Añadir,0
+3-014,PicoDevimon,3,4-011,Bakemon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-014,PicoDevimon,3,4-028,Devimon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-014,PicoDevimon,3,4-031,Dokugumon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-014,PicoDevimon,3,4-079,Meramon,4,XP,,"Sí, al cumplir",,Retirar,0
+3-014,PicoDevimon,3,4-143,Wizarmon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-015,DORUmon,3,4-033,DORUgamon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-015,DORUmon,3,4-080,Meramon X,4,,Pendiente de definir,,Pendiente,Añadir,0
+3-015,DORUmon,3,4-093,Omekamon,4,XP,Pendiente de definir,"Sí, al cumplir",Pendiente,Revisar requisito,0
+3-016,Dracomon,3,4-018,Coredramon (Blue),4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-016,Dracomon,3,4-019,Coredramon (Green),4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-016,Dracomon,3,4-050,GeoGreymon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-017,Dracomon X,3,4-021,Damemon,4,XP,Pendiente de definir,"Sí, al cumplir",Pendiente,Revisar requisito,0
+3-017,Dracomon X,3,4-056,Growmon X,4,,XP,,"Sí, al cumplir",Añadir,0
+3-017,Dracomon X,3,4-114,Sistermon Ciel,4,XP,,"Sí, al cumplir",,Retirar,0
+3-018,Duskmon,3,4-024,DarkTyranomon X,4,XP,,"Sí, al cumplir",,Retirar,0
+3-018,Duskmon,3,4-089,Numemon X,4,XP,,"Sí, al cumplir",,Retirar,0
+3-018,Duskmon,3,4-092,Orgemon X,4,XP,Pendiente de definir,"Sí, al cumplir",Pendiente,Revisar requisito,0
+3-018,Duskmon,3,4-140,Velgrmon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-019,Elecmon,3,4-004,Angemon,4,XP,,"Sí, al cumplir",,Retirar,0
+3-019,Elecmon,3,4-014,Birdramon,4,XP,,"Sí, al cumplir",,Retirar,0
+3-019,Elecmon,3,4-043,Yukidarumon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-019,Elecmon,3,4-070,Leomon,4,,XP,,"Sí, al cumplir",Añadir,0
+3-019,Elecmon,3,4-085,Nanimon,4,,Pendiente de definir,,Pendiente,Añadir,0
+3-019,Elecmon,3,4-115,Starmon,4,,Pendiente de definir,,Pendiente,Añadir,0
+3-019,Elecmon,3,4-139,Vegimon,4,XP,,"Sí, al cumplir",,Retirar,0
+3-019,Elecmon,3,4-141,Whamon,4,XP,,"Sí, al cumplir",,Retirar,0
+3-020,Falcomon,3,4-029,Diatrymon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-020,Falcomon,3,4-096,Peckmon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-020,Falcomon,3,4-139,Vegimon,4,XP,,"Sí, al cumplir",,Retirar,0
+3-021,Floramon,3,4-014,Birdramon,4,XP,,"Sí, al cumplir",,Retirar,0
+3-021,Floramon,3,4-063,Kiwimon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-021,Floramon,3,4-102,RedVegimon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-021,Floramon,3,4-127,Togemon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-021,Floramon,3,4-138,V-dramon,4,XP,,"Sí, al cumplir",,Retirar,0
+3-021,Floramon,3,4-145,Woodmon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-022,Gabumon,3,4-004,Angemon,4,XP,,"Sí, al cumplir",,Retirar,0
+3-022,Gabumon,3,4-008,Algomon,4,XP,,"Sí, al cumplir",,Retirar,0
+3-022,Gabumon,3,4-030,Dobermon,4,,XP,,"Sí, al cumplir",Añadir,0
+3-022,Gabumon,3,4-031,Dokugumon,4,XP,,"Sí, al cumplir",,Retirar,0
+3-022,Gabumon,3,4-034,Drimogemon,4,XP,,"Sí, al cumplir",,Retirar,0
+3-022,Gabumon,3,4-043,Yukidarumon,4,XP,,"Sí, al cumplir",,Retirar,0
+3-022,Gabumon,3,4-046,Garurumon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-022,Gabumon,3,4-047,Tailmon,4,XP,,"Sí, al cumplir",,Retirar,0
+3-022,Gabumon,3,4-062,Kabuterimon,4,XP,,"Sí, al cumplir",,Retirar,0
+3-022,Gabumon,3,4-070,Leomon,4,XP,Pendiente de definir,"Sí, al cumplir",Pendiente,Revisar requisito,0
+3-022,Gabumon,3,4-087,Igamon,4,XP,,"Sí, al cumplir",,Retirar,0
+3-022,Gabumon,3,4-139,Vegimon,4,XP,,"Sí, al cumplir",,Retirar,0
+3-022,Gabumon,3,5-056,Garummon,5,XP,,"Sí, al cumplir",,Retirar,1
+3-022,Gabumon,3,7-042,Gabumon (Bond of Friendship),7,8 cuidados y terminar en 2 regiones,8 cuidados y terminar en 2 regiones,"Sí, al cumplir","Sí, al cumplir",Conservar,1
+3-023,Gabumon X,3,4-021,Damemon,4,XP,,"Sí, al cumplir",,Retirar,0
+3-023,Gabumon X,3,4-046,Garurumon,4,,XP,,"Sí, al cumplir",Añadir,0
+3-023,Gabumon X,3,4-104,Rhinomon X,4,,Pendiente de definir,,Pendiente,Añadir,0
+3-023,Gabumon X,3,4-126,Tobucatmon,4,XP,Pendiente de definir,"Sí, al cumplir",Pendiente,Revisar requisito,0
+3-024,Gaomon,3,4-010,Baboongamon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-024,Gaomon,3,4-040,Firamon,4,XP,,"Sí, al cumplir",,Retirar,0
+3-024,Gaomon,3,4-044,Gaogamon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-024,Gaomon,3,4-069,Lekismon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-024,Gaomon,3,4-105,Gokimon,4,XP,,"Sí, al cumplir",,Retirar,0
+3-025,Tailmon,3,4-007,Aquilamon,4,XP,,"Sí, al cumplir",,Retirar,0
+3-025,Tailmon,3,4-047,Tailmon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-026,Gazimon,3,4-020,Cyclomon,4,XP,Pendiente de definir,"Sí, al cumplir",Pendiente,Revisar requisito,0
+3-026,Gazimon,3,4-023,DarkTyranomon,4,XP,,"Sí, al cumplir",,Retirar,0
+3-026,Gazimon,3,4-027,Devidramon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-026,Gazimon,3,4-035,Duskmon,4,XP,Pendiente de definir,"Sí, al cumplir",Pendiente,Revisar requisito,0
+3-026,Gazimon,3,4-074,MadLeomon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-026,Gazimon,3,4-101,Raremon,4,XP,,"Sí, al cumplir",,Retirar,0
+3-026,Gazimon,3,4-132,Tuskmon,4,XP,,"Sí, al cumplir",,Retirar,0
+3-027,Ghostmon,3,4-008,Algomon,4,XP,Pendiente de definir,"Sí, al cumplir",Pendiente,Revisar requisito,0
+3-027,Ghostmon,3,4-011,Bakemon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-027,Ghostmon,3,4-028,Devimon,4,XP,,"Sí, al cumplir",,Retirar,0
+3-027,Ghostmon,3,4-041,FlareLizamon,4,XP,,"Sí, al cumplir",,Retirar,0
+3-027,Ghostmon,3,4-142,Witchmon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-027,Ghostmon,3,4-143,Wizarmon,4,XP,,"Sí, al cumplir",,Retirar,0
+3-027,Ghostmon,3,4-152,Saberdramon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-028,Gizamon,3,4-025,Deltamon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-028,Gizamon,3,4-027,Devidramon,4,XP,,"Sí, al cumplir",,Retirar,0
+3-028,Gizamon,3,4-036,Ebidramon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-028,Gizamon,3,4-042,Flymon,4,XP,,"Sí, al cumplir",,Retirar,0
+3-028,Gizamon,3,4-043,Yukidarumon,4,XP,,"Sí, al cumplir",,Retirar,0
+3-028,Gizamon,3,4-101,Raremon,4,XP,,"Sí, al cumplir",,Retirar,0
+3-028,Gizamon,3,4-111,Shellmon,4,XP,,"Sí, al cumplir",,Retirar,0
+3-028,Gizamon,3,4-112,KaratukiNumemon,4,XP,,"Sí, al cumplir",,Retirar,0
+3-028,Gizamon,3,4-125,Tobiumon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-028,Gizamon,3,4-132,Tuskmon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-029,Gomamon,3,4-017,Coelamon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-029,Gomamon,3,4-032,Rukamon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-029,Gomamon,3,4-036,Ebidramon,4,XP,,"Sí, al cumplir",,Retirar,0
+3-029,Gomamon,3,4-051,Gesomon,4,XP,,"Sí, al cumplir",,Retirar,0
+3-029,Gomamon,3,4-060,Ikkakumon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-029,Gomamon,3,4-083,Mojyamon,4,,XP,,"Sí, al cumplir",Añadir,0
+3-029,Gomamon,3,4-090,Octmon,4,XP,,"Sí, al cumplir",,Retirar,0
+3-030,Gomamon X,3,4-003,Allomon X,4,XP,,"Sí, al cumplir",,Retirar,0
+3-030,Gomamon X,3,4-067,Kuwagamon X,4,XP,,"Sí, al cumplir",,Retirar,0
+3-030,Gomamon X,3,4-076,Mantaraymon X,4,,XP,,"Sí, al cumplir",Añadir,0
+3-030,Gomamon X,3,4-134,Tylomon X,4,,Pendiente de definir,,Pendiente,Añadir,0
+3-031,Gottsumon,3,4-049,Gekomon,4,XP,,"Sí, al cumplir",,Retirar,0
+3-031,Gottsumon,3,4-084,Monochromon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-031,Gottsumon,3,4-091,Orgemon,4,,Pendiente de definir,,Pendiente,Añadir,0
+3-031,Gottsumon,3,4-115,Starmon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-031,Gottsumon,3,4-129,Tortamon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-032,Guilmon,3,4-009,Arresterdramon,4,XP,,"Sí, al cumplir",,Retirar,0
+3-032,Guilmon,3,4-012,Baluchimon,4,XP,Pendiente de definir,"Sí, al cumplir",Pendiente,Revisar requisito,0
+3-032,Guilmon,3,4-027,Devidramon,4,XP,Pendiente de definir,"Sí, al cumplir",Pendiente,Revisar requisito,0
+3-032,Guilmon,3,4-050,GeoGreymon,4,XP,,"Sí, al cumplir",,Retirar,0
+3-032,Guilmon,3,4-055,Growmon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-032,Guilmon,3,4-075,Manbomon,4,XP,,"Sí, al cumplir",,Retirar,0
+3-033,Hagurumon,3,4-054,Greymon,4,XP,,"Sí, al cumplir",,Retirar,0
+3-033,Hagurumon,3,4-057,Guardromon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-033,Hagurumon,3,4-073,Machmon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-033,Hagurumon,3,4-078,Mechanorimon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-033,Hagurumon,3,4-101,Raremon,4,XP,,"Sí, al cumplir",,Retirar,0
+3-033,Hagurumon,3,4-121,Tankmon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-034,Hawkmon,3,4-007,Aquilamon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-034,Hawkmon,3,4-064,Cockatrimon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-034,Hawkmon,3,4-096,Peckmon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-035,Herissmon,3,4-021,Damemon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-035,Herissmon,3,4-039,Filmon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-035,Herissmon,3,4-067,Kuwagamon X,4,XP,,"Sí, al cumplir",,Retirar,0
+3-035,Herissmon,3,4-086,Nefertimon X,4,XP,,"Sí, al cumplir",,Retirar,0
+3-035,Herissmon,3,4-089,Numemon X,4,XP,,"Sí, al cumplir",,Retirar,0
+3-035,Herissmon,3,4-106,Sangloupmon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-036,Hackmon,3,4-013,BaoHuckmon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-036,Hackmon,3,4-018,Coredramon (Blue),4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-036,Hackmon,3,4-122,Targetmon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-037,Impmon,3,4-074,MadLeomon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-037,Impmon,3,4-110,Shadramon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-037,Impmon,3,4-130,Troopmon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-037,Impmon,3,4-143,Wizarmon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-038,Impmon X,3,4-003,Allomon X,4,XP,Pendiente de definir,"Sí, al cumplir",Pendiente,Revisar requisito,0
+3-038,Impmon X,3,4-092,Orgemon X,4,,XP,,"Sí, al cumplir",Añadir,0
+3-038,Impmon X,3,4-108,Seadramon X,4,XP,,"Sí, al cumplir",,Retirar,0
+3-039,Jazamon,3,4-014,Birdramon,4,XP,,"Sí, al cumplir",,Retirar,0
+3-039,Jazamon,3,4-061,Jazardmon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-039,Jazamon,3,4-065,Komondomon,4,XP,,"Sí, al cumplir",,Retirar,0
+3-039,Jazamon,3,4-073,Machmon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-039,Jazamon,3,4-093,Omekamon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-039,Jazamon,3,4-097,Pegasmon X,4,XP,,"Sí, al cumplir",,Retirar,0
+3-039,Jazamon,3,4-100,Pteranomon X,4,XP,Pendiente de definir,"Sí, al cumplir",Pendiente,Revisar requisito,0
+3-039,Jazamon,3,4-101,Raremon,4,XP,,"Sí, al cumplir",,Retirar,0
+3-039,Jazamon,3,4-134,Tylomon X,4,XP,,"Sí, al cumplir",,Retirar,0
+3-040,Junkmon,3,4-065,Komondomon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-040,Junkmon,3,4-082,Minotaurmon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-040,Junkmon,3,4-101,Raremon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-041,Keramon X,3,7-012,Diablomon X,7,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,1
+3-042,Kokuwamon,3,4-016,Clockmon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-042,Kokuwamon,3,4-026,Revolmon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-042,Kokuwamon,3,4-057,Guardromon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-042,Kokuwamon,3,4-121,Tankmon,4,XP,Victoria con XP en Sabana Orientación,"Sí, al cumplir","Sí, al cumplir",Revisar requisito,0
+3-042,Kokuwamon,3,4-123,Thunderballmon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-043,Kokuwamon X,3,4-067,Kuwagamon X,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-044,Kunemon,3,4-011,Bakemon,4,XP,,"Sí, al cumplir",,Retirar,0
+3-044,Kunemon,3,4-034,Drimogemon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-044,Kunemon,3,4-066,Kuwagamon,4,,XP,,"Sí, al cumplir",Añadir,0
+3-044,Kunemon,3,4-091,Orgemon,4,XP,,"Sí, al cumplir",,Retirar,0
+3-044,Kunemon,3,4-111,Shellmon,4,XP,,"Sí, al cumplir",,Retirar,0
+3-044,Kunemon,3,4-119,Scumon,4,XP,Pendiente de definir,"Sí, al cumplir",Pendiente,Revisar requisito,0
+3-045,Labramon,3,4-008,Algomon,4,XP,,"Sí, al cumplir",,Retirar,0
+3-045,Labramon,3,4-030,Dobermon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-045,Labramon,3,4-083,Mojyamon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-046,Lalamon,3,4-120,Sunflowmon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-047,Lopmon,3,4-131,Turuiemon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-048,Lopmon X,3,4-048,Tailmon X,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-048,Lopmon X,3,4-052,Ginryumon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-048,Lopmon X,3,4-097,Pegasmon X,4,,XP,,"Sí, al cumplir",Añadir,0
+3-048,Lopmon X,3,4-144,Wizarmon X,4,,XP,,"Sí, al cumplir",Añadir,0
+3-049,Ludomon,3,4-103,Reppamon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-049,Ludomon,3,4-124,TiaLudomon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-050,Lunamon,3,4-044,Gaogamon,4,XP,Pendiente de definir,"Sí, al cumplir",Pendiente,Revisar requisito,0
+3-050,Lunamon,3,4-069,Lekismon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-051,Monodramon,3,4-037,Eosmon,4,XP,Pendiente de definir,"Sí, al cumplir",Pendiente,Revisar requisito,0
+3-051,Monodramon,3,4-101,Raremon,4,XP,Pendiente de definir,"Sí, al cumplir",Pendiente,Revisar requisito,0
+3-051,Monodramon,3,4-117,Strikedramon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-052,Morphomon,3,4-059,Hudiemon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-052,Morphomon,3,4-105,Gokimon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-052,Morphomon,3,4-137,Unimon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-053,Mushmon,3,4-014,Birdramon,4,XP,,"Sí, al cumplir",,Retirar,0
+3-053,Mushmon,3,4-087,Igamon,4,,XP,,"Sí, al cumplir",Añadir,0
+3-053,Mushmon,3,4-102,RedVegimon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-053,Mushmon,3,4-127,Togemon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-053,Mushmon,3,4-138,V-dramon,4,XP,,"Sí, al cumplir",,Retirar,0
+3-053,Mushmon,3,4-145,Woodmon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-054,Otamamon,3,4-047,Tailmon,4,XP,,"Sí, al cumplir",,Retirar,0
+3-054,Otamamon,3,4-049,Gekomon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-054,Otamamon,3,4-066,Kuwagamon,4,XP,,"Sí, al cumplir",,Retirar,0
+3-054,Otamamon,3,4-075,Manbomon,4,,Victoria con XP en Playa Coela,,"Sí, al cumplir",Añadir,0
+3-054,Otamamon,3,4-084,Monochromon,4,XP,,"Sí, al cumplir",,Retirar,0
+3-054,Otamamon,3,4-112,KaratukiNumemon,4,XP,Pendiente de definir,"Sí, al cumplir",Pendiente,Revisar requisito,0
+3-054,Otamamon,3,4-115,Starmon,4,XP,,"Sí, al cumplir",,Retirar,0
+3-054,Otamamon,3,4-129,Tortamon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-054,Otamamon,3,4-141,Whamon,4,,Pendiente de definir,,Pendiente,Añadir,0
+3-055,Otamamon X,3,4-089,Numemon X,4,,XP,,"Sí, al cumplir",Añadir,0
+3-055,Otamamon X,3,4-108,Seadramon X,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-056,Palmon,3,4-014,Birdramon,4,XP,,"Sí, al cumplir",,Retirar,0
+3-056,Palmon,3,4-017,Coelamon,4,XP,,"Sí, al cumplir",,Retirar,0
+3-056,Palmon,3,4-063,Kiwimon,4,XP,,"Sí, al cumplir",,Retirar,0
+3-056,Palmon,3,4-066,Kuwagamon,4,XP,,"Sí, al cumplir",,Retirar,0
+3-056,Palmon,3,4-070,Leomon,4,XP,,"Sí, al cumplir",,Retirar,0
+3-056,Palmon,3,4-083,Mojyamon,4,XP,,"Sí, al cumplir",,Retirar,0
+3-056,Palmon,3,4-085,Nanimon,4,XP,,"Sí, al cumplir",,Retirar,0
+3-056,Palmon,3,4-095,Parasaurmon,4,XP,,"Sí, al cumplir",,Retirar,0
+3-056,Palmon,3,4-102,RedVegimon,4,XP,Pendiente de definir,"Sí, al cumplir",Pendiente,Revisar requisito,0
+3-056,Palmon,3,4-120,Sunflowmon,4,XP,,"Sí, al cumplir",,Retirar,0
+3-056,Palmon,3,4-127,Togemon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-056,Palmon,3,4-139,Vegimon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-056,Palmon,3,4-145,Woodmon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-057,Palmon X,3,4-093,Omekamon,4,XP,,"Sí, al cumplir",,Retirar,0
+3-057,Palmon X,3,4-100,Pteranomon X,4,XP,,"Sí, al cumplir",,Retirar,0
+3-057,Palmon X,3,4-128,Togemon X,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-058,Patamon,3,4-004,Angemon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-058,Patamon,3,4-005,Ankylomon,4,XP,,"Sí, al cumplir",,Retirar,0
+3-058,Patamon,3,4-011,Bakemon,4,XP,,"Sí, al cumplir",,Retirar,0
+3-058,Patamon,3,4-015,Centalmon,4,XP,Pendiente de definir,"Sí, al cumplir",Pendiente,Revisar requisito,0
+3-058,Patamon,3,4-075,Manbomon,4,,Victoria con XP en Playa Coela,,"Sí, al cumplir",Añadir,0
+3-058,Patamon,3,4-081,Mimicmon,4,XP,,"Sí, al cumplir",,Retirar,0
+3-058,Patamon,3,4-091,Orgemon,4,XP,,"Sí, al cumplir",,Retirar,0
+3-058,Patamon,3,4-113,Shoutmon X3,4,XP,,"Sí, al cumplir",,Retirar,0
+3-058,Patamon,3,4-119,Scumon,4,XP,,"Sí, al cumplir",,Retirar,0
+3-058,Patamon,3,4-137,Unimon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-058,Patamon,3,4-150,Pidmon,4,,XP,,"Sí, al cumplir",Añadir,0
+3-058,Patamon,3,4-151,Rhinomon,4,,Terminar en 2 regiones,,"Sí, al cumplir",Añadir,0
+3-059,Phascomon,3,4-070,Leomon,4,XP,,"Sí, al cumplir",,Retirar,0
+3-059,Phascomon,3,4-099,Porcupamon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-059,Phascomon,3,4-110,Shadramon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-059,Phascomon,3,4-130,Troopmon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-060,Pomumon,3,4-064,Cockatrimon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-060,Pomumon,3,4-095,Parasaurmon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-060,Pomumon,3,4-139,Vegimon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-061,Renamon X,3,4-021,Damemon,4,XP,,"Sí, al cumplir",,Retirar,0
+3-061,Renamon X,3,4-071,Leomon X,4,,XP,,"Sí, al cumplir",Añadir,0
+3-061,Renamon X,3,4-106,Sangloupmon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-062,Ryudamon,3,4-025,Deltamon,4,XP,Pendiente de definir,"Sí, al cumplir",Pendiente,Revisar requisito,0
+3-062,Ryudamon,3,4-031,Dokugumon,4,XP,,"Sí, al cumplir",,Retirar,0
+3-062,Ryudamon,3,4-052,Ginryumon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-062,Ryudamon,3,4-088,Numemon,4,XP,,"Sí, al cumplir",,Retirar,0
+3-062,Ryudamon,3,4-093,Omekamon,4,XP,,"Sí, al cumplir",,Retirar,0
+3-063,Plotmon,3,4-004,Angemon,4,XP,Pendiente de definir,"Sí, al cumplir",Pendiente,Revisar requisito,0
+3-063,Plotmon,3,4-046,Garurumon,4,XP,,"Sí, al cumplir",,Retirar,0
+3-063,Plotmon,3,4-047,Tailmon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-063,Plotmon,3,4-053,Golemon,4,XP,,"Sí, al cumplir",,Retirar,0
+3-063,Plotmon,3,4-054,Greymon,4,XP,,"Sí, al cumplir",,Retirar,0
+3-063,Plotmon,3,4-077,Meicoomon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-063,Plotmon,3,4-087,Igamon,4,XP,,"Sí, al cumplir",,Retirar,0
+3-063,Plotmon,3,4-137,Unimon,4,XP,,"Sí, al cumplir",,Retirar,0
+3-064,Plotmon X,3,4-003,Allomon X,4,XP,,"Sí, al cumplir",,Retirar,0
+3-064,Plotmon X,3,4-048,Tailmon X,4,,XP,,"Sí, al cumplir",Añadir,0
+3-064,Plotmon X,3,4-086,Nefertimon X,4,,Pendiente de definir,,Pendiente,Añadir,0
+3-064,Plotmon X,3,4-108,Seadramon X,4,XP,,"Sí, al cumplir",,Retirar,0
+3-065,Sangomon,3,4-058,Hookmon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-065,Sangomon,3,4-090,Octmon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-065,Sangomon,3,4-107,Seadramon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-065,Sangomon,3,4-111,Shellmon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-065,Sangomon,3,4-112,KaratukiNumemon,4,XP,,"Sí, al cumplir",,Retirar,0
+3-065,Sangomon,3,4-125,Tobiumon,4,XP,,"Sí, al cumplir",,Retirar,0
+3-066,Shoutmon,3,4-022,Darcmon,4,XP,Pendiente de definir,"Sí, al cumplir",Pendiente,Revisar requisito,0
+3-066,Shoutmon,3,4-081,Mimicmon,4,XP,Pendiente de definir,"Sí, al cumplir",Pendiente,Revisar requisito,0
+3-066,Shoutmon,3,4-103,Reppamon,4,XP,,"Sí, al cumplir",,Retirar,0
+3-066,Shoutmon,3,4-113,Shoutmon X3,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-066,Shoutmon,3,4-147,Bulkmon,4,XP,,"Sí, al cumplir",,Retirar,0
+3-067,Sistermon Blanc,3,4-021,Damemon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-067,Sistermon Blanc,3,4-114,Sistermon Ciel,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-068,Sunarizamon,3,4-010,Baboongamon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-068,Sunarizamon,3,4-053,Golemon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-068,Sunarizamon,3,4-105,Gokimon,4,XP,,"Sí, al cumplir",,Retirar,0
+3-068,Sunarizamon,3,4-127,Togemon,4,XP,,"Sí, al cumplir",,Retirar,0
+3-068,Sunarizamon,3,4-129,Tortamon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-069,Swimmon,3,4-112,KaratukiNumemon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-069,Swimmon,3,4-118,Submarimon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-069,Swimmon,3,4-125,Tobiumon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-070,Shakomon,3,4-051,Gesomon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-070,Shakomon,3,4-060,Ikkakumon,4,XP,,"Sí, al cumplir",,Retirar,0
+3-070,Shakomon,3,4-090,Octmon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-070,Shakomon,3,4-107,Seadramon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-070,Shakomon,3,4-133,Tylomon,4,,Pendiente de definir,,Pendiente,Añadir,0
+3-071,Shakomon X,3,4-093,Omekamon,4,XP,,"Sí, al cumplir",,Retirar,0
+3-071,Shakomon X,3,4-134,Tylomon X,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-072,Bakumon,3,4-006,Hanumon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-072,Bakumon,3,4-046,Garurumon,4,XP,,"Sí, al cumplir",,Retirar,0
+3-072,Bakumon,3,4-079,Meramon,4,XP,,"Sí, al cumplir",,Retirar,0
+3-072,Bakumon,3,4-143,Wizarmon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-073,Tentomon,3,4-042,Flymon,4,,XP,,"Sí, al cumplir",Añadir,0
+3-073,Tentomon,3,4-047,Tailmon,4,XP,,"Sí, al cumplir",,Retirar,0
+3-073,Tentomon,3,4-049,Gekomon,4,XP,,"Sí, al cumplir",,Retirar,0
+3-073,Tentomon,3,4-062,Kabuterimon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-073,Tentomon,3,4-066,Kuwagamon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-073,Tentomon,3,4-115,Starmon,4,XP,,"Sí, al cumplir",,Retirar,0
+3-073,Tentomon,3,4-116,Stingmon,4,,Pendiente de definir,,Pendiente,Añadir,0
+3-073,Tentomon,3,4-120,Sunflowmon,4,XP,,"Sí, al cumplir",,Retirar,0
+3-073,Tentomon,3,4-129,Tortamon,4,XP,,"Sí, al cumplir",,Retirar,0
+3-074,Terriermon,3,4-045,Galgomon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-074,Terriermon,3,4-131,Turuiemon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-075,Terriermon X,3,4-033,DORUgamon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-075,Terriermon X,3,4-109,Siesamon X,4,,XP,,"Sí, al cumplir",Añadir,0
+3-075,Terriermon X,3,4-128,Togemon X,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-076,Tinkermon,3,4-064,Cockatrimon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-076,Tinkermon,3,4-095,Parasaurmon,4,XP,,"Sí, al cumplir",,Retirar,0
+3-076,Tinkermon,3,4-098,Petermon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-076,Tinkermon,3,4-139,Vegimon,4,XP,,"Sí, al cumplir",,Retirar,0
+3-077,ToyAgumon,3,4-016,Clockmon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-077,ToyAgumon,3,4-026,Revolmon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-077,ToyAgumon,3,4-054,Greymon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-077,ToyAgumon,3,4-078,Mechanorimon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-077,ToyAgumon,3,4-123,Thunderballmon,4,XP,,"Sí, al cumplir",,Retirar,0
+3-078,V-mon,3,4-038,XV-mon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-078,V-mon,3,4-065,Komondomon,4,XP,,"Sí, al cumplir",,Retirar,0
+3-078,V-mon,3,4-082,Minotaurmon,4,XP,,"Sí, al cumplir",,Retirar,0
+3-078,V-mon,3,4-138,V-dramon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-079,Vorvomon,3,4-014,Birdramon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-079,Vorvomon,3,4-068,Lavorvomon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-079,Vorvomon,3,4-079,Meramon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-079,Vorvomon,3,4-135,Tyranomon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-080,Wormmon,3,4-028,Devimon,4,XP,,"Sí, al cumplir",,Retirar,0
+3-080,Wormmon,3,4-059,Hudiemon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-080,Wormmon,3,4-105,Gokimon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-080,Wormmon,3,4-110,Shadramon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-080,Wormmon,3,4-116,Stingmon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-080,Wormmon,3,4-142,Witchmon,4,XP,,"Sí, al cumplir",,Retirar,0
+3-081,Zubamon,3,4-031,Dokugumon,4,XP,,"Sí, al cumplir",,Retirar,0
+3-081,Zubamon,3,4-122,Targetmon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-081,Zubamon,3,4-146,Zubaeagermon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-082,Agumon (Black),3,4-002,Airdramon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-082,Agumon (Black),3,4-023,DarkTyranomon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-082,Agumon (Black),3,4-054,Greymon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-082,Agumon (Black),3,4-084,Monochromon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-083,Dracumon,3,4-106,Sangloupmon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-084,Pulsemon,3,4-123,Thunderballmon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-084,Pulsemon,3,4-147,Bulkmon,4,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+3-085,Renamon,3,4-069,Lekismon,4,,XP,,"Sí, al cumplir",Añadir,0
+3-085,Renamon,3,4-096,Peckmon,4,XP,,"Sí, al cumplir",,Retirar,0
+3-085,Renamon,3,4-103,Reppamon,4,,XP,,"Sí, al cumplir",Añadir,0
+3-085,Renamon,3,4-148,Fugamon,4,XP,Pendiente de definir,"Sí, al cumplir",Pendiente,Revisar requisito,0
+4-001,Agnimon,4,5-002,Aldamon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-001,Agnimon,4,5-016,Vritramon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-002,Airdramon,4,5-001,AeroV-dramon,5,,XP,,"Sí, al cumplir",Añadir,0
+4-002,Airdramon,4,5-080,Megadramon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-002,Airdramon,4,5-086,MetalGreymon,5,XP,,"Sí, al cumplir",,Retirar,0
+4-002,Airdramon,4,5-088,MetalGreymon (Virus),5,XP,,"Sí, al cumplir",,Retirar,0
+4-002,Airdramon,4,5-093,MetalTyranomon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-003,Allomon X,4,5-072,Mametyramon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-003,Allomon X,4,5-074,Mammon X,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-004,Angemon,4,5-004,Angewomon,5,,Pendiente de definir,,Pendiente,Añadir,0
+4-004,Angemon,4,5-069,HolyAngemon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-004,Angemon,4,5-100,NeoDevimon,5,,Pendiente de definir,,Pendiente,Añadir,0
+4-004,Angemon,4,5-126,SkullGreymon,5,XP,,"Sí, al cumplir",,Retirar,0
+4-005,Ankylomon,4,5-073,Mammon,5,,XP,,"Sí, al cumplir",Añadir,0
+4-005,Ankylomon,4,5-076,MarinChimairamon,5,XP,,"Sí, al cumplir",,Retirar,0
+4-005,Ankylomon,4,5-105,Paildramon,5,XP,,"Sí, al cumplir",,Retirar,0
+4-005,Ankylomon,4,5-131,Triceramon,5,,XP,,"Sí, al cumplir",Añadir,0
+4-006,Hanumon,4,5-073,Mammon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-007,Aquilamon,4,5-023,Yatagaramon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-007,Aquilamon,4,5-031,Dinobeemon,5,XP,,"Sí, al cumplir",,Retirar,0
+4-007,Aquilamon,4,5-043,Garudamon,5,,XP,,"Sí, al cumplir",Añadir,0
+4-007,Aquilamon,4,5-050,Hippogriffomon,5,,Pendiente de definir,,Pendiente,Añadir,0
+4-007,Aquilamon,4,5-106,Parrotmon,5,,XP,,"Sí, al cumplir",Añadir,0
+4-008,Algomon,4,5-007,Algomon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-008,Algomon,4,5-013,BigMamemon,5,XP,,"Sí, al cumplir",,Retirar,0
+4-008,Algomon,4,5-070,Mamemon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-008,Algomon,4,5-087,MetalGreymon (Vaccine),5,XP,,"Sí, al cumplir",,Retirar,0
+4-008,Algomon,4,5-093,MetalTyranomon,5,XP,,"Sí, al cumplir",,Retirar,0
+4-008,Algomon,4,5-138,WaruSeadramon,5,XP,,"Sí, al cumplir",,Retirar,0
+4-008,Algomon,4,5-139,WereGarurumon,5,XP,,"Sí, al cumplir",,Retirar,0
+4-009,Arresterdramon,4,5-115,RizeGreymon,5,Terminar en 2 regiones,Terminar en 2 regiones,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-009,Arresterdramon,4,5-117,SaviorHackmon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-010,Baboongamon,4,5-046,Gogmamon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-011,Bakemon,4,5-045,Giromon,5,XP,,"Sí, al cumplir",,Retirar,0
+4-011,Bakemon,4,5-059,LadyDevimon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-011,Bakemon,4,5-098,Vamdemon,5,Terminar en 2 regiones,Terminar en 2 regiones,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-011,Bakemon,4,5-107,Fantomon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-011,Bakemon,4,5-110,Pumpmon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-012,Baluchimon,4,5-075,Manticoremon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-013,BaoHuckmon,4,5-117,SaviorHackmon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-014,Birdramon,4,5-001,AeroV-dramon,5,XP,,"Sí, al cumplir",,Retirar,0
+4-014,Birdramon,4,5-043,Garudamon,5,Terminar en 2 regiones,XP,"Sí, al cumplir","Sí, al cumplir",Revisar requisito,0
+4-014,Birdramon,4,5-044,Garudamon X,5,,Pendiente de definir,,Pendiente,Añadir,0
+4-014,Birdramon,4,5-061,Lavogaritamon,5,XP,Pendiente de definir,"Sí, al cumplir",Pendiente,Revisar requisito,0
+4-014,Birdramon,4,5-126,SkullGreymon,5,XP,,"Sí, al cumplir",,Retirar,0
+4-015,Centalmon,4,5-045,Giromon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-016,Clockmon,4,5-003,Andromon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-016,Clockmon,4,5-058,Knightmon,5,Victorias con XP en 3 regiones,Victorias con XP en 3 regiones,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-017,Coelamon,4,5-003,Andromon,5,XP,,"Sí, al cumplir",,Retirar,0
+4-017,Coelamon,4,5-080,Megadramon,5,XP,,"Sí, al cumplir",,Retirar,0
+4-017,Coelamon,4,5-082,MegaSeadramon,5,Victorias con XP en 3 regiones,Victorias con XP en 3 regiones,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-017,Coelamon,4,5-100,NeoDevimon,5,XP,,"Sí, al cumplir",,Retirar,0
+4-017,Coelamon,4,5-118,Anomalocarimon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-018,Coredramon (Blue),4,5-115,RizeGreymon,5,XP,,"Sí, al cumplir",,Retirar,0
+4-018,Coredramon (Blue),4,5-142,Wingdramon,5,Terminar en 2 regiones,XP,"Sí, al cumplir","Sí, al cumplir",Revisar requisito,0
+4-019,Coredramon (Green),4,5-048,Groundramon,5,Terminar en 2 regiones,XP,"Sí, al cumplir","Sí, al cumplir",Revisar requisito,0
+4-019,Coredramon (Green),4,5-117,SaviorHackmon,5,XP,,"Sí, al cumplir",,Retirar,0
+4-020,Cyclomon,4,5-028,Nanomon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-021,Damemon,4,5-003,Andromon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-021,Damemon,4,5-021,Cho-Hakkaimon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-021,Damemon,4,5-064,Lilimon X,5,XP,,"Sí, al cumplir",,Retirar,0
+4-021,Damemon,4,5-067,Lucemon: Falldown Mode,5,XP,,"Sí, al cumplir",,Retirar,0
+4-021,Damemon,4,5-125,SkullBaluchimon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-022,Darcmon,4,5-036,Duramon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-023,DarkTyranomon,4,5-040,Ex-Tyranomon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-023,DarkTyranomon,4,5-072,Mametyramon,5,XP,,"Sí, al cumplir",,Retirar,0
+4-023,DarkTyranomon,4,5-080,Megadramon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-023,DarkTyranomon,4,5-087,MetalGreymon (Vaccine),5,XP,,"Sí, al cumplir",,Retirar,0
+4-023,DarkTyranomon,4,5-093,MetalTyranomon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-023,DarkTyranomon,4,5-126,SkullGreymon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-024,DarkTyranomon X,4,5-072,Mametyramon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-024,DarkTyranomon X,4,5-074,Mammon X,5,XP,,"Sí, al cumplir",,Retirar,0
+4-024,DarkTyranomon X,4,5-089,MetalGreymon (Virus) X,5,,XP,,"Sí, al cumplir",Añadir,0
+4-025,Deltamon,4,5-028,Nanomon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-025,Deltamon,4,5-039,Etemon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-025,Deltamon,4,5-095,Monzaemon,5,XP,,"Sí, al cumplir",,Retirar,0
+4-025,Deltamon,4,5-104,Orochimon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-026,Revolmon,4,5-003,Andromon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-026,Revolmon,4,5-086,MetalGreymon,5,Victorias con XP en 3 regiones,Victorias con XP en 3 regiones,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-027,Devidramon,4,5-080,Megadramon,5,Terminar en 2 regiones,Terminar en 2 regiones,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-027,Devidramon,4,5-093,MetalTyranomon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-028,Devimon,4,5-011,Baalmon,5,XP,Pendiente de definir,"Sí, al cumplir",Pendiente,Revisar requisito,0
+4-028,Devimon,4,5-059,LadyDevimon,5,,Pendiente de definir,,Pendiente,Añadir,0
+4-028,Devimon,4,5-086,MetalGreymon,5,XP,,"Sí, al cumplir",,Retirar,0
+4-028,Devimon,4,5-088,MetalGreymon (Virus),5,XP,,"Sí, al cumplir",,Retirar,0
+4-028,Devimon,4,5-098,Vamdemon,5,Terminar en 2 regiones,Terminar en 2 regiones,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-028,Devimon,4,5-100,NeoDevimon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-029,Diatrymon,4,5-130,Toropiamon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-030,Dobermon,4,5-018,Cerberumon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-030,Dobermon,4,5-056,Garummon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-031,Dokugumon,4,5-013,BigMamemon,5,XP,,"Sí, al cumplir",,Retirar,0
+4-031,Dokugumon,4,5-051,Hisyaryumon,5,XP,Pendiente de definir,"Sí, al cumplir",Pendiente,Revisar requisito,0
+4-031,Dokugumon,4,5-059,LadyDevimon,5,Victorias con XP en 3 regiones,Victorias con XP en 3 regiones,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-031,Dokugumon,4,5-104,Orochimon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-031,Dokugumon,4,5-106,Parrotmon,5,XP,,"Sí, al cumplir",,Retirar,0
+4-032,Rukamon,4,5-141,Whamon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-032,Rukamon,4,5-143,Zudomon,5,Victorias con XP en 3 regiones,Victorias con XP en 3 regiones,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-033,DORUgamon,4,5-017,CannonBeemon,5,XP,,"Sí, al cumplir",,Retirar,0
+4-033,DORUgamon,4,5-034,DORUguremon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-033,DORUgamon,4,5-071,Mamemon X,5,XP,Pendiente de definir,"Sí, al cumplir",Pendiente,Revisar requisito,0
+4-034,Drimogemon,4,5-018,Cerberumon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-034,Drimogemon,4,5-045,Giromon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-034,Drimogemon,4,5-147,Pandamon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-035,Duskmon,4,5-134,Velgrmon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-036,Ebidramon,4,5-032,Hangyomon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-036,Ebidramon,4,5-082,MegaSeadramon,5,Victorias con XP en 3 regiones,Victorias con XP en 3 regiones,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-036,Ebidramon,4,5-124,Sirenmon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-037,Eosmon,4,5-038,Eosmon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-038,XV-mon,4,5-001,AeroV-dramon,5,,XP,,"Sí, al cumplir",Añadir,0
+4-038,XV-mon,4,5-031,Dinobeemon,5,XP,Pendiente de definir,"Sí, al cumplir",Pendiente,Revisar requisito,0
+4-038,XV-mon,4,5-069,HolyAngemon,5,XP,,"Sí, al cumplir",,Retirar,0
+4-038,XV-mon,4,5-093,MetalTyranomon,5,XP,,"Sí, al cumplir",,Retirar,0
+4-038,XV-mon,4,5-105,Paildramon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-039,Filmon,4,5-003,Andromon,5,XP,,"Sí, al cumplir",,Retirar,0
+4-039,Filmon,4,5-072,Mametyramon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-039,Filmon,4,5-089,MetalGreymon (Virus) X,5,XP,,"Sí, al cumplir",,Retirar,0
+4-039,Filmon,4,5-099,Vamdemon X,5,XP,,"Sí, al cumplir",,Retirar,0
+4-039,Filmon,4,5-128,Stiffilmon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-039,Filmon,4,5-132,Triceramon X,5,XP,Pendiente de definir,"Sí, al cumplir",Pendiente,Revisar requisito,0
+4-040,Firamon,4,5-041,Flaremon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-040,Firamon,4,5-068,MachGaogamon,5,XP,,"Sí, al cumplir",,Retirar,0
+4-041,FlareLizamon,4,5-007,Algomon,5,XP,,"Sí, al cumplir",,Retirar,0
+4-041,FlareLizamon,4,5-016,Vritramon,5,,XP,,"Sí, al cumplir",Añadir,0
+4-041,FlareLizamon,4,5-127,DeathMeramon,5,,XP,,"Sí, al cumplir",Añadir,0
+4-041,FlareLizamon,4,5-131,Triceramon,5,,XP,,"Sí, al cumplir",Añadir,0
+4-042,Flymon,4,5-017,CannonBeemon,5,,XP,,"Sí, al cumplir",Añadir,0
+4-042,Flymon,4,5-055,Jewelbeemon,5,,XP,,"Sí, al cumplir",Añadir,0
+4-042,Flymon,4,5-093,MetalTyranomon,5,XP,,"Sí, al cumplir",,Retirar,0
+4-042,Flymon,4,5-101,Okuwamon,5,,XP,,"Sí, al cumplir",Añadir,0
+4-043,Yukidarumon,4,5-022,Crescemon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-043,Yukidarumon,4,5-073,Mammon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-043,Yukidarumon,4,5-076,MarinChimairamon,5,XP,,"Sí, al cumplir",,Retirar,0
+4-043,Yukidarumon,4,5-091,MetalMamemon,5,XP,Pendiente de definir,"Sí, al cumplir",Pendiente,Revisar requisito,0
+4-043,Yukidarumon,4,5-147,Pandamon,5,,XP,,"Sí, al cumplir",Añadir,0
+4-044,Gaogamon,4,5-022,Crescemon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-044,Gaogamon,4,5-068,MachGaogamon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-045,Galgomon,4,5-006,Andiramon,5,XP,Pendiente de definir,"Sí, al cumplir",Pendiente,Revisar requisito,0
+4-045,Galgomon,4,5-112,Rapidmon,5,Terminar en 2 regiones,XP,"Sí, al cumplir","Sí, al cumplir",Revisar requisito,0
+4-046,Garurumon,4,5-015,Valvemon,5,XP,,"Sí, al cumplir",,Retirar,0
+4-046,Garurumon,4,5-018,Cerberumon,5,,XP,,"Sí, al cumplir",Añadir,0
+4-046,Garurumon,4,5-068,MachGaogamon,5,,Pendiente de definir,,Pendiente,Añadir,0
+4-046,Garurumon,4,5-073,Mammon,5,Victorias con XP en 3 regiones,,"Sí, al cumplir",,Retirar,0
+4-046,Garurumon,4,5-091,MetalMamemon,5,XP,,"Sí, al cumplir",,Retirar,0
+4-046,Garurumon,4,5-138,WaruSeadramon,5,XP,,"Sí, al cumplir",,Retirar,0
+4-046,Garurumon,4,5-139,WereGarurumon,5,Terminar en 2 regiones,XP,"Sí, al cumplir","Sí, al cumplir",Revisar requisito,0
+4-046,Garurumon,4,5-147,Pandamon,5,XP,,"Sí, al cumplir",,Retirar,0
+4-047,Tailmon,4,5-004,Angewomon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-047,Tailmon,4,5-059,LadyDevimon,5,,Pendiente de definir,,Pendiente,Añadir,0
+4-047,Tailmon,4,5-097,Mummymon,5,Estrella de la Pirámide,Estrella de la Pirámide,Excluida aun cumpliendo,"Sí, al cumplir",Cambiar sorteo,0
+4-048,Tailmon X,4,5-005,Angewomon X,5,,XP,,"Sí, al cumplir",Añadir,0
+4-048,Tailmon X,4,5-047,Grademon,5,XP,,"Sí, al cumplir",,Retirar,0
+4-048,Tailmon X,4,5-071,Mamemon X,5,XP,,"Sí, al cumplir",,Retirar,0
+4-048,Tailmon X,4,5-096,Monzaemon X,5,,Pendiente de definir,,Pendiente,Añadir,0
+4-049,Gekomon,4,5-101,Okuwamon,5,XP,,"Sí, al cumplir",,Retirar,0
+4-049,Gekomon,4,5-121,TonosamaGekomon,5,Terminar en 2 regiones,XP,"Sí, al cumplir","Sí, al cumplir",Revisar requisito,0
+4-050,GeoGreymon,4,5-115,RizeGreymon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-050,GeoGreymon,4,5-142,Wingdramon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-051,Gesomon,4,5-032,Hangyomon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-051,Gesomon,4,5-077,MarinDevimon,5,Victorias con XP en 3 regiones,Victorias con XP en 3 regiones,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-052,Ginryumon,4,5-047,Grademon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-052,Ginryumon,4,5-051,Hisyaryumon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-052,Ginryumon,4,5-071,Mamemon X,5,XP,,"Sí, al cumplir",,Retirar,0
+4-052,Ginryumon,4,5-104,Orochimon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-052,Ginryumon,4,5-119,Anomalocarimon X,5,XP,,"Sí, al cumplir",,Retirar,0
+4-053,Golemon,4,5-046,Gogmamon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-053,Golemon,4,5-131,Triceramon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-054,Greymon,4,5-086,MetalGreymon,5,XP,,"Sí, al cumplir",,Retirar,0
+4-054,Greymon,4,5-087,MetalGreymon (Vaccine),5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-054,Greymon,4,5-088,MetalGreymon (Virus),5,XP,Pendiente de definir,"Sí, al cumplir",Pendiente,Revisar requisito,0
+4-054,Greymon,4,5-093,MetalTyranomon,5,XP,,"Sí, al cumplir",,Retirar,0
+4-054,Greymon,4,5-118,Anomalocarimon,5,XP,,"Sí, al cumplir",,Retirar,0
+4-054,Greymon,4,5-126,SkullGreymon,5,XP,Pendiente de definir,"Sí, al cumplir",Pendiente,Revisar requisito,0
+4-055,Growmon,4,5-135,MegaloGrowmon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-056,Growmon X,4,5-021,Cho-Hakkaimon,5,XP,,"Sí, al cumplir",,Retirar,0
+4-056,Growmon X,4,5-023,Yatagaramon,5,XP,,"Sí, al cumplir",,Retirar,0
+4-056,Growmon X,4,5-136,MegaloGrowmon X,5,,XP,,"Sí, al cumplir",Añadir,0
+4-057,Guardromon,4,5-003,Andromon,5,,XP,,"Sí, al cumplir",Añadir,0
+4-057,Guardromon,4,5-028,Nanomon,5,,Pendiente de definir,,Pendiente,Añadir,0
+4-057,Guardromon,4,5-080,Megadramon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-058,Hookmon,4,5-124,Sirenmon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-059,Hudiemon,4,5-008,Archnemon,5,XP,Pendiente de definir,"Sí, al cumplir",Pendiente,Revisar requisito,0
+4-059,Hudiemon,4,5-017,CannonBeemon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-059,Hudiemon,4,5-055,Jewelbeemon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-059,Hudiemon,4,5-105,Paildramon,5,XP,,"Sí, al cumplir",,Retirar,0
+4-060,Ikkakumon,4,5-076,MarinChimairamon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-060,Ikkakumon,4,5-082,MegaSeadramon,5,,XP,,"Sí, al cumplir",Añadir,0
+4-060,Ikkakumon,4,5-119,Anomalocarimon X,5,XP,,"Sí, al cumplir",,Retirar,0
+4-060,Ikkakumon,4,5-143,Zudomon,5,Victorias con XP en 3 regiones,XP,"Sí, al cumplir","Sí, al cumplir",Revisar requisito,0
+4-061,Jazardmon,4,5-054,Jazarichmon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-061,Jazardmon,4,5-110,Pumpmon,5,XP,,"Sí, al cumplir",,Retirar,0
+4-062,Kabuterimon,4,5-055,Jewelbeemon,5,,Pendiente de definir,,Pendiente,Añadir,0
+4-062,Kabuterimon,4,5-062,Lilamon,5,XP,,"Sí, al cumplir",,Retirar,0
+4-062,Kabuterimon,4,5-081,AtlurKabuterimon,5,Victorias con XP en 3 regiones,XP,"Sí, al cumplir","Sí, al cumplir",Revisar requisito,0
+4-062,Kabuterimon,4,5-101,Okuwamon,5,,XP,,"Sí, al cumplir",Añadir,0
+4-062,Kabuterimon,4,5-126,SkullGreymon,5,XP,,"Sí, al cumplir",,Retirar,0
+4-063,Kiwimon,4,5-014,Blossomon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-063,Kiwimon,4,5-029,Delumon,5,,XP,,"Sí, al cumplir",Añadir,0
+4-064,Cockatrimon,4,5-023,Yatagaramon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-064,Cockatrimon,4,5-109,Piccolomon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-065,Komondomon,4,5-066,Locomon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-065,Komondomon,4,5-137,WaruMonzaemon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-066,Kuwagamon,4,5-017,CannonBeemon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-066,Kuwagamon,4,5-101,Okuwamon,5,Victorias con XP en 3 regiones,XP,"Sí, al cumplir","Sí, al cumplir",Revisar requisito,0
+4-066,Kuwagamon,4,5-109,Piccolomon,5,XP,,"Sí, al cumplir",,Retirar,0
+4-066,Kuwagamon,4,5-129,Tekkamon,5,XP,,"Sí, al cumplir",,Retirar,0
+4-067,Kuwagamon X,4,5-072,Mametyramon,5,XP,,"Sí, al cumplir",,Retirar,0
+4-067,Kuwagamon X,4,5-074,Mammon X,5,XP,,"Sí, al cumplir",,Retirar,0
+4-067,Kuwagamon X,4,5-102,Okuwamon X,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-068,Lavorvomon,4,5-041,Flaremon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-068,Lavorvomon,4,5-061,Lavogaritamon,5,Terminar en 2 regiones,XP,"Sí, al cumplir","Sí, al cumplir",Revisar requisito,0
+4-069,Lekismon,4,5-022,Crescemon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-069,Lekismon,4,5-068,MachGaogamon,5,XP,,"Sí, al cumplir",,Retirar,0
+4-070,Leomon,4,5-010,Asuramon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-070,Leomon,4,5-041,Flaremon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-070,Leomon,4,5-065,LoaderLeomon,5,,XP,,"Sí, al cumplir",Añadir,0
+4-070,Leomon,4,5-080,Megadramon,5,XP,,"Sí, al cumplir",,Retirar,0
+4-070,Leomon,4,5-086,MetalGreymon,5,Victorias con XP en 3 regiones,,"Sí, al cumplir",,Retirar,0
+4-070,Leomon,4,5-139,WereGarurumon,5,,Pendiente de definir,,Pendiente,Añadir,0
+4-071,Leomon X,4,5-019,Cerberumon X,5,,XP,,"Sí, al cumplir",Añadir,0
+4-071,Leomon X,4,5-023,Yatagaramon,5,XP,,"Sí, al cumplir",,Retirar,0
+4-071,Leomon X,4,5-140,WereGarurumon X,5,,XP,,"Sí, al cumplir",Añadir,0
+4-072,Wolfmon,4,5-012,Beowolfmon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-072,Wolfmon,4,5-056,Garummon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-073,Machmon,4,5-065,LoaderLeomon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-073,Machmon,4,5-091,MetalMamemon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-073,Machmon,4,5-113,Rebellimon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-074,MadLeomon,4,5-011,Baalmon,5,Terminar en 2 regiones,Terminar en 2 regiones,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-074,MadLeomon,4,5-065,LoaderLeomon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-075,Manbomon,4,5-032,Hangyomon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-075,Manbomon,4,5-115,RizeGreymon,5,Terminar en 2 regiones,,"Sí, al cumplir",,Retirar,0
+4-076,Mantaraymon X,4,5-035,Dagomon,5,,Pendiente de definir,,Pendiente,Añadir,0
+4-076,Mantaraymon X,4,5-072,Mametyramon,5,XP,,"Sí, al cumplir",,Retirar,0
+4-076,Mantaraymon X,4,5-102,Okuwamon X,5,XP,,"Sí, al cumplir",,Retirar,0
+4-076,Mantaraymon X,4,5-119,Anomalocarimon X,5,,XP,,"Sí, al cumplir",Añadir,0
+4-077,Meicoomon,4,5-078,Meicrackmon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-077,Meicoomon,4,5-079,Meicrackmon: Vicious Mode,5,Terminar en 2 regiones,Terminar en 2 regiones,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-078,Mechanorimon,4,5-015,Valvemon,5,,XP,,"Sí, al cumplir",Añadir,0
+4-078,Mechanorimon,4,5-080,Megadramon,5,Victorias con XP en 3 regiones,Victorias con XP en 3 regiones,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-078,Mechanorimon,4,5-137,WaruMonzaemon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-079,Meramon,4,5-016,Vritramon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-079,Meramon,4,5-041,Flaremon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-079,Meramon,4,5-048,Groundramon,5,XP,,"Sí, al cumplir",,Retirar,0
+4-079,Meramon,4,5-070,Mamemon,5,XP,,"Sí, al cumplir",,Retirar,0
+4-079,Meramon,4,5-127,DeathMeramon,5,Victorias con XP en 3 regiones,Victorias con XP en 3 regiones,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-079,Meramon,4,5-145,DarkSuperStarmon,5,XP,,"Sí, al cumplir",,Retirar,0
+4-080,Meramon X,4,5-026,Cyberdramon X,5,,XP,,"Sí, al cumplir",Añadir,0
+4-080,Meramon X,4,5-047,Grademon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-081,Mimicmon,4,5-036,Duramon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-082,Minotaurmon,4,5-065,LoaderLeomon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-083,Mojyamon,4,5-018,Cerberumon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-083,Mojyamon,4,5-028,Nanomon,5,XP,,"Sí, al cumplir",,Retirar,0
+4-083,Mojyamon,4,5-109,Piccolomon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-084,Monochromon,4,5-040,Ex-Tyranomon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-084,Monochromon,4,5-072,Mametyramon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-084,Monochromon,4,5-080,Megadramon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-084,Monochromon,4,5-081,AtlurKabuterimon,5,XP,,"Sí, al cumplir",,Retirar,0
+4-084,Monochromon,4,5-088,MetalGreymon (Virus),5,XP,,"Sí, al cumplir",,Retirar,0
+4-084,Monochromon,4,5-126,SkullGreymon,5,XP,,"Sí, al cumplir",,Retirar,0
+4-084,Monochromon,4,5-131,Triceramon,5,Victorias con XP en 3 regiones,Victorias con XP en 3 regiones,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-085,Nanimon,4,5-030,Digitamamon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-086,Nefertimon X,4,5-004,Angewomon,5,,XP,,"Sí, al cumplir",Añadir,0
+4-086,Nefertimon X,4,5-050,Hippogriffomon,5,,XP,,"Sí, al cumplir",Añadir,0
+4-086,Nefertimon X,4,5-072,Mametyramon,5,XP,,"Sí, al cumplir",,Retirar,0
+4-086,Nefertimon X,4,5-083,MegaSeadramon X,5,XP,,"Sí, al cumplir",,Retirar,0
+4-087,Igamon,4,5-091,MetalMamemon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-087,Igamon,4,5-139,WereGarurumon,5,Victorias con XP en 3 regiones,Victorias con XP en 3 regiones,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-088,Numemon,4,5-039,Etemon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-088,Numemon,4,5-042,Gerbemon,5,,XP,,"Sí, al cumplir",Añadir,0
+4-088,Numemon,4,5-051,Hisyaryumon,5,XP,,"Sí, al cumplir",,Retirar,0
+4-088,Numemon,4,5-095,Monzaemon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-089,Numemon X,4,5-083,MegaSeadramon X,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-089,Numemon X,4,5-102,Okuwamon X,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-090,Octmon,4,5-035,Dagomon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-090,Octmon,4,5-076,MarinChimairamon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-090,Octmon,4,5-077,MarinDevimon,5,Victorias con XP en 3 regiones,Victorias con XP en 3 regiones,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-090,Octmon,4,5-082,MegaSeadramon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-091,Orgemon,4,5-003,Andromon,5,XP,,"Sí, al cumplir",,Retirar,0
+4-091,Orgemon,4,5-010,Asuramon,5,,XP,,"Sí, al cumplir",Añadir,0
+4-091,Orgemon,4,5-030,Digitamamon,5,,XP,,"Sí, al cumplir",Añadir,0
+4-091,Orgemon,4,5-057,Chimairamon,5,XP,,"Sí, al cumplir",,Retirar,0
+4-091,Orgemon,4,5-070,Mamemon,5,XP,Pendiente de definir,"Sí, al cumplir",Pendiente,Revisar requisito,0
+4-091,Orgemon,4,5-100,NeoDevimon,5,XP,,"Sí, al cumplir",,Retirar,0
+4-091,Orgemon,4,5-113,Rebellimon,5,,XP,,"Sí, al cumplir",Añadir,0
+4-092,Orgemon X,4,5-072,Mametyramon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-092,Orgemon X,4,5-074,Mammon X,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-092,Orgemon X,4,5-099,Vamdemon X,5,,XP,,"Sí, al cumplir",Añadir,0
+4-093,Omekamon,4,5-047,Grademon,5,,XP,,"Sí, al cumplir",Añadir,0
+4-093,Omekamon,4,5-103,OmegaShoutmon X,5,,Pendiente de definir,,Pendiente,Añadir,0
+4-094,Paledramon,4,5-024,CrysPaledramon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-094,Paledramon,4,5-110,Pumpmon,5,XP,,"Sí, al cumplir",,Retirar,0
+4-095,Parasaurmon,4,5-063,Lilimon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-095,Parasaurmon,4,5-130,Toropiamon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-096,Peckmon,4,5-023,Yatagaramon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-097,Pegasmon X,4,5-051,Hisyaryumon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-098,Petermon,4,5-062,Lilamon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-099,Porcupamon,4,5-009,Astamon,5,Terminar en 2 regiones,Terminar en 2 regiones,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-099,Porcupamon,4,5-125,SkullBaluchimon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-100,Pteranomon X,4,5-017,CannonBeemon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-100,Pteranomon X,4,5-071,Mamemon X,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-101,Raremon,4,5-040,Ex-Tyranomon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-101,Raremon,4,5-065,LoaderLeomon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-101,Raremon,4,5-091,MetalMamemon,5,XP,,"Sí, al cumplir",,Retirar,0
+4-101,Raremon,4,5-093,MetalTyranomon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-101,Raremon,4,5-113,Rebellimon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-102,RedVegimon,4,5-020,Jyureimon,5,Victorias con XP en 3 regiones,Victorias con XP en 3 regiones,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-102,RedVegimon,4,5-042,Gerbemon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-103,Reppamon,4,5-012,Beowolfmon,5,Terminar en 2 regiones,Terminar en 2 regiones,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-103,Reppamon,4,5-045,Giromon,5,XP,,"Sí, al cumplir",,Retirar,0
+4-103,Reppamon,4,5-075,Manticoremon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-103,Reppamon,4,5-111,RaijiLudomon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-104,Rhinomon X,4,5-023,Yatagaramon,5,XP,,"Sí, al cumplir",,Retirar,0
+4-104,Rhinomon X,4,5-140,WereGarurumon X,5,,XP,,"Sí, al cumplir",Añadir,0
+4-105,Gokimon,4,5-008,Archnemon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-105,Gokimon,4,5-031,Dinobeemon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-106,Sangloupmon,4,5-067,Lucemon: Falldown Mode,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-106,Sangloupmon,4,5-125,SkullBaluchimon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-107,Seadramon,4,5-070,Mamemon,5,XP,,"Sí, al cumplir",,Retirar,0
+4-107,Seadramon,4,5-076,MarinChimairamon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-107,Seadramon,4,5-082,MegaSeadramon,5,Victorias con XP en 3 regiones,XP,"Sí, al cumplir","Sí, al cumplir",Revisar requisito,0
+4-107,Seadramon,4,5-108,Piranimon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-108,Seadramon X,4,5-072,Mametyramon,5,XP,,"Sí, al cumplir",,Retirar,0
+4-108,Seadramon X,4,5-074,Mammon X,5,XP,,"Sí, al cumplir",,Retirar,0
+4-108,Seadramon X,4,5-083,MegaSeadramon X,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-109,Siesamon X,4,5-034,DORUguremon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-109,Siesamon X,4,5-047,Grademon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-110,Shadramon,4,5-027,DarkKnightmon,5,Terminar en 2 regiones,Terminar en 2 regiones,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-110,Shadramon,4,5-031,Dinobeemon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-111,Shellmon,4,5-003,Andromon,5,XP,,"Sí, al cumplir",,Retirar,0
+4-111,Shellmon,4,5-035,Dagomon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-111,Shellmon,4,5-049,Gusokumon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-111,Shellmon,4,5-057,Chimairamon,5,XP,,"Sí, al cumplir",,Retirar,0
+4-111,Shellmon,4,5-085,Mermaimon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-111,Shellmon,4,5-138,WaruSeadramon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-112,KaratukiNumemon,4,5-124,Sirenmon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-112,KaratukiNumemon,4,5-129,Tekkamon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-113,Shoutmon X3,4,5-122,Shoutmon X5,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-114,Sistermon Ciel,4,5-021,Cho-Hakkaimon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-114,Sistermon Ciel,4,5-064,Lilimon X,5,XP,Pendiente de definir,"Sí, al cumplir",Pendiente,Revisar requisito,0
+4-115,Starmon,4,5-109,Piccolomon,5,XP,,"Sí, al cumplir",,Retirar,0
+4-115,Starmon,4,5-129,Tekkamon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-115,Starmon,4,5-131,Triceramon,5,Victorias con XP en 3 regiones,,"Sí, al cumplir",,Retirar,0
+4-115,Starmon,4,5-145,DarkSuperStarmon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-115,Starmon,4,5-149,SuperStarmon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-116,Stingmon,4,5-004,Angewomon,5,XP,,"Sí, al cumplir",,Retirar,0
+4-116,Stingmon,4,5-031,Dinobeemon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-116,Stingmon,4,5-055,Jewelbeemon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-116,Stingmon,4,5-100,NeoDevimon,5,XP,,"Sí, al cumplir",,Retirar,0
+4-116,Stingmon,4,5-105,Paildramon,5,XP,Pendiente de definir,"Sí, al cumplir",Pendiente,Revisar requisito,0
+4-117,Strikedramon,4,5-025,Cyberdramon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-118,Submarimon,4,5-105,Paildramon,5,XP,,"Sí, al cumplir",,Retirar,0
+4-118,Submarimon,4,5-138,WaruSeadramon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-119,Scumon,4,5-039,Etemon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-119,Scumon,4,5-057,Chimairamon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-120,Sunflowmon,4,5-017,CannonBeemon,5,XP,,"Sí, al cumplir",,Retirar,0
+4-120,Sunflowmon,4,5-055,Jewelbeemon,5,XP,,"Sí, al cumplir",,Retirar,0
+4-120,Sunflowmon,4,5-062,Lilamon,5,Terminar en 2 regiones,Terminar en 2 regiones,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-120,Sunflowmon,4,5-063,Lilimon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-120,Sunflowmon,4,5-130,Toropiamon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-121,Tankmon,4,5-058,Knightmon,5,Victorias con XP en 3 regiones,Victorias con XP en 3 regiones,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-121,Tankmon,4,5-087,MetalGreymon (Vaccine),5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-122,Targetmon,4,5-039,Etemon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-123,Thunderballmon,4,5-013,BigMamemon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-123,Thunderballmon,4,5-045,Giromon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-123,Thunderballmon,4,5-058,Knightmon,5,Victorias con XP en 3 regiones,Victorias con XP en 3 regiones,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-123,Thunderballmon,4,5-144,Boutmon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-124,TiaLudomon,4,5-075,Manticoremon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-124,TiaLudomon,4,5-111,RaijiLudomon,5,Terminar en 2 regiones,XP,"Sí, al cumplir","Sí, al cumplir",Revisar requisito,0
+4-125,Tobiumon,4,5-049,Gusokumon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-125,Tobiumon,4,5-076,MarinChimairamon,5,XP,,"Sí, al cumplir",,Retirar,0
+4-125,Tobiumon,4,5-085,Mermaimon,5,XP,,"Sí, al cumplir",,Retirar,0
+4-125,Tobiumon,4,5-108,Piranimon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-125,Tobiumon,4,5-119,Anomalocarimon X,5,XP,Pendiente de definir,"Sí, al cumplir",Pendiente,Revisar requisito,0
+4-125,Tobiumon,4,5-138,WaruSeadramon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-126,Tobucatmon,4,5-021,Cho-Hakkaimon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-126,Tobucatmon,4,5-023,Yatagaramon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-126,Tobucatmon,4,5-125,SkullBaluchimon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-127,Togemon,4,5-014,Blossomon,5,,XP,,"Sí, al cumplir",Añadir,0
+4-127,Togemon,4,5-052,Jyagamon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-127,Togemon,4,5-063,Lilimon,5,Terminar en 2 regiones,XP,"Sí, al cumplir","Sí, al cumplir",Revisar requisito,0
+4-127,Togemon,4,5-131,Triceramon,5,XP,,"Sí, al cumplir",,Retirar,0
+4-128,Togemon X,4,5-014,Blossomon,5,,Pendiente de definir,,Pendiente,Añadir,0
+4-128,Togemon X,4,5-017,CannonBeemon,5,XP,,"Sí, al cumplir",,Retirar,0
+4-128,Togemon X,4,5-034,DORUguremon,5,XP,,"Sí, al cumplir",,Retirar,0
+4-128,Togemon X,4,5-064,Lilimon X,5,,XP,,"Sí, al cumplir",Añadir,0
+4-129,Tortamon,4,5-046,Gogmamon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-129,Tortamon,4,5-081,AtlurKabuterimon,5,Victorias con XP en 3 regiones,Victorias con XP en 3 regiones,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-129,Tortamon,4,5-097,Mummymon,5,XP,,"Sí, al cumplir",,Retirar,0
+4-129,Tortamon,4,5-148,Scorpiomon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-130,Troopmon,4,5-027,DarkKnightmon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-131,Turuiemon,4,5-006,Andiramon,5,Terminar en 2 regiones,XP,"Sí, al cumplir","Sí, al cumplir",Revisar requisito,0
+4-131,Turuiemon,4,5-112,Rapidmon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-132,Tuskmon,4,5-028,Nanomon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-133,Tylomon,4,5-082,MegaSeadramon,5,,XP,,"Sí, al cumplir",Añadir,0
+4-134,Tylomon X,4,5-071,Mamemon X,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-135,Tyranomon,4,5-040,Ex-Tyranomon,5,,Pendiente de definir,,Pendiente,Añadir,0
+4-135,Tyranomon,4,5-048,Groundramon,5,XP,Pendiente de definir,"Sí, al cumplir",Pendiente,Revisar requisito,0
+4-135,Tyranomon,4,5-070,Mamemon,5,XP,,"Sí, al cumplir",,Retirar,0
+4-135,Tyranomon,4,5-093,MetalTyranomon,5,,XP,,"Sí, al cumplir",Añadir,0
+4-135,Tyranomon,4,5-127,DeathMeramon,5,XP,,"Sí, al cumplir",,Retirar,0
+4-135,Tyranomon,4,5-131,Triceramon,5,,XP,,"Sí, al cumplir",Añadir,0
+4-136,Tyranomon X,4,5-023,Yatagaramon,5,XP,,"Sí, al cumplir",,Retirar,0
+4-136,Tyranomon X,4,5-090,MetalGreymon X,5,,XP,,"Sí, al cumplir",Añadir,0
+4-136,Tyranomon X,4,5-094,MetalTyranomon X,5,,XP,,"Sí, al cumplir",Añadir,0
+4-137,Unimon,4,5-003,Andromon,5,XP,,"Sí, al cumplir",,Retirar,0
+4-137,Unimon,4,5-050,Hippogriffomon,5,,XP,,"Sí, al cumplir",Añadir,0
+4-137,Unimon,4,5-057,Chimairamon,5,XP,,"Sí, al cumplir",,Retirar,0
+4-137,Unimon,4,5-068,MachGaogamon,5,XP,,"Sí, al cumplir",,Retirar,0
+4-137,Unimon,4,5-069,HolyAngemon,5,,XP,,"Sí, al cumplir",Añadir,0
+4-138,V-dramon,4,5-001,AeroV-dramon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-139,Vegimon,4,5-014,Blossomon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-139,Vegimon,4,5-130,Toropiamon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-139,Vegimon,4,5-133,Vademon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-140,Velgrmon,4,5-053,KaiserLeomon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-140,Velgrmon,4,5-060,LadyDevimon X,5,XP,Pendiente de definir,"Sí, al cumplir",Pendiente,Revisar requisito,0
+4-140,Velgrmon,4,5-072,Mametyramon,5,XP,,"Sí, al cumplir",,Retirar,0
+4-140,Velgrmon,4,5-084,Mephismon X,5,XP,Pendiente de definir,"Sí, al cumplir",Pendiente,Revisar requisito,0
+4-140,Velgrmon,4,5-092,MetalFantomon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-140,Velgrmon,4,5-102,Okuwamon X,5,XP,,"Sí, al cumplir",,Retirar,0
+4-141,Whamon,4,5-032,Hangyomon,5,,Pendiente de definir,,Pendiente,Añadir,0
+4-141,Whamon,4,5-082,MegaSeadramon,5,,XP,,"Sí, al cumplir",Añadir,0
+4-141,Whamon,4,5-091,MetalMamemon,5,XP,,"Sí, al cumplir",,Retirar,0
+4-142,Witchmon,4,5-100,NeoDevimon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-143,Wizarmon,4,5-011,Baalmon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-143,Wizarmon,4,5-098,Vamdemon,5,,XP,,"Sí, al cumplir",Añadir,0
+4-143,Wizarmon,4,5-107,Fantomon,5,,Pendiente de definir,,Pendiente,Añadir,0
+4-143,Wizarmon,4,5-110,Pumpmon,5,XP,,"Sí, al cumplir",,Retirar,0
+4-143,Wizarmon,4,5-127,DeathMeramon,5,Victorias con XP en 3 regiones,Victorias con XP en 3 regiones,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-144,Wizarmon X,4,5-116,RizeGreymon X,5,,XP,,"Sí, al cumplir",Añadir,0
+4-144,Wizarmon X,4,5-119,Anomalocarimon X,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-145,Woodmon,4,5-014,Blossomon,5,,XP,,"Sí, al cumplir",Añadir,0
+4-145,Woodmon,4,5-020,Jyureimon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-146,Zubaeagermon,4,5-010,Asuramon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-146,Zubaeagermon,4,5-036,Duramon,5,Terminar en 2 regiones,XP,"Sí, al cumplir","Sí, al cumplir",Revisar requisito,0
+4-147,Bulkmon,4,5-144,Boutmon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-148,Fugamon,4,5-068,MachGaogamon,5,,XP,,"Sí, al cumplir",Añadir,0
+4-149,Hyougamon,4,5-024,CrysPaledramon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-150,Pidmon,4,5-004,Angewomon,5,,Pendiente de definir,,Pendiente,Añadir,0
+4-150,Pidmon,4,5-043,Garudamon,5,XP,,"Sí, al cumplir",,Retirar,0
+4-150,Pidmon,4,5-069,HolyAngemon,5,,XP,,"Sí, al cumplir",Añadir,0
+4-151,Rhinomon,4,5-091,MetalMamemon,5,,XP,,"Sí, al cumplir",Añadir,0
+4-152,Saberdramon,4,5-098,Vamdemon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+4-152,Saberdramon,4,5-107,Fantomon,5,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-001,AeroV-dramon,5,6-057,Goddramon,6,,Pendiente de definir,,Pendiente,Añadir,0
+5-001,AeroV-dramon,5,6-105,Hououmon,6,XP,,"Sí, al cumplir",,Retirar,0
+5-001,AeroV-dramon,5,6-137,UlforceV-dramon,6,Terminar en 3 regiones,XP,"Sí, al cumplir","Sí, al cumplir",Revisar requisito,0
+5-002,Aldamon,5,6-005,AncientGreymon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-002,Aldamon,5,6-048,KaiserGreymon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-003,Andromon,5,6-068,HiAndromon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-003,Andromon,5,6-125,RustTyranomon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-003,Andromon,5,6-143,WarGreymon,6,XP,,"Sí, al cumplir",,Retirar,0
+5-004,Angewomon,5,6-081,Holydramon,6,Terminar en 3 regiones,Terminar en 3 regiones,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-004,Angewomon,5,6-100,Ofanimon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-004,Angewomon,5,6-139,Valkyrimon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-004,Angewomon,5,7-020,Imperialdramon: Paladin Mode,7,XP,,"Sí, al cumplir",,Retirar,1
+5-005,Angewomon X,5,6-043,Dinotigermon,6,XP,,"Sí, al cumplir",,Retirar,0
+5-005,Angewomon X,5,6-046,Ebemon X,6,XP,,"Sí, al cumplir",,Retirar,0
+5-005,Angewomon X,5,6-082,Holydramon X,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-005,Angewomon X,5,6-101,Ofanimon X,6,,XP,,"Sí, al cumplir",Añadir,0
+5-006,Andiramon,5,6-033,Cherubimon (Virtue),6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-007,Algomon,5,6-016,Algomon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-008,Archnemon,5,6-003,AncientBeatmon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-009,Astamon,5,6-026,Belphemon: Rage Mode,6,Terminar en 3 regiones,XP,"Sí, al cumplir","Sí, al cumplir",Revisar requisito,0
+5-009,Astamon,5,6-065,HeavyLeomon,6,XP,,"Sí, al cumplir",,Retirar,0
+5-010,Asuramon,5,6-044,Durandamon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-010,Asuramon,5,6-143,WarGreymon,6,Victorias con XP en 3 regiones,Victorias con XP en 3 regiones,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-011,Baalmon,5,6-025,Beelzebumon,6,Terminar en 3 regiones,XP,"Sí, al cumplir","Sí, al cumplir",Revisar requisito,0
+5-011,Baalmon,5,6-099,NoblePumpmon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-011,Baalmon,5,7-005,Beelzebumon: Blast Mode,7,XP,,"Sí, al cumplir",,Retirar,1
+5-012,Beowolfmon,5,6-004,AncientGarurumon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-012,Beowolfmon,5,6-074,Duftmon,6,Terminar en 3 regiones,Terminar en 3 regiones,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-012,Beowolfmon,5,6-083,MagnaGarurumon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-013,BigMamemon,5,6-029,Boltmon,6,,Pendiente de definir,,Pendiente,Añadir,0
+5-013,BigMamemon,5,6-038,CresGarurumon,6,XP,,"Sí, al cumplir",,Retirar,0
+5-013,BigMamemon,5,6-091,MetalGarurumon,6,XP,,"Sí, al cumplir",,Retirar,0
+5-013,BigMamemon,5,6-108,PlatinumNumemon,6,,XP,,"Sí, al cumplir",Añadir,0
+5-014,Blossomon,5,6-114,Rafflesimon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-015,Valvemon,5,6-038,CresGarurumon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-015,Valvemon,5,6-091,MetalGarurumon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-016,Vritramon,5,6-005,AncientGreymon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-016,Vritramon,5,6-048,KaiserGreymon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-017,CannonBeemon,5,6-043,Dinotigermon,6,XP,,"Sí, al cumplir",,Retirar,0
+5-017,CannonBeemon,5,6-046,Ebemon X,6,XP,,"Sí, al cumplir",,Retirar,0
+5-017,CannonBeemon,5,6-061,GranKuwagamon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-017,CannonBeemon,5,6-066,HerakleKabuterimon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-017,CannonBeemon,5,6-135,TigerVespamon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-018,Cerberumon,5,6-013,Anubimon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-018,Cerberumon,5,6-060,GrandDracumon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-019,Cerberumon X,5,6-020,Baihumon,6,,XP,,"Sí, al cumplir",Añadir,0
+5-019,Cerberumon X,5,6-085,BelialVamdemon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-019,Cerberumon X,5,6-108,PlatinumNumemon,6,XP,,"Sí, al cumplir",,Retirar,0
+5-019,Cerberumon X,5,6-127,Sakuyamon X,6,,XP,,"Sí, al cumplir",Añadir,0
+5-020,Jyureimon,5,6-113,Pinochimon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-021,Cho-Hakkaimon,5,6-085,BelialVamdemon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-021,Cho-Hakkaimon,5,6-108,PlatinumNumemon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-022,Crescemon,5,6-041,Dianamon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-022,Crescemon,5,6-067,Hexeblaumon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-022,Crescemon,5,6-096,MirageGaogamon,6,XP,,"Sí, al cumplir",,Retirar,0
+5-023,Yatagaramon,5,6-085,BelialVamdemon,6,XP,,"Sí, al cumplir",,Retirar,0
+5-023,Yatagaramon,5,6-108,PlatinumNumemon,6,XP,,"Sí, al cumplir",,Retirar,0
+5-023,Yatagaramon,5,6-120,Ravmon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-023,Yatagaramon,5,6-140,Valdurmon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-024,CrysPaledramon,5,6-058,Goddramon X,6,XP,Pendiente de definir,"Sí, al cumplir",Pendiente,Revisar requisito,0
+5-024,CrysPaledramon,5,6-067,Hexeblaumon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-024,CrysPaledramon,5,6-070,Justimon X,6,XP,,"Sí, al cumplir",,Retirar,0
+5-024,CrysPaledramon,5,6-082,Holydramon X,6,XP,Pendiente de definir,"Sí, al cumplir",Pendiente,Revisar requisito,0
+5-025,Cyberdramon,5,6-071,Justimon: Blitz Arm,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-025,Cyberdramon,5,6-088,Megidramon,6,,XP,,"Sí, al cumplir",Añadir,0
+5-026,Cyberdramon X,5,6-046,Ebemon X,6,XP,,"Sí, al cumplir",,Retirar,0
+5-026,Cyberdramon X,5,6-051,Gaioumon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-026,Cyberdramon X,5,6-070,Justimon X,6,,XP,,"Sí, al cumplir",Añadir,0
+5-026,Cyberdramon X,5,6-082,Holydramon X,6,XP,,"Sí, al cumplir",,Retirar,0
+5-027,DarkKnightmon,5,6-025,Beelzebumon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-027,DarkKnightmon,5,6-026,Belphemon: Rage Mode,6,Terminar en 3 regiones,Terminar en 3 regiones,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-028,Nanomon,5,6-080,Mugendramon,6,,XP,,"Sí, al cumplir",Añadir,0
+5-029,Delumon,5,6-063,Griffomon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-029,Delumon,5,6-105,Hououmon,6,Victorias con XP en 3 regiones,Victorias con XP en 3 regiones,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-030,Digitamamon,5,6-054,Gankoomon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-030,Digitamamon,5,6-084,Magnamon,6,XP,,"Sí, al cumplir",,Retirar,0
+5-030,Digitamamon,5,6-136,Titamon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-030,Digitamamon,5,6-137,UlforceV-dramon,6,XP,,"Sí, al cumplir",,Retirar,0
+5-031,Dinobeemon,5,6-061,GranKuwagamon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-031,Dinobeemon,5,6-081,Holydramon,6,XP,,"Sí, al cumplir",,Retirar,0
+5-031,Dinobeemon,5,7-019,Imperialdramon: Fighter Mode,7,XP,Pendiente de definir,"Sí, al cumplir",Pendiente,Revisar requisito,1
+5-031,Dinobeemon,5,7-020,Imperialdramon: Paladin Mode,7,XP,,"Sí, al cumplir",,Retirar,1
+5-032,Hangyomon,5,6-008,AncientMermaimon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-032,Hangyomon,5,6-109,Plesiomon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-032,Hangyomon,5,6-112,Pukumon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-034,DORUguremon,5,6-002,Alphamon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-034,DORUguremon,5,6-043,Dinotigermon,6,XP,,"Sí, al cumplir",,Retirar,0
+5-034,DORUguremon,5,6-051,Gaioumon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-034,DORUguremon,5,6-082,Holydramon X,6,XP,,"Sí, al cumplir",,Retirar,0
+5-034,DORUguremon,5,6-150,DORUgoramon,6,Terminar en 3 regiones,Terminar en 3 regiones,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-035,Dagomon,5,6-095,MetalSeadramon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-035,Dagomon,5,6-112,Pukumon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-036,Duramon,5,6-044,Durandamon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-036,Duramon,5,6-129,ShineGreymon,6,XP,,"Sí, al cumplir",,Retirar,0
+5-037,Entmon,5,6-047,Xuanwumon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-038,Eosmon,5,6-049,Eosmon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-038,Eosmon,5,6-135,TigerVespamon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-039,Etemon,5,6-021,BanchoLeomon,6,XP,,"Sí, al cumplir",,Retirar,0
+5-039,Etemon,5,6-073,KingEtemon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-039,Etemon,5,6-090,MetalEtemon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-040,Ex-Tyranomon,5,6-013,Anubimon,6,XP,,"Sí, al cumplir",,Retirar,0
+5-040,Ex-Tyranomon,5,6-051,Gaioumon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-040,Ex-Tyranomon,5,6-113,Pinochimon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-041,Flaremon,5,6-015,Apollomon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-041,Flaremon,5,6-065,HeavyLeomon,6,XP,,"Sí, al cumplir",,Retirar,0
+5-041,Flaremon,5,6-096,MirageGaogamon,6,XP,,"Sí, al cumplir",,Retirar,0
+5-042,Gerbemon,5,6-108,PlatinumNumemon,6,,XP,,"Sí, al cumplir",Añadir,0
+5-043,Garudamon,5,6-105,Hououmon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-044,Garudamon X,5,6-046,Ebemon X,6,XP,,"Sí, al cumplir",,Retirar,0
+5-044,Garudamon X,5,6-082,Holydramon X,6,XP,,"Sí, al cumplir",,Retirar,0
+5-044,Garudamon X,5,6-106,Hououmon X,6,,XP,,"Sí, al cumplir",Añadir,0
+5-044,Garudamon X,5,6-135,TigerVespamon,6,XP,,"Sí, al cumplir",,Retirar,0
+5-044,Garudamon X,5,6-145,Zhuqiaomon,6,,XP,,"Sí, al cumplir",Añadir,0
+5-045,Giromon,5,6-036,Craniummon,6,,XP,,"Sí, al cumplir",Añadir,0
+5-046,Gogmamon,5,6-011,AncientVolcamon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-046,Gogmamon,5,6-042,Dinorexmon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-047,Grademon,5,6-002,Alphamon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-047,Grademon,5,6-046,Ebemon X,6,XP,,"Sí, al cumplir",,Retirar,0
+5-047,Grademon,5,6-051,Gaioumon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-047,Grademon,5,6-104,Ouryumon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-047,Grademon,5,6-150,DORUgoramon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-048,Groundramon,5,6-030,Breakdramon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-048,Groundramon,5,6-069,Jesmon,6,XP,,"Sí, al cumplir",,Retirar,0
+5-049,Gusokumon,5,6-121,Regalecusmon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-050,Hippogriffomon,5,6-103,Ornismon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-051,Hisyaryumon,5,6-051,Gaioumon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-051,Hisyaryumon,5,6-082,Holydramon X,6,XP,,"Sí, al cumplir",,Retirar,0
+5-051,Hisyaryumon,5,6-098,Nidhoggmon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-051,Hisyaryumon,5,6-104,Ouryumon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-051,Hisyaryumon,5,6-110,Plesiomon X,6,XP,,"Sí, al cumplir",,Retirar,0
+5-052,Jyagamon,5,6-009,AncientSphinxmon,6,,XP,,"Sí, al cumplir",Añadir,0
+5-053,KaiserLeomon,5,6-009,AncientSphinxmon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-053,KaiserLeomon,5,6-019,Bagramon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-053,KaiserLeomon,5,6-024,BeelStarmon X,6,XP,,"Sí, al cumplir",,Retirar,0
+5-053,KaiserLeomon,5,6-035,Cherubimon (Vice) X,6,XP,,"Sí, al cumplir",,Retirar,0
+5-053,KaiserLeomon,5,6-055,Deathmon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-053,KaiserLeomon,5,6-102,Ofanimon: Falldown Mode X,6,XP,,"Sí, al cumplir",,Retirar,0
+5-053,KaiserLeomon,5,6-122,Raihimon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-054,Jazarichmon,5,6-046,Ebemon X,6,XP,,"Sí, al cumplir",,Retirar,0
+5-054,Jazarichmon,5,6-093,Metallicdramon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-054,Jazarichmon,5,6-101,Ofanimon X,6,XP,,"Sí, al cumplir",,Retirar,0
+5-054,Jazarichmon,5,6-105,Hououmon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-054,Jazarichmon,5,6-110,Plesiomon X,6,XP,,"Sí, al cumplir",,Retirar,0
+5-054,Jazarichmon,5,6-116,Rapidmon X,6,XP,Pendiente de definir,"Sí, al cumplir",Pendiente,Revisar requisito,0
+5-054,Jazarichmon,5,6-135,TigerVespamon,6,XP,,"Sí, al cumplir",,Retirar,0
+5-055,Jewelbeemon,5,6-003,AncientBeatmon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-055,Jewelbeemon,5,6-061,GranKuwagamon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-055,Jewelbeemon,5,6-114,Rafflesimon,6,XP,,"Sí, al cumplir",,Retirar,0
+5-056,Garummon,5,6-004,AncientGarurumon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-056,Garummon,5,6-083,MagnaGarurumon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-057,Chimairamon,5,6-021,BanchoLeomon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-057,Chimairamon,5,6-088,Megidramon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-057,Chimairamon,5,6-138,UltimateBrachiomon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-057,Chimairamon,5,6-139,Valkyrimon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-057,Chimairamon,5,7-019,Imperialdramon: Fighter Mode,7,XP,,"Sí, al cumplir",,Retirar,1
+5-057,Chimairamon,5,7-045,Chaosdramon,7,XP,,"Sí, al cumplir",,Retirar,1
+5-058,Knightmon,5,6-036,Craniummon,6,,XP,,"Sí, al cumplir",Añadir,0
+5-058,Knightmon,5,6-045,Dynasmon,6,,Pendiente de definir,,Pendiente,Añadir,0
+5-058,Knightmon,5,6-074,Duftmon,6,,XP,,"Sí, al cumplir",Añadir,0
+5-058,Knightmon,5,6-077,LordKnightmon,6,,XP,,"Sí, al cumplir",Añadir,0
+5-058,Knightmon,5,6-143,WarGreymon,6,XP,,"Sí, al cumplir",,Retirar,0
+5-059,LadyDevimon,5,6-076,Lilithmon,6,,XP,,"Sí, al cumplir",Añadir,0
+5-059,LadyDevimon,5,6-107,Piemon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-060,LadyDevimon X,5,6-102,Ofanimon: Falldown Mode X,6,,XP,,"Sí, al cumplir",Añadir,0
+5-060,LadyDevimon X,5,6-124,Rosemon X,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-061,Lavogaritamon,5,6-142,Volcanicdramon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-062,Lilamon,5,6-006,AncientIrismon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-062,Lilamon,5,6-078,Lotusmon,6,Terminar en 3 regiones,Terminar en 3 regiones,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-062,Lilamon,5,6-123,Rosemon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-063,Lilimon,5,6-114,Rafflesimon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-063,Lilimon,5,6-123,Rosemon,6,Terminar en 3 regiones,XP,"Sí, al cumplir","Sí, al cumplir",Revisar requisito,0
+5-063,Lilimon,5,6-124,Rosemon X,6,,Pendiente de definir,,Pendiente,Añadir,0
+5-063,Lilimon,5,6-149,BanchoLilimon,6,,Pendiente de definir,,Pendiente,Añadir,0
+5-064,Lilimon X,5,6-108,PlatinumNumemon,6,XP,,"Sí, al cumplir",,Retirar,0
+5-064,Lilimon X,5,6-114,Rafflesimon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-064,Lilimon X,5,6-140,Valdurmon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-065,LoaderLeomon,5,6-009,AncientSphinxmon,6,XP,,"Sí, al cumplir",,Retirar,0
+5-065,LoaderLeomon,5,6-043,Dinotigermon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-065,LoaderLeomon,5,6-062,GrandLocomon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-065,LoaderLeomon,5,6-065,HeavyLeomon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-066,Locomon,5,6-062,GrandLocomon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-067,Lucemon: Falldown Mode,5,6-037,Demon,6,,Pendiente de definir,,Pendiente,Añadir,0
+5-067,Lucemon: Falldown Mode,5,6-079,Lucemon: Satan Mode,6,,XP,,"Sí, al cumplir",Añadir,0
+5-067,Lucemon: Falldown Mode,5,6-085,BelialVamdemon,6,XP,,"Sí, al cumplir",,Retirar,0
+5-067,Lucemon: Falldown Mode,5,6-108,PlatinumNumemon,6,XP,,"Sí, al cumplir",,Retirar,0
+5-068,MachGaogamon,5,6-041,Dianamon,6,XP,,"Sí, al cumplir",,Retirar,0
+5-068,MachGaogamon,5,6-072,Sleipmon,6,,Pendiente de definir,,Pendiente,Añadir,0
+5-068,MachGaogamon,5,6-096,MirageGaogamon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-069,HolyAngemon,5,6-084,Magnamon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-069,HolyAngemon,5,6-128,Seraphimon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-069,HolyAngemon,5,6-146,Vikemon,6,XP,,"Sí, al cumplir",,Retirar,0
+5-070,Mamemon,5,6-022,BanchoMamemon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-070,Mamemon,5,6-028,BlitzGreymon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-071,Mamemon X,5,6-046,Ebemon X,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-071,Mamemon X,5,6-082,Holydramon X,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-072,Mametyramon,5,6-032,Chaosdramon X,6,,Pendiente de definir,,Pendiente,Añadir,0
+5-072,Mametyramon,5,6-051,Gaioumon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-072,Mametyramon,5,6-094,MetalPiranimon,6,XP,Pendiente de definir,"Sí, al cumplir",Pendiente,Revisar requisito,0
+5-073,Mammon,5,6-007,AncientMegatheriumon,6,,XP,,"Sí, al cumplir",Añadir,0
+5-073,Mammon,5,6-130,SkullMammon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-074,Mammon X,5,6-024,BeelStarmon X,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-074,Mammon X,5,6-124,Rosemon X,6,XP,,"Sí, al cumplir",,Retirar,0
+5-074,Mammon X,5,6-131,SkullMammon X,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-075,Manticoremon,5,6-005,AncientGreymon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-076,MarinChimairamon,5,6-056,GigaSeadramon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-076,MarinChimairamon,5,6-108,PlatinumNumemon,6,XP,,"Sí, al cumplir",,Retirar,0
+5-076,MarinChimairamon,5,6-121,Regalecusmon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-076,MarinChimairamon,5,6-146,Vikemon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-077,MarinDevimon,5,6-008,AncientMermaimon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-077,MarinDevimon,5,6-086,MarinAngemon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-078,Meicrackmon,5,6-119,Rasielmon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-079,Meicrackmon: Vicious Mode,5,6-115,Raguelmon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-080,Megadramon,5,6-001,Aegisdramon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-080,Megadramon,5,6-039,Darkdramon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-080,Megadramon,5,6-080,Mugendramon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-080,Megadramon,5,6-095,MetalSeadramon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-081,AtlurKabuterimon,5,6-066,HerakleKabuterimon,6,Victorias con XP en 3 regiones,XP,"Sí, al cumplir","Sí, al cumplir",Revisar requisito,0
+5-081,AtlurKabuterimon,5,6-123,Rosemon,6,XP,,"Sí, al cumplir",,Retirar,0
+5-082,MegaSeadramon,5,6-086,MarinAngemon,6,Terminar en 3 regiones,Terminar en 3 regiones,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-082,MegaSeadramon,5,6-095,MetalSeadramon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-083,MegaSeadramon X,5,6-032,Chaosdramon X,6,XP,,"Sí, al cumplir",,Retirar,0
+5-083,MegaSeadramon X,5,6-056,GigaSeadramon,6,,XP,,"Sí, al cumplir",Añadir,0
+5-083,MegaSeadramon X,5,6-095,MetalSeadramon,6,,XP,,"Sí, al cumplir",Añadir,0
+5-083,MegaSeadramon X,5,6-110,Plesiomon X,6,,Pendiente de definir,,Pendiente,Añadir,0
+5-083,MegaSeadramon X,5,6-131,SkullMammon X,6,XP,,"Sí, al cumplir",,Retirar,0
+5-084,Mephismon X,5,6-035,Cherubimon (Vice) X,6,,XP,,"Sí, al cumplir",Añadir,0
+5-084,Mephismon X,5,6-124,Rosemon X,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-085,Mermaimon,5,6-008,AncientMermaimon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-085,Mermaimon,5,6-095,MetalSeadramon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-086,MetalGreymon,5,6-028,BlitzGreymon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-086,MetalGreymon,5,6-143,WarGreymon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-087,MetalGreymon (Vaccine),5,6-028,BlitzGreymon,6,XP,Pendiente de definir,"Sí, al cumplir",Pendiente,Revisar requisito,0
+5-087,MetalGreymon (Vaccine),5,6-143,WarGreymon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-088,MetalGreymon (Virus),5,6-028,BlitzGreymon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-088,MetalGreymon (Virus),5,6-143,WarGreymon,6,XP,Pendiente de definir,"Sí, al cumplir",Pendiente,Revisar requisito,0
+5-089,MetalGreymon (Virus) X,5,6-027,BlackWarGreymon X,6,,XP,,"Sí, al cumplir",Añadir,0
+5-089,MetalGreymon (Virus) X,5,6-094,MetalPiranimon,6,XP,,"Sí, al cumplir",,Retirar,0
+5-089,MetalGreymon (Virus) X,5,6-131,SkullMammon X,6,XP,,"Sí, al cumplir",,Retirar,0
+5-089,MetalGreymon (Virus) X,5,6-138,UltimateBrachiomon,6,,XP,,"Sí, al cumplir",Añadir,0
+5-090,MetalGreymon X,5,6-108,PlatinumNumemon,6,XP,,"Sí, al cumplir",,Retirar,0
+5-090,MetalGreymon X,5,6-140,Valdurmon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-090,MetalGreymon X,5,6-144,WarGreymon X,6,,XP,,"Sí, al cumplir",Añadir,0
+5-091,MetalMamemon,5,6-038,CresGarurumon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-091,MetalMamemon,5,6-065,HeavyLeomon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-092,MetalFantomon,5,6-032,Chaosdramon X,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-092,MetalFantomon,5,6-094,MetalPiranimon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-092,MetalFantomon,5,6-131,SkullMammon X,6,XP,Pendiente de definir,"Sí, al cumplir",Pendiente,Revisar requisito,0
+5-093,MetalTyranomon,5,6-028,BlitzGreymon,6,XP,,"Sí, al cumplir",,Retirar,0
+5-093,MetalTyranomon,5,6-064,Gundramon,6,XP,Pendiente de definir,"Sí, al cumplir",Pendiente,Revisar requisito,0
+5-093,MetalTyranomon,5,6-080,Mugendramon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-093,MetalTyranomon,5,6-088,Megidramon,6,,Pendiente de definir,,Pendiente,Añadir,0
+5-093,MetalTyranomon,5,6-125,RustTyranomon,6,,XP,,"Sí, al cumplir",Añadir,0
+5-093,MetalTyranomon,5,6-143,WarGreymon,6,XP,,"Sí, al cumplir",,Retirar,0
+5-093,MetalTyranomon,5,7-045,Chaosdramon,7,XP,,"Sí, al cumplir",,Retirar,1
+5-094,MetalTyranomon X,5,6-085,BelialVamdemon,6,XP,,"Sí, al cumplir",,Retirar,0
+5-094,MetalTyranomon X,5,6-089,Megidramon X,6,,XP,,"Sí, al cumplir",Añadir,0
+5-094,MetalTyranomon X,5,6-108,PlatinumNumemon,6,XP,,"Sí, al cumplir",,Retirar,0
+5-094,MetalTyranomon X,5,6-125,RustTyranomon,6,,XP,,"Sí, al cumplir",Añadir,0
+5-094,MetalTyranomon X,5,6-144,WarGreymon X,6,,XP,,"Sí, al cumplir",Añadir,0
+5-095,Monzaemon,5,6-073,KingEtemon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-095,Monzaemon,5,6-147,ShinMonzaemon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-096,Monzaemon X,5,6-043,Dinotigermon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-096,Monzaemon X,5,6-046,Ebemon X,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-096,Monzaemon X,5,6-082,Holydramon X,6,XP,,"Sí, al cumplir",,Retirar,0
+5-097,Mummymon,5,5-033,DoneDevimon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-097,Mummymon,5,7-019,Imperialdramon: Fighter Mode,7,XP,,"Sí, al cumplir",,Retirar,1
+5-097,Mummymon,5,7-020,Imperialdramon: Paladin Mode,7,XP,,"Sí, al cumplir",,Retirar,1
+5-098,Vamdemon,5,6-023,Barbamon,6,,Pendiente de definir,,Pendiente,Añadir,0
+5-098,Vamdemon,5,6-085,BelialVamdemon,6,,XP,,"Sí, al cumplir",Añadir,0
+5-098,Vamdemon,5,6-107,Piemon,6,XP,Pendiente de definir,"Sí, al cumplir",Pendiente,Revisar requisito,0
+5-098,Vamdemon,5,6-130,SkullMammon,6,Terminar en 3 regiones,,"Sí, al cumplir",,Retirar,0
+5-098,Vamdemon,5,6-141,VenomVamdemon,6,,XP,,"Sí, al cumplir",Añadir,0
+5-099,Vamdemon X,5,6-035,Cherubimon (Vice) X,6,,XP,,"Sí, al cumplir",Añadir,0
+5-099,Vamdemon X,5,6-040,DarkKnightmon X,6,,XP,,"Sí, al cumplir",Añadir,0
+5-099,Vamdemon X,5,6-094,MetalPiranimon,6,XP,,"Sí, al cumplir",,Retirar,0
+5-100,NeoDevimon,5,5-033,DoneDevimon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-100,NeoDevimon,5,6-028,BlitzGreymon,6,XP,,"Sí, al cumplir",,Retirar,0
+5-101,Okuwamon,5,6-061,GranKuwagamon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-101,Okuwamon,5,6-066,HerakleKabuterimon,6,Victorias con XP en 3 regiones,Victorias con XP en 3 regiones,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-101,Okuwamon,5,6-135,TigerVespamon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-102,Okuwamon X,5,6-059,GrandisKuwagamon,6,,XP,,"Sí, al cumplir",Añadir,0
+5-102,Okuwamon X,5,6-124,Rosemon X,6,XP,,"Sí, al cumplir",,Retirar,0
+5-102,Okuwamon X,5,6-131,SkullMammon X,6,XP,,"Sí, al cumplir",,Retirar,0
+5-103,OmegaShoutmon X,5,6-002,Alphamon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-103,OmegaShoutmon X,5,6-043,Dinotigermon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-103,OmegaShoutmon X,5,6-046,Ebemon X,6,XP,,"Sí, al cumplir",,Retirar,0
+5-103,OmegaShoutmon X,5,6-116,Rapidmon X,6,,XP,,"Sí, al cumplir",Añadir,0
+5-104,Orochimon,5,6-038,CresGarurumon,6,XP,,"Sí, al cumplir",,Retirar,0
+5-104,Orochimon,5,6-090,MetalEtemon,6,XP,,"Sí, al cumplir",,Retirar,0
+5-104,Orochimon,5,6-098,Nidhoggmon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-104,Orochimon,5,6-147,ShinMonzaemon,6,XP,,"Sí, al cumplir",,Retirar,0
+5-105,Paildramon,5,6-084,Magnamon,6,XP,Pendiente de definir,"Sí, al cumplir",Pendiente,Revisar requisito,0
+5-105,Paildramon,5,6-128,Seraphimon,6,XP,,"Sí, al cumplir",,Retirar,0
+5-105,Paildramon,5,7-019,Imperialdramon: Fighter Mode,7,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,1
+5-105,Paildramon,5,7-020,Imperialdramon: Paladin Mode,7,,Pendiente de definir,,Pendiente,Añadir,1
+5-106,Parrotmon,5,6-091,MetalGarurumon,6,XP,,"Sí, al cumplir",,Retirar,0
+5-106,Parrotmon,5,6-120,Ravmon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-107,Fantomon,5,6-037,Demon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-107,Fantomon,5,6-099,NoblePumpmon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-107,Fantomon,5,6-107,Piemon,6,,XP,,"Sí, al cumplir",Añadir,0
+5-108,Piranimon,5,6-075,Leviamon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-108,Piranimon,5,6-121,Regalecusmon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-109,Piccolomon,5,6-031,BryweLudramon,6,XP,,"Sí, al cumplir",,Retirar,0
+5-109,Piccolomon,5,6-063,Griffomon,6,,XP,,"Sí, al cumplir",Añadir,0
+5-110,Pumpmon,5,6-034,Cherubimon (Virtue) X,6,XP,Pendiente de definir,"Sí, al cumplir",Pendiente,Revisar requisito,0
+5-110,Pumpmon,5,6-043,Dinotigermon,6,XP,,"Sí, al cumplir",,Retirar,0
+5-110,Pumpmon,5,6-099,NoblePumpmon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-110,Pumpmon,5,6-107,Piemon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-110,Pumpmon,5,6-116,Rapidmon X,6,XP,,"Sí, al cumplir",,Retirar,0
+5-111,RaijiLudomon,5,6-018,Qinglongmon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-111,RaijiLudomon,5,6-031,BryweLudramon,6,Terminar en 3 regiones,XP,"Sí, al cumplir","Sí, al cumplir",Revisar requisito,0
+5-112,Rapidmon,5,6-087,SaintGalgomon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-113,Rebellimon,5,6-064,Gundramon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-113,Rebellimon,5,6-065,HeavyLeomon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-114,Raihimon,5,6-009,AncientSphinxmon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-114,Raihimon,5,6-043,Dinotigermon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-115,RizeGreymon,5,6-052,Dukemon,6,Terminar en 3 regiones,Terminar en 3 regiones,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-115,RizeGreymon,5,6-074,Duftmon,6,Victorias con XP en 3 regiones,Victorias con XP en 3 regiones,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-115,RizeGreymon,5,6-129,ShineGreymon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-115,RizeGreymon,5,6-133,Slayerdramon,6,XP,,"Sí, al cumplir",,Retirar,0
+5-116,RizeGreymon X,5,6-046,Ebemon X,6,XP,,"Sí, al cumplir",,Retirar,0
+5-116,RizeGreymon X,5,6-051,Gaioumon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-116,RizeGreymon X,5,6-082,Holydramon X,6,XP,,"Sí, al cumplir",,Retirar,0
+5-116,RizeGreymon X,5,6-104,Ouryumon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-117,SaviorHackmon,5,6-030,Breakdramon,6,XP,,"Sí, al cumplir",,Retirar,0
+5-117,SaviorHackmon,5,6-069,Jesmon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-118,Anomalocarimon,5,6-028,BlitzGreymon,6,XP,,"Sí, al cumplir",,Retirar,0
+5-118,Anomalocarimon,5,6-109,Plesiomon,6,,XP,,"Sí, al cumplir",Añadir,0
+5-118,Anomalocarimon,5,6-112,Pukumon,6,,XP,,"Sí, al cumplir",Añadir,0
+5-118,Anomalocarimon,5,6-143,WarGreymon,6,XP,,"Sí, al cumplir",,Retirar,0
+5-119,Anomalocarimon X,5,6-046,Ebemon X,6,XP,,"Sí, al cumplir",,Retirar,0
+5-119,Anomalocarimon X,5,6-051,Gaioumon,6,XP,,"Sí, al cumplir",,Retirar,0
+5-119,Anomalocarimon X,5,6-056,GigaSeadramon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-119,Anomalocarimon X,5,6-110,Plesiomon X,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-120,Shakkoumon,5,6-132,SlashAngemon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-120,Shakkoumon,5,6-146,Vikemon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-121,TonosamaGekomon,5,6-090,MetalEtemon,6,XP,,"Sí, al cumplir",,Retirar,0
+5-121,TonosamaGekomon,5,6-109,Plesiomon,6,,XP,,"Sí, al cumplir",Añadir,0
+5-121,TonosamaGekomon,5,6-112,Pukumon,6,,XP,,"Sí, al cumplir",Añadir,0
+5-122,Shoutmon X5,5,6-004,AncientGarurumon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-123,Silphymon,5,6-081,Holydramon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-123,Silphymon,5,6-139,Valkyrimon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-124,Sirenmon,5,6-004,AncientGarurumon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-124,Sirenmon,5,6-008,AncientMermaimon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-125,SkullBaluchimon,5,6-013,Anubimon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-125,SkullBaluchimon,5,6-063,Griffomon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-125,SkullBaluchimon,5,6-108,PlatinumNumemon,6,XP,,"Sí, al cumplir",,Retirar,0
+5-125,SkullBaluchimon,5,6-140,Valdurmon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-126,SkullGreymon,5,6-051,Gaioumon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-126,SkullGreymon,5,6-080,Mugendramon,6,,XP,,"Sí, al cumplir",Añadir,0
+5-126,SkullGreymon,5,6-130,SkullMammon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-127,DeathMeramon,5,6-029,Boltmon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-127,DeathMeramon,5,6-130,SkullMammon,6,Terminar en 3 regiones,Terminar en 3 regiones,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-128,Stiffilmon,5,6-019,Bagramon,6,XP,,"Sí, al cumplir",,Retirar,0
+5-128,Stiffilmon,5,6-027,BlackWarGreymon X,6,XP,Pendiente de definir,"Sí, al cumplir",Pendiente,Revisar requisito,0
+5-128,Stiffilmon,5,6-040,DarkKnightmon X,6,XP,Pendiente de definir,"Sí, al cumplir",Pendiente,Revisar requisito,0
+5-128,Stiffilmon,5,6-117,Rasenmon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-128,Stiffilmon,5,6-118,Rasenmon: Fury Mode,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-128,Stiffilmon,5,6-124,Rosemon X,6,XP,,"Sí, al cumplir",,Retirar,0
+5-129,Tekkamon,5,6-029,Boltmon,6,,XP,,"Sí, al cumplir",Añadir,0
+5-130,Toropiamon,5,6-006,AncientIrismon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-130,Toropiamon,5,6-146,Vikemon,6,XP,,"Sí, al cumplir",,Retirar,0
+5-131,Triceramon,5,6-042,Dinorexmon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-131,Triceramon,5,6-126,SaberLeomon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-132,Triceramon X,5,6-032,Chaosdramon X,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-132,Triceramon X,5,6-094,MetalPiranimon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-132,Triceramon X,5,6-111,PrinceMamemon X,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-133,Vademon,5,6-068,HiAndromon,6,,XP,,"Sí, al cumplir",Añadir,0
+5-134,Velgrmon,5,6-043,Dinotigermon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-134,Velgrmon,5,6-055,Deathmon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-135,MegaloGrowmon,5,6-052,Dukemon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-135,MegaloGrowmon,5,6-088,Megidramon,6,XP,Pendiente de definir,"Sí, al cumplir",Pendiente,Revisar requisito,0
+5-136,MegaloGrowmon X,5,6-085,BelialVamdemon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-136,MegaloGrowmon X,5,6-089,Megidramon X,6,,XP,,"Sí, al cumplir",Añadir,0
+5-136,MegaloGrowmon X,5,6-108,PlatinumNumemon,6,XP,,"Sí, al cumplir",,Retirar,0
+5-137,WaruMonzaemon,5,6-013,Anubimon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-137,WaruMonzaemon,5,6-126,SaberLeomon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-137,WaruMonzaemon,5,6-141,VenomVamdemon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-138,WaruSeadramon,5,6-038,CresGarurumon,6,XP,,"Sí, al cumplir",,Retirar,0
+5-138,WaruSeadramon,5,6-056,GigaSeadramon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-138,WaruSeadramon,5,6-075,Leviamon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-138,WaruSeadramon,5,6-091,MetalGarurumon,6,XP,,"Sí, al cumplir",,Retirar,0
+5-138,WaruSeadramon,5,6-108,PlatinumNumemon,6,XP,,"Sí, al cumplir",,Retirar,0
+5-139,WereGarurumon,5,6-013,Anubimon,6,XP,Pendiente de definir,"Sí, al cumplir",Pendiente,Revisar requisito,0
+5-139,WereGarurumon,5,6-038,CresGarurumon,6,XP,Pendiente de definir,"Sí, al cumplir",Pendiente,Revisar requisito,0
+5-139,WereGarurumon,5,6-091,MetalGarurumon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-139,WereGarurumon,5,6-130,SkullMammon,6,Terminar en 3 regiones,,"Sí, al cumplir",,Retirar,0
+5-140,WereGarurumon X,5,6-092,MetalGarurumon X,6,,XP,,"Sí, al cumplir",Añadir,0
+5-140,WereGarurumon X,5,6-108,PlatinumNumemon,6,XP,,"Sí, al cumplir",,Retirar,0
+5-140,WereGarurumon X,5,6-140,Valdurmon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-141,Whamon,5,6-086,MarinAngemon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-141,Whamon,5,6-112,Pukumon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-142,Wingdramon,5,6-129,ShineGreymon,6,XP,,"Sí, al cumplir",,Retirar,0
+5-142,Wingdramon,5,6-133,Slayerdramon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-143,Zudomon,5,6-056,GigaSeadramon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-143,Zudomon,5,6-086,MarinAngemon,6,Victorias con XP en 3 regiones,Victorias con XP en 3 regiones,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-143,Zudomon,5,6-146,Vikemon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-144,Boutmon,5,6-148,Kazuchimon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-145,DarkSuperStarmon,5,6-005,AncientGreymon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-145,DarkSuperStarmon,5,6-011,AncientVolcamon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-146,DORUguremon,5,6-002,Alphamon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-146,DORUguremon,5,6-043,Dinotigermon,6,XP,,"Sí, al cumplir",,Retirar,0
+5-146,DORUguremon,5,6-051,Gaioumon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-146,DORUguremon,5,6-082,Holydramon X,6,XP,,"Sí, al cumplir",,Retirar,0
+5-146,DORUguremon,5,6-150,DORUgoramon,6,Terminar en 3 regiones,Terminar en 3 regiones,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-147,Pandamon,5,6-021,BanchoLeomon,6,,XP,,"Sí, al cumplir",Añadir,0
+5-147,Pandamon,5,6-091,MetalGarurumon,6,XP,,"Sí, al cumplir",,Retirar,0
+5-147,Pandamon,5,6-096,MirageGaogamon,6,,Pendiente de definir,,Pendiente,Añadir,0
+5-148,Scorpiomon,5,6-003,AncientBeatmon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-149,SuperStarmon,5,6-011,AncientVolcamon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+5-149,SuperStarmon,5,6-048,KaiserGreymon,6,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+6-019,Bagramon,6,7-003,Barbamon X,7,XP,,"Sí, al cumplir",,Retirar,0
+6-019,Bagramon,6,7-011,DarknessBagramon,7,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+6-023,Barbamon,6,7-003,Barbamon X,7,,Pendiente de definir,,Pendiente,Añadir,0
+6-024,BeelStarmon X,6,7-004,Beelzebumon X,7,Terminar en 3 regiones,Terminar en 3 regiones,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+6-024,BeelStarmon X,6,7-012,Diablomon X,7,XP,Pendiente de definir,"Sí, al cumplir",Pendiente,Revisar requisito,0
+6-025,Beelzebumon,6,7-004,Beelzebumon X,7,,Pendiente de definir,,Pendiente,Añadir,0
+6-025,Beelzebumon,6,7-005,Beelzebumon: Blast Mode,7,,Pendiente de definir,,Pendiente,Añadir,0
+6-026,Belphemon: Rage Mode,6,7-006,Belphemon X,7,,Pendiente de definir,,Pendiente,Añadir,0
+6-027,BlackWarGreymon X,6,7-003,Barbamon X,7,XP,,"Sí, al cumplir",,Retirar,0
+6-034,Cherubimon (Virtue) X,6,7-022,Sleipmon X,7,XP,,"Sí, al cumplir",,Retirar,0
+6-035,Cherubimon (Vice) X,6,7-003,Barbamon X,7,XP,,"Sí, al cumplir",,Retirar,0
+6-036,Craniummon,6,7-009,Craniummon X,7,,Pendiente de definir,,Pendiente,Añadir,0
+6-037,Demon,6,7-010,Demon X,7,,Pendiente de definir,,Pendiente,Añadir,0
+6-040,DarkKnightmon X,6,7-003,Barbamon X,7,XP,,"Sí, al cumplir",,Retirar,0
+6-042,Dinorexmon,6,7-003,Barbamon X,7,XP,,"Sí, al cumplir",,Retirar,0
+6-043,Dinotigermon,6,7-009,Craniummon X,7,XP,,"Sí, al cumplir",,Retirar,0
+6-043,Dinotigermon,6,7-021,Jesmon X,7,XP,,"Sí, al cumplir",,Retirar,0
+6-043,Dinotigermon,6,7-022,Sleipmon X,7,XP,,"Sí, al cumplir",,Retirar,0
+6-043,Dinotigermon,6,7-026,LordKnightmon X,7,XP,,"Sí, al cumplir",,Retirar,0
+6-045,Dynasmon,6,7-013,Dynasmon X,7,,Pendiente de definir,,Pendiente,Añadir,0
+6-051,Gaioumon,6,7-009,Craniummon X,7,XP,,"Sí, al cumplir",,Retirar,0
+6-051,Gaioumon,6,7-021,Jesmon X,7,XP,,"Sí, al cumplir",,Retirar,0
+6-052,Dukemon,6,7-016,Dukemon X,7,,Pendiente de definir,,Pendiente,Añadir,0
+6-054,Gankoomon,6,7-017,Gankoomon X,7,,Pendiente de definir,,Pendiente,Añadir,0
+6-056,GigaSeadramon,6,7-003,Barbamon X,7,XP,,"Sí, al cumplir",,Retirar,0
+6-058,Goddramon X,6,7-021,Jesmon X,7,XP,,"Sí, al cumplir",,Retirar,0
+6-059,GrandisKuwagamon,6,7-003,Barbamon X,7,XP,,"Sí, al cumplir",,Retirar,0
+6-064,Gundramon,6,7-002,Armagemon,7,XP,Pendiente de definir,"Sí, al cumplir",Pendiente,Revisar requisito,0
+6-067,Hexeblaumon,6,7-009,Craniummon X,7,XP,,"Sí, al cumplir",,Retirar,0
+6-067,Hexeblaumon,6,7-017,Gankoomon X,7,XP,,"Sí, al cumplir",,Retirar,0
+6-067,Hexeblaumon,6,7-021,Jesmon X,7,XP,,"Sí, al cumplir",,Retirar,0
+6-067,Hexeblaumon,6,7-023,Duftmon X,7,XP,,"Sí, al cumplir",,Retirar,0
+6-067,Hexeblaumon,6,7-028,Magnamon X,7,XP,,"Sí, al cumplir",,Retirar,0
+6-067,Hexeblaumon,6,7-040,UlforceV-dramon X,7,XP,,"Sí, al cumplir",,Retirar,0
+6-069,Jesmon,6,7-021,Jesmon X,7,,Pendiente de definir,,Pendiente,Añadir,0
+6-070,Justimon X,6,7-026,LordKnightmon X,7,XP,,"Sí, al cumplir",,Retirar,0
+6-072,Sleipmon,6,7-022,Sleipmon X,7,,Pendiente de definir,,Pendiente,Añadir,0
+6-074,Duftmon,6,7-023,Duftmon X,7,,Pendiente de definir,,Pendiente,Añadir,0
+6-075,Leviamon,6,7-002,Armagemon,7,XP,,"Sí, al cumplir",,Retirar,0
+6-075,Leviamon,6,7-024,Leviamon X,7,,Pendiente de definir,,Pendiente,Añadir,0
+6-076,Lilithmon,6,7-025,Lilithmon X,7,,Pendiente de definir,,Pendiente,Añadir,0
+6-077,LordKnightmon,6,7-026,LordKnightmon X,7,,Pendiente de definir,,Pendiente,Añadir,0
+6-080,Mugendramon,6,7-045,Chaosdramon,7,,Pendiente de definir,,Pendiente,Añadir,0
+6-084,Magnamon,6,7-028,Magnamon X,7,,Pendiente de definir,,Pendiente,Añadir,0
+6-088,Megidramon,6,7-002,Armagemon,7,XP,,"Sí, al cumplir",,Retirar,0
+6-091,MetalGarurumon,6,7-032,Omegamon,7,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+6-092,MetalGarurumon X,6,7-034,Omegamon X,7,,Pendiente de definir,,Pendiente,Añadir,0
+6-093,Metallicdramon,6,7-009,Craniummon X,7,XP,,"Sí, al cumplir",,Retirar,0
+6-093,Metallicdramon,6,7-013,Dynasmon X,7,XP,,"Sí, al cumplir",,Retirar,0
+6-093,Metallicdramon,6,7-015,Examon X,7,XP,Pendiente de definir,"Sí, al cumplir",Pendiente,Revisar requisito,0
+6-093,Metallicdramon,6,7-022,Sleipmon X,7,XP,,"Sí, al cumplir",,Retirar,0
+6-093,Metallicdramon,6,7-028,Magnamon X,7,XP,,"Sí, al cumplir",,Retirar,0
+6-093,Metallicdramon,6,7-040,UlforceV-dramon X,7,XP,,"Sí, al cumplir",,Retirar,0
+6-099,NoblePumpmon,6,7-023,Duftmon X,7,XP,,"Sí, al cumplir",,Retirar,0
+6-099,NoblePumpmon,6,7-026,LordKnightmon X,7,XP,,"Sí, al cumplir",,Retirar,0
+6-101,Ofanimon X,6,7-022,Sleipmon X,7,XP,,"Sí, al cumplir",,Retirar,0
+6-102,Ofanimon: Falldown Mode X,6,7-003,Barbamon X,7,XP,,"Sí, al cumplir",,Retirar,0
+6-104,Ouryumon,6,7-021,Jesmon X,7,XP,,"Sí, al cumplir",,Retirar,0
+6-106,Hououmon X,6,7-026,LordKnightmon X,7,XP,,"Sí, al cumplir",,Retirar,0
+6-116,Rapidmon X,6,7-009,Craniummon X,7,XP,,"Sí, al cumplir",,Retirar,0
+6-118,Rasenmon: Fury Mode,6,7-012,Diablomon X,7,XP,,"Sí, al cumplir",,Retirar,0
+6-118,Rasenmon: Fury Mode,6,7-038,Rasenmon,7,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+6-122,Raihimon,6,7-004,Beelzebumon X,7,XP,,"Sí, al cumplir",,Retirar,0
+6-137,UlforceV-dramon,6,7-040,UlforceV-dramon X,7,,Pendiente de definir,,Pendiente,Añadir,0
+6-138,UltimateBrachiomon,6,7-003,Barbamon X,7,XP,,"Sí, al cumplir",,Retirar,0
+6-143,WarGreymon,6,7-032,Omegamon,7,XP,XP,"Sí, al cumplir","Sí, al cumplir",Conservar,0
+6-144,WarGreymon X,6,7-034,Omegamon X,7,,Pendiente de definir,,Pendiente,Añadir,0

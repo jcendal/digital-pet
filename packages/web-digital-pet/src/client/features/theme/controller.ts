@@ -153,7 +153,11 @@ export const initVisualTheme = () => {
           if (!revealing) return false
           const pose =
             current === "color" ? colors?.colorMonsterFrame(snapshot.nodeId, snapshot.pose, snapshot.origin) : undefined
-          paintEvolution(svg, snapshot, current, pose)
+          const second =
+            current === "color" && snapshot.fusionPartner
+              ? colors?.colorMonsterFrame(snapshot.fusionPartner, snapshot.pose)
+              : undefined
+          paintEvolution(svg, snapshot, current, pose, second)
           return true
         }
         if (current !== "color" || !colors || !snapshot) return false

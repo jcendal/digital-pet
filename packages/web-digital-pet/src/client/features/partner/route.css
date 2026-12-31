@@ -166,7 +166,7 @@
   text-align: center;
   overflow-wrap: anywhere;
 }
-.route-row button.route-tile {
+.route-row :is(button.route-tile, .route-upcoming) {
   border-color: var(--ink);
   outline: 2px solid var(--lcd);
   outline-offset: -4px;
@@ -184,7 +184,7 @@
   background: #e8f6ff;
   border-color: #173353;
 }
-[data-theme="color"] .route-row button.route-tile {
+[data-theme="color"] .route-row :is(button.route-tile, .route-upcoming) {
   background: var(--energy);
   color: var(--ink);
 }

@@ -7,7 +7,7 @@ import {
   type TeamCommandOutcome,
 } from "@jcendal/digital-pet-core/domain/partner-team.ts"
 import type { LocalPartnerState, LocalPetState } from "./progress.ts"
-import { advanceLocalPet, replaceLocalPartner } from "./progress.ts"
+import { advanceLocalPet, archivePartner, replaceLocalPartner } from "./progress.ts"
 
 export const localPartner = (state: LocalPartnerState) => ({
   ...state,
@@ -93,16 +93,7 @@ export const applyLocalTeamCommand = (
         },
         retiredPartners: [
           ...(settled.retiredPartners ?? []),
-          ...(settled.reserve
-            ? [
-                {
-                  partnerId: settled.reserve.partnerId,
-                  createdAt: settled.reserve.createdAt,
-                  retiredAt: createdAt,
-                  events: settled.reserve.events,
-                },
-              ]
-            : []),
+          ...(settled.reserve ? [archivePartner(settled.reserve, createdAt)] : []),
         ],
       }
     }

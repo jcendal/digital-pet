@@ -16,6 +16,8 @@ import { interactive, isCombatVersion, type TripPreview } from "../../domain/adv
 import { checkRoundState } from "../../domain/adventure/round-state.ts"
 import { readCombatPlan } from "../../domain/battle/saved-battle.ts"
 import { type JourneyOwner, type JourneySave, usesJourneyRules } from "../../domain/pet/experience-upgrade.ts"
+import { regionalBadges } from "../../domain/pet/regional-badges.ts"
+import { routeDecision } from "../../domain/pet/web-experience.ts"
 import { localMutationLocked, resultOf } from "./database.ts"
 import { EFFECT_LOCK_KEY, ONLINE_CONTEXT_KEY, type OnlineContext, onlineTransaction } from "./online-store.ts"
 import { readOwner } from "./saved-owner.ts"
@@ -110,6 +112,15 @@ export const applyJourneyRequest = async (
   const owner = await readOwner(store)
   if (!owner || !usesJourneyRules(owner) || owner.teamRevision !== request.teamRevision) return null
   const saved = await resultOf<{ partnerId: string; state: Journey } | undefined>(store.get("adventure"))
+  const badges = regionalBadges(owner)
+  if (
+    (request.kind === "start" ||
+      (request.kind === "advance" &&
+        (request.command.kind === "choose" || request.command.kind === "resume") &&
+        saved?.state.phase.kind === "choice")) &&
+    routeDecision(owner, owner.bossVictories, badges)
+  )
+    return null
   let next: TravelState
   if (request.kind === "start") {
     if (saved) return null
@@ -135,6 +146,7 @@ export const applyJourneyRequest = async (
     }
     const state = {
       partner: owner,
+      badges,
       trip,
       victories: owner.bossVictories,
       ...(owner.reserve ? { reserveNodeId: owner.reserve.partner.currentNodeId } : {}),

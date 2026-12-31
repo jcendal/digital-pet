@@ -58,7 +58,7 @@ const setup = (limit = 5) => {
 
 test("the backup validator accepts both scales and never publishes an invalid XP ledger", async () => {
   const { store, files, stage, published } = setup()
-  const service = new BackupService(store, files, (input) => parsePortableSave(input, MAX_BACKUP_BYTES))
+  const service = new BackupService(store, files, (input) => parsePortableSave(input, MAX_BACKUP_BYTES), Date.now, 9)
   const createdAt = "2026-01-01T00:00:00.000Z"
   const lastTickAt = Date.parse(createdAt)
   const identity = {
@@ -89,13 +89,25 @@ test("the backup validator accepts both scales and never publishes an invalid XP
   await upload("journey", { version: 5, state })
   const routes = { version: 1, target: "7-041", care: 3, wins: ["digital-ocean"], finales: [] }
   await upload("tracked", { version: 6, state: { ...state, routes } })
+  const clear = { ...state, routes: { ...routes, version: 2, finales: ["gear-savannah"] } }
+  await upload("clear", { version: 7, state: clear })
+  const current = { ...clear, routes: { ...clear.routes, version: 3, target: "4-050" } }
+  await upload("current", { version: 8, state: current })
+  await expect(upload("downgrade", { version: 7, state: current })).rejects.toThrow("invalid-backup")
+  await expect(upload("wrong-version", { version: 6, state: clear })).rejects.toThrow("invalid-backup")
   await expect(
     upload("wrong-goal", { version: 6, state: { ...state, routes: { ...routes, target: "5-097" } } }),
   ).rejects.toThrow("invalid-backup")
   await expect(
     upload("broken", { version: 5, state: { ...state, xp: { ...state.xp, passiveUsed: 73 } } }),
   ).rejects.toThrow("invalid-backup")
-  expect([...published.keys()]).toEqual(["alice/legacy.json", "alice/journey.json", "alice/tracked.json"])
+  expect([...published.keys()]).toEqual([
+    "alice/legacy.json",
+    "alice/journey.json",
+    "alice/tracked.json",
+    "alice/clear.json",
+    "alice/current.json",
+  ])
 })
 
 test("backup ownership, checksum and concurrent reservation quota are enforced", async () => {

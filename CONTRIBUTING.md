@@ -142,6 +142,35 @@ validates every workspace, reusing successful results when inputs are unchanged.
 In particular, changes to browser assets must pass both Bun tests and production
 builds because both load the assets through different runtimes.
 
+### Inspect web evolutions
+
+Run `npm run web:evolutions` from the root and open [the local tree](http://127.0.0.1:5184/).
+Vite watches the workspace sources. This developer view uses the Dex Color portraits,
+regional hatch rules and current web evolution policy. It needs no save or login.
+The header counts canonical forms and routes once. The index also lists each
+regional version of the classic egg, with its own hatch links.
+
+Search by either name or ID. Select a portrait to focus it or use **+** to expand
+a branch in place. Drag the background to pan, use the zoom controls and click
+the percentage to reset. The URL retains the selected lineage. Direct links such
+as [Garurumon](http://127.0.0.1:5184/#4-046) prefer a shortest regional path.
+The lower switch separates inactive references from active routes. Filters flag
+stage skips, aliases and forms without a path from eggs. These are review leads.
+Select a fusion parent or result to inspect the separate two-parent recipe in
+the top bar. The filters also list fusion partners and exclusive results.
+These recipes do not count as solo routes. Other acquisition methods such as
+chests are outside the tree.
+
+Choose [Full map](http://127.0.0.1:5184/?view=map) to display every form and
+regional egg once, ordered by stage. Select a node to highlight its active links.
+The bottom strip shortcuts lead to its immediate origins and evolutions. Dashed
+lines skip a stage and amber lines require extra objectives. **Fit** shows the
+whole map. Click the zoom percentage to return to the selection at full size.
+
+The [web evolution audit](docs/design/web-evolution-audit/spec.md#evidence-and-reproduction)
+includes offline Bun commands for rebuilding the form, link and balance reports
+after changes to the catalog, web objectives or adventure generator.
+
 ### Incremental CI and task caching
 
 Pull request CI always checks formatting, workspace boundaries, asset references,

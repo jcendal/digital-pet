@@ -294,7 +294,7 @@ test("regions show increasing difficulty and the corresponding real boss tiers",
   await expect(page.locator(".world-bosses .resident-row small")).toHaveText(["Supremo II", "Supremo II"])
 })
 
-test("backup v6 exports both companions and restores them on another device", async ({ page, browser }) => {
+test("backup v8 exports both companions and restores them on another device", async ({ page, browser }) => {
   await page.goto("/dex?tab=team")
   await expect(page.locator('[data-team-slot="principal"]')).toBeVisible()
   await openEggPicker(page)
@@ -308,7 +308,7 @@ test("backup v6 exports both companions and restores them on another device", as
   const path = await download.path()
   if (!path) throw new Error("Missing backup")
   const exported = JSON.parse(await readFile(path, "utf8"))
-  expect(exported.version).toBe(6)
+  expect(exported.version).toBe(8)
   expect(exported.state.partnerId).toBe(team.partnerId)
   expect(exported.state.reserve.partner.partnerId).toBe((team.reserve as { partnerId: string }).partnerId)
   const context = await browser.newContext({ ...themeContextOptions, locale: "es-ES" })

@@ -20,8 +20,19 @@ import { isWorldVisit } from "@jcendal/digital-pet-fields/application/world.ts"
 import { IntlModule } from "../../shared/i18n.ts"
 import { attemptId, type Journey } from "../adventure/journey.ts"
 import { interactive, isCombatVersion, journeyOdds, regionInput } from "../adventure/preview.ts"
-import { evolutionRoutes, pyramidStar, validRoutes } from "../pet/evolution-routes.ts"
+import {
+  evolutionRoutes,
+  formerOmegamonParent,
+  freshRoutes,
+  previousRoutes,
+  pyramidStar,
+  type RouteProgress,
+  retiredSoloStep,
+  validRoutes,
+  webHasBranch,
+} from "../pet/evolution-routes.ts"
 import type { JourneyOwner, JourneySave } from "../pet/experience-upgrade.ts"
+import { upgradeFusionRoutes } from "../pet/fusion-upgrade.ts"
 import type { LocalPetState } from "../pet/progress.ts"
 import { WEB_EXPERIENCE, type WebPartner } from "../pet/web-experience.ts"
 import { sameData as same } from "./same-data.ts"
@@ -46,9 +57,9 @@ const form = (value: unknown) => {
   return DIGIMON_CATALOG.byId.get(value) ?? invalid()
 }
 
-export type JourneyTransfer = Readonly<{ version: 5 | 6; state: JourneyOwner; principalAdventure?: Journey }>
+export type JourneyTransfer = Readonly<{ version: 5 | 6 | 7 | 8; state: JourneyOwner; principalAdventure?: Journey }>
 
-const readXP = (value: unknown, nodeId: string): ExperienceLedger => {
+const readXP = (value: unknown, nodeId: string, routes?: RouteProgress, historical = false): ExperienceLedger => {
   const input = record(value)
   const node = form(nodeId)
   const goal = WEB_EXPERIENCE.goals[node.stage]
@@ -59,10 +70,14 @@ const readXP = (value: unknown, nodeId: string): ExperienceLedger => {
   const mastery = integer(input.mastery, 1000000)
   const lastTickAt = integer(input.lastTickAt, Date.now() + 86400000)
   const combatVictories = integer(input.combatVictories, 1000000)
-  const possible = hasNormalBranch(node)
-  check(!possible || !mastery)
+  const possible = webHasBranch(node, routes)
+  check(!possible || !mastery || ((routes?.version ?? 0) >= 3 && !hasNormalBranch(node)))
   check(node.stage || (!held && !combatVictories))
-  check(gauge === goal ? possible && input.completion : !excess && input.completion === undefined)
+  check(
+    gauge === goal
+      ? (possible || routes?.fusion || (historical && formerOmegamonParent(nodeId))) && input.completion
+      : !excess && input.completion === undefined,
+  )
   const xp = { gauge, passiveUsed, excess, held, mastery, lastTickAt, combatVictories }
   if (!input.completion) return xp
   const { source, trial } = record(input.completion)
@@ -79,10 +94,19 @@ const readXP = (value: unknown, nodeId: string): ExperienceLedger => {
   return { ...xp, completion: { source, trial } }
 }
 
-const readTrip = (value: unknown, partner: WebPartner, stars: readonly BossVictory[], version: 5 | 6): Journey => {
+const readTrip = (
+  value: unknown,
+  partner: WebPartner,
+  stars: readonly BossVictory[],
+  version: 5 | 6 | 7 | 8,
+): Journey => {
   const validStep = (node: ReturnType<typeof form>, to: string) => {
-    const route = evolutionRoutes(node).find((r) => r.id === to)
-    return route && (route.goal !== "star" || (version === 6 && pyramidStar(stars)))
+    if (retiredSoloStep(node.id, to, 1)) return true
+    const origin = version >= 7 ? partner.originEggId : undefined
+    const routes = evolutionRoutes(node, previousRoutes(), stars, origin)
+    if (version >= 8) routes.push(...evolutionRoutes(node, freshRoutes(), stars, origin))
+    const route = routes.find((r) => r.id === to)
+    return route && (route.goal !== "star" || (version >= 6 && pyramidStar(stars)))
   }
   const raw = record(value)
   const { id, visit, slot, history } = raw
@@ -142,15 +166,30 @@ const readTrip = (value: unknown, partner: WebPartner, stars: readonly BossVicto
         return { from, to: target.id, goal, carried: integer(change.carried, 600001000) }
       })
       const cost = integer(row.spentGoals)
-      check(
-        cost > 0 &&
-          cost >= spent &&
-          (cost === spent || (!hasNormalBranch(current) && (cost - spent) % WEB_EXPERIENCE.goals[current.stage] === 0)),
-      )
+      const retryTarget = row.retryTarget
+      if (retryTarget !== undefined) {
+        const routes = evolutionRoutes(current, freshRoutes(), stars, partner.originEggId)
+        check(
+          version >= 8 &&
+            typeof retryTarget === "string" &&
+            !changes.length &&
+            cost === WEB_EXPERIENCE.goals[current.stage] / 2 &&
+            routes.length > 1 &&
+            routes.some((r) => r.id === retryTarget && r.conditions.length > 0),
+        )
+      } else
+        check(
+          cost > 0 &&
+            cost >= spent &&
+            (cost === spent ||
+              ((!webHasBranch(current) || (version >= 8 && !webHasBranch(current, freshRoutes()))) &&
+                (cost - spent) % WEB_EXPERIENCE.goals[current.stage] === 0)),
+        )
       spentGoals += cost
       minimumBalance = Math.max(0, minimumBalance - cost)
       care.push({
         beforeStep: cursor,
+        ...(retryTarget !== undefined ? { retryTarget } : {}),
         ...(withLives ? { beforeReceipt: receipts.length } : {}),
         spentGoals: cost,
         changes,
@@ -226,7 +265,7 @@ const readTrip = (value: unknown, partner: WebPartner, stars: readonly BossVicto
     const masterySpent = integer(item.spentGoals) - spent
     check(
       masterySpent === 0 ||
-        (!hasNormalBranch(current) &&
+        ((!webHasBranch(current) || (version >= 8 && !webHasBranch(current, freshRoutes()))) &&
           masterySpent > 0 &&
           masterySpent % WEB_EXPERIENCE.goals[current.stage] === 0 &&
           applied > 0),
@@ -285,8 +324,18 @@ const readTrip = (value: unknown, partner: WebPartner, stars: readonly BossVicto
 }
 
 type LegacyReader = (input: Fields) => LocalPetState
-export const readPartner = (input: Fields, legacy: LegacyReader) => {
-  const xp = readXP(input.xp, form(input.currentNodeId).id)
+export const readPartner = (input: Fields, legacy: LegacyReader, historical = false) => {
+  const routes = input.routes
+  check(
+    routes === undefined ||
+      validRoutes(
+        routes,
+        form(input.currentNodeId),
+        typeof input.originEggId === "string" ? input.originEggId : undefined,
+        historical,
+      ),
+  )
+  const xp = readXP(input.xp, form(input.currentNodeId).id, routes, historical)
   const state = legacy({
     partnerId: input.partnerId,
     currentNodeId: input.currentNodeId,
@@ -301,8 +350,7 @@ export const readPartner = (input: Fields, legacy: LegacyReader) => {
     gauge: 0,
   })
   const { gauge: _g, lastTickAt: _t, isTerminal: _terminal, ...fields } = state
-  const routes = input.routes
-  check(routes === undefined || validRoutes(routes, form(input.currentNodeId)))
+
   const partner: WebPartner = {
     ...fields,
     rules: 2,
@@ -315,9 +363,9 @@ export const readPartner = (input: Fields, legacy: LegacyReader) => {
 
 export const readJourneyTransfer = (input: Fields, legacy: LegacyReader): JourneyTransfer => {
   const version = input.version
-  check(version === 5 || version === 6)
+  check(version === 5 || version === 6 || version === 7 || version === 8)
   const raw = record(input.state)
-  const principal = readPartner(raw, legacy)
+  const principal = readPartner(raw, legacy, true)
   const { worldVisit, bossVictories, retiredPartners, teamRevision } = legacy({
     ...principal,
     gauge: 0,
@@ -340,7 +388,7 @@ export const readJourneyTransfer = (input: Fields, legacy: LegacyReader): Journe
   let reserve: JourneyOwner["reserve"]
   if (raw.reserve !== undefined) {
     const source = record(raw.reserve)
-    const partner = readPartner(record(source.partner), legacy)
+    const partner = readPartner(record(source.partner), legacy, true)
     const pausedAt = integer(source.pausedAt, Date.now() + 86400000)
     check(
       partner.partnerId !== principal.partnerId &&
@@ -368,16 +416,32 @@ export const readJourneyTransfer = (input: Fields, legacy: LegacyReader): Journe
       ? undefined
       : readTrip(input.principalAdventure, state, bossVictories, version)
   if (trip) check(same(trip.visit, worldVisit) && trip.id !== reserve?.trip?.id)
-  check(version === 6 || (!principal.routes && !reserve?.partner.routes))
+  if (version < 8) check(!requiresV8(state))
+  if (version < 7) {
+    check(!hasFusion(state))
+    for (const pet of [principal, reserve?.partner]) {
+      if (!pet?.routes) continue
+      check(
+        version === 6 && pet.routes.version === 1 && validRoutes(pet.routes, form(pet.currentNodeId), undefined, true),
+      )
+    }
+  }
   const transfer: JourneyTransfer = { version, state, ...(trip ? { principalAdventure: trip } : {}) }
   check(same(input, transfer))
-  return transfer
+  const owner = upgradeFusionRoutes(state)
+  return owner === state ? transfer : journeySnapshot({ owner, ...(trip ? { trip } : {}) })
 }
+
+const requiresV8 = (owner: JourneyOwner) =>
+  owner.retiredPartners.some((p) => p.originEggId) ||
+  [owner, owner.reserve?.partner].some((p) => (p?.routes?.version ?? 0) >= 3 || p?.routes?.fusion)
+const hasFusion = (owner: JourneyOwner) =>
+  [owner, owner.reserve?.partner, ...owner.retiredPartners].some((p) => p?.events.some((e) => e.fusionPartner))
 
 export const journeySnapshot = ({ owner, trip }: JourneySave): JourneyTransfer => {
   if (trip && trip.phase.kind !== "choice") return invalid()
   return {
-    version: owner.routes || owner.reserve?.partner.routes ? 6 : 5,
+    version: requiresV8(owner) ? 8 : owner.routes || owner.reserve?.partner.routes || hasFusion(owner) ? 7 : 5,
     state: owner,
     ...(trip ? { principalAdventure: { ...trip, paused: true } } : {}),
   }

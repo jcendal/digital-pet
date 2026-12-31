@@ -1,6 +1,7 @@
 import { DIGIMON_CATALOG } from "@jcendal/digital-pet-core/data/catalog.ts"
 import { canExchangePartner, exchangeJourney } from "@jcendal/digital-pet-core/domain/partner-exchange.ts"
 import type { LocalPartnerState, LocalPetState } from "../pet/progress.ts"
+import { archivePartner } from "../pet/progress.ts"
 import { localPartner, partnerState } from "../pet/team.ts"
 import { sameData } from "../transfer/same-data.ts"
 import { type Offer, parseOffer } from "./model.ts"
@@ -10,6 +11,7 @@ export const exchangeOffer = (state: LocalPetState, slot: Offer["slot"], busy: b
   if (
     !partner ||
     partner.onRoute ||
+    partner.webXP?.routes?.fusion ||
     partner.webXP?.xp.completion ||
     partner.webXP?.xp.held ||
     !canExchangePartner(localPartner(partner), DIGIMON_CATALOG.byId.get(partner.currentNodeId)?.stage ?? 0, busy)
@@ -42,15 +44,7 @@ export const applyExchange = (
     partnerId: newId,
     lastTickAt: now,
   }
-  const retiredPartners = [
-    ...(state.retiredPartners ?? []),
-    {
-      partnerId: local.partner.partnerId,
-      createdAt: local.partner.createdAt,
-      retiredAt: new Date(now).toISOString(),
-      events: local.partner.events,
-    },
-  ]
+  const retiredPartners = [...(state.retiredPartners ?? []), archivePartner(local.partner, new Date(now).toISOString())]
   const global = { ...state, retiredPartners, teamRevision: (state.teamRevision ?? 0) + 1 }
   if (local.slot === "reserve") return { ...global, reserve: { ...incoming, pausedAt: now } }
   const { food: _food, hygiene: _hygiene, pendingEvolution: _pending, originEggId: _origin, ...rest } = global

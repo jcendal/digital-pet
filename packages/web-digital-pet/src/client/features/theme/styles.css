@@ -170,11 +170,18 @@
   background: url("../../../../assets/theme/poop.svg") center bottom / 80% 75% no-repeat;
   color: #241c35;
 }
+[data-theme="color"] .symbol.fusion {
+  background: url("../../../../assets/theme/fusion.svg") center / contain no-repeat;
+}
 [data-theme="color"] .care-indicator[data-indicator="care"] svg {
   background: url("../../../../assets/theme/poop.svg") center / contain no-repeat;
 }
-[data-theme="color"] .care-indicator[data-indicator="victories"] svg {
-  background: url("../../../../assets/theme/dumbbell.svg") center / contain no-repeat;
+[data-theme="lcd"] :is(.care-indicator[data-indicator="victories"] svg, .symbol.cup) {
+  background: currentColor;
+  mask: url("../../../../assets/theme/victory-lcd.svg") center / contain no-repeat;
+}
+[data-theme="color"] :is(.care-indicator[data-indicator="victories"] svg, .symbol.cup) {
+  background: url("../../../../assets/theme/victory.svg") center / contain no-repeat;
 }
 [data-theme="color"] :is(.pet-food, #adventure-loot[data-item="food"]) svg,
 [data-theme="color"] svg.social-food-art {
@@ -183,7 +190,8 @@
 [data-theme="color"] #adventure-loot[data-item="fragment"] svg {
   background: url("../../../../assets/theme/fragment.svg") center / contain no-repeat;
 }
-[data-theme="color"] .care-indicator[data-indicator="victories"] path,
+.care-indicator[data-indicator="victories"] path,
+[data-theme="color"] .symbol.fusion path,
 [data-theme="color"]
   :is(.pet-poop, .pet-food, #adventure-loot, .care-indicator[data-indicator="care"], .social-food-art)
   path {

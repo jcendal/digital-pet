@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" shape-rendering="crispEdges">
+  <title>Fusion</title>
+  <path fill="#101e39" d="M0 1H4V3H6V5H10V3H12V1H16V7H14V9H12V11H10V13H9V15H7V13H6V11H4V9H2V7H0Z"/>
+  <path fill="#238bdf" d="M1 2H3V4H5V6H7V8H5V9H4V7H2V6H1Z"/>
+  <path fill="#68f2ff" d="M1 2H3V4H5V6H3V5H1Z"/>
+  <path fill="#e4771b" d="M15 2H13V4H11V6H9V8H11V9H12V7H14V6H15Z"/>
+  <path fill="#ffdb59" d="M15 2H13V4H11V6H13V5H15Z"/>
+  <path fill="#68f2ff" d="M7 8H9V9H10V11H9V12H7V11H6V9H7Z"/>
+</svg>

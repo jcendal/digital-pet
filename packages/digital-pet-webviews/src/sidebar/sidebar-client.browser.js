@@ -305,7 +305,7 @@ const render = () => {
           : model.hygiene?.mood === "happy"
             ? IntlModule.translate("sidebarClient.happy")
             : IntlModule.translate("sidebarClient.active")
-      : IntlModule.translate("phase." + state.phase)
+      : (state.fusionLabel ?? IntlModule.translate("phase." + state.phase))
   if (!active) return
   const name = model.overrideName ? IntlModule.translate("sidebarRender.set", { name: model.overrideName }) : model.name
   byId("name").textContent = name
@@ -320,7 +320,9 @@ const render = () => {
     state.phase === "battle"
       ? model.opponentName || ""
       : state.phase === "evolving"
-        ? IntlModule.translate("sidebarClient.transforming")
+        ? state.fusionLabel
+          ? ""
+          : IntlModule.translate("sidebarClient.transforming")
         : state.phase === "draw"
           ? IntlModule.translate("sidebar.drawStage", { stage: stageText })
           : state.phase === "defeated"
@@ -354,7 +356,9 @@ const render = () => {
     "aria-label",
     IntlModule.translate("sidebar.animation", {
       phase:
-        state.phase === "idle" ? IntlModule.translate("sidebar.partner") : IntlModule.translate("phase." + state.phase),
+        state.phase === "idle"
+          ? IntlModule.translate("sidebar.partner")
+          : (state.fusionLabel ?? IntlModule.translate("phase." + state.phase)),
       name: model.name,
     }),
   )

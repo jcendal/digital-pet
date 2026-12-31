@@ -23,6 +23,7 @@
     "typecheck": "npm run typecheck:release-metadata && turbo run check",
     "validate": "npm run check && npm run test && npm run test:persistence && npm run test:assets && npm run build",
     "build": "turbo run build",
+    "web:evolutions": "npm run evolutions --workspace @jcendal/web-digital-pet",
     "web": "npm run build --workspace @jcendal/web-digital-pet && npm run start --workspace @jcendal/web-digital-pet",
     "pack:opencode": "npm pack --workspace @jcendal/opencode-digital-pet",
     "release:check": "npm run release:check --workspace @jcendal/opencode-digital-pet",

@@ -1,0 +1,145 @@
+from,name,to,destination,current,recommended,experiment,category,current_condition,match,archive_or_catalog,device_edition_kind,wikimon,original_sources
+2-005,PetiMeramon,3-063,Plotmon,,pick,pick,regional-access,,-,,,https://wikimon.net/Petit_Meramon#Evolves_To,
+2-011,Capromon,3-006,Armadimon,,pick,pick,regional-access,,-,,,https://wikimon.net/Caprimon#Evolves_To,
+2-020,Tanemon,3-085,Renamon,,pick,pick,regional-access,,-,,,https://wikimon.net/Tanemon#Evolves_To,
+2-022,Tokomon X,3-017,Dracomon X,,,pick,x-chain,,D,special,dmx-xb-D,,dmx
+2-022,Tokomon X,3-061,Renamon X,,,pick,x-chain,,D,special,dmx-xa-D,,dmx
+2-024,Tunomon,3-078,V-mon,,pick,pick,regional-access,,-,,,https://wikimon.net/Tsunomon#Evolves_To,
+2-026,Wanyamon,3-058,Patamon,,pick,pick,regional-access,,-,,,https://wikimon.net/Wanyamon#Evolves_To,
+2-027,Yarmon,3-015,DORUmon,,pick,pick,regional-access,,-,,,https://wikimon.net/Yarmon#Evolves_To,
+2-027,Yarmon,3-030,Gomamon X,natural,natural,rare,weight,,D,normal,dmx-xc-D,https://wikimon.net/Yarmon#Evolves_To,dmx2
+2-034,Moonmon,3-050,Lunamon,,natural,natural,early-end,,-,unverified,,https://wikimon.net/Moonmon#Evolves_To,
+2-037,Sunmon,3-012,Coronamon,,natural,natural,early-end,,-,unverified,,https://wikimon.net/Sunmon#Evolves_To,
+3-001,Agumon,4-004,Angemon,natural,natural,rare,weight,,D,normal,pen20-dukemon-color-D|pen20-silver-blue-D|penc-ver-0-D|penog-ver-zero-D,https://wikimon.net/Agumon#Evolves_To,pen|pen20|penc
+3-001,Agumon,4-008,Algomon,natural,natural,rare,weight,,-,normal,,,vbdm
+3-001,Agumon,4-017,Coelamon,natural,natural,rare,weight,,D,normal,vb-agumon-ex-D,https://wikimon.net/Agumon#Evolves_To,vbdm
+3-001,Agumon,4-028,Devimon,natural,natural,rare,weight,,D,normal,dm20-ver-a-D|dm20-ver-b-D|dm20-ver-c-D|dm20-ver-d-D|dm20-ver-e-D|dmc-ver-1-D|dmog-ver-1-D|vbe-a-25th-anniversary-bem-D,https://wikimon.net/Agumon#Evolves_To,dm|dm20|dmc|vbbe
+3-001,Agumon,4-046,Garurumon,natural,natural,rare,weight,,D,normal,dmm-ver-1-D|pen20-dukemon-color-D|pen20-silver-blue-D|penog-ver-zero-D,https://wikimon.net/Agumon#Evolves_To,pen|pen20
+3-001,Agumon,4-050,GeoGreymon,,pick,pick,continuity,,D,unverified,ic-10x-D|ic-burst-D|twin-r-D,https://wikimon.net/Agumon#Evolves_To,
+3-001,Agumon,4-070,Leomon,natural,natural,rare,weight,,D,normal,pen20-dukemon-color-D|pen20-silver-blue-D|penc-ver-0-D|penog-ver-zero-D,https://wikimon.net/Agumon#Evolves_To,pen|pen20|penc
+3-001,Agumon,4-084,Monochromon,natural,natural,rare,weight,,D,normal,digimon-world-dw1-D|vb-dinosaur-roar-D,https://wikimon.net/Agumon#Evolves_To,vbdm
+3-001,Agumon,4-087,Igamon,natural,natural,rare,weight,,D,normal,penc-ver-0-D,https://wikimon.net/Agumon#Evolves_To,penc
+3-001,Agumon,4-091,Orgemon,natural,natural,rare,weight,,D,normal,vb-agumon-ex-D,https://wikimon.net/Agumon#Evolves_To,vbdm
+3-001,Agumon,5-016,Vritramon,natural,natural,warp,skip,,D,normal,penz-dsa-D|penz-nso-D|penz-nsp-D,https://wikimon.net/Agumon#Evolves_To,penz
+3-001,Agumon,7-041,Agumon (Bond of Bravery),valor,valor,valor,skip,care=8|finales=2,D,normal,penz-dsa-D|penz-nso-D|penz-nsp-D,,penz
+3-004,Agumon X,4-136,Tyranomon X,,,pick,x-chain,,D,special,dmx-xa-D,https://wikimon.net/Agumon_(X-Antibody)#Evolves_To,dmx
+3-008,Piyomon,4-066,Kuwagamon,natural,natural,rare,weight,,D,normal,dm20-ver-a-D|dm20-ver-b-D|dm20-ver-c-D|dm20-ver-d-D|dm20-ver-e-D|dmc-ver-4-D|dmog-ver-4-D,https://wikimon.net/Piyomon#Evolves_To,dm|dm20|dmc
+3-008,Piyomon,4-070,Leomon,natural,natural,rare,weight,,D,normal,dm20-ver-a-D|dm20-ver-b-D|dm20-ver-c-D|dm20-ver-d-D|dm20-ver-e-D|dmc-ver-4-D|dmog-ver-4-D,https://wikimon.net/Piyomon#Evolves_To,dm|dm20|dmc
+3-008,Piyomon,4-084,Monochromon,natural,natural,rare,weight,,D,normal,dm20-ver-a-D|dm20-ver-b-D|dm20-ver-c-D|dm20-ver-d-D|dm20-ver-e-D|dmc-ver-4-D|dmog-ver-4-D,https://wikimon.net/Piyomon#Evolves_To,dm|dm20|dmc
+3-008,Piyomon,4-085,Nanimon,natural,natural,rare,weight,,D,normal,digimon-world-dw1-S|dm20-ver-a-D|dm20-ver-b-D|dm20-ver-c-D|dm20-ver-d-D|dm20-ver-e-D|dmc-ver-4-D|dmog-ver-4-D,https://wikimon.net/Piyomon#Evolves_To,dm|dm20|dmc
+3-008,Piyomon,4-102,RedVegimon,natural,natural,rare,weight,,D,normal,penc-ver-4-D,https://wikimon.net/Piyomon#Evolves_To,penc
+3-008,Piyomon,4-127,Togemon,natural,natural,rare,weight,,D,normal,pen20-dukemon-color-D|pen20-silver-blue-D|penog-ver-4-0-D|penog-ver-4-5-D,https://wikimon.net/Piyomon#Evolves_To,pen|pen20
+3-008,Piyomon,4-138,V-dramon,natural,natural,rare,weight,,D,normal,digimon-world-2-dw2-D|pen20-dukemon-color-D|pen20-silver-blue-D|penog-ver-4-0-D|penog-ver-4-5-D,https://wikimon.net/Piyomon#Evolves_To,pen|pen20
+3-008,Piyomon,4-145,Woodmon,natural,natural,rare,weight,,D,normal,pen20-dukemon-color-D|pen20-silver-blue-D|penc-ver-4-D|penog-ver-4-0-D|penog-ver-4-5-D,https://wikimon.net/Piyomon#Evolves_To,pen|pen20|penc
+3-009,Blucomon,4-080,Meramon X,natural,natural,rare,weight,,D,normal,dmx-xe-D,,dmx3
+3-009,Blucomon,4-093,Omekamon,natural,natural,rare,weight,,D,normal,dmx-xf-D,,dmx3
+3-009,Blucomon,4-128,Togemon X,natural,natural,rare,weight,,D,normal,dmx-xe-D,,dmx3
+3-009,Blucomon,4-144,Wizarmon X,natural,natural,rare,weight,,D,normal,dmx-xf-D,,dmx3
+3-013,Ganimon,4-111,Shellmon,,pick,pick,continuity,,D,,digimon-world-2-dw2-D|dmm-ver-3-D,,
+3-017,Dracomon X,4-056,Growmon X,,,pick,x-chain,,D,special,dmx-xb-D,,dmx
+3-022,Gabumon,4-004,Angemon,natural,natural,rare,weight,,D,normal,dm20-ver-a-D|dm20-ver-b-D|dm20-ver-c-D|dm20-ver-d-D|dm20-ver-e-D|dmc-ver-2-D|dmog-ver-2-D,https://wikimon.net/Gabumon#Evolves_To,dm|dm20|dmc
+3-022,Gabumon,4-008,Algomon,natural,natural,rare,weight,,-,normal,,,vbdm
+3-022,Gabumon,4-031,Dokugumon,natural,natural,rare,weight,,D,normal,vb-gabumon-ex-D,https://wikimon.net/Gabumon#Evolves_To,vbdm
+3-022,Gabumon,4-047,Tailmon,natural,natural,rare,weight,,D,normal,pen20-dukemon-color-D|pen20-silver-blue-D|penc-ver-0-D|penog-ver-zero-D,,pen|pen20|penc
+3-022,Gabumon,4-087,Igamon,natural,natural,rare,weight,,D,normal,pen20-dukemon-color-D|pen20-silver-blue-D|penc-ver-0-D|penog-ver-zero-D,https://wikimon.net/Gabumon#Evolves_To,pen|pen20|penc
+3-022,Gabumon,4-139,Vegimon,natural,natural,rare,weight,,D,normal,dm20-ver-a-D|dm20-ver-b-D|dm20-ver-c-D|dm20-ver-d-D|dm20-ver-e-D|dmc-ver-2-D|dmog-ver-2-D|twin-l-D,https://wikimon.net/Gabumon#Evolves_To,dm|dm20|dmc
+3-022,Gabumon,5-056,Garummon,natural,natural,warp,skip,,D,normal,penz-mem-D|penz-vbu-D|penz-wgu-D,https://wikimon.net/Gabumon#Evolves_To,penz
+3-022,Gabumon,7-042,Gabumon (Bond of Friendship),friendship,friendship,friendship,skip,care=8|finales=2,D,normal,penz-mem-D|penz-vbu-D|penz-wgu-D,,penz
+3-023,Gabumon X,4-104,Rhinomon X,,,pick,x-chain,,D,special,dmx-xb-D,https://wikimon.net/Gabumon_(X-Antibody)#Evolves_To,dmx
+3-026,Gazimon,4-035,Duskmon,natural,natural,rare,weight,,D,normal,vb-louwemon-ex-D,,vbdm
+3-027,Ghostmon,4-008,Algomon,natural,natural,rare,weight,,D,normal,penz-nso-D,,penz
+3-028,Gizamon,4-042,Flymon,natural,natural,rare,weight,,D,normal,dm20-ver-a-D|dm20-ver-b-D|dm20-ver-c-D|dm20-ver-d-D|dm20-ver-e-D|dmc-ver-5-D|dmog-ver-5-D,,dm|dm20|dmc
+3-028,Gizamon,4-043,Yukidarumon,natural,natural,rare,weight,,D,normal,penz-dsa-D,,penz
+3-028,Gizamon,4-112,KaratukiNumemon,natural,natural,rare,weight,,D,normal,penz-dsa-D,,penz
+3-028,Gizamon,4-132,Tuskmon,natural,natural,rare,weight,,D,normal,dm20-ver-a-D|dm20-ver-b-D|dm20-ver-c-D|dm20-ver-d-D|dm20-ver-e-D|dmc-ver-5-D|dmog-ver-5-D,,dm|dm20|dmc
+3-039,Jazamon,4-065,Komondomon,natural,natural,rare,weight,,D,normal,penz-mem-D,,penz
+3-039,Jazamon,4-097,Pegasmon X,natural,natural,rare,weight,,D,normal,dmx-xf-D,,dmx3
+3-039,Jazamon,4-101,Raremon,natural,natural,rare,weight,,D,normal,penz-mem-D,,penz
+3-041,Keramon X,7-012,Diablomon X,natural,natural,natural,skip,,D,normal,dmx-xe-D|dmx-xf-D,https://wikimon.net/Keramon_(X-Antibody)#Evolves_To,dmx3
+3-044,Kunemon,4-066,Kuwagamon,,pick,pick,continuity,,D,,digimon-world-dw1-D|digimon-world-2-dw2-D,,
+3-054,Otamamon,4-047,Tailmon,natural,natural,rare,weight,,D,normal,pen20-beelzebumon-color-D|pen20-silver-black-D|penc-ver-1-D|penog-ver-1-5-D,,pen20|penc
+3-056,Palmon,4-014,Birdramon,natural,natural,rare,weight,,D,normal,pen20-dukemon-color-D|pen20-silver-blue-D,https://wikimon.net/Palmon#Evolves_To,pen20
+3-056,Palmon,4-017,Coelamon,natural,natural,rare,weight,,D,normal,digimon-world-dw1-D|dm20-ver-a-D|dm20-ver-b-D|dm20-ver-c-D|dm20-ver-d-D|dm20-ver-e-D|dmc-ver-4-D|dmog-ver-4-D,https://wikimon.net/Palmon#Evolves_To,dm|dm20|dmc
+3-056,Palmon,4-063,Kiwimon,natural,natural,rare,weight,,D,normal,pen20-dukemon-color-D|pen20-silver-blue-D|penc-ver-4-D|penog-ver-4-5-D,https://wikimon.net/Palmon#Evolves_To,pen|pen20|penc
+3-056,Palmon,4-066,Kuwagamon,natural,natural,rare,weight,,D,normal,digimon-world-dw1-D|dm20-ver-a-D|dm20-ver-b-D|dm20-ver-c-D|dm20-ver-d-D|dm20-ver-e-D|dmc-ver-4-D|dmog-ver-4-D,https://wikimon.net/Palmon#Evolves_To,dm|dm20|dmc
+3-056,Palmon,4-070,Leomon,natural,natural,rare,weight,,D,normal,dm20-ver-a-D|dm20-ver-b-D|dm20-ver-c-D|dm20-ver-d-D|dm20-ver-e-D|dmc-ver-4-D|dmog-ver-4-D,https://wikimon.net/Palmon#Evolves_To,dm|dm20|dmc
+3-056,Palmon,4-083,Mojyamon,natural,natural,rare,weight,,D,normal,dm20-ver-a-D|dm20-ver-b-D|dm20-ver-c-D|dm20-ver-d-D|dm20-ver-e-D|dmc-ver-4-D|dmog-ver-4-D,https://wikimon.net/Palmon#Evolves_To,dm|dm20|dmc
+3-056,Palmon,4-085,Nanimon,natural,natural,rare,weight,,D,normal,digimon-world-dw1-S|dm20-ver-a-D|dm20-ver-b-D|dm20-ver-c-D|dm20-ver-d-D|dm20-ver-e-D|dmc-ver-4-D|dmog-ver-4-D,https://wikimon.net/Palmon#Evolves_To,dm|dm20|dmc
+3-058,Patamon,4-081,Mimicmon,natural,natural,rare,weight,,D,normal,penz-vbu-D,https://wikimon.net/Patamon#Evolves_To,penz
+3-058,Patamon,4-091,Orgemon,natural,natural,rare,weight,,D,normal,digimon-world-dw1-D|dm20-ver-a-D|dm20-ver-b-D|dm20-ver-c-D|dm20-ver-d-D|dm20-ver-e-D|dmc-ver-3-D|dmog-ver-3-D,https://wikimon.net/Patamon#Evolves_To,dm|dm20|dmc
+3-058,Patamon,4-113,Shoutmon X3,natural,natural,rare,weight,,D,normal,penz-vbu-D,https://wikimon.net/Patamon#Evolves_To,penz
+3-058,Patamon,4-119,Scumon,natural,natural,rare,weight,,D,normal,digimon-world-dw1-S|dm20-ver-a-D|dm20-ver-b-D|dm20-ver-c-D|dm20-ver-d-D|dm20-ver-e-D|dmc-ver-3-D|dmog-ver-3-D,https://wikimon.net/Patamon#Evolves_To,dm|dm20|dmc
+3-061,Renamon X,4-071,Leomon X,,,pick,x-chain,,D,special,dmx-xa-D,,dmx
+3-063,Plotmon,4-054,Greymon,natural,natural,rare,weight,,-,normal,,,pen|pen20|penc
+3-063,Plotmon,4-087,Igamon,natural,natural,rare,weight,,D,normal,pen20-dukemon-color-D|pen20-silver-blue-D|penc-ver-0-D|penog-ver-zero-D,,pen|pen20|penc
+3-073,Tentomon,4-047,Tailmon,natural,natural,rare,weight,,D,normal,pen20-beelzebumon-color-D|pen20-silver-black-D|penc-ver-1-D|penog-ver-1-5-D,,pen20|penc
+3-073,Tentomon,4-120,Sunflowmon,natural,natural,rare,weight,,D,normal,vbe-forest-guardian-D,https://wikimon.net/Tentomon#Evolves_To,vbbe
+4-002,Airdramon,5-001,AeroV-dramon,,pick,pick,continuity,,D,,digimon-world-2-dw2-D|penprog-ver-1-D,,
+4-007,Aquilamon,5-043,Garudamon,,pick,pick,continuity,,-,,,https://wikimon.net/Aquilamon#Evolves_To,
+4-007,Aquilamon,5-044,Garudamon X,,pick,pick,continuity,,D,,accel-justice-D|penprog-ver-3-D,https://wikimon.net/Aquilamon#Evolves_To,
+4-007,Aquilamon,5-050,Hippogriffomon,,pick,pick,continuity,,J,jogress,penz-wgu-J,https://wikimon.net/Aquilamon#Evolves_To,penz
+4-008,Algomon,5-139,WereGarurumon,natural,natural,rare,weight,,D,normal,vb-gabumon-ex-D,,vbdm
+4-014,Birdramon,5-043,Garudamon,finales,finales,finales,gate-test,finales=2,D,normal,digimon-world-2-dw2-D|pen20-dukemon-color-D|pen20-silver-blue-D|penc-ver-4-D|penog-ver-4-0-J|penog-ver-4-5-J|vbe-holy-wings-D,,pen|pen20|penc|vbbe
+4-018,Coredramon (Blue),5-142,Wingdramon,finales,finales,finales,gate-test,finales=2,D,normal,dm20-ver-a-D|dm20-ver-b-D|dm20-ver-c-D|dm20-ver-d-D|dm20-ver-e-D|pen20-dukemon-color-D|vbe-draconic-blaze-D,,dm20|pen20|vbbe
+4-019,Coredramon (Green),5-048,Groundramon,finales,finales,finales,gate-test,finales=2,D,normal,dm20-ver-a-D|dm20-ver-b-D|dm20-ver-c-D|dm20-ver-d-D|dm20-ver-e-D|pen20-dukemon-color-D|vbe-draconic-blaze-D,,dm20|pen20|vbbe
+4-028,Devimon,5-059,LadyDevimon,,pick,pick,continuity,,D,jogress,pen20-beelzebumon-color-J|pen20-silver-black-J|penc-ver-3-J|penog-ver-3-5-D|penprog-ver-2-D,https://wikimon.net/Devimon#Evolves_To,pen20|penc
+4-028,Devimon,5-098,Vamdemon,finales,finales,finales,gate-test,finales=2,D,normal,digimon-world-2-dw2-D|digimon-world-3-dw3-D|dmm-ver-3-D|pen20-beelzebumon-color-D|pen20-silver-black-D|penc-ver-3-D|penog-ver-3-0-D,https://wikimon.net/Devimon#Evolves_To,pen20|penc|vbdm
+4-045,Galgomon,5-112,Rapidmon,finales,finales,finales,gate-test,finales=2,D,normal,pen20-silver-black-D|vb-terriermon-ex-D,,pen20|vbdm
+4-046,Garurumon,5-139,WereGarurumon,finales,finales,finales,gate-test,finales=2,D,normal,digimon-world-2-dw2-D|pen20-beelzebumon-color-J|pen20-dukemon-color-D|pen20-silver-black-J|pen20-silver-blue-D|penc-ver-0-D|penc-ver-3-D|penog-ver-3-0-J|penog-ver-3-5-J|penog-ver-zero-D|penz-mem-D|penz-mem-J|penz-vbu-D|penz-vbu-J|penz-wgu-D|penz-wgu-J|twin-l-D|vb-gabumon-ex-D|vb-wolf-howl-D,,garuru|pen|pen20|penc|penz|vbdm
+4-048,Tailmon X,5-005,Angewomon X,,pick,pick,continuity,,D,special,dmx-xf-D,,dmx3
+4-048,Tailmon X,5-096,Monzaemon X,,,pick,no-inbound,,D,special,dmx-xf-D,,dmx3
+4-054,Greymon,5-086,MetalGreymon,natural,natural,variant,weight,,-,normal,,,dm|dm20|pen|pen20|penz
+4-056,Growmon X,5-136,MegaloGrowmon X,,,pick,x-chain,,D,special,dmx-xb-D|dmx-xb-S|penx-ver-2-0-S|penx-ver-2-5-S,,dmx
+4-060,Ikkakumon,5-143,Zudomon,explore,explore,explore,gate-test,wins=3,D,normal,digimon-world-2-dw2-D|pen20-dukemon-color-D|pen20-silver-blue-D|penc-ver-2-D|penog-ver-2-0-D|penog-ver-2-5-D|vbe-ghost-game-jellymon-be-D,,pen|pen20|penc|vbbe
+4-062,Kabuterimon,5-081,AtlurKabuterimon,explore,explore,explore,gate-test,wins=3,D,normal,dmm-ver-2-D|dmog-ver-6-S|pen20-beelzebumon-color-D|pen20-silver-black-D|penog-ver-1-0-D|penog-ver-1-5-D,,dm|pen|pen20|penc|vbbe
+4-063,Kiwimon,5-029,Delumon,,pick,pick,continuity,,D,jogress,digimon-world-2-dw2-D|pen20-dukemon-color-J|pen20-silver-blue-J|penog-ver-4-0-J|penog-ver-4-5-J|penprog-ver-3-D,,pen|pen20
+4-071,Leomon X,5-019,Cerberumon X,,,pick,x-chain,,D,special,dmx-xa-D,,dmx
+4-093,Omekamon,5-047,Grademon,,natural,natural,early-end,,D,special,dmx-xf-D|dmx-xf-S,https://wikimon.net/Omekamon#Evolves_To,dmx3
+4-093,Omekamon,5-103,OmegaShoutmon X,,,pick,no-inbound,,D,special,dmx-xe-D,https://wikimon.net/Omekamon#Evolves_To,dmx3
+4-104,Rhinomon X,5-140,WereGarurumon X,,,pick,x-chain,,D,special,dmx-xb-D,,dmx
+4-107,Seadramon,5-082,MegaSeadramon,explore,explore,explore,gate-test,wins=3,D,normal,digimon-world-dw1-D|digimon-world-2-dw2-D|pen20-dukemon-color-D|pen20-silver-blue-D|penc-ver-2-D|penog-ver-2-0-D|penog-ver-2-5-D|vb-infinite-tide-D,,pen|pen20|penc|vbdm
+4-127,Togemon,5-014,Blossomon,,pick,pick,continuity,,D,jogress,digimon-world-2-dw2-D|penc-ver-4-J|penog-ver-4-0-D,,penc
+4-127,Togemon,5-063,Lilimon,finales,finales,finales,gate-test,finales=2,D,normal,digimon-world-2-dw2-D|pen20-dukemon-color-D|pen20-silver-blue-D|penc-ver-4-D|penog-ver-4-5-D,,pen20|penc
+4-133,Tylomon,5-082,MegaSeadramon,,,natural,early-end,,-,,,https://wikimon.net/Tylomon#Evolves_To,
+4-136,Tyranomon X,5-090,MetalGreymon X,,,pick,x-chain,,D,special,dmx-xa-D,,dmx
+4-136,Tyranomon X,5-094,MetalTyranomon X,,,pick,no-inbound,,D,special,dmx-xa-D,,dmx
+4-148,Fugamon,5-068,MachGaogamon,,natural,natural,early-end,,-,,,https://wikimon.net/Fugamon#Evolves_To,
+4-151,Rhinomon,5-091,MetalMamemon,,,natural,early-end,,-,,,https://wikimon.net/Rhinomon#Evolves_To,
+5-001,AeroV-dramon,6-137,UlforceV-dramon,finales,finales,finales,gate-test,finales=3,D,normal,pen20-dukemon-color-D|pen20-silver-blue-D|penc-ver-4-D|penprog-ver-1-D,https://wikimon.net/Aero_V-dramon#Evolves_To,pen20|penc|vbdm
+5-004,Angewomon,7-020,Imperialdramon: Paladin Mode,natural,natural,warp,skip,,D,normal,vbe-d-3-white-red-D,https://wikimon.net/Angewomon#Evolves_To,vbbe
+5-011,Baalmon,7-005,Beelzebumon: Blast Mode,natural,natural,warp,skip,,-,normal,,,vbdm
+5-019,Cerberumon X,6-020,Baihumon,,,pick,no-inbound,,D,,penprog-ver-3-D,,
+5-019,Cerberumon X,6-127,Sakuyamon X,,,pick,x-chain,,D,special,dmx-xa-D,,dmx
+5-028,Nanomon,6-080,Mugendramon,,natural,natural,early-end,,-,,,https://wikimon.net/Nanomon#Evolves_To,
+5-031,Dinobeemon,7-019,Imperialdramon: Fighter Mode,natural,natural,warp,skip,,D,normal,vb-ancient-warriors-D|vbe-d-3-white-red-D|vbe-v-imperialdramon-be-S,,vbbe|vbdm
+5-031,Dinobeemon,7-020,Imperialdramon: Paladin Mode,natural,natural,warp,skip,,D,normal,vb-primeval-warriors-D|vbe-d-3-white-red-D|vbe-v-imperialdramon-be-S,,vbbe|vbdm
+5-042,Gerbemon,6-108,PlatinumNumemon,,natural,natural,early-end,,S,,ic-10x-S,https://wikimon.net/Gerbemon#Evolves_To,
+5-044,Garudamon X,6-106,Hououmon X,,pick,pick,continuity,,D,special,dmx-xe-D|dmx-xe-S,,dmx3
+5-044,Garudamon X,6-145,Zhuqiaomon,,,pick,no-inbound,,D,,penprog-ver-3-D,,
+5-045,Giromon,6-036,Craniummon,,natural,natural,early-end,,-,,,https://wikimon.net/Giromon#Evolves_To,
+5-052,Jyagamon,6-009,AncientSphinxmon,,natural,natural,early-end,,D,special,vb-titan-of-dust-D,https://wikimon.net/Jyagamon#Evolves_To,vbdm
+5-053,KaiserLeomon,6-102,Ofanimon: Falldown Mode X,natural,natural,rare,weight,,D,normal,dmx-xc-D,,dmx2
+5-054,Jazarichmon,6-101,Ofanimon X,natural,natural,rare,weight,,D,normal,dmx-xf-D,,dmx3
+5-057,Chimairamon,7-019,Imperialdramon: Fighter Mode,natural,natural,warp,skip,,D,normal,vbe-d-3-white-red-D,,vbbe
+5-057,Chimairamon,7-045,Chaosdramon,natural,natural,warp,skip,,D,normal,vb-gammamon-D,,vbdm
+5-059,LadyDevimon,6-076,Lilithmon,,pick,pick,continuity,,D,unverified,penprog-ver-2-D,https://wikimon.net/Lady_Devimon#Evolves_To,
+5-063,Lilimon,6-123,Rosemon,finales,finales,finales,gate-test,finales=3,D,normal,digimon-world-2-dw2-D|pen20-dukemon-color-D|pen20-silver-blue-D|penc-ver-4-D|penog-ver-4-5-J,https://wikimon.net/Lilimon#Evolves_To,pen|pen20|penc
+5-063,Lilimon,6-149,BanchoLilimon,,pick,pick,continuity,,-,unverified,,https://wikimon.net/Lilimon#Evolves_To,
+5-068,MachGaogamon,6-072,Sleipmon,,,pick,no-inbound,,D,,ic-burst-D,https://wikimon.net/Mach_Gaogamon#Evolves_To,
+5-081,AtlurKabuterimon,6-066,HerakleKabuterimon,explore,explore,explore,gate-test,wins=3,D,normal,dmm-ver-2-D|pen20-beelzebumon-color-D|pen20-silver-black-D|penog-ver-1-0-D,,pen20|penc|vbbe
+5-090,MetalGreymon X,6-144,WarGreymon X,,,pick,x-chain,,D,special,accel-justice-D|dmx-xa-D|dmx-xa-S|penx-ver-1-0-S,,dmx
+5-093,MetalTyranomon,7-045,Chaosdramon,natural,natural,warp,skip,,D,normal,penprog-ver-1-D|vbe-dorumon-be-D,,vbbe
+5-097,Mummymon,7-019,Imperialdramon: Fighter Mode,natural,natural,warp,skip,,D,normal,vbe-d-3-white-red-D,,vbbe
+5-097,Mummymon,7-020,Imperialdramon: Paladin Mode,natural,natural,warp,skip,,D,normal,vbe-d-3-white-red-D,,vbbe
+5-098,Vamdemon,6-141,VenomVamdemon,,pick,pick,continuity,,D,,digimon-world-2-dw2-D,,
+5-102,Okuwamon X,6-059,GrandisKuwagamon,,pick,pick,continuity,,D,special,dmx-xc-D|dmx-xc-S|penx-ver-1-0-D|penx-ver-1-0-J|penx-ver-1-5-D|penx-ver-1-5-J,,dmx2
+5-105,Paildramon,7-019,Imperialdramon: Fighter Mode,natural,natural,natural,skip,,D,normal,pen20-dukemon-color-D|pen20-silver-blue-D|penz-mem-D|penz-nso-D|vb-ancient-warriors-D,https://wikimon.net/Paildramon#Evolves_To,pen20|penz|vbdm
+5-107,Fantomon,6-107,Piemon,,pick,pick,continuity,,D,jogress,digimon-world-2-dw2-D|pen20-beelzebumon-color-J|pen20-silver-black-J|penog-ver-3-0-J,,pen20|vbdm
+5-129,Tekkamon,6-029,Boltmon,,natural,natural,early-end,,-,,,https://wikimon.net/Tekkamon#Evolves_To,
+5-133,Vademon,6-068,HiAndromon,,natural,natural,early-end,,-,,,https://wikimon.net/Vademon#Evolves_To,
+5-136,MegaloGrowmon X,6-089,Megidramon X,,,pick,x-chain,,D,special,dmx-xb-D,,dmx
+5-140,WereGarurumon X,6-092,MetalGarurumon X,,,pick,x-chain,,D,special,dmx-xb-D|dmx-xb-S|penprog-ver-3-D,,dmx
+6-035,Cherubimon (Vice) X,7-006,Belphemon X,,,pick,no-inbound,,D,special,dmx-xd-D,,dmx2
+6-056,GigaSeadramon,7-024,Leviamon X,,,pick,no-inbound,,D,special,dmx-xd-D,,dmx2
+6-092,MetalGarurumon X,7-034,Omegamon X,,,pick,x-chain,,D,special,dmx-xb-D,,dmx
+6-144,WarGreymon X,7-034,Omegamon X,,,pick,x-chain,,D,special,accel-justice-D|dmx-xa-D|penx-ver-1-0-S,,dmx

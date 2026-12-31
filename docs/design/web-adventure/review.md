@@ -1,5 +1,44 @@
 # Review log · web adventure and XP
 
+## Companion screen · web browser saves
+
+- Status and the location button occupy the first row. The second block groups name, stage, attribute and 12 px hygiene and victory indicators. The link opens the current form in the Dex. The egg card triggers the same action as tapping the egg.
+- An unfinished target shows the next objective. Once the requirements are met, the same two-line card shows the route and completion status. Its 54 px frame and padding stay in place below the XP meter. The Dex check replaces the chevron on the right, and the card still opens the current form. The decision at full XP replaces that progress area only when the existing route rules call for it.
+- The compact and inline versions were discarded. Compared the completed, pending and care cards at four mobile sizes in both themes. The frame, scene and XP bar occupy identical bounds across those three states at each size. Verified that the final layout keeps XP left and percent right in all nine local save states where the meter is present. Captured Color and LCD at 320 × 640, 375 × 728, 390 × 844 and 430 × 932. Checked all 72 layouts for alignment and overflow.
+- The pending decision uses the Dex flag. Compared the fusion icon in Companion, Team and Dex in Chromium. All three use the same SVG asset in Color and the same monochrome path in LCD.
+- Follow-up checks passed with workspace checks, build and static export, 190 web unit tests and 23 targeted Chromium cases, including offline egg care through the card and the completed route link.
+
+## Integrated route decision · web v4
+
+- The approved design replaces the earlier redirect to Dex and manual choice of an alternative. Keep the decision in the companion progress area or in the bottom map controls. The map shows upcoming tiles without enabling movement during confirmation.
+- Verified both choices with local browser saves. A win at 359 XP added 8. Back and reload preserved 360 plus the surplus. Retry left 187 XP and the same path. The random evolution kept 7 XP, resumed after a reload during the reveal, and returned to step 1 of 9 with the remaining rows intact. Compare the permanent rows, since the landing effect temporarily duplicates the previous rival.
+- Reviewed the rendered decision and both confirmations at 375 × 728 in Color and 320 × 640 in LCD. Corrected the companion button borders and the upcoming path highlight. Root checks and build passed, along with 190 web unit tests and 21 Chromium cases covering route choices, reveal, play and language selection.
+
+## Regional route v4 · local implementation
+
+[Rule decisions and estimates](../web-evolution-audit/regional-design.md) · [34 pairs](../web-evolution-audit/regional-pilot.csv). The player approved repeatable, confirmed half-bar retries with a free wait when no route is ready and automatic resolution when the marked route is ready. This replaces the earlier one-payment proposal. The full gauge, saved route and eligible alternatives determine whether to ask. No background debit or retry counter. Recheck the team, save and partner before spending. A paused trip records the debit separately from evolution and mastery.
+
+- Rules pass. Matched all 34 pairs against the pilot. Checked 1,049 individual paths, an exact regional star including historical aliases, prior badges, v3 preservation, manual alternatives, three fills, a surplus larger than the next threshold and an invalid fee on restore. The complete adventure catalog passed for both slots, all regions and three seeds.
+- Presentation pass. Checked the local web build with seeded saves in Color and LCD at 390 × 796 and 320 × 640. Shortened the badge heading, kept balances visible at confirmation and compacted the objective rows. Seven views across four combinations had no panel overflow in Spanish.
+- Integration pass. After a combat, 359 + 8 points gave a choice, cancelling and reloading preserved it, confirming spent 180, and resuming showed step 1 with 187 points. Wait for the persisted detail view, since the confirmation preview already displays 187. Two pages returned `Cannot GET /dex` during concurrent output replacement. With the build complete, all 29 Chromium checks passed across routes, care, legacy duels, team, journey storage and locales.
+- Local validation. Root check and build, static web export, 189 web unit tests, 67 backend tests and the full route audit passed. Remaining risk is the length of rare hunts. No production deployment or real account data used.
+
+## Regional access simulation · analysis only
+
+The [simulation report](../web-evolution-audit/regional-simulation.md) distinguishes boss victories, regional clears and breeding badges. Checked real automatic journeys, full XP carry, early-stage branches and hypothetical chest thresholds. Boss frequency and stored progress are unchanged. The suggested alternatives still need a product decision.
+
+## Regional badges and traits · web implementation
+
+The Profile album reads the same visible history as Dex. Confirmed all nine tracked and random transitions, concealment before reveal, archival after switching, v8 round trips and rejection of invalid origins. Existing archives without evidence remain uncredited. The first Chromium review found an oversized medal caused by the arena SVG rule. Scoped its size to 16 × 18 and verified an actual feeding evolution through Profile. In a separate narrow Team review, the longest label clipped in Spanish and Galician. Label visibility now depends on the available width with an accessible text alternative. The [regional study](../web-evolution-audit/regional-and-attributes.md) records the remaining coverage limits.
+
+## Update continuity and breeding badges · earlier review
+
+The [regional study](../web-evolution-audit/regional-and-attributes.md) recommends preserving compatible activity across updates. It identifies the evidence needed for regional badges and the limits of archived histories. No live behavior changed.
+
+## Evolution policy v3 · local integration
+
+Read the [implementation log](../web-evolution-audit/implementation.md) before the earlier reviews. The linked ledger records 1,049 active individual routes and ten exclusive manual fusions. Versioned eligibility now drives XP resolution, Dex, Team, the development map and transfers. Reviewed chest clears with either reward, in-flight legacy offers, held XP and the distinction between an unmet requirement and mastery. Database 12 covers active and rollback targets in both team slots. Confirmed 492 distinct forms through individual paths, 504 including fusions and descendants. Chromium passed all 52 focused scenarios after the static build completed. Running a production rebuild during the suite caused two transient HTTP 404 responses. Run the two steps sequentially. Remaining work concerns playtime and acquisition probability in live play, especially the six bosses without individual parents.
+
 [Resume brief](implementation-brief.md) · [Plan](../../web-adventure-experience-plan.md) · [Screens](screens.md) · [Next implementation steps](acceptance.md)
 
 ## Integrated web build · local review on 2026-12-22
@@ -450,3 +489,22 @@ With catalog assignment, Auto averaged 4.91 rounds, 53.01% of fights ended 3–2
 - Reviewed team members with a regional egg, an empty reserve, two fighters and long final-form names in both themes. The 320 × 568 view keeps numbers and both actions visible. The history strip uses past forms only. Swapping keeps the progress ledger with the correct partner.
 - The departure preview and the first decision both display 0 / 9. The chest test could inspect an absent choice, then wait on the map while the game correctly awaited a combat command. Wait for the enabled choice before inspecting its odds. Three parallel repetitions and the full Chromium run reached the chest, reloaded it, cancelled and confirmed placement in reserve.
 - The exhaustive route catalog passed across all regions and seeds. Visual capture now seeds a valid paused reserve and uses a separate signed-in local session for device pairing. These checks use local servers and isolated saves.
+
+## Web evolution follow-up after the regional audit
+
+1. Reconciled the immediate-step Dex, independent wins and clears, reviewed chest exclusions and regional origin with the [updated audit](../web-evolution-audit/spec.md#local-implementation-after-the-audit). Full navigation stays in the developer viewer. Legacy forms, boss stars, XP draws and original egg access remain intact.
+2. Verified cloud backup decoding, local upgrade, two slots, old protocol data, hidden results, both rewards, order of evolution and offer, browser reload and tiny LCD. Added a version-9 live combat migration scenario. Root validation passed. See the audit for coverage and before/after ledgers.
+3. No deployment. Alter-S loses its fresh solo acquisition. Confirm the Dex-based fusion design and check Shakkoumon and Silphymon before releasing the chest filter. No executable fusion or parent consumption has been authorized.
+
+## Follow-up · manual Dex fusion
+
+1. Rechecked the active web graph and current reward pools. Six exact pairs, all twelve parents in the chest pool, four results with zero ordinary inputs. Preserve seven solo entries into Omegamon and Paildramon. Keep earned partners, pending offers, trades and archived discoveries.
+2. Tested both parent orders at the exact 80% boundary and one XP below, retired and reserve histories, archived evidence in portable v7, invalid markers, held surplus and repeated commands. The owner and reveal share one transaction. New victory offers exclude the four exclusives.
+3. Inspected Chromium captures at 390 × 844 Color and 320 × 568 LCD. Fixed outward-facing sprites, a hidden XP meter on short devices, wrapping on the team badge, and the clipped confirmation. Rechecked the lead to Dex workflow, cancel, confirmation, reload and post-reveal history. The short-screen checks now cover visibility and vertical overflow. Recorded a local Color fusion through return to idle. Verified that the developer map resolves the two ingredients separately and links to them.
+4. Root validation passed with 170 web and 67 backend unit tests. Static export and 20 targeted Chromium cases passed. This is local evidence using isolated game saves. No production deployment. See the [recipe and release notes](../web-evolution-audit/spec.md#manual-fusion-on-web).
+
+## Follow-up · team and fusion visual audit
+
+- Pass 1 compared identical saves on Partner and Team. Reused the shared care indicator for both victory counters, including compact numbers and accessible names. Found 3 px of header overflow on the smallest LCD layout.
+- Pass 2 grouped the fusion emblem with the lead badge. In the compact layout, the text remains available to screen readers. Verified both headers fit. The fine details in the first two-tone emblem were hard to distinguish at normal scale.
+- Pass 3 used a 20 px cyan and gold crest in Color, a 16 px silhouette in LCD and the same portrait corners as the Dex. Verified the XP mark, locked and available states, confirmation, and both counters before and after the fusion. Chromium captures cover 320 × 568, 390 × 844 and 487 × 865. The 18 focused browser checks passed.

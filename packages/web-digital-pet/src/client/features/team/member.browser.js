@@ -1,12 +1,17 @@
+import "@jcendal/digital-pet-webviews/shared/care-indicators.browser.js"
+import "@jcendal/digital-pet-webviews/shared/care-indicators.css"
 import { DIGIMON_CATALOG } from "@jcendal/digital-pet-core/data/catalog.ts"
 import { EGG_FAMILIES } from "@jcendal/digital-pet-core/data/egg-families.ts"
-import { hasNormalBranch } from "@jcendal/digital-pet-core/domain/experience.ts"
+
+import { fusionFor } from "@jcendal/digital-pet-core/domain/fusion.ts"
 import { getRegion } from "@jcendal/digital-pet-fields/application/world.ts"
 import { REGIONAL_EGG_DISCOVERIES } from "@jcendal/digital-pet-fields/data/egg-discoveries.ts"
+import { IntlModule as views } from "@jcendal/digital-pet-webviews/i18n"
 import { WEB_EXPERIENCE } from "../../../domain/pet/web-experience.ts"
 import { IntlModule } from "../../../shared/i18n.ts"
 import { combatStats, el, icon, portrait, stageName, t, text } from "../dex/elements.browser.js"
 import "./member.css"
+import { classification } from "../dex/attributes.browser.js"
 
 const copy = (key) => IntlModule.translate("team." + key)
 const eggRegion = (origin) => {
@@ -17,7 +22,7 @@ const eggRegion = (origin) => {
 const growth = (member, node) => {
   const goal = WEB_EXPERIENCE.goals[node.stage]
   const percent = Math.min(100, (member.gauge * 100) / goal)
-  const mastery = !hasNormalBranch(node) && member.progress.mastery !== undefined
+  const mastery = member.progress.mastery !== undefined
   const label =
     node.stage === 0
       ? copy("hatching")
@@ -52,6 +57,13 @@ const hatchling = (origin) => {
   return el("div", "team-hatchling", copy("hatchesInto"), el("span", "token", portrait(node.id), node.nameJp))
 }
 
+const victories = (count) =>
+  window.createCareIndicator(
+    "victories",
+    views.translate("sidebar.combatVictories", { count }),
+    new Intl.NumberFormat(IntlModule.locale, { notation: "compact", maximumFractionDigits: 1 }).format(count),
+  )
+
 export const renderMember = (slot, member, writable) => {
   const role = el("span", "team-role", text("team." + slot))
   if (!member) {
@@ -75,9 +87,11 @@ export const renderMember = (slot, member, writable) => {
     "div",
     "team-heading",
     role,
-    !egg && wins !== undefined
-      ? el("span", "token team-wins", icon("cup"), el("span", "", copy("stageWins")), String(wins))
+    classification(node.id, true),
+    slot === "principal" && member.progress && fusionFor(node.id)
+      ? el("span", "token team-fusion", icon("fusion"), el("span", "", t("fusion")))
       : null,
+    !egg && wins !== undefined ? victories(wins) : null,
   )
   const detail = el(
     "div",

@@ -1,14 +1,19 @@
 import { expect, it } from "bun:test"
 import { DIGIMON_CATALOG } from "@jcendal/digital-pet-core/data/catalog.ts"
 import { availableEvolutionTargets } from "@jcendal/digital-pet-core/domain/evolution-options.ts"
-import { hasNormalBranch } from "@jcendal/digital-pet-core/domain/experience.ts"
 import { DEFAULT_WORLD_VISIT } from "@jcendal/digital-pet-fields/application/world.ts"
+import { REGION_BOSS_SLOTS } from "@jcendal/digital-pet-fields/data/bosses.ts"
+import { beginJourney } from "../../../src/domain/adventure/journey.ts"
+import { drawTrip } from "../../../src/domain/adventure/preview.ts"
 import {
   evolutionRoutes,
   freshRoutes,
   PYRAMID,
+  previousRoutes,
+  regionalBranches,
   routeTargets,
   validRoutes,
+  webHasBranch,
 } from "../../../src/domain/pet/evolution-routes.ts"
 import { applyPartnerAction, type WebPartner } from "../../../src/domain/pet/web-experience.ts"
 import { partnerView } from "../../../src/domain/pet/web-team.ts"
@@ -29,7 +34,7 @@ const act = (
 }
 const win = (pet: WebPartner, region: string, final = true) =>
   act(pet, { kind: "adventure", amount: 10, victory: { region, final } })
-const base = (gauge = 0, id = "4-046") => ({ ...partner(gauge, id), routes: freshRoutes() })
+const base = (gauge = 0, id = "4-046") => ({ ...partner(gauge, id), routes: previousRoutes() })
 const stars = [{ regionId: PYRAMID, nodeId: "6-107", defeatedAt: new Date(now).toISOString() }]
 const snapshot = (pet: WebPartner) =>
   journeySnapshot({
@@ -42,43 +47,82 @@ const snapshot = (pet: WebPartner) =>
       retiredPartners: [],
     },
   })
-it("covers every canonical exit, with an XP-only alternative and no implicit special routes", () => {
-  const goals = new Map<string, number>()
-  let count = 0,
-    origins = 0
+it("draws every eligible immediate route exactly once, including regional and star routes", () => {
+  const regions = Object.keys(REGION_BOSS_SLOTS)
+  const badges = new Set(regionalBranches.map((branch) => branch.origin))
+  const victories = Object.entries(REGION_BOSS_SLOTS).flatMap(([regionId, slots]) =>
+    slots.map(({ nodeId }) => ({ regionId, nodeId, defeatedAt: new Date(now).toISOString() })),
+  )
+  const done = { ...freshRoutes(), care: 8, wins: regions, finales: regions }
+  let total = 0,
+    natural = 0
   for (const form of DIGIMON_CATALOG.nodes) {
     if (!form.stage) continue
-    const routes = evolutionRoutes(form)
-    for (const { goal } of routes) goals.set(goal, (goals.get(goal) ?? 0) + 1)
-    const available = routeTargets(form, freshRoutes(), stars)
-    expect(Boolean(available.length)).toBe(hasNormalBranch(form))
-    if (available.length) origins++
-    expect(routes.every((r) => DIGIMON_CATALOG.byId.has(r.id))).toBe(true)
-    const normal = new Set(
-      form.evolutionRoutes?.filter((r) => r.kind === "normal").map((r) => r.canonicalTargetId ?? r.targetId) ??
-        form.nextEvolutions,
-    )
-    expect(routes.filter((r) => r.goal !== "star").map((r) => r.id)).toEqual([...normal])
-    expect(available.every((id) => normal.has(id))).toBe(true)
-    const unrestricted = new Set(normal)
-    for (const piles of [0, 1, 2, 3]) {
-      for (let wins = 0; wins <= 12; wins++) {
-        const eligible = availableEvolutionTargets(form, piles, wins)
-        for (const id of unrestricted) if (!eligible.includes(id)) unrestricted.delete(id)
-      }
+    const origin = regionalBranches.find((r) => r.from === form.id)?.origin
+    const all = evolutionRoutes(form, done, victories, origin, badges)
+    expect(webHasBranch(form, done)).toBe(all.length > 0)
+    const ids = all.map((r) => r.id)
+    expect(new Set(ids).size).toBe(ids.length)
+    expect(routeTargets(form, done, victories, origin, badges)).toEqual(ids)
+    const fresh = routeTargets(form, freshRoutes(), [], origin)
+    for (const route of all) {
+      total++
+      if (route.goal === "natural") natural++
+      const next = node(route.id)
+      expect(next.stage).toBeGreaterThan(form.stage)
+      if (next.stage > form.stage + 1) expect(route.conditions.length).toBeGreaterThan(0)
+      expect(fresh.includes(route.id)).toBe(!route.conditions.length)
+      expect(routeTargets(form, { ...done, target: route.id }, victories, origin, badges)).toEqual([route.id])
+      if (route.conditions.length)
+        expect(routeTargets(form, { ...freshRoutes(), target: route.id }, [], origin)).toEqual([])
     }
-    expect([...unrestricted].every((id) => available.includes(id))).toBe(true)
-    count += normal.size
   }
-  expect(Object.fromEntries(goals)).toEqual({
-    natural: 1210,
-    explore: 30,
-    finales: 39,
-    valor: 1,
-    friendship: 1,
-    star: 1,
+  expect([total, natural]).toEqual([1049, 582])
+})
+
+it("uses the same draw for unmarked unlocked objectives and locks only a marked route", () => {
+  const pet = { ...partner(359, "3-001"), routes: { ...freshRoutes(), care: 4, wins: ["digital-city"] } }
+  const award = { kind: "data" as const, amount: 6 }
+  const draw = (p: WebPartner, n: number) => applyPartnerAction(p, p, award, now, () => n)?.partner.currentNodeId
+  expect([0, 0.5, 0.99].map((n) => draw(pet, n))).toEqual(["4-054", "4-050", "4-135"])
+  expect(draw(act(pet, { kind: "follow", target: "4-135" }), 0)).toBe("4-135")
+  const locked = act({ ...pet, routes: freshRoutes() }, { kind: "follow", target: "4-050" })
+  const held = act(locked, award)
+  expect(held.xp.excess).toBe(5)
+  expect(win(held, "digital-city", false)).toMatchObject({ currentNodeId: "4-050", xp: { gauge: 15 } })
+})
+
+it("draws only unlocked alternatives when the player confirms leaving a route", () => {
+  const target = "4-135"
+  const marked = { ...partner(359), routes: { ...freshRoutes(), wins: ["digital-city"], target } }
+  const full = act(marked, { kind: "data", amount: 6 })
+  const draw = { kind: "drawRoute" as const, target }
+  expect(applyPartnerAction(marked, marked, draw, now, Math.random)).toBeNull()
+  expect(applyPartnerAction(full, full, { ...draw, target: "4-050" }, now, Math.random)).toBeNull()
+  const ready = { ...full, routes: { ...marked.routes, care: 4 } }
+  expect(applyPartnerAction(ready, ready, draw, now, Math.random)).toBeNull()
+  for (const [roll, id] of [
+    [0, "4-054"],
+    [0.999, "4-050"],
+  ] as const) {
+    const evolved = applyPartnerAction(full, full, draw, now, () => roll)?.partner
+    expect(evolved).toMatchObject({ currentNodeId: id, xp: { gauge: 5 }, routes: freshRoutes() })
+  }
+})
+
+it("can finish a gated-only form using a chest without fabricating a victory", () => {
+  const pet = { ...partner(359, "3-041"), routes: { ...freshRoutes(), care: 4, finales: ["digital-city"] } }
+  const full = act(pet, { kind: "data", amount: 9 })
+  expect(full.xp.completion).toBeDefined()
+  const tracked = act(full, { kind: "follow", target: "7-012" })
+  const file = snapshot(tracked)
+  expect(file.version).toBe(8)
+  expect(parsePortableSave(file)).toEqual(file)
+  expect(() => parsePortableSave({ ...file, version: 7 })).toThrow()
+  expect(act(tracked, { kind: "chest", region: "digital-ocean", amount: 0 })).toMatchObject({
+    currentNodeId: "7-012",
+    xp: { gauge: 8 },
   })
-  expect([origins, count]).toEqual([470, 1281])
 })
 it("tracks distinct victories before selecting, changing, stopping and reselecting", () => {
   const once = win(base(), "gear-savannah")
@@ -127,9 +171,9 @@ it("preserves the trial and the chosen path until victory", () => {
   expect(applyPartnerAction(queued, queued, { kind: "evolve", target: "5-091" }, now, Math.random)).toBeNull()
   expect(act(queued, { kind: "trial", outcome: "player" })).toMatchObject({ currentNodeId: "5-091", xp: { gauge: 3 } })
 })
-it("recomputes the trainer star, accepts historical boss IDs and requires intent", () => {
+it("recomputes the trainer star, accepts historical boss IDs and includes unlocked stars in the draw", () => {
   const pet = base(479, "4-047")
-  expect(routeTargets(node("4-047"), freshRoutes(), stars)).toEqual(["5-004"])
+  expect(routeTargets(node("4-047"), freshRoutes(), stars)).toEqual(["5-004", "5-097"])
   const chosen = act(pet, { kind: "follow", target: "5-097" })
   const gain = { kind: "data" as const, amount: 2 }
   expect(act(chosen, gain).currentNodeId).toBe("4-047")
@@ -151,11 +195,13 @@ it("round-trips optional state, reads old saves, rejects invalid targets and pre
   expect(act(old, { kind: "data", amount: 2 }).currentNodeId).toBe(originalTarget)
   const pet = win(act(old, { kind: "follow", target: "5-139" }), "digital-city")
   const save = snapshot(pet)
-  expect(save.version).toBe(6)
+  expect(save.version).toBe(7)
+  const previous = { ...save, version: 6 }
+  expect(parsePortableSave(previous)).toEqual(previous)
   expect(parsePortableSave(JSON.parse(JSON.stringify(save)))).toEqual(save)
   expect(() => parsePortableSave({ ...save, version: 5 })).toThrow()
   for (const bad of [
-    { version: 2 },
+    { version: 5 },
     { target: "4-046" },
     { wins: ["invalid"] },
     { wins: ["digital-city", "digital-city"] },
@@ -183,4 +229,172 @@ it("transfers the goal with the partner while checking the star against the rece
   expect(() =>
     parseOffer({ ...offer, progress: { ...offer.progress, routes: { ...progress, target: "5-091" } } }),
   ).toThrow()
+})
+
+it("reads an already full v6 goal without resolving it during migration", () => {
+  const existing = snapshot({
+    ...base(480),
+    routes: { ...previousRoutes(), target: "5-073", wins: ["gear-savannah", "digital-city", "digital-ocean"] },
+    xp: { ...base(480).xp, excess: 12, completion: { source: "adventure", trial: "none" } },
+  })
+  const file = { ...existing, version: 6 }
+  const parsed = parsePortableSave(file)
+  expect(parsed).toEqual(file)
+  if (parsed.version !== 6) throw new Error("Missing progress")
+  expect(act(parsed.state, { kind: "evolve", target: "5-073" })).toMatchObject({
+    currentNodeId: "5-073",
+    xp: { gauge: 12 },
+  })
+})
+
+it("counts a chest once without inventing a victory, including the reserve in backups", () => {
+  const initial = win(act(base(), { kind: "follow", target: "5-073" }), "digital-city", false)
+  const chest = { kind: "chest" as const, amount: 0, region: "gear-savannah" }
+  const cleared = act(initial, chest)
+  expect(cleared.routes).toEqual({ ...initial.routes, version: 2, finales: [chest.region] })
+  expect(act(cleared, chest).routes).toEqual(cleared.routes)
+  expect(cleared.xp).toEqual(initial.xp)
+  const next = win(cleared, chest.region)
+  expect(next.routes?.finales).toEqual([chest.region])
+  const ready = win(next, "digital-ocean", false)
+  if (!ready.routes) throw new Error("Missing progress")
+  expect(routeTargets(node("4-046"), ready.routes, [])).toEqual(["5-073"])
+  const save = snapshot(ready)
+  const file = {
+    ...save,
+    state: { ...save.state, reserve: { partner: { ...cleared, partnerId: "reserve" }, pausedAt: now } },
+  }
+  expect(parsePortableSave(JSON.parse(JSON.stringify(file)))).toEqual(file)
+  expect(() => parsePortableSave({ ...file, version: 6 })).toThrow()
+  expect(validRoutes(cleared.routes, node("0-001"))).toBe(false)
+})
+
+it("adds each matching regional step to the draw and guarantees it when followed", () => {
+  expect(new Set(regionalBranches.map((r) => r.origin)).size).toBe(9)
+  for (const { origin, from, to } of regionalBranches) {
+    const pet = { ...base(219, from), routes: freshRoutes(), originEggId: origin }
+    const track = { kind: "follow" as const, target: to }
+    expect(routeTargets(node(from), pet.routes, [], origin)).toEqual([...routeTargets(node(from), pet.routes, []), to])
+    for (const other of [base(219, from), { ...pet, originEggId: "starter" }])
+      expect(applyPartnerAction(other, other, track, now, Math.random)).toBeNull()
+    const tracked = act(pet, track)
+    const file = snapshot(tracked)
+    expect(parsePortableSave(JSON.parse(JSON.stringify(file)))).toEqual(file)
+    expect(() => parsePortableSave({ ...file, version: 6 })).toThrow()
+    expect(() => parsePortableSave({ ...file, state: { ...file.state, originEggId: "starter" } })).toThrow()
+    const offered = exchangeOffer(partnerView(tracked), "principal", false)
+    expect(parseOffer(JSON.parse(JSON.stringify(offered))).progress?.routes).toEqual(tracked.routes)
+    expect(act(tracked, { kind: "data", amount: 3 })).toMatchObject({
+      currentNodeId: to,
+      originEggId: origin,
+      routes: freshRoutes(),
+      xp: { gauge: 2 },
+    })
+  }
+})
+
+it("lets old terminal forms opt in without losing mastery or saved objectives", () => {
+  const old = base(719, "6-023")
+  const pet = { ...old, xp: { ...old.xp, mastery: 4 }, routes: { ...old.routes, care: 7 } }
+  expect(act(pet, { kind: "data", amount: 2 }).xp.mastery).toBe(5)
+  const opted = act(pet, { kind: "follow", target: "7-003" })
+  expect(opted.routes).toMatchObject({ version: 4, target: "7-003", care: 7 })
+  const file = snapshot(opted)
+  expect(parsePortableSave(file)).toEqual(file)
+  expect(act(opted, { kind: "data", amount: 2 }).xp).toMatchObject({ mastery: 4, gauge: 720, excess: 1 })
+})
+it("checks the specific region instead of counting any win", () => {
+  const initial = { ...partner(359, "3-042"), routes: freshRoutes() }
+  const held = win(act(initial, { kind: "follow", target: "4-121" }), "digital-city", false)
+  expect(held.currentNodeId).toBe("3-042")
+  expect(win(held, "gear-savannah", false).currentNodeId).toBe("4-121")
+})
+
+it("repeats a voluntary half-bar payment, carries overflow, and forces the marked route on the third fill", () => {
+  const target = "6-028"
+  const goal = { ...freshRoutes(), target, wins: ["digital-city"] }
+  const first = act({ ...partner(598, "5-086"), routes: goal }, { kind: "data", amount: 14 })
+  const retry = { kind: "retryRoute" as const, target }
+  const paid = act(first, retry)
+  expect(paid.xp).toMatchObject({ gauge: 312, excess: 0 })
+  expect(paid.routes).toEqual(goal)
+  expect(applyPartnerAction(paid, first, retry, now, Math.random)).toBeNull()
+  expect(applyPartnerAction(paid, paid, retry, now, Math.random)).toBeNull()
+  const full = act(paid, { kind: "data", amount: 288 })
+  const stars = [{ regionId: "digital-city", nodeId: "6-080", defeatedAt: new Date(now).toISOString() }]
+  expect(applyPartnerAction(full, full, retry, now, Math.random, stars)).toBeNull()
+  expect(applyPartnerAction(full, full, { kind: "evolve", target: "6-143" }, now, Math.random, stars)).toBeNull()
+  const again = act(full, retry)
+  expect(again.xp.gauge).toBe(300)
+  expect(act(again, { kind: "data", amount: 304 }, stars)).toMatchObject({ currentNodeId: target, xp: { gauge: 4 } })
+  expect(applyPartnerAction(first, first, { kind: "evolve", target: "6-143" }, now, Math.random)).toBeNull()
+  expect(act(first, { kind: "drawRoute", target })).toMatchObject({ currentNodeId: "6-143", xp: { gauge: 12 } })
+})
+
+it("keeps a large surplus without asking twice on the same reward or skipping the next form", () => {
+  const target = "4-135"
+  const first = act({ ...partner(359), routes: { ...freshRoutes(), target } }, { kind: "data", amount: 801 })
+  const retry = act(first, { kind: "retryRoute", target })
+  expect(retry.xp).toMatchObject({ gauge: 359, held: 621, excess: 0 })
+  expect(parsePortableSave(snapshot(retry))).toEqual(snapshot(retry))
+  const next = act({ ...retry, routes: { ...freshRoutes(), target, care: 4 } }, { kind: "data", amount: 1 })
+  expect(next.currentNodeId).toBe(target)
+  expect(next.xp.gauge + next.xp.excess + next.xp.held).toBe(621)
+  expect(next.xp.completion?.source).toBe("carry")
+})
+
+it("restores a confirmed retry inside a paused trip and rejects a different fee", () => {
+  const target = "4-135"
+  const pet = { ...partner(359), routes: { ...freshRoutes(), target } }
+  const draft = drawTrip(pet, DEFAULT_WORLD_VISIT, stars, () => 0.75)
+  if (draft.kind !== "ready") throw new Error("Missing route")
+  const started = beginJourney(pet, DEFAULT_WORLD_VISIT, draft, "retry", now)
+  if (!started) throw new Error("Missing trip")
+  const full = act(started.partner, { kind: "data", amount: 1 })
+  const paid = act(full, { kind: "retryRoute", target })
+  const file = (spentGoals: number) =>
+    journeySnapshot({
+      owner: snapshot(paid).state,
+      trip: {
+        ...started.trip,
+        paused: true,
+        spentGoals,
+        care: [{ beforeStep: started.trip.step, beforeReceipt: 0, retryTarget: target, spentGoals, changes: [] }],
+      },
+    })
+  expect(parsePortableSave(JSON.parse(JSON.stringify(file(180))))).toEqual(file(180))
+  expect(() => parsePortableSave(file(179))).toThrow()
+})
+
+it("never charges a locked-only route, a legacy hold or an unresolved multiplayer trial", () => {
+  for (const [id, target, gauge, version, source] of [
+    ["3-041", "7-012", 359, 4, "data"],
+    ["3-001", "4-050", 359, 3, "data"],
+    ["3-001", "4-050", 359, 4, "social"],
+  ] as const) {
+    const waiting = act(
+      { ...partner(gauge, id), routes: { ...freshRoutes(), version, target } },
+      { kind: source, amount: 1 },
+    )
+    expect(waiting.xp.completion).toBeDefined()
+    expect(applyPartnerAction(waiting, waiting, { kind: "retryRoute", target }, now, Math.random)).toBeNull()
+  }
+})
+
+it("requires the named region and a different win, preserving v3 and checking the team's exact star or badge", () => {
+  const target = "5-088"
+  const other = { ...freshRoutes(), target, wins: ["gear-savannah", "digital-ocean"] }
+  expect(routeTargets(node("4-054"), other, [])).toEqual([])
+  expect(routeTargets(node("4-054"), { ...other, version: 3 }, [])).toEqual([target])
+  expect(routeTargets(node("4-054"), { ...other, wins: ["digital-city"] }, [])).toEqual([])
+  expect(routeTargets(node("4-054"), { ...other, wins: ["digital-city", "gear-savannah"] }, [])).toEqual([target])
+  const hunt = { ...freshRoutes(), target: "6-095", wins: ["digital-ocean"] }
+  const sea = (nodeId: string) => [{ regionId: "digital-ocean", nodeId, defeatedAt: new Date(now).toISOString() }]
+  expect(routeTargets(node("5-085"), hunt, sea("6-017"))).toEqual([])
+  expect(routeTargets(node("5-085"), hunt, sea("6-095"))).toEqual(["6-095"])
+  const mark = { ...freshRoutes(), target: "4-035" }
+  expect(routeTargets(node("3-026"), mark, stars, "dark")).toEqual([])
+  expect(routeTargets(node("3-026"), mark, [], undefined, new Set(["dark"]))).toEqual(["4-035"])
+  const goals = DIGIMON_CATALOG.nodes.flatMap((n) => evolutionRoutes(n).map((r) => r.goal))
+  expect(["regionalWin", "hunt", "badge"].map((g) => goals.filter((v) => v === g).length)).toEqual([24, 8, 2])
 })

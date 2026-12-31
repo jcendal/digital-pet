@@ -2,6 +2,7 @@ import type { AdventureStore } from "@jcendal/digital-pet-core/application/ports
 import { isEggFamilyId } from "@jcendal/digital-pet-core/data/egg-families.ts"
 import { adventureBusy, parseAdventure } from "@jcendal/digital-pet-core/domain/adventure.ts"
 import { limitAdventureReadyAt } from "@jcendal/digital-pet-core/domain/adventure-pacing.ts"
+import { fusionFor } from "@jcendal/digital-pet-core/domain/fusion.ts"
 import type { TeamCommand, TeamCommandOutcome } from "@jcendal/digital-pet-core/domain/partner-team.ts"
 import { DEFAULT_WORLD_VISIT, isWorldVisit } from "@jcendal/digital-pet-fields/application/world.ts"
 import { discoveredEggFamilies } from "@jcendal/digital-pet-fields/data/egg-discoveries.ts"
@@ -23,9 +24,10 @@ import {
   petLocalEgg,
   replaceLocalPartner,
 } from "../../domain/pet/progress.ts"
+import { regionalBadges } from "../../domain/pet/regional-badges.ts"
 import { checkLegacyTrip, checkSavedProgress } from "../../domain/pet/saved-progress.ts"
 import { applyLocalTeamCommand } from "../../domain/pet/team.ts"
-import { tickPartner } from "../../domain/pet/web-experience.ts"
+import { routeDecision, tickPartner } from "../../domain/pet/web-experience.ts"
 import { changeTeam, needsTrial, teamView } from "../../domain/pet/web-team.ts"
 import { journeySnapshot } from "../../domain/transfer/journey-reader.ts"
 import {
@@ -456,6 +458,20 @@ const readProgress = async (store: IDBObjectStore): Promise<LocalPetState> => {
   )
   if (original && usesJourneyRules(original)) {
     const save = await readJourneySave(store, original)
+    // A companion may have earned a shared star or badge while this partner was resting.
+    if (
+      !locked &&
+      original.routes?.target &&
+      original.xp.completion &&
+      (!save.trip || (save.trip.paused && save.trip.phase.kind === "choice"))
+    ) {
+      const decision = routeDecision(original, original.bossVictories, regionalBadges(original))
+      if (decision?.ready && (await care(store, original, { kind: "evolve", target: decision.target }, () => true))) {
+        const updated = await readOwner(store)
+        if (!updated || !usesJourneyRules(updated)) throw new Error("Missing evolution")
+        return browserView(store, updated)
+      }
+    }
     const next = locked || save.trip?.phase.kind === "battle" ? original : tickPartner(original, now)
     const owner = next === original ? original : { ...original, ...next }
     if (owner !== original) store.put(owner, STATE_KEY)
@@ -488,11 +504,25 @@ const readProgress = async (store: IDBObjectStore): Promise<LocalPetState> => {
   return settled
 }
 export const readLocalState = () => onlineTransaction(readProgress)
+export const readSidebarState = () =>
+  onlineTransaction(async (store) => {
+    const state = await readProgress(store)
+    const saveId =
+      state.webXP?.routes?.target && state.webXP.xp.completion ? (await ensureOnlineContext(store)).saveId : undefined
+    return { state, saveId }
+  })
 // Read identity and progress in the same transaction so an import cannot split them.
 export const readDexState = () =>
   onlineTransaction(async (store) => {
     const { saveId } = await ensureOnlineContext(store)
-    return { saveId, state: await readProgress(store) }
+    const state = await readProgress(store)
+    const fusionBusy = Boolean(
+      fusionFor(state.currentNodeId) &&
+        ((await localMutationLocked(store)) ||
+          (await blockedProgress(store)) ||
+          (await resultOf(store.get(PENDING_BATTLE_KEY)))),
+    )
+    return { saveId, state, fusionBusy }
   })
 export const peekLocalState = () => onlineTransaction(storedView)
 export const exportSave = (limit = MAX_BACKUP_BYTES): Promise<PortableSave> =>
@@ -577,7 +607,7 @@ export const replaceLocalState = (incoming: LocalPetState | PortableSave, expect
     await checkReplace(store, expected)
     if ("version" in incoming) {
       const parsed = parsePortableSave(incoming, MAX_BACKUP_BYTES)
-      const trip = parsed.version === 5 || parsed.version === 6 ? parsed.principalAdventure : undefined
+      const trip = "principalAdventure" in parsed ? parsed.principalAdventure : undefined
       await swapSave(store, parsed.state, trip ? { partnerId: parsed.state.partnerId, state: trip } : undefined)
     } else {
       if (incoming.webXP) throw new Error("Expected a complete save")

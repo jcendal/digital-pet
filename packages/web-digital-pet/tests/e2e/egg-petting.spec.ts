@@ -23,7 +23,7 @@ test("egg clicks sparkle, earn 1% once, persist offline, and stop at hatching", 
   await context.setOffline(true)
   await page.reload()
   await expect(sidebar.locator("#percent")).toHaveText("2%")
-  await button.click()
+  await sidebar.locator("#evolution-guide").click()
   await expect(sidebar.locator("#percent")).toHaveText("3%")
   await button.evaluate(() => {
     const bridge = (window as Window & { digitalPetBridge: { postMessage: (message: unknown) => void } })

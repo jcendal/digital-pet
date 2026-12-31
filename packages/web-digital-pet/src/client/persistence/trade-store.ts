@@ -1,6 +1,7 @@
 import { exchangeJourney } from "@jcendal/digital-pet-core/domain/partner-exchange.ts"
 import { usesJourneyRules } from "../../domain/pet/experience-upgrade.ts"
 import type { LocalPetState } from "../../domain/pet/progress.ts"
+import { archivePartner } from "../../domain/pet/progress.ts"
 import { applyExchange, offerMatches } from "../../domain/social/exchange.ts"
 import type { Offer } from "../../domain/social/model.ts"
 import { parseTradePartner } from "../../domain/transfer/protocol.ts"
@@ -26,15 +27,7 @@ export const commitExchange = async (store: IDBObjectStore, current: LocalPetSta
   }
   const meta = {
     teamRevision: owner.teamRevision + 1,
-    retiredPartners: [
-      ...owner.retiredPartners,
-      {
-        partnerId: old.partnerId,
-        createdAt: old.createdAt,
-        events: old.events,
-        retiredAt: new Date(now).toISOString(),
-      },
-    ],
+    retiredPartners: [...owner.retiredPartners, archivePartner(old, new Date(now).toISOString())],
   }
   store.put(
     local.slot === "reserve"
