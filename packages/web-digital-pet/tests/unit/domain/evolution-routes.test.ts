@@ -77,7 +77,7 @@ it("draws every eligible immediate route exactly once, including regional and st
         expect(routeTargets(form, { ...freshRoutes(), target: route.id }, [], origin)).toEqual([])
     }
   }
-  expect([total, natural]).toEqual([1049, 582])
+  expect([total, natural]).toEqual([1049, 458])
 })
 
 it("uses the same draw for unmarked unlocked objectives and locks only a marked route", () => {
@@ -201,7 +201,7 @@ it("round-trips optional state, reads old saves, rejects invalid targets and pre
   expect(parsePortableSave(JSON.parse(JSON.stringify(save)))).toEqual(save)
   expect(() => parsePortableSave({ ...save, version: 5 })).toThrow()
   for (const bad of [
-    { version: 5 },
+    { version: 6 },
     { target: "4-046" },
     { wins: ["invalid"] },
     { wins: ["digital-city", "digital-city"] },
@@ -298,7 +298,7 @@ it("lets old terminal forms opt in without losing mastery or saved objectives", 
   const pet = { ...old, xp: { ...old.xp, mastery: 4 }, routes: { ...old.routes, care: 7 } }
   expect(act(pet, { kind: "data", amount: 2 }).xp.mastery).toBe(5)
   const opted = act(pet, { kind: "follow", target: "7-003" })
-  expect(opted.routes).toMatchObject({ version: 4, target: "7-003", care: 7 })
+  expect(opted.routes).toMatchObject({ version: 5, target: "7-003", care: 7 })
   const file = snapshot(opted)
   expect(parsePortableSave(file)).toEqual(file)
   expect(act(opted, { kind: "data", amount: 2 }).xp).toMatchObject({ mastery: 4, gauge: 720, excess: 1 })
@@ -396,5 +396,88 @@ it("requires the named region and a different win, preserving v3 and checking th
   expect(routeTargets(node("3-026"), mark, stars, "dark")).toEqual([])
   expect(routeTargets(node("3-026"), mark, [], undefined, new Set(["dark"]))).toEqual(["4-035"])
   const goals = DIGIMON_CATALOG.nodes.flatMap((n) => evolutionRoutes(n).map((r) => r.goal))
-  expect(["regionalWin", "hunt", "badge"].map((g) => goals.filter((v) => v === g).length)).toEqual([24, 8, 2])
+  expect(["regionalWin", "hunt", "badge"].map((g) => goals.filter((v) => v === g).length)).toEqual([42, 8, 27])
+})
+
+it("keeps all v4 choices in order and distributes three optional badge routes per origin", () => {
+  const prior = { ...freshRoutes(), version: 4 as const }
+  const distribution = new Map<string, number[]>()
+  let changed = 0
+  for (const form of DIGIMON_CATALOG.nodes) {
+    if (!form.stage) continue
+    const old = evolutionRoutes(form, prior)
+    const current = evolutionRoutes(form)
+    expect(current.map((r) => r.id)).toEqual(old.map((r) => r.id))
+    if (old.some((r) => r.goal === "natural")) expect(current.some((r) => r.goal === "natural")).toBe(true)
+    for (const [i, route] of current.entries()) {
+      if (route.goal !== old[i].goal) changed++
+      if (route.goal !== "badge") continue
+      const badge = route.conditions[0].badge
+      if (!badge) throw new Error("Missing badge")
+      distribution.set(badge, [...(distribution.get(badge) ?? []), form.stage])
+      const tracked = { ...freshRoutes(), target: route.id, care: 8 }
+      expect(routeTargets(form, tracked, [], badge)).toEqual([])
+      expect(routeTargets(form, tracked, [], undefined, new Set([badge]))).toEqual([route.id])
+      expect(current.some((r) => r.goal === "natural")).toBe(true)
+    }
+  }
+  expect(changed).toBe(189)
+  for (const { origin } of regionalBranches) expect(distribution.get(origin)?.sort()).toEqual([3, 4, 5])
+})
+
+it("preserves a tracked care goal until the next form and reads the new badge from team history", () => {
+  const target = "4-121"
+  const original = { ...partner(359, "3-033"), routes: { ...freshRoutes(), version: 4 as const, care: 4, target } }
+  const file = snapshot(original)
+  expect(parsePortableSave(file)).toEqual(file)
+  const reward = { kind: "data" as const, amount: 2 }
+  expect(act(original, reward)).toMatchObject({ currentNodeId: target, routes: freshRoutes() })
+  const current = { ...original, routes: { ...freshRoutes(), care: 4, target } }
+  const full = act(current, reward)
+  expect(full.currentNodeId).toBe("3-033")
+  const retired = {
+    ...partner(0, "3-040"),
+    originEggId: "machine",
+    events: ["2-011", "3-040"].map((currentNodeId) => ({ currentNodeId, createdAt: original.createdAt })),
+  }
+  const owner = { ...full, retiredPartners: [retired] }
+  expect(act(owner, { kind: "evolve", target })).toMatchObject({ currentNodeId: target, xp: { gauge: 1 } })
+})
+
+it("restores a paused journey after the Pyramid route evolved through wins without a star", () => {
+  const target = "5-097"
+  const routes = { ...freshRoutes(), wins: [PYRAMID, "digital-city"], target }
+  expect(routeTargets(node("4-047"), { ...routes, version: 4 }, [])).toEqual([])
+  const initial = { ...partner(479, "4-047"), routes, food: { kind: "available" as const } }
+  const draft = drawTrip(initial, DEFAULT_WORLD_VISIT, [], () => 0.75)
+  if (draft.kind !== "ready") throw new Error("Missing route")
+  const started = beginJourney(initial, DEFAULT_WORLD_VISIT, draft, "pyramid", now)
+  if (!started) throw new Error("Missing journey")
+  const fed = applyPartnerAction(started.partner, started.partner, { kind: "food" }, now, () => 0)
+  if (!fed) throw new Error("Missing meal")
+  expect(fed.partner.currentNodeId).toBe(target)
+  const { spentGoals, changes } = fed.receipt
+  const file = journeySnapshot({
+    owner: { ...snapshot(fed.partner).state, bossVictories: [] },
+    trip: {
+      ...started.trip,
+      nodeId: target,
+      paused: true,
+      spentGoals,
+      care: [{ beforeStep: started.trip.step, beforeReceipt: 0, spentGoals, changes }],
+    },
+  })
+  expect(parsePortableSave(JSON.parse(JSON.stringify(file)))).toEqual(file)
+})
+
+it("uses a badge earned during an XP chain only for the matching egg and consecutive branch", () => {
+  const grow = (id: string, originEggId: string) => {
+    const pet = { ...partner(219, id), originEggId, routes: freshRoutes() }
+    return applyPartnerAction(pet, pet, { kind: "data", amount: 362 }, now, () => 0.999)?.partner.events.map(
+      (e) => e.currentNodeId,
+    )
+  }
+  expect(grow("2-015", "jungle")).toEqual(["2-015", "3-080", "4-059"])
+  expect(grow("2-033", "jungle")).toEqual(["2-033", "3-080", "4-116"])
+  expect(grow("2-015", "forest")).not.toContain("4-059")
 })

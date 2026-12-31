@@ -288,7 +288,7 @@ test("a failed conversion rolls back the snapshot and clock, retries once and pr
   expect(await inspect(page)).toEqual(after)
 })
 
-test("two tabs crossing v2 to v12 retain one original and one converted team", async ({ page, context }) => {
+test("two tabs upgrading from v2 retain one original and one converted team", async ({ page, context }) => {
   await seed(page, 2, "half")
   const before = await inspect(page)
   const other = await context.newPage()
@@ -403,8 +403,8 @@ const upgradeWithSlots = async (page: Page, keys: string[], saved: unknown) =>
     { keys, stored: saved },
   )
 
-for (const previousVersion of [5, 6, 7, 8, 9, 10, 11])
-  test(`v${previousVersion} retains shields or lives, partial rounds and rollback slots on a v12 upgrade`, async ({
+for (const previousVersion of [5, 6, 7, 8, 9, 10, 11, 12])
+  test(`v${previousVersion} retains shields or lives, partial rounds and rollback slots on a v${DATABASE_VERSION} upgrade`, async ({
     page,
   }) => {
     await seed(page, previousVersion, undefined, true)

@@ -111,3 +111,10 @@ This request authorizes implementation. Read [the current specification](spec.md
 > me parecen bien las excepciones que comentas
 
 Use [the updated regional rules](regional-design.md) after compaction. No per-stage limit. Never charge without confirmation. A ready tracked goal wins automatically. When nothing is eligible, wait for free. Preserve pre-v4 active forms.
+
+
+## Web v5 · approved variety and badges
+
+> Implementa y dime cuql es el siguiente paso al terminar
+
+Read [the current state](spec.md), [H](variety.md) and [the approved badge ledger](badge-variety.md). Preserve earlier route versions on current forms. The two-hour pacing, 25% boss draw, repeated voluntary retry, tracked priority and fusion rules remain unchanged.

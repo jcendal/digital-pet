@@ -1706,3 +1706,153 @@ export const breedingRoutes: Readonly<Record<string, readonly (readonly [string,
   "6-137": [["7-040", "bond"]], // UlforceV-dramon → UlforceV-dramon X
   "6-144": [["7-034", "bond"]], // WarGreymon X → Omegamon X
 }
+
+// v5 changes requirements only. Keep the v3 order and all previous goals for active forms.
+export const revisedGoals: Readonly<Record<string, "care" | "win" | "journey" | "explore" | "gear" | "coela">> = {
+  "1-002/2-021": "win", // Botamon → Tokomon
+  "1-023/2-034": "win", // Yukimibotamon → Moonmon
+  "2-001/3-045": "win", // Algomon → Labramon
+  "2-002/3-003": "win", // Babydmon → Agumon Hakase
+  "2-003/3-077": "win", // Budmon → ToyAgumon
+  "2-004/3-070": "win", // Pukamon → Shakomon
+  "2-005/3-014": "win", // PetiMeramon → PicoDevimon
+  "2-008/3-057": "win", // Gummymon → Palmon X
+  "2-009/3-040": "win", // Hopmon → Junkmon
+  "2-011/3-043": "win", // Capromon → Kokuwamon X
+  "2-012/3-071": "coela", // Chocomon → Shakomon X
+  "2-013/3-007": "win", // Koromon → Betamon
+  "2-013/3-010": "journey", // Koromon → BushiAgumon
+  "2-015/3-055": "win", // Mochimon → Otamamon X
+  "2-016/3-064": "gear", // Nyaromon → Plotmon X
+  "2-016/3-072": "win", // Nyaromon → Bakumon
+  "2-017/3-054": "win", // Pagumon → Otamamon
+  "2-018/3-025": "gear", // Poromon → Tailmon
+  "2-018/3-060": "win", // Poromon → Pomumon
+  "2-019/3-062": "win", // Sakuttomon → Ryudamon
+  "2-020/3-076": "win", // Tanemon → Tinkermon
+  "2-021/3-013": "journey", // Tokomon → Ganimon
+  "2-021/3-066": "win", // Tokomon → Shoutmon
+  "2-022/3-035": "journey", // Tokomon X → Herissmon
+  "2-022/3-061": "coela", // Tokomon X → Renamon X
+  "2-022/3-067": "gear", // Tokomon X → Sistermon Blanc
+  "2-023/3-002": "win", // Tsumemon → Agumon (Black) X
+  "2-024/3-078": "win", // Tunomon → V-mon
+  "2-025/3-028": "win", // Upamon → Gizamon
+  "2-026/3-052": "win", // Wanyamon → Morphomon
+  "2-026/3-059": "journey", // Wanyamon → Phascomon
+  "2-027/3-015": "win", // Yarmon → DORUmon
+  "2-028/3-044": "win", // Pyocomon → Kunemon
+  "2-028/3-053": "journey", // Pyocomon → Mushmon
+  "3-004/4-054": "win", // Agumon X → Greymon
+  "3-006/4-118": "coela", // Armadimon → Submarimon
+  "3-007/4-002": "journey", // Betamon → Airdramon
+  "3-007/4-034": "care", // Betamon → Drimogemon
+  "3-008/4-064": "gear", // Piyomon → Cockatrimon
+  "3-009/4-043": "win", // Blucomon → Yukidarumon
+  "3-010/4-103": "win", // BushiAgumon → Reppamon
+  "3-012/4-070": "care", // Coronamon → Leomon
+  "3-013/4-111": "journey", // Ganimon → Shellmon
+  "3-014/4-011": "journey", // PicoDevimon → Bakemon
+  "3-015/4-080": "care", // DORUmon → Meramon X
+  "3-019/4-043": "care", // Elecmon → Yukidarumon
+  "3-019/4-085": "gear", // Elecmon → Nanimon
+  "3-020/4-096": "win", // Falcomon → Peckmon
+  "3-021/4-127": "gear", // Floramon → Togemon
+  "3-023/4-126": "care", // Gabumon X → Tobucatmon
+  "3-024/4-010": "gear", // Gaomon → Baboongamon
+  "3-026/4-027": "care", // Gazimon → Devidramon
+  "3-027/4-142": "journey", // Ghostmon → Witchmon
+  "3-028/4-036": "coela", // Gizamon → Ebidramon
+  "3-029/4-032": "journey", // Gomamon → Rukamon
+  "3-031/4-115": "gear", // Gottsumon → Starmon
+  "3-032/4-012": "care", // Guilmon → Baluchimon
+  "3-033/4-078": "journey", // Hagurumon → Mechanorimon
+  "3-034/4-064": "win", // Hawkmon → Cockatrimon
+  "3-035/4-106": "win", // Herissmon → Sangloupmon
+  "3-036/4-018": "win", // Hackmon → Coredramon (Blue)
+  "3-037/4-074": "win", // Impmon → MadLeomon
+  "3-039/4-100": "gear", // Jazamon → Pteranomon X
+  "3-040/4-101": "win", // Junkmon → Raremon
+  "3-042/4-026": "journey", // Kokuwamon → Revolmon
+  "3-044/4-034": "gear", // Kunemon → Drimogemon
+  "3-048/4-052": "care", // Lopmon X → Ginryumon
+  "3-048/4-144": "journey", // Lopmon X → Wizarmon X
+  "3-051/4-101": "care", // Monodramon → Raremon
+  "3-052/4-105": "win", // Morphomon → Gokimon
+  "3-053/4-102": "gear", // Mushmon → RedVegimon
+  "3-054/4-129": "journey", // Otamamon → Tortamon
+  "3-054/4-141": "care", // Otamamon → Whamon
+  "3-056/4-139": "journey", // Palmon → Vegimon
+  "3-058/4-137": "journey", // Patamon → Unimon
+  "3-059/4-110": "win", // Phascomon → Shadramon
+  "3-060/4-064": "gear", // Pomumon → Cockatrimon
+  "3-063/4-077": "win", // Plotmon → Meicoomon
+  "3-065/4-107": "coela", // Sangomon → Seadramon
+  "3-066/4-022": "care", // Shoutmon → Darcmon
+  "3-068/4-129": "win", // Sunarizamon → Tortamon
+  "3-069/4-118": "coela", // Swimmon → Submarimon
+  "3-070/4-090": "coela", // Shakomon → Octmon
+  "3-073/4-066": "journey", // Tentomon → Kuwagamon
+  "3-075/4-033": "care", // Terriermon X → DORUgamon
+  "3-077/4-026": "journey", // ToyAgumon → Revolmon
+  "3-078/4-138": "win", // V-mon → V-dramon
+  "3-079/4-079": "journey", // Vorvomon → Meramon
+  "3-080/4-110": "journey", // Wormmon → Shadramon
+  "3-082/4-054": "journey", // Agumon (Black) → Greymon
+  "3-085/4-069": "care", // Renamon → Lekismon
+  "4-002/5-080": "journey", // Airdramon → Megadramon
+  "4-007/5-043": "journey", // Aquilamon → Garudamon
+  "4-007/5-050": "win", // Aquilamon → Hippogriffomon
+  "4-009/5-115": "journey", // Arresterdramon → RizeGreymon
+  "4-011/5-110": "journey", // Bakemon → Pumpmon
+  "4-021/5-021": "journey", // Damemon → Cho-Hakkaimon
+  "4-023/5-040": "journey", // DarkTyranomon → Ex-Tyranomon
+  "4-025/5-028": "journey", // Deltamon → Nanomon
+  "4-027/5-080": "journey", // Devidramon → Megadramon
+  "4-032/5-143": "journey", // Rukamon → Zudomon
+  "4-034/5-045": "journey", // Drimogemon → Giromon
+  "4-036/5-082": "journey", // Ebidramon → MegaSeadramon
+  "4-039/5-072": "journey", // Filmon → Mametyramon
+  "4-041/5-016": "journey", // FlareLizamon → Vritramon
+  "4-042/5-055": "journey", // Flymon → Jewelbeemon
+  "4-043/5-022": "journey", // Yukidarumon → Crescemon
+  "4-046/5-018": "journey", // Garurumon → Cerberumon
+  "4-052/5-047": "journey", // Ginryumon → Grademon
+  "4-070/5-041": "journey", // Leomon → Flaremon
+  "4-070/5-139": "win", // Leomon → WereGarurumon
+  "4-074/5-011": "journey", // MadLeomon → Baalmon
+  "4-084/5-040": "journey", // Monochromon → Ex-Tyranomon
+  "4-088/5-039": "journey", // Numemon → Etemon
+  "4-090/5-076": "journey", // Octmon → MarinChimairamon
+  "4-092/5-072": "journey", // Orgemon X → Mametyramon
+  "4-101/5-093": "journey", // Raremon → MetalTyranomon
+  "4-107/5-076": "journey", // Seadramon → MarinChimairamon
+  "4-111/5-049": "journey", // Shellmon → Gusokumon
+  "4-116/5-055": "journey", // Stingmon → Jewelbeemon
+  "4-123/5-045": "journey", // Thunderballmon → Giromon
+  "4-125/5-108": "care", // Tobiumon → Piranimon
+  "4-126/5-023": "journey", // Tobucatmon → Yatagaramon
+  "4-127/5-014": "journey", // Togemon → Blossomon
+  "4-129/5-148": "journey", // Tortamon → Scorpiomon
+  "4-139/5-130": "journey", // Vegimon → Toropiamon
+  "4-140/5-092": "journey", // Velgrmon → MetalFantomon
+  "4-143/5-098": "journey", // Wizarmon → Vamdemon
+  "4-143/5-107": "win", // Wizarmon → Fantomon
+  "5-012/6-083": "win", // Beowolfmon → MagnaGarurumon
+  "5-047/6-104": "explore", // Grademon → Ouryumon
+  "5-053/6-009": "explore", // KaiserLeomon → AncientSphinxmon
+  "5-056/6-083": "care", // Garummon → MagnaGarurumon
+  "5-057/6-088": "explore", // Chimairamon → Megidramon
+  "5-058/6-036": "win", // Knightmon → Craniummon
+  "5-072/6-094": "explore", // Mametyramon → MetalPiranimon
+  "5-080/6-095": "explore", // Megadramon → MetalSeadramon
+  "5-083/6-110": "explore", // MegaSeadramon X → Plesiomon X
+  "5-092/6-131": "explore", // MetalFantomon → SkullMammon X
+  "5-093/6-088": "explore", // MetalTyranomon → Megidramon
+  "5-094/6-144": "explore", // MetalTyranomon X → WarGreymon X
+  "5-098/6-023": "care", // Vamdemon → Barbamon
+  "5-098/6-085": "explore", // Vamdemon → BelialVamdemon
+  "5-128/6-027": "explore", // Stiffilmon → BlackWarGreymon X
+  "5-132/6-111": "explore", // Triceramon X → PrinceMamemon X
+  "5-139/6-013": "explore", // WereGarurumon → Anubimon
+}

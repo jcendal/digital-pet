@@ -1,5 +1,9 @@
 # Review log · web adventure and XP
 
+## Evolution route v5 · variety and regional badges
+
+See [the web evolution audit](../web-evolution-audit/spec.md). Keep active goals unchanged on upgrade. The reader now accepts a paused adventure after Tailmon reaches Mummymon through the new regional victories. Verified that a local badge earned on one transition can qualify the next draw from the same XP award. The earlier unmarked draw excluded the newly unlocked choice until a second action. A wrong origin or a different transition still earns nothing.
+
 ## Evolution recovery after reloading the adventure map
 
 - Reproduced a stalled reveal on three WebKit reloads. The save already held the new form and 7 excess XP. The document was visible but lacked window focus, so the reveal never advanced.

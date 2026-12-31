@@ -104,9 +104,12 @@ const readTrip = (
     if (retiredSoloStep(node.id, to, 1)) return true
     const origin = version >= 7 ? partner.originEggId : undefined
     const routes = evolutionRoutes(node, previousRoutes(), stars, origin)
-    if (version >= 8) routes.push(...evolutionRoutes(node, freshRoutes(), stars, origin))
-    const route = routes.find((r) => r.id === to)
-    return route && (route.goal !== "star" || (version >= 6 && pyramidStar(stars)))
+    // Keep older star checks intact. From v5 the same pair can also use regional wins.
+    if (version >= 8) {
+      const progress: RouteProgress = { ...freshRoutes(), version: (partner.routes?.version ?? 0) >= 5 ? 5 : 4 }
+      routes.push(...evolutionRoutes(node, progress, stars, origin))
+    }
+    return routes.some((r) => r.id === to && (r.goal !== "star" || (version >= 6 && pyramidStar(stars))))
   }
   const raw = record(value)
   const { id, visit, slot, history } = raw
