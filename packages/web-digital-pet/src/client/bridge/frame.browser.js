@@ -215,9 +215,11 @@ function initWebBridge(page, locationIds) {
             }
           }
           if (snapshot.pending) {
+            // After a mobile reload the visible adventure can resume before the window receives focus.
+            const canPresent = snapshot.pendingOnRoute ? adventureActive : active
             let resumeTrip
             void local
-              .presentPendingEvolution(width, deliverCurrent, active, valid, (id) => {
+              .presentPendingEvolution(width, deliverCurrent, canPresent, valid, (id) => {
                 resumeTrip = id
                 window.parent.postMessage({ type: "digital-pet:save-changed" }, location.origin)
               })
