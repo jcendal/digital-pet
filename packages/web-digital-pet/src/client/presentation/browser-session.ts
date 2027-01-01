@@ -31,9 +31,10 @@ export { updateFoodButton } from "../features/partner/food.ts"
 export { cancelEvolutionPresentation, isPresentingEvolution } from "../features/partner/presentation.ts"
 export { requestTrialRetry } from "../persistence/progress-store.ts"
 
+import { artworkToCenteredPixelArt } from "@jcendal/digital-pet-webviews/shared/pixel-artwork.ts"
 import { sceneMotionFor } from "../../shared/scene-motion.ts"
 import { adventureEncounterPending, adventureTraveling, isPresentingAdventure } from "../features/partner/adventure.ts"
-import { animation } from "../features/partner/animation.ts"
+import { animation, fallbackPortrait } from "../features/partner/animation.ts"
 
 let currentPartner = ""
 export const isKnownNode = (id: string): boolean => DIGIMON_CATALOG.byId.has(id)
@@ -91,12 +92,32 @@ export const sidebar = async (requestedWidth: number) => {
   animation.dispatch({ kind: "mood_changed", mood })
   const frame = isPresentingEvolution() ? animation.output() : animation.dispatch({ kind: "tick" })
   const adventuring = adventureTraveling() || adventureEncounterPending()
+  const team = buildTeamPanelModel(
+    localTeam(state),
+    settingsFor(state),
+    true,
+    Boolean(battle) || adventuring || isPresentingEvolution(),
+    { principal: state.originEggId, reserve: state.reserve?.originEggId },
+  )
+  if (team.reserve && !team.reserve.artwork) {
+    const portrait = await fallbackPortrait(team.reserve.nodeId)
+    if (portrait) {
+      const pixel = artworkToCenteredPixelArt(portrait.content, 20)
+      team.reserve.artwork = pixel.path
+      team.reserve.portraitViewBox = pixel.viewBox
+    }
+  }
+  const fallback =
+    frame.result.kind === "unavailable" || (frame.result.kind === "frame" && !frame.result.frame.content.trim())
+      ? await fallbackPortrait(state.currentNodeId)
+      : undefined
   const decision =
     saveId && !battle && !adventuring && !state.pendingEvolution && !state.routeLocked
       ? evolutionChoice(state, saveId)
       : undefined
   return {
-    companion: !battle && !adventuring && !state.pendingEvolution ? companion(state, growthLabel) : undefined,
+    companion:
+      !battle && !adventuring && !state.pendingEvolution ? companion(state, growthLabel, Boolean(decision)) : undefined,
     decision,
     pending: Boolean(state.pendingEvolution) && !battle && !retry,
     pendingOnRoute: Boolean(state.onRoute && state.pendingEvolution?.targetNodeId),
@@ -111,13 +132,7 @@ export const sidebar = async (requestedWidth: number) => {
     model: {
       ...presentation.payload,
       ...(xp ? { growthLabel } : {}),
-      team: buildTeamPanelModel(
-        localTeam(state),
-        settingsFor(state),
-        true,
-        Boolean(battle) || adventuring || isPresentingEvolution(),
-        { principal: state.originEggId, reserve: state.reserve?.originEggId },
-      ),
+      team,
       ...(DIGIMON_CATALOG.byId.get(state.currentNodeId)?.stage === 0
         ? { egg: { partnerId: state.partnerId, canPet: !state.pendingEvolution && !battle && !adventureTraveling() } }
         : {}),
@@ -137,7 +152,10 @@ export const sidebar = async (requestedWidth: number) => {
     },
     frame: {
       type: "animation-frame",
-      artwork: renderPositionedArtwork(withDigitamaOriginArtwork(frame, state.originEggId), width),
+      artwork: renderPositionedArtwork(
+        fallback ? { kind: "frame", frame: fallback } : withDigitamaOriginArtwork(frame, state.originEggId),
+        width,
+      ),
       visual: snapshotAnimation(frame, width, state.originEggId),
       motion: { ...sceneMotionFor(frame, partnerKey, width), adventuring: adventureTraveling() },
     },

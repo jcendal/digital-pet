@@ -1,0 +1,255 @@
+.partner-device .screen:has(.gym) .pet-module {
+  display: none;
+}
+.gym {
+  --blue: var(--display-blue, var(--ink));
+  --bad: var(--danger, var(--ink));
+  --good: var(--ink);
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  flex-direction: column;
+  gap: 10px;
+  overflow: auto;
+  font-size: 13px;
+  line-height: 1.45;
+}
+[data-theme="color"] .gym {
+  --bad: #a6383c;
+  --good: #1a693f;
+}
+.gym strong {
+  font-weight: inherit;
+}
+.gym header,
+.gym-line,
+.gym header strong,
+.gym-receipt,
+.gym .gym-card,
+.gym-actions,
+.gym-marks {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.gym header,
+.gym-line {
+  justify-content: space-between;
+}
+.gym header {
+  min-height: 46px;
+  border-bottom: 2px solid var(--muted);
+}
+.gym header span {
+  font-size: 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.gym button {
+  min-height: 44px;
+  font: inherit;
+  border: 2px solid var(--muted);
+  background: var(--lcd);
+  color: var(--ink);
+  padding: 6px;
+  touch-action: manipulation;
+}
+.gym button.primary-action {
+  background: var(--ink);
+  color: var(--lcd);
+  border-color: var(--ink);
+}
+.gym button:focus-visible {
+  outline: 2px dashed currentColor;
+  outline-offset: -6px;
+}
+.gym button:enabled:active {
+  box-shadow: inset 0 -4px var(--muted);
+}
+.gym .gym-link,
+.gym .gym-assist {
+  border: 0;
+  font-size: 11px;
+  text-decoration: underline;
+  color: var(--blue);
+  flex: none;
+}
+.gym .gym-assist {
+  align-self: center;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  text-decoration: none;
+}
+.gym-assist:before {
+  content: "";
+  width: 11px;
+  height: 11px;
+  border: 2px solid currentColor;
+}
+.gym-assist[aria-pressed="true"]:before {
+  background: var(--blue);
+  box-shadow: inset 0 0 0 2px var(--lcd);
+}
+.gym-scene {
+  position: relative;
+  flex: 1;
+  min-height: 128px;
+}
+.gym canvas {
+  position: absolute;
+  inset: 0;
+  image-rendering: pixelated;
+  width: 100%;
+  height: 100%;
+}
+.gym small {
+  font-size: 11px;
+  color: var(--muted);
+}
+.gym .gym-card {
+  min-height: 56px;
+  padding: 8px 10px;
+  gap: 6px;
+  text-align: left;
+}
+.gym .gym-card strong,
+.gym .gym-receipt strong {
+  flex: 1;
+}
+.gym .gym-card span {
+  color: var(--blue);
+  font-size: 12px;
+}
+.gym svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  shape-rendering: crispEdges;
+}
+.gym-card svg:last-child {
+  width: 14px;
+  height: 14px;
+}
+.gym .gym-card.done {
+  background: color-mix(in srgb, var(--blue) 7%, var(--lcd));
+  color: var(--good);
+}
+.gym .gym-card.done span {
+  color: inherit;
+}
+.gym .gym-card:enabled:hover {
+  border-color: var(--blue);
+  background: color-mix(in srgb, var(--blue) 12%, var(--lcd));
+}
+.gym-actions {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+}
+.gym-actions button {
+  height: 52px;
+  min-width: 0;
+  touch-action: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+.gym-actions button:only-child {
+  grid-column: span 2;
+}
+.gym-note {
+  text-align: center;
+  font-size: 12px;
+  min-height: 36px;
+  display: grid;
+  place-items: center;
+}
+.gym-banner:not(:empty) {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  top: 14%;
+  white-space: nowrap;
+  padding: 6px 12px;
+  color: var(--energy, var(--lcd));
+  background: var(--console, var(--ink));
+  box-shadow: 0 3px var(--energy, var(--muted));
+  font-size: 14px;
+}
+.gym-banner.bad:not(:empty) {
+  color: var(--lcd);
+  background: var(--bad);
+  box-shadow: none;
+}
+.gym-receipt {
+  padding: 10px;
+  border: 2px solid var(--muted);
+  font-size: 12px;
+}
+.gym-marks i {
+  display: block;
+  width: 15px;
+  height: 15px;
+  box-shadow: inset 0 0 0 2px var(--lcd-edge);
+}
+.gym-marks .ok {
+  box-shadow: inset 0 0 0 4px var(--blue);
+  border-radius: 100%;
+}
+.gym-marks .extra:not(.miss) {
+  width: 11px;
+  height: 11px;
+  outline: 2px solid var(--ink);
+  box-shadow: none;
+  border-radius: 0;
+  transform: rotate(45deg);
+  margin: 2px 3px;
+}
+.gym-marks .extra.ok {
+  background: var(--energy, var(--ink));
+}
+.gym-marks .miss {
+  background:
+    linear-gradient(45deg, transparent 41%, var(--bad) 41% 58%, transparent 58%),
+    linear-gradient(-45deg, transparent 41%, var(--bad) 41% 58%, transparent 58%);
+  box-shadow: none;
+}
+.gym-meter {
+  height: 20px;
+  flex: none;
+  margin: 5px 0;
+  position: relative;
+  border: 2px solid var(--ink);
+  background: var(--lcd-edge);
+}
+.gym-meter:before {
+  content: "";
+  position: absolute;
+  inset: 0 calc(100% - var(--end)) 0 var(--start);
+  border-inline: 3px solid var(--ink);
+  background: var(--energy, var(--lcd));
+}
+.gym-meter i {
+  position: absolute;
+  top: -4px;
+  bottom: -4px;
+  left: clamp(0%, var(--charge, var(--start)), calc(100% - 4px));
+  width: 4px;
+  background: var(--blue);
+}
+@container game-frame (max-height: 650px) {
+  .gym {
+    gap: 6px;
+  }
+  .gym .gym-card {
+    min-height: 46px;
+  }
+  .gym-actions button {
+    font-size: 11px;
+    height: 46px;
+  }
+  .gym-note,
+  .gym small {
+    font-size: 10px;
+  }
+}

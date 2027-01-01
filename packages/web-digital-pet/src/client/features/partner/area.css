@@ -187,6 +187,12 @@
   margin-block: 9px;
   overflow-wrap: anywhere;
 }
+.area-grid.area-training {
+  & > :nth-child(2) {
+    width: max-content;
+    max-width: 135%;
+  }
+}
 .area-grid.area-cycle {
   grid-template-columns: minmax(0, 1fr) 44px minmax(0, 1fr);
   row-gap: 10px;

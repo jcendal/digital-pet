@@ -37,6 +37,7 @@ import { type AdventureArea, duelBonus, isArea } from "./area.ts"
 import { CHEST_VERSION, type ChestVersion, chestCandidates, openChest } from "./chest.ts"
 import { type CombatVersion, interactive, isCombatVersion, journeyOdds, type TripPreview } from "./preview.ts"
 import type { RoundState } from "./round-state.ts"
+import { trainingBonus } from "./training.ts"
 
 type Encounter = Readonly<{
   kind: "battle"
@@ -214,9 +215,13 @@ export const choices = ({ trip, partner }: JourneyStart, now: number) => {
           automatic: false,
           bonus: option.kind === "reward" && trip.combat !== 3 ? legacyBonus(settled) : undefined,
         }
-      const odds = journeyOdds(trip.combat ?? 1, trip.area)(formOf(settled), enemy(option))
+      const untrained = journeyOdds(trip.combat ?? 1, trip.area)(formOf(settled), enemy(option))
+      const training = trip.area && trainingBonus(settled.training, now)
+      const odds = training
+        ? journeyOdds(trip.combat ?? 1, trip.area, training)(formOf(settled), enemy(option))
+        : untrained
       const price = quoteEncounter(
-        battlePrice(odds, option.role === "boss"),
+        battlePrice(untrained, option.role === "boss"),
         trip.effects,
         {
           startingXP: trip.startingXP,
@@ -496,7 +501,7 @@ export const advanceJourney = (
               rival.combatStats,
               Math.floor(random() * 4294967296),
               trip.combat === 3 ? tacticsFor(rival) : undefined,
-              duelBonus(partner.currentNodeId, rival.id, trip.area),
+              duelBonus(partner.currentNodeId, rival.id, trip.area, trainingBonus(partner.training, now)),
             ),
             history: [],
             auto: false,

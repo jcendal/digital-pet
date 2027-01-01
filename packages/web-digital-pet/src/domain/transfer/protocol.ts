@@ -59,11 +59,15 @@ export const parsePetTransfer = (input: unknown, maxBytes = MAX_TRANSFER_BYTES):
 }
 
 export type PortableSave = PetTransfer | JourneyTransfer
-export const PORTABLE_VERSION = 8
+export const PORTABLE_VERSION = 9
 export const parsePortableSave = (input: unknown, maxBytes = MAX_TRANSFER_BYTES): PetTransfer | JourneyTransfer => {
   if (
     !isRecord(input) ||
-    (input.version !== 5 && input.version !== 6 && input.version !== 7 && input.version !== PORTABLE_VERSION)
+    (input.version !== 5 &&
+      input.version !== 6 &&
+      input.version !== 7 &&
+      input.version !== 8 &&
+      input.version !== PORTABLE_VERSION)
   )
     return parsePetTransfer(input, maxBytes)
   if (new TextEncoder().encode(JSON.stringify(input)).byteLength > maxBytes)

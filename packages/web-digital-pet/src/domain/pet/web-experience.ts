@@ -18,6 +18,7 @@ import {
 import { advanceFood, scheduleFood } from "@jcendal/digital-pet-core/domain/feeding.ts"
 import { fusionFor } from "@jcendal/digital-pet-core/domain/fusion.ts"
 import { advanceHygiene, cleanHygiene, createHygiene } from "@jcendal/digital-pet-core/domain/hygiene.ts"
+import type { Training } from "../adventure/training.ts"
 import {
   canAdoptRoutes,
   evolutionRoutes,
@@ -49,6 +50,7 @@ export type WebPartner = Omit<
   Readonly<{
     rules: 2
     routes?: RouteProgress
+    training?: Training
     xp: ExperienceLedger
     revision: number
   }>

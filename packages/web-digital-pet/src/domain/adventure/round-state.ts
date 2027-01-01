@@ -1,10 +1,11 @@
 import {
   type Duel,
+  type DuelBonus,
   type Exchange,
   type Order,
-  type Pair,
   playRound,
   startDuel,
+  validDuelTraining,
 } from "@jcendal/digital-pet-core/domain/adventure-duel.ts"
 import type { Tactics } from "@jcendal/digital-pet-core/domain/adventure-tactics.ts"
 import type { CombatStats } from "@jcendal/digital-pet-core/domain/combat.ts"
@@ -24,13 +25,14 @@ export const checkRoundState = (
   player: CombatStats,
   opponent: CombatStats,
   tactics?: Tactics,
-  bonus?: Pair<number>,
+  bonus?: DuelBonus,
 ) => {
   const invalid = (): never => {
     throw new Error("Invalid saved round")
   }
   const { state, history, auto, pending } = duel
   if (!Array.isArray(history) || history.length >= 14 || typeof auto !== "boolean") return invalid()
+  if (state.training && !validDuelTraining(state.training)) return invalid()
   const initial = startDuel(player, opponent, state.seed, tactics, bonus)
   for (const side of ["player", "opponent"] as const) {
     if (!Number.isFinite(state.chance[side]) || Math.abs(initial.chance[side] - state.chance[side]) > 1e-10)

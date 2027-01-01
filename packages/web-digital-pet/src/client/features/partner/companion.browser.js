@@ -2,6 +2,15 @@ import { IntlModule } from "../../../shared/i18n.ts"
 import { symbol } from "../../presentation/symbol.ts"
 import { classification } from "../dex/attributes.browser.js"
 import "./companion.css"
+import "./access.css"
+
+const gymButton = () => {
+  const button = document.createElement("button")
+  button.id = "training-toggle"
+  button.type = "button"
+  button.append(symbol("strength"), document.createElement("span"))
+  return button
+}
 
 const text = (tag, value) => {
   const item = document.createElement(tag)
@@ -34,10 +43,39 @@ export const renderCompanion = (info, navigate) => {
   const stage = root.querySelector("#stage")
   const indicators = root.querySelector("#pet-indicators")
   const toggle = root.querySelector("#adventure-toggle")
+  const panel = document.querySelector(".gym")
+  if (
+    panel &&
+    (!info?.training ||
+      panel.dataset.partner !== info.partnerId ||
+      panel.dataset.node !== info.id ||
+      panel.dataset.theme !== document.documentElement.dataset.theme ||
+      panel.lang !== IntlModule.locale)
+  )
+    panel.dispatchEvent(new Event("gym-close"))
+  let gym = root.querySelector("#training-toggle")
+  if (toggle && info?.training) {
+    if (!gym) {
+      gym = gymButton()
+      toggle.before(gym)
+    }
+    const caption = IntlModule.translate("gym." + info.training)
+    if (gym.lastChild.textContent !== caption) gym.lastChild.textContent = caption
+    gym.onclick = async () => {
+      if (gym.disabled) return
+      gym.disabled = true
+      try {
+        const { openGym } = await import("./gym.ts")
+        if (gym.isConnected) await openGym(info, gym)
+      } finally {
+        gym.disabled = false
+      }
+    }
+  } else gym?.remove()
   if (!info) {
     if (!root.hasAttribute("data-companion")) return
     root.removeAttribute("data-companion")
-    if (toggle) delete toggle.dataset.wait
+    if (toggle) delete toggle.dataset.label
     delete progress.dataset.key
     identity.append(stage)
     progress.querySelector(".progress-details").append(indicators)
@@ -46,11 +84,7 @@ export const renderCompanion = (info, navigate) => {
     progress.querySelector(".hatch-label")?.remove()
     return
   }
-  if (toggle && info.readyAt) {
-    const minutes = Math.ceil(Math.max(0, info.readyAt - Date.now()) / 60000)
-    const wait = IntlModule.translate("companion.wait", { value: minutes })
-    if (toggle.dataset.wait !== wait) toggle.dataset.wait = wait
-  }
+  if (toggle) toggle.dataset.label = IntlModule.translate("gym.adventure")
   const key = JSON.stringify([IntlModule.locale, info.id, info.mode, info.icon, info.title, info.detail])
   if (progress.dataset.key === key) return
   progress.dataset.key = key

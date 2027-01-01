@@ -550,3 +550,31 @@ With catalog assignment, Auto averaged 4.91 rounds, 53.01% of fights ended 3–2
 - Pass 1 compared identical saves on Partner and Team. Reused the shared care indicator for both victory counters, including compact numbers and accessible names. Found 3 px of header overflow on the smallest LCD layout.
 - Pass 2 grouped the fusion emblem with the lead badge. In the compact layout, the text remains available to screen readers. Verified both headers fit. The fine details in the first two-tone emblem were hard to distinguish at normal scale.
 - Pass 3 used a 20 px cyan and gold crest in Color, a 16 px silhouette in LCD and the same portrait corners as the Dex. Verified the XP mark, locked and available states, confirmation, and both counters before and after the fusion. Chromium captures cover 320 × 568, 390 × 844 and 487 × 865. The 18 focused browser checks passed.
+
+## Daily training · design only
+
+See the [daily training proposal](daily-training.md) for the midnight boundary, proposed drill scopes, original PS1
+reference material and 14 visual passes. Daily replaces per-trip use. HTML review and captures are separate design
+artifacts. No game code changed. Next decision is whether to separate heavy and normal accuracy rewards before simulation.
+
+### Training partner artwork
+
+Audited 649 non-egg forms against both renderers. Reviewed small and large cases on standalone gym frames, including
+a small impact occlusion and LCD contrast against the wall trim. The [pose inventory](daily-training.md#partner-artwork-review--follow-up)
+records the second Color attack and fallbacks. No live asset, battle or character change.
+
+
+### Web gym implementation
+
+- Integrated the [daily contract](daily-training.md#implementation-and-evidence) with the companion, local transactions, portable
+  backups, map, encounter snapshots and replay. Used the shared animation library and existing assets. No remote session requests.
+- Browser pass 1 found a stale heading and duplicate outcome message. Corrected both. Verified a three-hit session, extra cue,
+  voluntary finish, reload and resumption of a trained fight in Chromium at 375×728.
+- Browser pass 2 at 320×568 exposed missing LCD artwork for Minomon, low contrast over the trim and a clock without hands.
+  Reused the duel fallback for the web portrait and idle artwork, improved contrast and separated the controls from the sprite.
+  Checked WebKit LCD and Chromium Color with cooldown, early inputs, missed cues, confirmation and swap.
+- Browser pass 3 completed all three drills at +4 with keyboard assistance. Checked the Bonuses shortcut and separate scope
+  rows in the fight dialog at 375×728 and 320×568. The focused browser regression covers interruption, +0 and blocked repetition.
+- Domain tests cover invalid records, daily reset, ownership, replay and 10,000 seeded auto fights against a single odds estimate.
+  The broader catalog comparison is in the spec. The strength gain in automatic play is small. No adjustment to AI weights.
+  Production backup round trips, physical touch devices and a full accessibility audit remain unverified.

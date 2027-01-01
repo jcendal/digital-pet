@@ -1,4 +1,4 @@
-import { AIM_POINTS } from "@jcendal/digital-pet-core/domain/adventure-duel.ts"
+import { AIM_POINTS, type DuelTraining } from "@jcendal/digital-pet-core/domain/adventure-duel.ts"
 import { traits } from "../pet/attributes.ts"
 
 const areas = ["vaccine", "virus", "data", "neutral"] as const
@@ -33,5 +33,9 @@ export const precision = (id: string, rival: string, area: AdventureArea, aim = 
 }
 
 // No area means a saved trip from before attribute bonuses, even on a v3 duel.
-export const duelBonus = (player: string, opponent: string, area?: AdventureArea) =>
-  area && { player: precision(player, opponent, area).total, opponent: precision(opponent, player, area).total }
+export const duelBonus = (player: string, opponent: string, area?: AdventureArea, training?: DuelTraining) =>
+  area && {
+    ...(training ? { training } : {}),
+    player: precision(player, opponent, area).total,
+    opponent: precision(opponent, player, area).total,
+  }

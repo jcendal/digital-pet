@@ -1,4 +1,5 @@
 import { DIGIMON_CATALOG } from "@jcendal/digital-pet-core/data/catalog.ts"
+import type { DuelTraining } from "@jcendal/digital-pet-core/domain/adventure-duel.ts"
 import { duelOdds } from "@jcendal/digital-pet-core/domain/adventure-duel-odds.ts"
 import {
   expeditionRoute,
@@ -26,13 +27,14 @@ export const isCombatVersion = (version: unknown): version is CombatVersion =>
   version === 1 || version === 2 || version === 3
 export const interactive = (version: unknown) => version === 2 || version === 3
 export const journeyOdds =
-  (version: CombatVersion, area?: AdventureArea) => (player: DigimonNode, opponent: DigimonNode) => {
+  (version: CombatVersion, area?: AdventureArea, training?: DuelTraining) =>
+  (player: DigimonNode, opponent: DigimonNode) => {
     if (interactive(version))
       return duelOdds(
         player.combatStats,
         opponent.combatStats,
         version === 3 ? tacticsFor(opponent) : undefined,
-        duelBonus(player.id, opponent.id, area),
+        duelBonus(player.id, opponent.id, area, training),
       )
     if (version === 1) return combatOdds(player.combatStats, opponent.combatStats)
     throw new Error("Unsupported combat version")

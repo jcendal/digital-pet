@@ -75,7 +75,7 @@ export const assertJourneyOwner = (owner: JourneyOwner, trip: Journey) => {
       player.combatStats,
       enemy.combatStats,
       trip.combat === 3 ? tacticsFor(enemy) : undefined,
-      duelBonus(player.id, enemy.id, trip.area),
+      duelBonus(player.id, enemy.id, trip.area, phase.duel.state.training),
     )
   } else {
     const { plan, completedShots } = phase

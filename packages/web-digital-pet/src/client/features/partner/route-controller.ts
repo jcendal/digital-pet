@@ -4,6 +4,7 @@ import { MONSTER_FRAME_CATALOG } from "@jcendal/digital-pet-core/data/monster-fr
 import { type AdventureArea, drawAreas } from "../../../domain/adventure/area.ts"
 import { completedStops, type Journey, type JourneyCommand } from "../../../domain/adventure/journey.ts"
 import { drawTrip, type TripPreview } from "../../../domain/adventure/preview.ts"
+import { trainingBonus } from "../../../domain/adventure/training.ts"
 import type { JourneySave } from "../../../domain/pet/experience-upgrade.ts"
 import { teamView } from "../../../domain/pet/web-team.ts"
 import { IntlModule } from "../../../shared/i18n.ts"
@@ -252,8 +253,14 @@ export const openRoute = async (host: Host, resume?: string | true) => {
     }
     const root = show(state)
     root.dataset.phase = phase.kind
+    const previewBonus = trainingBonus(state.owner.training, Date.now())
     const send = (command: JourneyCommand) =>
       run(async () => {
+        if (
+          command.kind === "choose" &&
+          JSON.stringify(previewBonus) !== JSON.stringify(trainingBonus(state.owner.training, Date.now()))
+        )
+          return render()
         await move(trip, command)
         if (command.kind === "pause") {
           closeRoute()

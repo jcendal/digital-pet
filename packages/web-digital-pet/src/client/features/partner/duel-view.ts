@@ -85,7 +85,15 @@ export const createDuelView = (
   const inspect = area
     ? action("bonuses", "", () => {
         if (current)
-          showBonuses(lineup, area, player, opponent, current.fighters.player.aim, current.fighters.opponent.aim)
+          showBonuses(
+            lineup,
+            area,
+            player,
+            opponent,
+            current.fighters.player.aim,
+            current.fighters.opponent.aim,
+            current.training,
+          )
       })
     : undefined
   inspect?.setAttribute("aria-label", label("bonuses"))

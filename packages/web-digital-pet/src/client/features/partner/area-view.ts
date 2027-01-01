@@ -31,7 +31,7 @@ const pixels = [
   "....kkkkk.......",
   "................",
 ]
-const target = () => pixelIcon(pixels, "precision-icon")
+export const target = () => pixelIcon(pixels, "precision-icon")
 
 const attributeName = (value: string) => IntlModule.translate("attribute." + value)
 const areaName = (value: AdventureArea) => (value === "neutral" ? label("neutral") : attributeName(value))
@@ -133,6 +133,7 @@ export const showBonuses = (
   opponent: string,
   aim: number,
   otherAim: number,
+  training?: import("@jcendal/digital-pet-core/domain/adventure-duel.ts").DuelTraining,
 ) => {
   const a = precision(player, opponent, area, aim)
   const b = precision(opponent, player, area, otherAim)
@@ -147,7 +148,20 @@ export const showBonuses = (
   add("advantage", label("advantage"))
   add("field", fieldName(area))
   if (aim || otherAim) add("defense", label("guardBonus"))
-  add("total", label("total"))
+  add("total", training ? label("precision") : label("total"))
+  if (training) {
+    rows.push(element("div", IntlModule.translate("gym.title"), "area-tip"))
+    for (const key of ["strength", "precision", "evasion"] as const) {
+      if (!training[key]) continue
+      const row = element("div", "", "area-grid area-training")
+      row.append(
+        element("span", amount(training[key])),
+        element("span", IntlModule.translate("gym." + key + "Scope")),
+        element("span", "–"),
+      )
+      rows.push(row)
+    }
+  }
   if (aim || otherAim) rows.push(element("div", label("guardRule"), "area-tip"))
-  showDialog(root, label("bonuses"), ...rows)
+  showDialog(root, training ? IntlModule.translate("gym.bonuses") : label("bonuses"), ...rows)
 }

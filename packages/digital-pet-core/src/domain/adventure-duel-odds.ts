@@ -1,4 +1,12 @@
-import { accuracy, duelChances, GUARD_RATE, GUARDS, HEAVY_RATE, type Pair } from "./adventure-duel.ts"
+import {
+  accuracy,
+  type DuelBonus,
+  type DuelTraining,
+  duelChances,
+  GUARD_RATE,
+  GUARDS,
+  HEAVY_RATE,
+} from "./adventure-duel.ts"
 import { AUTO_TACTICS, orderRates, type Tactics } from "./adventure-tactics.ts"
 import { COMBAT_POLICY, type CombatStats } from "./combat.ts"
 import type { CombatOdds } from "./combat-odds.ts"
@@ -53,12 +61,13 @@ const rates = (
   base: number,
   counter: number,
   lastHeavy: boolean,
+  training?: DuelTraining,
 ) => {
   const { guard, heavy } = profile
-    ? orderRates(profile, self, rival, base, counter, lastHeavy)
+    ? orderRates(profile, self, rival, accuracy(base, 0, false, training), counter, lastHeavy)
     : { guard: self.guards ? GUARD_RATE : 0, heavy: rival.guards ? HEAVY_RATE : 0 }
-  const normal = accuracy(base, self.aim, false)
-  const power = accuracy(base, self.aim, true)
+  const normal = accuracy(base, self.aim, false, training)
+  const power = accuracy(base, self.aim, true, training)
   const weight = heavy / (1 - guard)
   const piercing = profile ? 1 : power
   return {
@@ -73,10 +82,17 @@ export const duelOdds = (
   player: CombatStats,
   opponent: CombatStats,
   tactics?: Tactics,
-  bonus?: Pair<number>,
+  bonus?: DuelBonus,
 ): CombatOdds => {
   const { player: attack, opponent: counter } = duelChances(player, opponent, bonus)
-  const key = [attack, counter, tactics?.skill, tactics?.style].join("/")
+  const key = [
+    attack,
+    counter,
+    bonus?.training?.strength,
+    bonus?.training?.precision,
+    tactics?.skill,
+    tactics?.style,
+  ].join("/")
   const cached = cache.get(key)
   if (cached) return cached
   const { graph, root, live } = tactics?.skill === "smart" ? memory : basic
@@ -91,8 +107,15 @@ export const duelOdds = (
     const state = graph[i]
     if (!state) continue
     const { a: playerTrack, b: opponentTrack, lastHeavy, branches } = state
-    const left = rates(tactics && AUTO_TACTICS, playerTrack, opponentTrack, attack, counter, false)
-    const right = rates(tactics, opponentTrack, playerTrack, counter, attack, lastHeavy)
+    const left = rates(tactics && AUTO_TACTICS, playerTrack, opponentTrack, attack, counter, false, bonus?.training)
+    const right = rates(
+      tactics,
+      opponentTrack,
+      playerTrack,
+      counter,
+      accuracy(attack, 0, false, bonus?.training),
+      lastHeavy,
+    )
     for (const branch of branches) {
       const probability = left.mass[branch.left] * right.mass[branch.right]
       if (!probability) continue
