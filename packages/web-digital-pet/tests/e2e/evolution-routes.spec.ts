@@ -220,6 +220,25 @@ test("current Dex shows numeric care without listing regions and a named win in 
   await expect(d.locator(".guide")).toContainText("1 / 1")
 })
 
+test("a former terminal can follow the concealed Pyramid badge route and find Jesmon GX in the region", async ({
+  page,
+}) => {
+  const d = await seed(page, { node: "6-079", legacy: true })
+  await d.locator(".record").filter({ hasText: "Insignia de perfil" }).click()
+  await expect(d.locator(".tile.objective")).toContainText("Pirámide invertida")
+  await expect(d.locator(".guide")).not.toContainText("Lucemon X")
+  await d.locator('[data-action="follow"]').click()
+  await d.locator('[data-action="change"]').click()
+  await expect(d.locator(".tracked")).toContainText("Insignia")
+  await page.reload()
+  await expect(d.locator(".tracked")).toContainText("Insignia")
+  await page.locator("#map-button").click()
+  await page.locator("#map-regions-tab").click()
+  await page.locator('[data-region="upside-down-pyramid"]').click()
+  await expect(page.locator(".world-bosses .resident-row strong")).toHaveText(["Jesmon GX", "Ogudomon X"])
+  await expect(page.locator('.world-inhabitants [data-monster-id="7-043"]')).toHaveCount(1)
+})
+
 test("a missing profile badge stays secret and links to Profile after tracking", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 640 })
   const d = await seed(page, { node: "3-033", modern: true })

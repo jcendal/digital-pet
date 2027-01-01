@@ -2,9 +2,11 @@ import { duelEffects, type Effect } from "@jcendal/digital-pet-animation/sequenc
 import type { Duel, Exchange, Order } from "@jcendal/digital-pet-core/domain/adventure-duel.ts"
 import type { Lives } from "@jcendal/digital-pet-core/domain/adventure-rewards.ts"
 import type { BattleSide } from "@jcendal/digital-pet-core/domain/combat.ts"
+import { type AdventureArea, precision } from "../../../domain/adventure/area.ts"
 import { currentScene } from "../theme/controller.ts"
+import { areaLabel, bonusTag, markAttribute, showBonuses } from "./area-view.ts"
+import { action, element, label, nameOf } from "./route-elements.ts"
 import { lifeMeter } from "./route-lives.ts"
-import { action, element, label, nameOf } from "./route-map.ts"
 import "./duel.css"
 
 const ns = "http://www.w3.org/2000/svg"
@@ -62,6 +64,7 @@ export const createDuelView = (
   lives: Lives | undefined,
   submit: (order: Order | "auto" | "skip") => void,
   exit?: () => void,
+  area?: AdventureArea,
 ) => {
   const root = document.querySelector<HTMLElement>(".pet-module")
   const content = root?.querySelector<HTMLElement>("#content")
@@ -78,6 +81,22 @@ export const createDuelView = (
     toolbar.append(leave)
   } else toolbar.append(action("skip", label("skip"), () => submit("skip")))
   const lineup = element("div", "", "duel-lineup")
+  let current: Duel | undefined
+  const inspect = area
+    ? action("bonuses", "", () => {
+        if (current)
+          showBonuses(
+            lineup,
+            area,
+            player,
+            opponent,
+            current.fighters.player.aim,
+            current.fighters.opponent.aim,
+            current.training,
+          )
+      })
+    : undefined
+  inspect?.setAttribute("aria-label", label("bonuses"))
   const controls = element("div", "", "duel-console")
   const orders = element("div", "", "duel-orders")
   const turn = element("div", "", "duel-turn")
@@ -98,7 +117,9 @@ export const createDuelView = (
   const names = { player: nameOf(player), opponent: nameOf(opponent) }
   const sides = ["player", "opponent"] as const
   const score = (duel: Duel, exchange?: Exchange, cursor = 0) => {
+    current = duel
     lineup.replaceChildren()
+    if (inspect) lineup.append(inspect)
     for (const side of sides) {
       const box = element("div")
       const { hits, guards } = duel.fighters[side]
@@ -120,7 +141,22 @@ export const createDuelView = (
         "aria-label",
         names[side] + " · " + label("hits") + " " + scored + " · " + label("defenses") + " " + left,
       )
-      box.append(element("strong", names[side]), points)
+      const title = element("strong", names[side])
+      if (area) {
+        const self = side === "player"
+        const id = self ? player : opponent
+        markAttribute(title, id, !self)
+        const spentAim = exchange?.strikes.slice(0, cursor).some((shot) => shot.shooter === side)
+        const { total } = precision(id, self ? opponent : player, area, spentAim ? 0 : duel.fighters[side].aim)
+        if (total) {
+          points.append(bonusTag(total))
+          points.setAttribute(
+            "aria-label",
+            points.getAttribute("aria-label") + " · " + label("precision") + " +" + total,
+          )
+        }
+      }
+      box.append(title, points)
       lineup.append(box)
     }
   }
@@ -156,6 +192,7 @@ export const createDuelView = (
   }
   const setAuto = (value: boolean) => auto.setAttribute("aria-pressed", String(value))
   const enable = (ready: boolean, guards: number) => {
+    if (inspect) inspect.disabled = !ready
     for (const button of buttons) {
       const spent = button.dataset.routeAction === "guard" && !guards
       button.disabled = !ready || spent
@@ -171,6 +208,7 @@ export const createDuelView = (
   const row = element("div", "", "duel-location")
   if (location && lives !== undefined) {
     location.before(row)
+    if (area) row.append(areaLabel(area))
     row.append(location, lifeMeter(lives))
   }
   return {

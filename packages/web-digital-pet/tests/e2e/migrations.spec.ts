@@ -403,7 +403,7 @@ const upgradeWithSlots = async (page: Page, keys: string[], saved: unknown) =>
     { keys, stored: saved },
   )
 
-for (const previousVersion of [5, 6, 7, 8, 9, 10, 11, 12])
+for (const previousVersion of [5, 6, 7, 8, 9, 10, 11, 12, 13])
   test(`v${previousVersion} retains shields or lives, partial rounds and rollback slots on a v${DATABASE_VERSION} upgrade`, async ({
     page,
   }) => {

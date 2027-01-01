@@ -1,5 +1,3 @@
-import { DIGIMON_CATALOG } from "@jcendal/digital-pet-core/data/catalog.ts"
-import { MONSTER_FRAME_CATALOG } from "@jcendal/digital-pet-core/data/monster-frame-catalog.ts"
 import { afterFight, initialEffects, takeSupply } from "@jcendal/digital-pet-core/domain/adventure-rewards.ts"
 import {
   fullShelter,
@@ -8,47 +6,17 @@ import {
   routeLanes,
 } from "@jcendal/digital-pet-core/domain/adventure-route.ts"
 import { getLocation } from "@jcendal/digital-pet-fields/application/world.ts"
-import { artworkToCenteredPixelArt } from "@jcendal/digital-pet-webviews/shared/pixel-artwork.ts"
 import { choices, completedStops, type Journey } from "../../../domain/adventure/journey.ts"
 import type { TripPreview } from "../../../domain/adventure/preview.ts"
 import type { JourneyOwner } from "../../../domain/pet/experience-upgrade.ts"
 import { formOf, WEB_EXPERIENCE } from "../../../domain/pet/web-experience.ts"
 import { IntlModule } from "../../../shared/i18n.ts"
 import { webAsset } from "../../platform/assets.ts"
+import { areaLabel, markAttribute } from "./area-view.ts"
+import { action, element, label, nameOf, portrait } from "./route-elements.ts"
 import { lifeMeter } from "./route-lives.ts"
 import "./route.css"
 
-export const label = (key: string) => IntlModule.translate("route." + key)
-export const nameOf = (id: string) => DIGIMON_CATALOG.byId.get(id)?.nameEn ?? ""
-export const element = <K extends keyof HTMLElementTagNameMap>(tag: K, text = "", cls = "") => {
-  const node = document.createElement(tag)
-  node.className = cls
-  node.textContent = text
-  return node
-}
-export const action = (id: string, text: string, run: () => void, primary = false) => {
-  const button = element("button", text, primary ? "primary-action" : "")
-  button.type = "button"
-  button.dataset.routeAction = id
-  button.addEventListener("click", run)
-  return button
-}
-export const portrait = (id: string) => {
-  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg")
-  const node = DIGIMON_CATALOG.byId.get(id)
-  const frame = node && MONSTER_FRAME_CATALOG.get(node.sprite, "walk_1")
-  if (frame) {
-    const art = artworkToCenteredPixelArt(frame.content, 18)
-    svg.setAttribute("viewBox", art.viewBox)
-    const path = document.createElementNS(svg.namespaceURI, "path")
-    path.setAttribute("d", art.path)
-    path.setAttribute("fill", "currentColor")
-    svg.append(path)
-    svg.dataset.monsterId = id
-  }
-  svg.setAttribute("aria-hidden", "true")
-  return svg
-}
 export const stopName = (option: RouteOption) => (option.kind === "fight" ? nameOf(option.nodeId) : label(option.kind))
 const icon = (option: RouteOption) => {
   if (option.kind === "fight") return portrait(option.nodeId)
@@ -87,6 +55,13 @@ const icon = (option: RouteOption) => {
   item.setAttribute("aria-hidden", "true")
   return item
 }
+const renderStop = (tile: HTMLElement, option: RouteOption, showAttribute: boolean) => {
+  const fullName = stopName(option)
+  if (showAttribute && option.kind === "fight") markAttribute(tile, option.nodeId)
+  tile.append(icon(option), element("span", fullName.split(" (")[0]))
+  tile.title = fullName
+}
+
 type Row = { lanes: number[]; selected?: number }
 const pathBetween = (upper: Row, lower: Row, linked: boolean) => {
   const path = document.createElementNS("http://www.w3.org/2000/svg", "svg")
@@ -163,7 +138,7 @@ export const positionRoute = (panel: HTMLElement, destination?: RouteOption) => 
     const timing = { duration: 420, easing: "cubic-bezier(.42,0,.25,1)" }
     const landing = element("div", "", "route-tile route-landing")
     landing.setAttribute("aria-hidden", "true")
-    landing.append(icon(destination), element("span", stopName(destination).split(" (")[0]))
+    renderStop(landing, destination, Boolean(track.dataset.area))
     landing.style.left = to.left - map.getBoundingClientRect().left + to.width / 2 + "px"
     landing.style.top = to.top - track.getBoundingClientRect().top + "px"
     track.append(landing)
@@ -239,7 +214,7 @@ export const routeMap = (
     objective.title = objective.textContent ?? ""
     location.append(objective)
   } else if (finale?.kind === "reward") location.append(element("span", label("reward")))
-  else location.append(element("span", label("title")))
+  else location.append(trip?.area ? areaLabel(trip.area) : element("span", label("title")))
   const effects = trip?.effects ?? initialEffects(true)
   if (effects.shield) {
     const guard = element("b", "", "route-guard")
@@ -251,7 +226,9 @@ export const routeMap = (
   if (effects.boostRemaining) location.append(element("b", label("multiplier") + " · " + effects.boostRemaining))
   if (effects.lives !== undefined) location.append(lifeMeter(effects.lives))
   const status = element("div", "", "route-status")
-  status.append(element("strong", nameOf(id)), element("span", gauge + " / " + goal + " XP"))
+  const current = element("strong", nameOf(id))
+  if (route.area) markAttribute(current, id)
+  status.append(current, element("span", gauge + " / " + goal + " XP"))
   const meter = element("meter")
   meter.max = goal
   meter.value = gauge
@@ -264,6 +241,7 @@ export const routeMap = (
   background.src = webAsset("/regions/" + place.id + "/scene.svg")
   const viewport = element("div", "", "route-viewport")
   const track = element("div", "", "route-track")
+  if (route.area) track.dataset.area = route.area
   map.append(track)
   viewport.append(background, map)
   const available = trip ? choices({ partner: owner, trip }, Date.now()) : []
@@ -322,11 +300,8 @@ export const routeMap = (
       } else {
         if (position <= completed) tile.classList.add(i === chosen ? "visited" : "bypassed")
         if (i === chosen && position === completed - 1) tile.dataset.previous = "true"
-        if (option) {
-          const fullName = stopName(option)
-          tile.append(icon(option), element("span", fullName.split(" (")[0]))
-          tile.title = fullName
-        } else tile.append(element("span", label("origin")))
+        if (option) renderStop(tile, option, Boolean(route.area))
+        else tile.append(element("span", label("origin")))
       }
       row.append(tile)
     }

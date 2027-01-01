@@ -18,8 +18,10 @@ import type { BossVictory } from "@jcendal/digital-pet-core/domain/boss-victory.
 import { type ExperienceLedger, hasNormalBranch } from "@jcendal/digital-pet-core/domain/experience.ts"
 import { isWorldVisit } from "@jcendal/digital-pet-fields/application/world.ts"
 import { IntlModule } from "../../shared/i18n.ts"
+import { isArea } from "../adventure/area.ts"
 import { attemptId, type Journey } from "../adventure/journey.ts"
 import { interactive, isCombatVersion, journeyOdds, regionInput } from "../adventure/preview.ts"
+import { validTraining } from "../adventure/training.ts"
 import {
   evolutionRoutes,
   formerOmegamonParent,
@@ -57,7 +59,11 @@ const form = (value: unknown) => {
   return DIGIMON_CATALOG.byId.get(value) ?? invalid()
 }
 
-export type JourneyTransfer = Readonly<{ version: 5 | 6 | 7 | 8; state: JourneyOwner; principalAdventure?: Journey }>
+export type JourneyTransfer = Readonly<{
+  version: 5 | 6 | 7 | 8 | 9
+  state: JourneyOwner
+  principalAdventure?: Journey
+}>
 
 const readXP = (value: unknown, nodeId: string, routes?: RouteProgress, historical = false): ExperienceLedger => {
   const input = record(value)
@@ -98,7 +104,7 @@ const readTrip = (
   value: unknown,
   partner: WebPartner,
   stars: readonly BossVictory[],
-  version: 5 | 6 | 7 | 8,
+  version: 5 | 6 | 7 | 8 | 9,
 ): Journey => {
   const validStep = (node: ReturnType<typeof form>, to: string) => {
     if (retiredSoloStep(node.id, to, 1)) return true
@@ -106,13 +112,14 @@ const readTrip = (
     const routes = evolutionRoutes(node, previousRoutes(), stars, origin)
     // Keep older star checks intact. From v5 the same pair can also use regional wins.
     if (version >= 8) {
-      const progress: RouteProgress = { ...freshRoutes(), version: (partner.routes?.version ?? 0) >= 5 ? 5 : 4 }
+      const progress: RouteProgress =
+        partner.routes && partner.routes.version >= 5 ? partner.routes : { ...freshRoutes(), version: 4 }
       routes.push(...evolutionRoutes(node, progress, stars, origin))
     }
     return routes.some((r) => r.id === to && (r.goal !== "star" || (version >= 6 && pyramidStar(stars))))
   }
   const raw = record(value)
-  const { id, visit, slot, history } = raw
+  const { id, visit, slot, history, roster, area } = raw
   check(
     typeof id === "string" && /^[a-zA-Z0-9_-]{1,100}$/.test(id) && isWorldVisit(visit) && (slot === 0 || slot === 1),
   )
@@ -125,7 +132,10 @@ const readTrip = (
   const { draws, finale, layout } = record(raw.plan)
   check(Array.isArray(draws) && draws.length <= 32)
   let index = 0
-  const input = { ...regionInput(projected, visit.regionId, slot, combat), withLives }
+  // Rebuild every stop with the enemies available when the original map was rolled.
+  check(roster === undefined || (roster === "web" && combat === 3))
+  check(area === undefined || (roster === "web" && isArea(area)))
+  const input = { ...regionInput(projected, visit.regionId, slot, combat, roster ?? "classic"), withLives }
   const draw = () => integer(draws[index++], 5) / 6
   const legacy = layout === undefined
   check((legacy && combat !== 3) || (layout === "lanes" && withLives && (finale === "boss" || finale === "reward")))
@@ -222,7 +232,7 @@ const readTrip = (
     if (option.kind === "fight") {
       const { outcome } = item
       check(outcome === "draw" || outcome === "opponent" || outcome === "player")
-      const base = battlePrice(journeyOdds(combat)(current, form(option.nodeId)), option.role === "boss")
+      const base = battlePrice(journeyOdds(combat, area)(current, form(option.nodeId)), option.role === "boss")
       // Reprice from the committed balance. Never trust a cost or a reward from a file.
       const quote = quoteEncounter(
         base,
@@ -305,6 +315,8 @@ const readTrip = (
   const trip: Journey = {
     rules: 2,
     ...(Object.hasOwn(raw, "combat") ? { combat } : {}),
+    ...(roster ? { roster } : {}),
+    ...(area ? { area } : {}),
     id,
     partnerId: partner.partnerId,
     nodeId: current.id,
@@ -354,7 +366,10 @@ export const readPartner = (input: Fields, legacy: LegacyReader, historical = fa
   })
   const { gauge: _g, lastTickAt: _t, isTerminal: _terminal, ...fields } = state
 
+  const training = input.training
+  check(training === undefined || (form(input.currentNodeId).stage && validTraining(training, state.partnerId)))
   const partner: WebPartner = {
+    ...(training ? { training } : {}),
     ...fields,
     rules: 2,
     xp,
@@ -366,7 +381,7 @@ export const readPartner = (input: Fields, legacy: LegacyReader, historical = fa
 
 export const readJourneyTransfer = (input: Fields, legacy: LegacyReader): JourneyTransfer => {
   const version = input.version
-  check(version === 5 || version === 6 || version === 7 || version === 8)
+  check(version === 5 || version === 6 || version === 7 || version === 8 || version === 9)
   const raw = record(input.state)
   const principal = readPartner(raw, legacy, true)
   const { worldVisit, bossVictories, retiredPartners, teamRevision } = legacy({
@@ -419,6 +434,7 @@ export const readJourneyTransfer = (input: Fields, legacy: LegacyReader): Journe
       ? undefined
       : readTrip(input.principalAdventure, state, bossVictories, version)
   if (trip) check(same(trip.visit, worldVisit) && trip.id !== reserve?.trip?.id)
+  if (version < 9) check(!state.training && !reserve?.partner.training)
   if (version < 8) check(!requiresV8(state))
   if (version < 7) {
     check(!hasFusion(state))
@@ -444,7 +460,14 @@ const hasFusion = (owner: JourneyOwner) =>
 export const journeySnapshot = ({ owner, trip }: JourneySave): JourneyTransfer => {
   if (trip && trip.phase.kind !== "choice") return invalid()
   return {
-    version: requiresV8(owner) ? 8 : owner.routes || owner.reserve?.partner.routes || hasFusion(owner) ? 7 : 5,
+    version:
+      owner.training || owner.reserve?.partner.training
+        ? 9
+        : requiresV8(owner)
+          ? 8
+          : owner.routes || owner.reserve?.partner.routes || hasFusion(owner)
+            ? 7
+            : 5,
     state: owner,
     ...(trip ? { principalAdventure: { ...trip, paused: true } } : {}),
   }

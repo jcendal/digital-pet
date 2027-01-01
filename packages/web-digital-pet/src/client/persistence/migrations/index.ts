@@ -7,7 +7,7 @@ import type { Stored } from "../saved-owner.ts"
 import { migrateCompanionClocks } from "./v3-companion-clocks.ts"
 import { migrateJourneyCombat } from "./v5-journey-combat.ts"
 
-export const DATABASE_VERSION = 13
+export const DATABASE_VERSION = 15
 
 type Upgrade = {
   readonly from: number
@@ -117,6 +117,20 @@ const upgrades: readonly Upgrade[] = [
   // Fence older writers without changing the route version of either active or rollback forms.
   {
     from: 12,
+    run(_tx, next) {
+      next()
+    },
+  },
+  // Fence clients that cannot replay the new boss roster or read v6 evolution goals.
+  {
+    from: 13,
+    run(_tx, next) {
+      next()
+    },
+  },
+  // Older clients cannot replay trained encounters. Missing daily records mean no training yet.
+  {
+    from: 14,
     run(_tx, next) {
       next()
     },

@@ -1,5 +1,7 @@
 import { expect, it } from "bun:test"
-import { DEFAULT_WORLD_VISIT as lake } from "@jcendal/digital-pet-fields/application/world.ts"
+import { expeditionRoute } from "@jcendal/digital-pet-core/domain/adventure-route.ts"
+import { getRegion, DEFAULT_WORLD_VISIT as lake } from "@jcendal/digital-pet-fields/application/world.ts"
+import type { AdventureArea } from "../../../src/domain/adventure/area.ts"
 import {
   advanceJourney,
   beginJourney,
@@ -7,7 +9,7 @@ import {
   type JourneyCommand,
   type TravelState,
 } from "../../../src/domain/adventure/journey.ts"
-import { drawTrip, previewTrip } from "../../../src/domain/adventure/preview.ts"
+import { drawTrip, previewTrip, regionInput } from "../../../src/domain/adventure/preview.ts"
 import { journeySnapshot } from "../../../src/domain/transfer/journey-reader.ts"
 import {
   MAX_BACKUP_BYTES,
@@ -17,12 +19,12 @@ import {
 } from "../../../src/domain/transfer/protocol.ts"
 import { now, partner, seeded } from "./lake-fixture.ts"
 
-const travel = (id: string, gauge: number, version: 1 | 3 = 3) => {
+const travel = (id: string, gauge: number, version: 1 | 3 = 3, area?: AdventureArea) => {
   const pet = { ...partner(gauge), partnerId: id }
   const draft =
     version === 3 ? drawTrip(pet, lake, [], seeded(93)) : previewTrip(pet, lake, 0, "recommended", seeded(93), version)
   if (draft.kind !== "ready") throw new Error("Missing lake")
-  const started = beginJourney(pet, lake, draft, id, now)
+  const started = beginJourney(pet, lake, area ? { ...draft, area } : draft, id, now)
   if (!started) throw new Error("Rejected")
   let state: TravelState = { ...started, victories: [] }
   const apply = (command: JourneyCommand, random = () => 0.55) => {
@@ -45,8 +47,8 @@ const travel = (id: string, gauge: number, version: 1 | 3 = 3) => {
   apply({ kind: "pause" })
   return state
 }
-const snapshot = () => {
-  const a = travel("active", 359)
+const snapshot = (area?: AdventureArea) => {
+  const a = travel("active", 359, 3, area)
   const b = travel("reserve", 60)
   return journeySnapshot({
     owner: {
@@ -67,6 +69,45 @@ it("P03 replays two independently paused itineraries, including an evolution, fr
   expect(save.state.currentNodeId).toBe("4-054")
   expect(parsePortableSave(JSON.parse(JSON.stringify(save)))).toEqual(save)
   expect(() => parsePetTransfer(save)).toThrow()
+})
+it("replays the original Pyramid boss and its replacement on their own maps", () => {
+  const regionId = "upside-down-pyramid"
+  const visit = { regionId, locationId: getRegion(regionId).defaultLocationId }
+  const pet = partner(0, "6-079")
+  const draft = drawTrip(pet, visit, [], () => 0)
+  if (draft.kind !== "ready") throw new Error("Missing Pyramid")
+  const start = beginJourney(pet, visit, draft, "pyramid", now)
+  if (!start) throw new Error("Missing trip")
+  const classic = expeditionRoute(regionInput(pet, regionId, 0, 3, "classic"), () => 0, "boss")
+  if (classic.kind !== "ready") throw new Error("Missing old Pyramid")
+  const { roster: _roster, ...trip } = start.trip
+  for (const [map, nodeId] of [
+    [start.trip, "7-043"],
+    [{ ...trip, plan: classic.plan }, "7-027"],
+  ] as const) {
+    expect(map.plan.stops.at(-1)?.options[0]).toMatchObject({ nodeId, role: "boss" })
+    const file = journeySnapshot({
+      owner: {
+        ...start.partner,
+        worldVisit: visit,
+        teamRevision: 0,
+        retiredPartners: [],
+        socialCredits: [],
+        bossVictories: [{ regionId, nodeId, defeatedAt: pet.createdAt }],
+      },
+      trip: map,
+    })
+    expect(parsePortableSave(JSON.parse(JSON.stringify(file)))).toEqual(file)
+    expect(() =>
+      parsePortableSave({
+        ...file,
+        principalAdventure: {
+          ...file.principalAdventure,
+          plan: nodeId === "7-027" ? start.trip.plan : classic.plan,
+        },
+      }),
+    ).toThrow()
+  }
 })
 it("P04 rejects forged journeys, mixed units, leaked context and over-limit snapshots", () => {
   const save = snapshot()
@@ -142,4 +183,13 @@ it("unversioned portable journeys retain the old opponent plan and prices", () =
     trip,
   })
   expect(parsePortableSave(JSON.parse(JSON.stringify(save)))).toEqual(save)
+})
+
+it("preserves the area through evolution and paused backup replay independently of the reserve", () => {
+  const file = snapshot("vaccine")
+  expect(file.principalAdventure?.area).toBe("vaccine")
+  expect(parsePortableSave(JSON.parse(JSON.stringify(file)))).toEqual(file)
+  expect(() =>
+    parsePortableSave({ ...file, principalAdventure: { ...file.principalAdventure, area: "unknown" } }),
+  ).toThrow()
 })

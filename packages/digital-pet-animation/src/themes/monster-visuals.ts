@@ -60,11 +60,11 @@ const resolveLcd = (nodeId: string, pose: MonsterFrameName): MonsterVisual => {
   return Object.freeze({ kind: "frame", theme: "lcd", nodeId, pose, sourcePose: pose, frame, substitution: "none" })
 }
 
-const resolveColor = (nodeId: string, pose: MonsterFrameName): MonsterVisual => {
+const resolveColor = (nodeId: string, pose: MonsterFrameName, requested = colorPose[pose]): MonsterVisual => {
   const identity = sourceIdentities.get(nodeId)
   const sprite = identity && encoded.get(identity.sprite)
   if (!identity || !sprite) return unavailable("color", nodeId, pose)
-  const requested = colorPose[pose]
+
   const sourcePose = sprite.frames[requested] ? requested : "walk_1"
   const data = sprite.frames[sourcePose]
   if (!data) return unavailable("color", nodeId, pose)
@@ -89,6 +89,8 @@ const resolveColor = (nodeId: string, pose: MonsterFrameName): MonsterVisual => 
           : "none",
   })
 }
+
+export const trainingImpact = (nodeId: string) => resolveColor(nodeId, "attack", "attack_2")
 
 const catalogs: Readonly<Record<VisualThemeId, (nodeId: string, pose: MonsterFrameName) => MonsterVisual>> =
   Object.freeze({

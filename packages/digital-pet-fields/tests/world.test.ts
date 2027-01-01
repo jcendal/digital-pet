@@ -155,6 +155,61 @@ it("applies boss tiers without changing species stages and preserves old boss sl
   }
 })
 
+it("lowers only the starting village tiers on web and preserves all previous victories", async () => {
+  const { WEB_BOSS_SLOTS, defeatedBossSlot } = await import("../src/data/bosses.ts")
+  const changes = []
+  const ids = new Set<string>()
+  for (const { id } of REGIONS) {
+    const classic = getRegionBosses(id, DIGIMON_CATALOG)
+    const web = getRegionBosses(id, DIGIMON_CATALOG, "web")
+    const residents = getRegionResidents(id, DIGIMON_CATALOG, "web")
+    expect(getRegionProgress(id, new Set(["7-043"]), "web").total).toBe(residents.length)
+    for (const [index, boss] of web.entries()) {
+      ids.add(boss.id)
+      const before = classic[index]!
+      if (before.id === boss.id) continue
+      expect(boss.stage).toBe(id === "village-of-beginnings" ? before.stage - 1 : before.stage)
+      expect(residents).toContain(boss)
+      changes.push([id, before.id, boss.id])
+      const slot = WEB_BOSS_SLOTS[id as keyof typeof WEB_BOSS_SLOTS][index]!
+      for (const nodeId of [slot.nodeId, ...slot.legacyIds]) {
+        const wins = [{ regionId: id, nodeId, defeatedAt: new Date().toISOString() }]
+        expect(defeatedBossSlot(id, index, wins, "web")).toBe(true)
+        expect(defeatedBossSlot(id, 1 - index, wins, "web")).toBe(false)
+      }
+    }
+  }
+  expect(ids.size).toBe(20)
+  expect(changes.sort()).toEqual([
+    ["digital-forest", "6-077", "6-047"],
+    ["digital-ocean", "6-017", "6-001"],
+    ["gear-savannah", "6-090", "6-020"],
+    ["upside-down-pyramid", "7-027", "7-043"],
+    ["village-of-beginnings", "5-069", "4-004"],
+    ["village-of-beginnings", "6-128", "5-004"],
+    ["wasteland", "7-011", "7-020"],
+    ["wasteland", "7-031", "7-002"],
+  ])
+  expect(
+    getResidentRegions("7-043", "web")
+      .map((r) => r.id)
+      .sort(),
+  ).toEqual(["upside-down-pyramid", "village-of-beginnings"])
+  expect(getRegionProgress("upside-down-pyramid", new Set(["7-043"]), "web").registered).toBe(1)
+})
+
+it("separates the two Armagemon on new web maps without rewriting old habitats", () => {
+  for (const [region, expected] of [
+    ["digital-ocean", "6-017"],
+    ["wasteland", "7-002"],
+  ] as const) {
+    for (const id of ["6-017", "7-002"]) {
+      expect(getResidentRegions(id).some((r) => r.id === region)).toBe(true)
+      expect(getResidentRegions(id, "web").some((r) => r.id === region)).toBe(id === expected)
+    }
+  }
+})
+
 it("includes reviewed jungle and dark affinities while preserving source memberships", async () => {
   const { HABITAT_AFFINITIES } = await import("../src/data/habitat-affinities.ts")
   const { HABITATS } = await import("../src/data/habitats.ts")

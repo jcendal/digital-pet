@@ -1,5 +1,11 @@
 # Web evolution audit and proposal
 
+## Web v6 · Inverted Pyramid badge and boss rotation
+
+Lucemon: Satan Mode (6-079) → Lucemon X (7-027) requires a full stage gauge and the shared Mystery badge. The badge comes from raising Tsumemon into Gazimon from the Pyramid egg. A boss star alone unlocks the egg, not the badge. Previously terminal partners keep their mastery and can opt in by tracking the route. New forms use route version 6. The catalog now has 1,050 solo routes including 28 badge routes, 493 forms reachable from eggs and 505 including fusion lines. Recruitment uses the normal non-boss rules for former bosses.
+
+The web roster has eight Virus, five Data, five Vaccine and two Unknown bosses. The eight named hunts retain their slots and the boss roll stays at 25%. Beelzebumon X now targets Armagemon (7-002) in the Wasteland. Stars earned for Ogudomon (7-031) or the earlier 6-014 in that slot still count. The beach form (6-017) does not count. Angemon is now a boss and leaves new chest rolls, but remains breedable from Patamon or Plotmon for Shakkoumon. Both angels can be raised from starter or savannah lines. Keep device rosters and historical maps separate. See the [adventure review](../web-adventure/review.md) for compatibility. Release the backend save reader together with the web client.
+
 ## Web v5 · implemented locally
 
 The player approved [distribution H](variety.md) plus [27 badge routes](badge-variety.md). Compared with v4, [164 changes](variety-proposal.csv) and 25 additional badge requirements affect 189 distinct pairs. For new forms the 1,049 solo paths comprise 458 XP-only, 158 care, 155 general victory, 148 clear, 64 named victory, 22 combined care and clear, nine egg origin, eight named hunt and 27 badge routes. All ten manual fusions remain separate. The bonus for a previously earned Pyramid star is retained as an alternative for Tailmon. All nine badges have one use at each of stages 3, 4 and 5.

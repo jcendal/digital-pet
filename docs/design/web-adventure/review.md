@@ -1,5 +1,37 @@
 # Review log · web adventure and XP
 
+## Web precision and area selection
+
+See [combat commands](combat-commands.md#web-adventure-areas). A new web trip carries its selected area in the existing journey record. A missing area is a legacy trip with neither field nor attribute effects, distinct from a new neutral field. Local interrupted-round validation and portable replay both use the saved area. Paused partners retain separate areas. Social matches use the original probabilities.
+
+### Local functional validation · web v6
+
+The region browser check still expected the former village bosses. Updated the assertion to verify Angemon and Angewomon and their Adult and Perfect stages. The six team cases passed on rerun, bringing the selected Chromium coverage to 91 passing cases. Six mobile WebKit checks passed, including a full boss journey, chest placement and a database 13 to 14 upgrade. Monorepo validation and the full route catalog checks passed.
+
+Compared eight deterministic trips across the four areas at 0 and 359 starting XP against uninterrupted runs. At 64 choice points, JSON export, portable validation and resume preserved the selected area and available choice. The final histories, XP, victories and outcomes matched in all eight runs, including four evolutions. This was local validation only. Production backup transport was outside scope. No balance changes.
+
+### Adventure map attribute placement
+
+Rival attributes sit inside the upper left corner of the map tile, outside the name line. The approach animation uses the same content. Verified centered names and separate icon and portrait bounds at 320, 375 and 430 px in Chromium. BurningGreymon fit on one line at 320 and 375 px. Checked the LCD layout at 375 px and confirmed that the unrevealed final tile still shows only the question mark.
+
+### Area picker and precision layout review
+
+The neutral area now uses the Dex wing for Libre instead of the square minus. Only the presentation maps neutral to the free icon. The area grants no precision bonus, including to Free forms. Checked the picker, help, route and duel in Chromium in Color and LCD, including a 320 px viewport in Color.
+
+The departure buttons now use one 44 px row. The attribute icon and name sit together. Only the area matching the active form shows its +2 and target on the right. This preview uses the same field bonus calculation as combat. With Agumon, switching selection to Virus leaves the +2 on Vaccine. Neither Free nor Data displays it. Confirmed in local Chromium. Selection uses the tinted background, inset edge and aria-pressed. A second browser pass caught a low contrast hover state in LCD. The picker now uses its own hover colors. Verified both selections in Chromium at 320, 375 and 430 px, including all four locales at 320 px.
+
+Each comparison row now uses the same three column proportions as the portraits, independent of the label. Chromium measured identical column centers across all five rows at 320 and 375 px in the tested Spanish battles. The interrupted-duel browser case checks this alignment. The help diagram retains its separate arrow column.
+
+## Web boss rotation and route v6
+
+The web map replaces MetalEtemon with Baihumon, LordKnightmon with Xuanwumon, DarknessBagramon with Imperialdramon Paladin Mode, and Lucemon X with Jesmon GX. Jesmon GX also retains its original habitat. Castle bosses stay unchanged. Old stars apply to the same regional slot. Old maps with no roster marker replay the original opponents, even for chest endings. Newly opened chests use pool 4 and already offered rewards keep pools 1–3. Database 14 prevents stale writers and keeps both partners and rollback snapshots intact. Portable files retain the existing envelope.
+
+For new maps, Angemon and Angewomon replace HolyAngemon and Seraphimon in the starting village. The slots are alternatives, not successive fights. Aegisdramon replaces Armagemon at Coela Beach, matching [its encounter alongside MegaSeadramon](https://wikimon.net/Aegisdramon). In the Wasteland, Armagemon replaces Ogudomon alongside [Imperialdramon Paladin Mode](https://wikimon.net/Imperialdramon:_Paladin_Mode). Only the stage 6 Armagemon lives at the beach and only the stage 7 variant lives in the Wasteland, avoiding a visually identical enemy before the boss. Ogudomon stays a resident and can be recruited. The Pyramid keeps [Jesmon GX and Ogudomon X](https://wikimon.net/Digimon_Chronicle_X_chapters).
+
+Balance check with the current duel engine, 42,000 seeded fights per boss and player stage, sampling forms uniformly and using the built-in automatic policy for measurement. No attribute modifiers. Stage 4 player win rates in the village changed from 25.34% and 15.11% to 31.00% and 35.09%. Stage 6 against the second beach boss changed from 50.86% to 50.93%. Stage 7 against the second Wasteland boss changed from 50.09% to 50.15%. These are matchup estimates, not player telemetry or full adventure success rates.
+
+Verified all forms across both slots and ten regions with three seeds. Browser checks cover old terminal adoption, hidden requirements, the Pyramid roster, and the 13 → 14 upgrade. See the [evolution audit](../web-evolution-audit/spec.md).
+
 ## Evolution route v5 · variety and regional badges
 
 See [the web evolution audit](../web-evolution-audit/spec.md). Keep active goals unchanged on upgrade. The reader now accepts a paused adventure after Tailmon reaches Mummymon through the new regional victories. Verified that a local badge earned on one transition can qualify the next draw from the same XP award. The earlier unmarked draw excluded the newly unlocked choice until a second action. A wrong origin or a different transition still earns nothing.
@@ -518,3 +550,31 @@ With catalog assignment, Auto averaged 4.91 rounds, 53.01% of fights ended 3–2
 - Pass 1 compared identical saves on Partner and Team. Reused the shared care indicator for both victory counters, including compact numbers and accessible names. Found 3 px of header overflow on the smallest LCD layout.
 - Pass 2 grouped the fusion emblem with the lead badge. In the compact layout, the text remains available to screen readers. Verified both headers fit. The fine details in the first two-tone emblem were hard to distinguish at normal scale.
 - Pass 3 used a 20 px cyan and gold crest in Color, a 16 px silhouette in LCD and the same portrait corners as the Dex. Verified the XP mark, locked and available states, confirmation, and both counters before and after the fusion. Chromium captures cover 320 × 568, 390 × 844 and 487 × 865. The 18 focused browser checks passed.
+
+## Daily training · design only
+
+See the [daily training proposal](daily-training.md) for the midnight boundary, proposed drill scopes, original PS1
+reference material and 14 visual passes. Daily replaces per-trip use. HTML review and captures are separate design
+artifacts. No game code changed. Next decision is whether to separate heavy and normal accuracy rewards before simulation.
+
+### Training partner artwork
+
+Audited 649 non-egg forms against both renderers. Reviewed small and large cases on standalone gym frames, including
+a small impact occlusion and LCD contrast against the wall trim. The [pose inventory](daily-training.md#partner-artwork-review--follow-up)
+records the second Color attack and fallbacks. No live asset, battle or character change.
+
+
+### Web gym implementation
+
+- Integrated the [daily contract](daily-training.md#implementation-and-evidence) with the companion, local transactions, portable
+  backups, map, encounter snapshots and replay. Used the shared animation library and existing assets. No remote session requests.
+- Browser pass 1 found a stale heading and duplicate outcome message. Corrected both. Verified a three-hit session, extra cue,
+  voluntary finish, reload and resumption of a trained fight in Chromium at 375×728.
+- Browser pass 2 at 320×568 exposed missing LCD artwork for Minomon, low contrast over the trim and a clock without hands.
+  Reused the duel fallback for the web portrait and idle artwork, improved contrast and separated the controls from the sprite.
+  Checked WebKit LCD and Chromium Color with cooldown, early inputs, missed cues, confirmation and swap.
+- Browser pass 3 completed all three drills at +4 with keyboard assistance. Checked the Bonuses shortcut and separate scope
+  rows in the fight dialog at 375×728 and 320×568. The focused browser regression covers interruption, +0 and blocked repetition.
+- Domain tests cover invalid records, daily reset, ownership, replay and 10,000 seeded auto fights against a single odds estimate.
+  The broader catalog comparison is in the spec. The strength gain in automatic play is small. No adjustment to AI weights.
+  Production backup round trips, physical touch devices and a full accessibility audit remain unverified.

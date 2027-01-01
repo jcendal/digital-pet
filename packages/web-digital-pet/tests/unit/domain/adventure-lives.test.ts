@@ -4,7 +4,7 @@ import { afterFight, initialEffects, takeSupply } from "@jcendal/digital-pet-cor
 import { expeditionRoute } from "@jcendal/digital-pet-core/domain/adventure-route.ts"
 import { FUSIONS } from "@jcendal/digital-pet-core/domain/fusion.ts"
 import { DEFAULT_WORLD_VISIT as lake } from "@jcendal/digital-pet-fields/application/world.ts"
-import { REGION_BOSS_IDS } from "@jcendal/digital-pet-fields/data/bosses.ts"
+import { WEB_BOSS_IDS } from "@jcendal/digital-pet-fields/data/bosses.ts"
 import { chestCandidates, chestXP, openChest } from "../../../src/domain/adventure/chest.ts"
 import {
   acceptRecruit,
@@ -179,7 +179,9 @@ it("preserves pre-lives shield adventures and closes old zero-life saves without
   const pet = partner(160)
   const draft = previewTrip(pet, lake, 0, "boss", () => 0)
   if (draft.kind !== "ready") throw new Error("Missing route")
-  const initial = { ...start(), trip: { ...start().trip, combat: draft.combat, plan: draft.plan } }
+  const started = beginJourney(pet, lake, draft, "life", now)
+  if (!started) throw new Error("Missing historical journey")
+  const initial: TravelState = { ...started, victories: [] }
   const old = restore({ ...initial, trip: { ...initial.trip, effects: initialEffects(false) } })
   const first = ack(finish(select(old)))
   expect(first.partner.xp.gauge).toBe(157)
@@ -202,7 +204,8 @@ it("keeps a paused combat-2 lane journey on its original policy after transfer",
   const state = start()
   const result = expeditionRoute(regionInput(state.partner, lake.regionId, 0, 2), () => 0, "boss")
   if (result.kind !== "ready") throw new Error("Missing original lane route")
-  const legacy = { ...state, trip: { ...state.trip, combat: 2 as const, plan: result.plan } }
+  const { roster: _roster, ...trip } = state.trip
+  const legacy = { ...state, trip: { ...trip, combat: 2 as const, plan: result.plan } }
   const resumed = restore(ack(outcome(legacy, true)))
   expect(resumed.trip.combat).toBe(2)
   expect(select(resumed).trip.phase).toMatchObject({ kind: "battle", duel: { state: { policy: 1 } } })
@@ -271,6 +274,23 @@ it("commits a same-stage chest offer once, allows either slot and protects a bus
   expect(acceptRecruit(owner, declined.trip, phase.id, "reserve", "new", now)).toBeNull()
 })
 
+it("honors existing chest offers for the new bosses while excluding them from new rolls", () => {
+  for (const [region, opener, candidate] of [
+    ["village-of-beginnings", "4-054", "4-004"],
+    ["village-of-beginnings", "5-085", "5-004"],
+    ["digital-ocean", "6-095", "6-001"],
+    ["wasteland", "7-041", "7-002"],
+    ["gear-savannah", "6-095", "6-020"],
+    ["digital-forest", "6-095", "6-047"],
+    ["wasteland", "7-041", "7-020"],
+    ["village-of-beginnings", "7-041", "7-043"],
+  ] as const) {
+    const current = node(opener)
+    expect(chestCandidates(region, current, undefined, 3)).toContain(node(candidate))
+    expect(chestCandidates(region, current)).not.toContain(node(candidate))
+  }
+})
+
 it("keeps every reviewed fusion out of both chest pools without blocking other device references", () => {
   const blocked = new Set<string>()
   for (const pair of FUSIONS) {
@@ -280,18 +300,23 @@ it("keeps every reviewed fusion out of both chest pools without blocking other d
   }
   const offered = new Set<string>()
   const old = new Set<string>()
-  for (const region of Object.keys(REGION_BOSS_IDS)) {
+  for (const region of Object.keys(WEB_BOSS_IDS)) {
     for (const current of DIGIMON_CATALOG.nodes) {
       if (!current.stage) continue
       for (const candidate of chestCandidates(region, current)) offered.add(candidate.id)
       for (const candidate of chestCandidates(region, current, undefined, 1)) old.add(candidate.id)
     }
   }
-  for (const recipe of FUSIONS) for (const id of recipe.parents) expect(offered.has(id)).toBe(true)
+  // Angemon remains breedable for Shakkoumon, but is now a boss.
+  const parents = new Set(FUSIONS.flatMap((recipe) => recipe.parents))
+  expect([...parents].filter((id) => !offered.has(id))).toEqual(["4-004"])
   expect([...blocked].filter((id) => offered.has(id))).toEqual([])
-  expect([...old].filter((id) => !offered.has(id) && !blocked.has(id))).toEqual([])
+  const bosses = new Set(Object.values(WEB_BOSS_IDS).flat())
+  expect([...old].filter((id) => !offered.has(id) && !blocked.has(id) && !bosses.has(id))).toEqual([])
+  expect([...offered].filter((id) => bosses.has(id))).toEqual([])
   expect(old.has("7-033")).toBe(true)
-  expect(offered.has("7-020")).toBe(true)
+  expect(old.has("7-020")).toBe(true)
+  for (const id of ["7-011", "7-031", "6-017", "5-069", "6-128"]) expect(offered.has(id)).toBe(true)
 })
 
 it("a chest clears the opening form before XP or recruitment, even at a held threshold", () => {

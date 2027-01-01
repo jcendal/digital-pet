@@ -11,7 +11,7 @@ import { DIGIMON_CATALOG } from "@jcendal/digital-pet-core/data/catalog.ts"
 import type { Duel, Exchange, Order } from "@jcendal/digital-pet-core/domain/adventure-duel.ts"
 import type { InteractiveBattle, Journey, JourneyCommand } from "../../../domain/adventure/journey.ts"
 import { createDuelView, overlay } from "./duel-view.ts"
-import { label } from "./route-map.ts"
+import { label } from "./route-elements.ts"
 import type { Deliver } from "./web-scenes.ts"
 
 type Host = {
@@ -55,16 +55,23 @@ export const playDuel = async (trip: Journey, opening: InteractiveBattle, host: 
     await writes
     if (failure) throw failure
   }
-  const view = createDuelView(player.id, opponent.id, trip.effects.lives, (order) => {
-    if (!host.active() || skip) return
-    if (order === "skip") skip = true
-    else if (order === "auto") {
-      auto = !auto
-      view.setAuto(auto)
-      queue({ kind: "auto", id, enabled: auto })
-    } else if (wake && !auto && !choice) choice = order
-    wake?.()
-  })
+  const view = createDuelView(
+    player.id,
+    opponent.id,
+    trip.effects.lives,
+    (order) => {
+      if (!host.active() || skip) return
+      if (order === "skip") skip = true
+      else if (order === "auto") {
+        auto = !auto
+        view.setAuto(auto)
+        queue({ kind: "auto", id, enabled: auto })
+      } else if (wake && !auto && !choice) choice = order
+      wake?.()
+    },
+    undefined,
+    trip.area,
+  )
   const check = () => {
     if (failure) throw failure
     if (!host.active() || skip) throw new Interrupted()

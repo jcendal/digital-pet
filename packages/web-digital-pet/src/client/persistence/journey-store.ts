@@ -1,6 +1,7 @@
 import { DIGIMON_CATALOG } from "@jcendal/digital-pet-core/data/catalog.ts"
 import { tacticsFor } from "@jcendal/digital-pet-core/domain/adventure-tactics.ts"
 import type { TeamSlot } from "@jcendal/digital-pet-core/domain/partner-team.ts"
+import { duelBonus, isArea } from "../../domain/adventure/area.ts"
 import {
   acceptRecruit,
   advanceJourney,
@@ -34,6 +35,7 @@ export type JourneyRequest = Readonly<{ saveId: string; teamRevision: number }> 
 export const assertJourneyOwner = (owner: JourneyOwner, trip: Journey) => {
   if (
     !usesJourneyRules(trip) ||
+    (trip.area !== undefined && (trip.combat !== 3 || trip.roster !== "web" || !isArea(trip.area))) ||
     ("combat" in trip && !isCombatVersion(trip.combat)) ||
     (trip.combat === 3 && trip.plan?.layout !== "lanes") ||
     !trip.effects ||
@@ -73,6 +75,7 @@ export const assertJourneyOwner = (owner: JourneyOwner, trip: Journey) => {
       player.combatStats,
       enemy.combatStats,
       trip.combat === 3 ? tacticsFor(enemy) : undefined,
+      duelBonus(player.id, enemy.id, trip.area, phase.duel.state.training),
     )
   } else {
     const { plan, completedShots } = phase

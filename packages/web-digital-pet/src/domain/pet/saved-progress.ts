@@ -2,6 +2,7 @@ import { DIGIMON_CATALOG } from "@jcendal/digital-pet-core/data/catalog.ts"
 import { parseAdventure } from "@jcendal/digital-pet-core/domain/adventure.ts"
 import { IntlModule } from "../../shared/i18n.ts"
 import { isCombatVersion } from "../adventure/preview.ts"
+import { validTraining } from "../adventure/training.ts"
 import { validRoutes } from "./evolution-routes.ts"
 import { isExperienceLevel } from "./progress.ts"
 import { WEB_EXPERIENCE } from "./web-experience.ts"
@@ -37,6 +38,7 @@ const checkPartner = (slot: Fields, journey: boolean, historical: boolean) => {
     !Number.isFinite(Date.parse(slot.createdAt)) ||
     (slot.adventureReadyAt !== undefined && !natural(slot.adventureReadyAt)) ||
     "webXP" in slot ||
+    ("training" in slot && (!journey || !node.stage || !validTraining(slot.training, slot.partnerId))) ||
     ("routes" in slot &&
       (!journey ||
         !validRoutes(

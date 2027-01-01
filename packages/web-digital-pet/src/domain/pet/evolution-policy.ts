@@ -2,7 +2,7 @@ import type { Goal } from "./evolution-routes.ts"
 
 // Web breeding policy v3. Each row orders the immediate choices, never their lottery weights.
 // Regional paths are appended separately after checking the actual egg lineage.
-export const breedingRoutes: Readonly<Record<string, readonly (readonly [string, Goal])[]>> = {
+const breedingRoutes: Readonly<Record<string, readonly (readonly [string, Goal])[]>> = {
   "1-001": [["2-001", "natural"]], // Algomon → Algomon
   "1-002": [
     ["2-013", "natural"],
@@ -1706,6 +1706,12 @@ export const breedingRoutes: Readonly<Record<string, readonly (readonly [string,
   "6-137": [["7-040", "bond"]], // UlforceV-dramon → UlforceV-dramon X
   "6-144": [["7-034", "bond"]], // WarGreymon X → Omegamon X
 }
+
+// v6 adds a branch to a former terminal form. Older forms opt in by following it.
+export const routesForVersion = (id: string, version: number) =>
+  version >= 6 && id === "6-079"
+    ? ([["7-027", "badge"]] as const) // Lucemon: Satan Mode → Lucemon X
+    : (breedingRoutes[id] ?? [])
 
 // v5 changes requirements only. Keep the v3 order and all previous goals for active forms.
 export const revisedGoals: Readonly<Record<string, "care" | "win" | "journey" | "explore" | "gear" | "coela">> = {

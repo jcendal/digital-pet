@@ -293,6 +293,7 @@ function initWebBridge(page, locationIds) {
   window.digitalPetBridge = {
     presentBattle,
     async openDuel(id, player, opponent, receiver, width, submit) {
+      document.querySelector(".gym")?.dispatchEvent(new Event("gym-close"))
       const { createPeerDuel } = await import("../features/partner/peer-duel.ts")
       return createPeerDuel(
         player,

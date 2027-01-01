@@ -1,6 +1,7 @@
 import { DIGIMON_CATALOG } from "@jcendal/digital-pet-core/data/catalog.ts"
 import { fusionFor, fusionThreshold } from "@jcendal/digital-pet-core/domain/fusion.ts"
 import { getRegion } from "@jcendal/digital-pet-fields/application/world.ts"
+import { drills, today } from "../../../domain/adventure/training.ts"
 import {
   canAdoptRoutes,
   evolutionRoutes,
@@ -31,17 +32,24 @@ export const trackedRoute = (state: LocalPetState, routes: Routes, target: strin
   return { seen, caption: number ? t("route") + " " + String(number).padStart(2, "0") : t("following") }
 }
 
-export const companion = (state: LocalPetState, growth: string) => {
+export const companion = (state: LocalPetState, growth: string, choosingEvolution = false) => {
   const pet = state.webXP
   if (!pet || pet.currentNodeId !== state.currentNodeId) return
   const node = formOf(pet)
+  const sessions = today(pet.training, Date.now())?.sessions
   const card = (icon: string, title: string, detail: string, mode = "full") => ({
     id: node.id,
     icon,
     title,
     detail,
     mode,
-    readyAt: state.adventureReadyAt,
+    partnerId: pet.partnerId,
+    training:
+      node.stage && !choosingEvolution && !state.onRoute && !state.pendingEvolution && !state.routeLocked
+        ? drills.every((d) => sessions?.[d]?.done)
+          ? "bonuses"
+          : "train"
+        : undefined,
   })
   if (!node.stage) return card("heart", t("care") + " · +1 %", label("petEgg"), "egg")
   const saved = pet.routes

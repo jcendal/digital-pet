@@ -49,7 +49,12 @@ const effectFrame = (artwork: string, palette: readonly string[]): PixelFrame =>
   for (const { x, y } of artworkPixels(artwork)) pixels[y * width + x] = 1 + ((x + y) % palette.length)
   return createPixelFrame(width, height, [null, ...palette], pixels)
 }
-const genericShot = effectFrame(FIREBALL_LINES.join("\n"), ["#a33716", "#f58124", "#ffda64"])
+export const assignedShot = (id: string | undefined) => {
+  const upstream = id && sourceIds.get(id)?.sprite
+  const index = upstream ? attacks[upstream] : undefined
+  return index === undefined ? undefined : extraFrame("attack-" + index)
+}
+export const genericShot = effectFrame(FIREBALL_LINES.join("\n"), ["#a33716", "#f58124", "#ffda64"])
 
 /** Node identities from the active presentation disambiguate shared legacy sprite keys. */
 export const colorArtworkScene = (snapshot: ArtworkSnapshot, nodeIds: readonly string[] = []) => {
@@ -90,9 +95,7 @@ export const colorArtworkScene = (snapshot: ArtworkSnapshot, nodeIds: readonly s
     add(monster(snapshot.opponent, pose(scene.opponentPose, scene.opponentInjuredAlt)), left + 16 + BATTLE_GAP_COLUMNS)
     if (scene.shooter && scene.lastResult !== "miss") {
       const id = identity(scene.shooter === "player" ? snapshot.player : snapshot.opponent)
-      const upstream = id && sourceIds.get(id)?.sprite
-      const index = upstream ? attacks[upstream] : undefined
-      const sourceShot = index === undefined ? undefined : extraFrame(`attack-${index}`)
+      const sourceShot = assignedShot(id)
       const shot = sourceShot ?? genericShot
       const travel = BATTLE_GAP_COLUMNS - shot.width
       const progress = Math.min(1, Math.max(0, scene.progress))

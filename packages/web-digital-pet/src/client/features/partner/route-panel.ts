@@ -1,11 +1,14 @@
 import { protectedFromLoss, type TripEffects } from "@jcendal/digital-pet-core/domain/adventure-rewards.ts"
 import { fullShelter } from "@jcendal/digital-pet-core/domain/adventure-route.ts"
 import type { TeamSlot } from "@jcendal/digital-pet-core/domain/partner-team.ts"
+import type { AdventureArea } from "../../../domain/adventure/area.ts"
 import { type choices, reserveUnavailable, type StopReceipt } from "../../../domain/adventure/journey.ts"
 import type { JourneyOwner } from "../../../domain/pet/experience-upgrade.ts"
 import { IntlModule } from "../../../shared/i18n.ts"
+import { markAttribute } from "./area-view.ts"
+import { action, element, label, nameOf, portrait } from "./route-elements.ts"
 import { heart } from "./route-lives.ts"
-import { action, element, label, nameOf, portrait, signed, stopName } from "./route-map.ts"
+import { signed, stopName } from "./route-map.ts"
 
 type Choice = ReturnType<typeof choices>[number]
 export const choiceButton = (
@@ -13,12 +16,14 @@ export const choiceButton = (
   i: number,
   run: () => void,
   effects: TripEffects,
+  area?: AdventureArea,
 ) => {
   const button = action("choose-" + i, "", run)
   button.classList.add("route-choice")
   const name = stopName(option)
   const title = element("span", name, "route-name")
   if (name.length > 12) title.classList.add("route-long")
+  const attribute = area && option.kind === "fight" ? markAttribute(title, option.nodeId) : undefined
   button.append(title)
   if (odds && price) {
     const percent = Math.round(odds.win * 100)
@@ -45,7 +50,7 @@ export const choiceButton = (
     button.setAttribute(
       "aria-label",
       [
-        stopName(option),
+        attribute ? name + " · " + attribute : name,
         label("probability") + (automatic ? " (" + label("auto") + ")" : "") + " " + percent + "%",
         label("won") + " " + signed(price.win),
         label("lost") + " " + loss + (lifeCost && price.loss ? " " + signed(-price.loss) : ""),

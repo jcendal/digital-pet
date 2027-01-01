@@ -1,6 +1,14 @@
-import { accuracy, GUARD_RATE, GUARDS, HEAVY_RATE } from "./adventure-duel.ts"
+import {
+  accuracy,
+  type DuelBonus,
+  type DuelTraining,
+  duelChances,
+  GUARD_RATE,
+  GUARDS,
+  HEAVY_RATE,
+} from "./adventure-duel.ts"
 import { AUTO_TACTICS, orderRates, type Tactics } from "./adventure-tactics.ts"
-import { COMBAT_POLICY, type CombatStats, hitProbability } from "./combat.ts"
+import { COMBAT_POLICY, type CombatStats } from "./combat.ts"
 import type { CombatOdds } from "./combat-odds.ts"
 
 // The graph is acyclic. Guard counts and attempts imply the round. Only a
@@ -53,12 +61,13 @@ const rates = (
   base: number,
   counter: number,
   lastHeavy: boolean,
+  training?: DuelTraining,
 ) => {
   const { guard, heavy } = profile
-    ? orderRates(profile, self, rival, base, counter, lastHeavy)
+    ? orderRates(profile, self, rival, accuracy(base, 0, false, training), counter, lastHeavy)
     : { guard: self.guards ? GUARD_RATE : 0, heavy: rival.guards ? HEAVY_RATE : 0 }
-  const normal = accuracy(base, self.aim, false)
-  const power = accuracy(base, self.aim, true)
+  const normal = accuracy(base, self.aim, false, training)
+  const power = accuracy(base, self.aim, true, training)
   const weight = heavy / (1 - guard)
   const piercing = profile ? 1 : power
   return {
@@ -69,12 +78,18 @@ const rates = (
 }
 
 const cache = new Map<string, CombatOdds>()
-export const duelOdds = (player: CombatStats, opponent: CombatStats, tactics?: Tactics): CombatOdds => {
-  const attack = hitProbability(player, opponent),
-    counter = hitProbability(opponent, player)
+export const duelOdds = (
+  player: CombatStats,
+  opponent: CombatStats,
+  tactics?: Tactics,
+  bonus?: DuelBonus,
+): CombatOdds => {
+  const { player: attack, opponent: counter } = duelChances(player, opponent, bonus)
   const key = [
-    player.strength - opponent.evasion,
-    opponent.strength - player.evasion,
+    attack,
+    counter,
+    bonus?.training?.strength,
+    bonus?.training?.precision,
     tactics?.skill,
     tactics?.style,
   ].join("/")
@@ -92,8 +107,15 @@ export const duelOdds = (player: CombatStats, opponent: CombatStats, tactics?: T
     const state = graph[i]
     if (!state) continue
     const { a: playerTrack, b: opponentTrack, lastHeavy, branches } = state
-    const left = rates(tactics && AUTO_TACTICS, playerTrack, opponentTrack, attack, counter, false)
-    const right = rates(tactics, opponentTrack, playerTrack, counter, attack, lastHeavy)
+    const left = rates(tactics && AUTO_TACTICS, playerTrack, opponentTrack, attack, counter, false, bonus?.training)
+    const right = rates(
+      tactics,
+      opponentTrack,
+      playerTrack,
+      counter,
+      accuracy(attack, 0, false, bonus?.training),
+      lastHeavy,
+    )
     for (const branch of branches) {
       const probability = left.mass[branch.left] * right.mass[branch.right]
       if (!probability) continue

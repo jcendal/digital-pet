@@ -1,6 +1,7 @@
 import type { BossVictory } from "@jcendal/digital-pet-core/domain/boss-victory.ts"
 import { IntlModule as CoreIntlModule } from "@jcendal/digital-pet-core/i18n"
 import { getField, getRegionLocations, getRegionProgress } from "@jcendal/digital-pet-fields/application/world.ts"
+import type { WorldEdition } from "@jcendal/digital-pet-fields/data/bosses.ts"
 import { REGIONS_BY_DIFFICULTY } from "@jcendal/digital-pet-fields/data/regions.ts"
 import type { Region, WorldVisit } from "@jcendal/digital-pet-fields/domain/world.ts"
 import { IntlModule } from "../../i18n.ts"
@@ -27,9 +28,10 @@ export const renderWorldOverview = (
   visit: WorldVisit,
   sceneUrl = defaultSceneUrl,
   bossVictories: readonly BossVictory[] = [],
+  edition: WorldEdition = "classic",
 ): string => `
 <div class="world-grid">${REGIONS_BY_DIFFICULTY.map((region) => {
-  const progress = getRegionProgress(region.id, registered)
+  const progress = getRegionProgress(region.id, registered, edition)
   const cleared = bossVictories.some((victory) => victory.regionId === region.id)
   return `<button class="region-card" type="button" data-region="${escapeHtml(region.id)}" ${visit.regionId === region.id ? 'aria-current="location"' : ""} aria-label="${escapeHtml(IntlModule.translate("world.explore", { name: region.name }))}" aria-describedby="level-${escapeHtml(region.id)}">
     <span class="region-card-thumbnail"><img src="${escapeHtml(sceneUrl(region.defaultLocationId))}" alt="" width="58" height="58"></span>

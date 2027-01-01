@@ -4,8 +4,16 @@ import { type BattleOutcome, type BattleSide, COMBAT_POLICY, type CombatStats, h
 export type Order = "attack" | "guard" | "heavy"
 export type Pair<T> = Readonly<Record<BattleSide, T>>
 export type Fighter = Readonly<{ hits: number; guards: number; aim: number }>
+export type DuelTraining = Readonly<{ version: 1; strength: number; evasion: number; precision: number }>
+export type DuelBonus = Pair<number> & { training?: DuelTraining }
+export const validDuelTraining = (t: DuelTraining) =>
+  !!t &&
+  t.version === 1 &&
+  Object.keys(t).length === 4 &&
+  [t.strength, t.evasion, t.precision].every((n) => Number.isInteger(n) && n >= 0 && n <= 4)
 export type Duel = Readonly<
   {
+    training?: DuelTraining
     seed: number
     first: BattleSide
     chance: Pair<number>
@@ -17,14 +25,18 @@ export type Duel = Readonly<
 >
 export type Strike = Readonly<{ shooter: BattleSide; result: "blocked" | "hit" | "miss" | "break" }>
 export type Exchange = Readonly<{ orders: Pair<Order>; strikes: readonly Strike[]; next: Duel }>
+export const AIM_POINTS = 8
 export const GUARDS = 2
 export const GUARD_RATE = 0.25
 export const HEAVY_RATE = 0.19
 export const other = (side: BattleSide): BattleSide => (side === "player" ? "opponent" : "player")
 
-export const accuracy = (base: number, aim: number, heavy: boolean) => {
-  const normal = Math.min(COMBAT_POLICY.maximum, base + aim * 0.08)
-  return heavy ? Math.max(COMBAT_POLICY.minimum, normal * 0.8) : normal
+export const accuracy = (base: number, aim: number, heavy: boolean, training?: DuelTraining) => {
+  const normal = Math.min(COMBAT_POLICY.maximum, base + aim * (AIM_POINTS / 100))
+  const value = heavy ? Math.max(COMBAT_POLICY.minimum, normal * 0.8) : normal
+  return training
+    ? Math.min(COMBAT_POLICY.maximum, value + (heavy ? training.strength : training.precision) / 100)
+    : value
 }
 
 // A separate address for initiative and each order/shot prevents a skipped roll
@@ -35,16 +47,35 @@ const draw = (seed: number, index: number) => {
   x = Math.imul(x ^ (x >>> 13), 0xc2b2ae35)
   return ((x ^ (x >>> 16)) >>> 0) / 4294967296
 }
-export const startDuel = (player: CombatStats, opponent: CombatStats, seed: number, tactics?: Tactics): Duel => {
+export const duelChances = (player: CombatStats, opponent: CombatStats, bonus?: DuelBonus): Pair<number> => ({
+  player: Math.min(COMBAT_POLICY.maximum, hitProbability(player, opponent) + (bonus?.player ?? 0) / 100),
+  opponent: Math.min(
+    COMBAT_POLICY.maximum,
+    hitProbability(
+      opponent,
+      bonus?.training ? { ...player, evasion: Math.min(100, player.evasion + bonus.training.evasion) } : player,
+    ) +
+      (bonus?.opponent ?? 0) / 100,
+  ),
+})
+
+export const startDuel = (
+  player: CombatStats,
+  opponent: CombatStats,
+  seed: number,
+  tactics?: Tactics,
+  bonus?: DuelBonus,
+): Duel => {
   if (!Number.isInteger(seed) || seed < 0 || seed > 0xffffffff) throw new Error("Invalid encounter seed")
   const fresh = () => ({ hits: 0, guards: GUARDS, aim: 0 })
   return {
     ...(tactics ? { policy: 2 as const, tactics } : { policy: 1 as const }),
+    ...(bonus?.training ? { training: bonus.training } : {}),
     seed,
     first: draw(seed, 0) < 0.5 ? "player" : "opponent",
     round: 1,
     attempts: 0,
-    chance: { player: hitProbability(player, opponent), opponent: hitProbability(opponent, player) },
+    chance: duelChances(player, opponent, bonus),
     fighters: { player: fresh(), opponent: fresh() },
   }
 }
@@ -58,8 +89,8 @@ export const autoOrder = (duel: Duel, side: BattleSide): Order => {
       side === "player" ? AUTO_TACTICS : duel.tactics,
       duel.fighters[side],
       duel.fighters[rival],
-      duel.chance[side],
-      duel.chance[rival],
+      accuracy(duel.chance[side], 0, false, side === "player" ? duel.training : undefined),
+      accuracy(duel.chance[rival], 0, false, rival === "player" ? duel.training : undefined),
       duel.lastHeavy === true,
     )
     return roll < rates.guard ? "guard" : roll < rates.guard + rates.heavy ? "heavy" : "attack"
@@ -90,7 +121,12 @@ export const resolveRound = (duel: Duel, orders: Pair<Order>): Exchange | null =
     if (order === "guard") continue
     const attacker = fighters[shooter]
     const guarded = orders[other(shooter)] === "guard"
-    const p = accuracy(duel.chance[shooter], attacker.aim, order === "heavy")
+    const p = accuracy(
+      duel.chance[shooter],
+      attacker.aim,
+      order === "heavy",
+      shooter === "player" ? duel.training : undefined,
+    )
     attacker.aim = 0
     attempts++
     const roll = draw(duel.seed, duel.round * 4 + 2 + Number(shooter === "opponent"))

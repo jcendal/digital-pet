@@ -2,14 +2,14 @@ import type { BossVictory } from "@jcendal/digital-pet-core/domain/boss-victory.
 import type { DigimonNode } from "@jcendal/digital-pet-core/domain/digimon-node.ts"
 import { hasNormalBranch } from "@jcendal/digital-pet-core/domain/experience.ts"
 import { fusionFor, fusionOnly } from "@jcendal/digital-pet-core/domain/fusion.ts"
-import { defeatedBossSlot, REGION_BOSS_SLOTS } from "@jcendal/digital-pet-fields/data/bosses.ts"
-import { breedingRoutes, revisedGoals } from "./evolution-policy.ts"
+import { defeatedBossSlot, WEB_BOSS_SLOTS } from "@jcendal/digital-pet-fields/data/bosses.ts"
+import { revisedGoals, routesForVersion } from "./evolution-policy.ts"
 import type { RegionOrigin } from "./regional-badges.ts"
 import { regionalObjective } from "./regional-objectives.ts"
 
-export const ROUTE_VERSION = 5
+export const ROUTE_VERSION = 6
 export type RouteProgress = Readonly<{
-  version: 1 | 2 | 3 | 4 | typeof ROUTE_VERSION
+  version: 1 | 2 | 3 | 4 | 5 | typeof ROUTE_VERSION
   fusion?: true
   care: number
   wins: readonly string[]
@@ -46,8 +46,8 @@ export const retiredSoloStep = (from: string, to: string, version: RouteProgress
 }
 
 export const webHasBranch = (node: DigimonNode, progress?: RouteProgress) =>
-  (progress?.version ?? 0) >= 3 && node.stage !== 0
-    ? Boolean(breedingRoutes[node.id]?.length)
+  progress && progress.version >= 3 && node.stage !== 0
+    ? routesForVersion(node.id, progress.version).length > 0
     : hasNormalBranch(soloForm(node))
 
 // Previously terminal forms have no next transition at which to adopt the new tree.
@@ -183,7 +183,7 @@ export const regionalBranches = [
 ] as const
 
 export const pyramidStar = (stars: readonly BossVictory[]) =>
-  [0, 1].some((slot) => defeatedBossSlot(PYRAMID, slot, stars))
+  [0, 1].some((slot) => defeatedBossSlot(PYRAMID, slot, stars, "web"))
 export const evolutionRoutes = (
   node: DigimonNode,
   progress: RouteProgress = freshRoutes(),
@@ -193,7 +193,7 @@ export const evolutionRoutes = (
 ): EvolutionRoute[] => {
   const choices = new Map<string, Goal>()
   if (progress.version >= 3 && node.stage !== 0) {
-    for (const [id, goal] of breedingRoutes[node.id] ?? []) choices.set(id, goal)
+    for (const [id, goal] of routesForVersion(node.id, progress.version)) choices.set(id, goal)
   } else {
     const targets =
       node.evolutionRoutes
@@ -234,13 +234,13 @@ export const evolutionRoutes = (
           })
         } else {
           goal = "hunt"
-          const boss = REGION_BOSS_SLOTS[region][slot]
+          const boss = WEB_BOSS_SLOTS[region][slot]
           if (!boss) throw new Error("Missing regional boss")
           conditions.push({
             kind: "hunt",
             region,
             boss: boss.nodeId,
-            count: Number(defeatedBossSlot(region, slot, stars)),
+            count: Number(defeatedBossSlot(region, slot, stars, "web")),
             required: 1,
           })
         }
@@ -283,20 +283,20 @@ export const routeTargets = (
     .filter((r) => r.ready && !progress.fusion && (!progress.target || r.id === progress.target))
     .map((r) => r.id)
 export const recordVictory = (progress: RouteProgress, region: string, final: boolean): RouteProgress => {
-  if (!Object.hasOwn(REGION_BOSS_SLOTS, region)) throw new Error("Unknown region")
+  if (!Object.hasOwn(WEB_BOSS_SLOTS, region)) throw new Error("Unknown region")
   const add = (ids: readonly string[]) => (ids.includes(region) ? ids : [...ids, region])
   return { ...progress, wins: add(progress.wins), finales: final ? add(progress.finales) : progress.finales }
 }
 // V1 finales are a subset of wins. A chest can clear a region on a newly evolved form with no wins.
 export const recordChest = (progress: RouteProgress, region: string): RouteProgress => {
-  if (!Object.hasOwn(REGION_BOSS_SLOTS, region)) throw new Error("Unknown region")
+  if (!Object.hasOwn(WEB_BOSS_SLOTS, region)) throw new Error("Unknown region")
   if (progress.finales.includes(region)) return progress
   return { ...progress, version: progress.version === 1 ? 2 : progress.version, finales: [...progress.finales, region] }
 }
 const validRegions = (value: unknown): value is string[] =>
   Array.isArray(value) &&
-  value.length <= Object.keys(REGION_BOSS_SLOTS).length &&
-  value.every((id) => typeof id === "string" && Object.hasOwn(REGION_BOSS_SLOTS, id)) &&
+  value.length <= Object.keys(WEB_BOSS_SLOTS).length &&
+  value.every((id) => typeof id === "string" && Object.hasOwn(WEB_BOSS_SLOTS, id)) &&
   new Set(value).size === value.length
 export const validRoutes = (
   value: unknown,
@@ -307,7 +307,12 @@ export const validRoutes = (
   if (!value || typeof value !== "object") return false
   const p = value as RouteProgress
   return (
-    (p.version === 1 || p.version === 2 || p.version === 3 || p.version === 4 || p.version === ROUTE_VERSION) &&
+    (p.version === 1 ||
+      p.version === 2 ||
+      p.version === 3 ||
+      p.version === 4 ||
+      p.version === 5 ||
+      p.version === ROUTE_VERSION) &&
     (!("fusion" in p) || (p.fusion === true && !("target" in p) && Boolean(fusionFor(node.id)))) &&
     Object.keys(p).every((k) => ["version", "target", "fusion", "care", "wins", "finales"].includes(k)) &&
     Number.isInteger(p.care) &&

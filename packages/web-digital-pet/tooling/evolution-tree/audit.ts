@@ -3,7 +3,7 @@
 import { DIGIMON_CATALOG } from "@jcendal/digital-pet-core/data/catalog.ts"
 import { availableEvolutionTargets } from "@jcendal/digital-pet-core/domain/evolution-options.ts"
 import { getRegionBosses } from "@jcendal/digital-pet-fields/application/world.ts"
-import { REGION_BOSS_IDS } from "@jcendal/digital-pet-fields/data/bosses.ts"
+import { WEB_BOSS_IDS } from "@jcendal/digital-pet-fields/data/bosses.ts"
 import { REGIONAL_EGG_DISCOVERIES } from "@jcendal/digital-pet-fields/data/egg-discoveries.ts"
 import { chestCandidates } from "../../src/domain/adventure/chest.ts"
 import { BOSS_CHANCE, journeyOdds } from "../../src/domain/adventure/preview.ts"
@@ -92,7 +92,7 @@ function forms() {
       routes.filter((r) => r.goal === "natural").length,
       regionsFor(key).join("|"),
       pools
-        .filter((p) => REGION_BOSS_IDS[p.regionId]?.includes(key))
+        .filter((p) => WEB_BOSS_IDS[p.regionId]?.includes(key))
         .map((p) => p.regionId)
         .join("|"),
       pools
@@ -199,7 +199,7 @@ function finales() {
       const gate = route.conditions.find((c) => c.kind === "finales")
       if (!gate) continue
       const chances = REGIONAL_EGG_DISCOVERIES.map(({ regionId, familyId }) => {
-        const bosses = getRegionBosses(regionId, DIGIMON_CATALOG)
+        const bosses = getRegionBosses(regionId, DIGIMON_CATALOG, "web")
         const win = bosses.reduce((sum, boss) => sum + odds(node, boss).win, 0) / bosses.length
         return { familyId, win: 1 - BOSS_CHANCE + BOSS_CHANCE * win }
       })

@@ -181,18 +181,6 @@
     color: var(--ink);
     font-weight: inherit;
   }
-  & #adventure-toggle[data-cooldown="true"][data-wait] {
-    width: auto;
-    padding-inline: 8px;
-    opacity: 1;
-    white-space: nowrap;
-    & span {
-      display: none;
-    }
-    &::before {
-      content: attr(data-wait);
-    }
-  }
   &[data-companion="egg"] {
     & #gauge {
       display: none;

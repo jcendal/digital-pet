@@ -1,23 +1,29 @@
 import { runAdventureBattleSession } from "@jcendal/digital-pet-animation/sessions/adventure-battle-session.ts"
 import { DIGIMON_CATALOG } from "@jcendal/digital-pet-core/data/catalog.ts"
 import { MONSTER_FRAME_CATALOG } from "@jcendal/digital-pet-core/data/monster-frame-catalog.ts"
+import { type AdventureArea, drawAreas } from "../../../domain/adventure/area.ts"
 import { completedStops, type Journey, type JourneyCommand } from "../../../domain/adventure/journey.ts"
 import { drawTrip, type TripPreview } from "../../../domain/adventure/preview.ts"
+import { trainingBonus } from "../../../domain/adventure/training.ts"
 import type { JourneySave } from "../../../domain/pet/experience-upgrade.ts"
 import { teamView } from "../../../domain/pet/web-team.ts"
 import { IntlModule } from "../../../shared/i18n.ts"
 import { currentJourney, requestJourney } from "../../persistence/journey-store.ts"
 import { readOnlineContext } from "../../persistence/online-store.ts"
+import { areaPicker } from "./area-view.ts"
 import { playDuel } from "./duel-controller.ts"
 import { evolutionChoice, renderChoice } from "./evolution-choice.ts"
 import { beginPresentation, endPresentation, presentationCurrent, presentationVersion } from "./presentation.ts"
-import { action, element, label, nameOf, positionRoute, routeMap, signed, stopName } from "./route-map.ts"
+import { action, element, label, nameOf } from "./route-elements.ts"
+import { positionRoute, routeMap, signed, stopName } from "./route-map.ts"
 import { choiceButton, receipt, showRecruit } from "./route-panel.ts"
 import { type Deliver, playReveal, showFighter } from "./web-scenes.ts"
 
 type Host = { width: number; active: () => boolean; deliver: Deliver; changed: () => void }
 // Going back to the partner and reopening the map must not reshuffle it.
-let draft: { key: string; preview: TripPreview } | undefined
+let draft:
+  | { key: string; preview: TripPreview; areas: readonly [AdventureArea, AdventureArea]; area: AdventureArea }
+  | undefined
 let panel: HTMLElement | undefined
 let releaseMap: (() => void) | undefined
 let playing = false
@@ -247,8 +253,14 @@ export const openRoute = async (host: Host, resume?: string | true) => {
     }
     const root = show(state)
     root.dataset.phase = phase.kind
+    const previewBonus = trainingBonus(state.owner.training, Date.now())
     const send = (command: JourneyCommand) =>
       run(async () => {
+        if (
+          command.kind === "choose" &&
+          JSON.stringify(previewBonus) !== JSON.stringify(trainingBonus(state.owner.training, Date.now()))
+        )
+          return render()
         await move(trip, command)
         if (command.kind === "pause") {
           closeRoute()
@@ -286,6 +298,7 @@ export const openRoute = async (host: Host, resume?: string | true) => {
           i,
           () => send({ kind: "choose", option: i, price: choice.price }),
           trip.effects,
+          trip.area,
         )
         if (choice.destination) {
           const target = stopName(choice.destination)
@@ -386,9 +399,11 @@ export const openRoute = async (host: Host, resume?: string | true) => {
   if (draft?.key !== key) {
     const preview = drawTrip(owner, owner.worldVisit, owner.bossVictories, Math.random, owner.reserve?.partner)
     if (preview.kind !== "ready") return error()
-    draft = { key, preview }
+    const areas = drawAreas(Math.random)
+    draft = { key, preview, areas, area: areas[0] }
   }
-  const preview = { ...draft.preview, visit: owner.worldVisit, revision: owner.revision }
+  const departure = draft
+  const preview = { ...departure.preview, area: departure.area, visit: owner.worldVisit, revision: owner.revision }
   const root = show(save)
   root.dataset.phase = "departure"
   routeMap(root, owner, preview)
@@ -401,7 +416,8 @@ export const openRoute = async (host: Host, resume?: string | true) => {
       label("start"),
       () =>
         run(async () => {
-          if (!(await requestJourney({ ...scope, kind: "start", preview }))) throw new Error("Stale preview")
+          if (!(await requestJourney({ ...scope, kind: "start", preview: { ...preview, area: departure.area } })))
+            throw new Error("Stale preview")
           draft = undefined
           host.changed()
           await render()
@@ -409,6 +425,6 @@ export const openRoute = async (host: Host, resume?: string | true) => {
       true,
     ),
   )
-  root.append(note, buttons)
+  root.append(areaPicker(owner.currentNodeId, departure), note, buttons)
   releaseMap = positionRoute(root)
 }

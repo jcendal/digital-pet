@@ -44,6 +44,34 @@ const playUntilReward = async (page: Page, gauge: number) => {
     .toBe(gauge)
 }
 
+test("daily training resumes after reload and a forfeited session cannot be repeated", async ({ page }) => {
+  await openAdventure(page)
+  const pet = page.frameLocator('iframe[data-page="sidebar"]')
+  const gym = pet.locator("#training-toggle")
+  const strength = pet.locator('[data-drill="strength"]')
+  const actions = pet.locator(".gym-actions button")
+  await gym.click()
+  await strength.click()
+  await actions.last().click()
+  await expect(pet.locator(".gym-assist")).toHaveCount(0)
+  await expect(pet.locator(".gym-meter")).toBeVisible()
+  await page.reload()
+  await gym.click()
+  await expect(strength).toContainText("Resume")
+  await strength.click()
+  await actions.last().click()
+  await expect(pet.locator(".gym-assist")).toHaveCount(0)
+  await actions.first().click()
+  await actions.first().click()
+  await actions.last().click()
+  await expect(pet.locator(".gym-receipt")).toContainText("+0")
+  await actions.click()
+  await expect(strength).toHaveClass(/done/)
+  await strength.click()
+  await expect(actions).toHaveCount(1)
+  await expect(pet.locator(".gym-receipt")).toContainText("+0")
+})
+
 test("a legacy adventure walks quickly, finds move past, collection earns once, and reload resumes paused", async ({
   page,
   context,
