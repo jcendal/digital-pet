@@ -1,0 +1,271 @@
+.pixel-icon.precision-icon {
+  --pixel-a: var(--pixel-k);
+  --pixel-b: var(--pixel-w);
+}
+[data-theme="color"] .pixel-icon.precision-icon {
+  --pixel-a: #e54845;
+  --pixel-b: #ffce35;
+}
+.route-panel .attribute-icon,
+.duel-lineup strong .attribute-icon {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  vertical-align: middle;
+  margin-inline-end: 5px;
+}
+.dueling .duel-lineup strong .attribute-icon {
+  width: 16px;
+  height: 16px;
+}
+.dueling .duel-lineup > div:last-of-type strong .attribute-icon {
+  margin: 0 0 0 5px;
+}
+.area-tag,
+.area-heading,
+.area-intro,
+.duel-bonus,
+.route-panel .area-options button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.area-intro {
+  justify-content: space-between;
+}
+.area-tag .attribute-icon,
+.route-panel .area-options .attribute-icon {
+  margin: 0;
+}
+.route-panel[data-phase="departure"] :is(.area-picker, .route-buttons) {
+  font-size: var(--ui-type-control);
+}
+.route-panel[data-phase="departure"] .route-note {
+  display: grid;
+  place-items: center;
+  font-size: var(--ui-type-label);
+  color: var(--muted);
+  min-height: 19px;
+}
+.route-panel .area-picker .area-intro button {
+  min-height: 27px;
+  padding: 0;
+  border: 0;
+  color: var(--display-blue, var(--ink));
+  background: transparent;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-size: var(--ui-type-label);
+}
+.route-panel .area-picker .area-intro button:hover {
+  text-decoration-thickness: 2px;
+}
+.area-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: 3px;
+}
+.route-panel .area-picker .area-options button {
+  text-align: left;
+  white-space: nowrap;
+  gap: 4px;
+  padding: 6px 9px;
+  min-height: var(--ui-control-height);
+  line-height: 1.26;
+  background: var(--lcd);
+  color: var(--ink);
+}
+[data-theme="color"] .route-panel .area-options button[aria-pressed="false"] {
+  background: #f7fbff;
+}
+.route-panel .area-options .area-tag {
+  margin-inline-start: auto;
+  gap: 4px;
+}
+.duel-location .attribute-icon,
+.area-heading svg {
+  width: 16px;
+  height: 16px;
+}
+.area-picker .area-options .attribute-icon {
+  width: 18px;
+  height: 18px;
+}
+.route-panel .area-options button .area-tag,
+.duel-location .area-tag,
+.duel-bonus {
+  color: var(--display-blue, var(--ink));
+}
+.area-options .precision-icon {
+  width: 14px;
+  height: 14px;
+}
+.route-panel .area-picker .area-options button:hover {
+  border-color: var(--ink);
+}
+.route-panel .area-picker .area-options [aria-pressed="true"],
+.area-total {
+  background: color-mix(in srgb, var(--lcd) 88%, var(--ink));
+  border-color: var(--display-blue, var(--ink));
+  box-shadow: inset 0 -3px var(--signal, var(--ink));
+}
+[data-theme="color"] .route-panel .area-options button[aria-pressed="true"],
+[data-theme="color"] .area-total {
+  background: #dcecf9;
+}
+.duel-location .area-tag,
+.area-profile .area-tag {
+  font-size: var(--ui-type-meta);
+}
+.dueling .duel-location:has(.area-tag) #world-location {
+  display: none;
+}
+.dueling .duel-location:has(.area-tag) {
+  padding: 3px 0;
+}
+.duel-lineup {
+  position: relative;
+}
+.duel-lineup button[data-route-action="bonuses"] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  padding: 0;
+}
+.duel-lineup button[data-route-action="bonuses"]:disabled {
+  cursor: default;
+}
+.duel-bonus {
+  margin-inline: 3px;
+  gap: 4px;
+  white-space: nowrap;
+}
+.partner-device .area-dialog {
+  margin: auto;
+  padding: 12px;
+  width: min(calc(100% - 32px), 320px);
+  max-height: calc(100% - 20px);
+  overflow: auto;
+  border: 2px solid var(--ink);
+  box-shadow: 0 4px var(--ink);
+  background: var(--lcd);
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--ui-type-control);
+  line-height: 1.4;
+  text-align: left;
+}
+.area-dialog::backdrop {
+  background: rgb(10 25 38 / 55%);
+}
+.area-heading,
+.area-dialog p {
+  margin: 0 0 9px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--muted);
+}
+.area-heading {
+  font-size: var(--ui-type-name);
+}
+.area-dialog .area-intro {
+  margin-bottom: 9px;
+}
+.area-dialog p {
+  font-size: var(--ui-type-meta);
+}
+.area-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.16fr) minmax(0, 1fr);
+  text-align: center;
+  justify-items: center;
+  align-items: center;
+  margin-block: 9px;
+  overflow-wrap: anywhere;
+}
+.area-grid.area-cycle {
+  grid-template-columns: minmax(0, 1fr) 44px minmax(0, 1fr);
+  row-gap: 10px;
+}
+.area-grid .area-tag .attribute-icon,
+.area-intro .attribute-icon {
+  width: 16px;
+  height: 16px;
+}
+.area-arrow {
+  font: bold 16px monospace;
+  color: var(--display-blue, var(--ink));
+}
+.area-profiles {
+  border-bottom: 2px dotted var(--lcd-edge);
+  padding-bottom: 10px;
+}
+.area-profile {
+  min-width: 0;
+  max-width: 100%;
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  overflow-wrap: anywhere;
+}
+.dueling .duel-lineup .area-profile > svg {
+  width: 36px;
+  height: 36px;
+  shape-rendering: crispEdges;
+}
+.area-profile:first-child > svg {
+  transform: scaleX(-1);
+}
+.area-profile .area-tag .attribute-icon {
+  width: 12px;
+  height: 12px;
+}
+.area-grid.area-total {
+  border-block: 1px solid var(--lcd-edge);
+  box-shadow: none;
+  padding: 8px 0;
+  font-size: var(--ui-type-name);
+  color: var(--display-blue, var(--ink));
+}
+.area-tip {
+  text-align: center;
+  color: var(--muted);
+  font-size: var(--ui-type-label);
+}
+.partner-device .area-dialog button {
+  width: 100%;
+  font: inherit;
+  background: var(--lcd);
+  border: 2px solid var(--muted);
+  color: var(--ink);
+  cursor: pointer;
+  margin-top: 10px;
+  min-height: 44px;
+}
+@media (max-width: 355px) {
+  .route-panel .area-picker .area-options button {
+    padding-inline: 5px;
+    gap: 3px;
+    font-size: var(--ui-type-label);
+  }
+  .area-dialog .area-grid {
+    font-size: var(--ui-type-label);
+  }
+}
+@media (max-width: 310px) {
+  .duel-lineup .duel-points {
+    gap: 2px;
+  }
+  .duel-points i {
+    width: 10px;
+    height: 10px;
+  }
+  .dueling .duel-lineup .duel-points svg {
+    width: 13px;
+    height: 13px;
+  }
+}

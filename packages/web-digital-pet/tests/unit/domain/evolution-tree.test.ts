@@ -44,7 +44,8 @@ it("adds a unique regional hatch lineage without giving away another egg’s spe
   }
   const lineages = EGG_FAMILIES.map(({ id }) => ({ id, old: reach(id, false), current: reach(id, true) }))
   const all = new Set(lineages.flatMap((l) => [...l.current]))
-  expect(all.size).toBe(492)
+  expect(all.has("7-027")).toBe(true)
+  expect(all.size).toBe(493)
   for (const recipe of FUSIONS) for (const id of recipe.parents) expect(all.has(id)).toBe(true)
   for (const recipe of FUSIONS) all.add(recipe.result)
   for (const id of all) {
@@ -52,7 +53,7 @@ it("adds a unique regional hatch lineage without giving away another egg’s spe
     if (!entry) throw new Error(id)
     for (const route of entry.routes) all.add(route.id)
   }
-  expect(all.size).toBe(504)
+  expect(all.size).toBe(505)
   for (const { origin, to } of regionalBranches) {
     expect(lineages.filter(({ current }) => current.has(to)).map(({ id }) => id)).toEqual([origin])
   }

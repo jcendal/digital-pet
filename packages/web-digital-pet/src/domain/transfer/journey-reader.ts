@@ -18,6 +18,7 @@ import type { BossVictory } from "@jcendal/digital-pet-core/domain/boss-victory.
 import { type ExperienceLedger, hasNormalBranch } from "@jcendal/digital-pet-core/domain/experience.ts"
 import { isWorldVisit } from "@jcendal/digital-pet-fields/application/world.ts"
 import { IntlModule } from "../../shared/i18n.ts"
+import { isArea } from "../adventure/area.ts"
 import { attemptId, type Journey } from "../adventure/journey.ts"
 import { interactive, isCombatVersion, journeyOdds, regionInput } from "../adventure/preview.ts"
 import {
@@ -106,13 +107,14 @@ const readTrip = (
     const routes = evolutionRoutes(node, previousRoutes(), stars, origin)
     // Keep older star checks intact. From v5 the same pair can also use regional wins.
     if (version >= 8) {
-      const progress: RouteProgress = { ...freshRoutes(), version: (partner.routes?.version ?? 0) >= 5 ? 5 : 4 }
+      const progress: RouteProgress =
+        partner.routes && partner.routes.version >= 5 ? partner.routes : { ...freshRoutes(), version: 4 }
       routes.push(...evolutionRoutes(node, progress, stars, origin))
     }
     return routes.some((r) => r.id === to && (r.goal !== "star" || (version >= 6 && pyramidStar(stars))))
   }
   const raw = record(value)
-  const { id, visit, slot, history } = raw
+  const { id, visit, slot, history, roster, area } = raw
   check(
     typeof id === "string" && /^[a-zA-Z0-9_-]{1,100}$/.test(id) && isWorldVisit(visit) && (slot === 0 || slot === 1),
   )
@@ -125,7 +127,10 @@ const readTrip = (
   const { draws, finale, layout } = record(raw.plan)
   check(Array.isArray(draws) && draws.length <= 32)
   let index = 0
-  const input = { ...regionInput(projected, visit.regionId, slot, combat), withLives }
+  // Rebuild every stop with the enemies available when the original map was rolled.
+  check(roster === undefined || (roster === "web" && combat === 3))
+  check(area === undefined || (roster === "web" && isArea(area)))
+  const input = { ...regionInput(projected, visit.regionId, slot, combat, roster ?? "classic"), withLives }
   const draw = () => integer(draws[index++], 5) / 6
   const legacy = layout === undefined
   check((legacy && combat !== 3) || (layout === "lanes" && withLives && (finale === "boss" || finale === "reward")))
@@ -222,7 +227,7 @@ const readTrip = (
     if (option.kind === "fight") {
       const { outcome } = item
       check(outcome === "draw" || outcome === "opponent" || outcome === "player")
-      const base = battlePrice(journeyOdds(combat)(current, form(option.nodeId)), option.role === "boss")
+      const base = battlePrice(journeyOdds(combat, area)(current, form(option.nodeId)), option.role === "boss")
       // Reprice from the committed balance. Never trust a cost or a reward from a file.
       const quote = quoteEncounter(
         base,
@@ -305,6 +310,8 @@ const readTrip = (
   const trip: Journey = {
     rules: 2,
     ...(Object.hasOwn(raw, "combat") ? { combat } : {}),
+    ...(roster ? { roster } : {}),
+    ...(area ? { area } : {}),
     id,
     partnerId: partner.partnerId,
     nodeId: current.id,

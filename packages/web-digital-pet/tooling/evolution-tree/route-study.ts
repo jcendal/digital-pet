@@ -99,8 +99,8 @@ for (const { key, node, routes } of evolutionGraph().nodes) {
       odds,
       withLives: true,
       difficulty: getRegion(regionId).difficulty,
-      bosses: getRegionBosses(regionId, DIGIMON_CATALOG),
-      residents: getRegionResidents(regionId, DIGIMON_CATALOG),
+      bosses: getRegionBosses(regionId, DIGIMON_CATALOG, "web"),
+      residents: getRegionResidents(regionId, DIGIMON_CATALOG, "web"),
     }
     const a = study({ ...input, slot: 0 })
     const b = study({ ...input, slot: 1 })

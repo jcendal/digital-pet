@@ -16,38 +16,46 @@ import {
   getRegionResidents,
   isWorldVisit,
 } from "@jcendal/digital-pet-fields/application/world.ts"
-import { defeatedBossSlot } from "@jcendal/digital-pet-fields/data/bosses.ts"
+import { defeatedBossSlot, type WorldEdition } from "@jcendal/digital-pet-fields/data/bosses.ts"
 import type { WorldVisit } from "@jcendal/digital-pet-fields/domain/world.ts"
 import { regionalObjective } from "../pet/regional-objectives.ts"
 import { formOf, type WebPartner } from "../pet/web-experience.ts"
+import { type AdventureArea, duelBonus } from "./area.ts"
 export type CombatVersion = 1 | 2 | 3
 export const isCombatVersion = (version: unknown): version is CombatVersion =>
   version === 1 || version === 2 || version === 3
 export const interactive = (version: unknown) => version === 2 || version === 3
-export const journeyOdds = (version: CombatVersion) => (player: DigimonNode, opponent: DigimonNode) => {
-  if (interactive(version))
-    return duelOdds(player.combatStats, opponent.combatStats, version === 3 ? tacticsFor(opponent) : undefined)
-  if (version === 1) return combatOdds(player.combatStats, opponent.combatStats)
-  throw new Error("Unsupported combat version")
-}
+export const journeyOdds =
+  (version: CombatVersion, area?: AdventureArea) => (player: DigimonNode, opponent: DigimonNode) => {
+    if (interactive(version))
+      return duelOdds(
+        player.combatStats,
+        opponent.combatStats,
+        version === 3 ? tacticsFor(opponent) : undefined,
+        duelBonus(player.id, opponent.id, area),
+      )
+    if (version === 1) return combatOdds(player.combatStats, opponent.combatStats)
+    throw new Error("Unsupported combat version")
+  }
 export const regionInput = (
   partner: WebPartner,
   regionId: string,
   slot: 0 | 1,
   version: CombatVersion = 3,
+  edition: WorldEdition = version === 3 ? "web" : "classic",
 ): RouteInput => ({
   withLives: interactive(version),
   odds: journeyOdds(version),
   partner: formOf(partner),
   slot,
   difficulty: getRegion(regionId).difficulty,
-  bosses: getRegionBosses(regionId, DIGIMON_CATALOG),
-  residents: getRegionResidents(regionId, DIGIMON_CATALOG),
+  bosses: getRegionBosses(regionId, DIGIMON_CATALOG, edition),
+  residents: getRegionResidents(regionId, DIGIMON_CATALOG, edition),
 })
 
 export const regionalSlots = (regionId: string, victories: readonly BossVictory[]) =>
   ([0, 1] as const)
-    .map((slot) => ({ slot, earned: defeatedBossSlot(regionId, slot, victories) }))
+    .map((slot) => ({ slot, earned: defeatedBossSlot(regionId, slot, victories, "web") }))
     .sort((a, b) => Number(a.earned) - Number(b.earned))
 
 const describeTrip = (
@@ -69,7 +77,7 @@ const describeTrip = (
     }
   return result
 }
-export type TripPreview = Extract<ReturnType<typeof describeTrip>, { kind: "ready" }>
+export type TripPreview = Extract<ReturnType<typeof describeTrip>, { kind: "ready" }> & { area?: AdventureArea }
 
 // Reproduce pre-lane journeys for compatibility fixtures.
 export const previewTrip = (

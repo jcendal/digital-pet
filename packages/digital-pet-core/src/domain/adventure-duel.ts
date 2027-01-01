@@ -17,13 +17,14 @@ export type Duel = Readonly<
 >
 export type Strike = Readonly<{ shooter: BattleSide; result: "blocked" | "hit" | "miss" | "break" }>
 export type Exchange = Readonly<{ orders: Pair<Order>; strikes: readonly Strike[]; next: Duel }>
+export const AIM_POINTS = 8
 export const GUARDS = 2
 export const GUARD_RATE = 0.25
 export const HEAVY_RATE = 0.19
 export const other = (side: BattleSide): BattleSide => (side === "player" ? "opponent" : "player")
 
 export const accuracy = (base: number, aim: number, heavy: boolean) => {
-  const normal = Math.min(COMBAT_POLICY.maximum, base + aim * 0.08)
+  const normal = Math.min(COMBAT_POLICY.maximum, base + aim * (AIM_POINTS / 100))
   return heavy ? Math.max(COMBAT_POLICY.minimum, normal * 0.8) : normal
 }
 
@@ -35,7 +36,18 @@ const draw = (seed: number, index: number) => {
   x = Math.imul(x ^ (x >>> 13), 0xc2b2ae35)
   return ((x ^ (x >>> 16)) >>> 0) / 4294967296
 }
-export const startDuel = (player: CombatStats, opponent: CombatStats, seed: number, tactics?: Tactics): Duel => {
+export const duelChances = (player: CombatStats, opponent: CombatStats, bonus?: Pair<number>): Pair<number> => ({
+  player: Math.min(COMBAT_POLICY.maximum, hitProbability(player, opponent) + (bonus?.player ?? 0) / 100),
+  opponent: Math.min(COMBAT_POLICY.maximum, hitProbability(opponent, player) + (bonus?.opponent ?? 0) / 100),
+})
+
+export const startDuel = (
+  player: CombatStats,
+  opponent: CombatStats,
+  seed: number,
+  tactics?: Tactics,
+  bonus?: Pair<number>,
+): Duel => {
   if (!Number.isInteger(seed) || seed < 0 || seed > 0xffffffff) throw new Error("Invalid encounter seed")
   const fresh = () => ({ hits: 0, guards: GUARDS, aim: 0 })
   return {
@@ -44,7 +56,7 @@ export const startDuel = (player: CombatStats, opponent: CombatStats, seed: numb
     first: draw(seed, 0) < 0.5 ? "player" : "opponent",
     round: 1,
     attempts: 0,
-    chance: { player: hitProbability(player, opponent), opponent: hitProbability(opponent, player) },
+    chance: duelChances(player, opponent, bonus),
     fighters: { player: fresh(), opponent: fresh() },
   }
 }

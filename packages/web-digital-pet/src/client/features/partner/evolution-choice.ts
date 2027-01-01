@@ -9,7 +9,7 @@ import { changeEvolutionRoute } from "../../persistence/progress-store.ts"
 import { badgeIcon, badgeName } from "../../presentation/regional-badge.ts"
 import { symbol } from "../../presentation/symbol.ts"
 import { trackedRoute } from "./companion.ts"
-import { action, element, portrait } from "./route-map.ts"
+import { action, element, portrait } from "./route-elements.ts"
 import "./evolution-choice.css"
 
 const t = (key: string) => IntlModule.translate("guide." + key)

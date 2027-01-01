@@ -1,8 +1,8 @@
-import type { REGION_BOSS_SLOTS } from "@jcendal/digital-pet-fields/data/bosses.ts"
+import type { WEB_BOSS_SLOTS } from "@jcendal/digital-pet-fields/data/bosses.ts"
 import type { RouteProgress } from "./evolution-routes.ts"
 import type { RegionOrigin } from "./regional-badges.ts"
 
-type RegionalObjective = { region: keyof typeof REGION_BOSS_SLOTS; slot?: 0 | 1 } | { badge: RegionOrigin }
+type RegionalObjective = { region: keyof typeof WEB_BOSS_SLOTS; slot?: 0 | 1 } | { badge: RegionOrigin }
 
 // Only replace requirements. Identity, ordering and alternatives come from the breeding policy.
 const regionalObjectives: Readonly<Record<string, RegionalObjective>> = {
@@ -86,6 +86,7 @@ const additionalObjectives: Readonly<Record<string, RegionalObjective>> = {
   "5-126/6-051": { region: "ancient-dino-region" }, // SkullGreymon → Gaioumon
   "5-128/6-118": { region: "ancient-dino-region" }, // Stiffilmon → Rasenmon: Fury Mode
   "5-137/6-126": { badge: "savannah" }, // WaruMonzaemon → SaberLeomon
+  "6-079/7-027": { badge: "mystery" }, // Lucemon: Satan Mode → Lucemon X (v6)
 }
 
 export const regionalObjective = (version: RouteProgress["version"], pair: string): RegionalObjective | undefined =>

@@ -2,7 +2,7 @@ import { expect, it } from "bun:test"
 import { DIGIMON_CATALOG } from "@jcendal/digital-pet-core/data/catalog.ts"
 import { availableEvolutionTargets } from "@jcendal/digital-pet-core/domain/evolution-options.ts"
 import { DEFAULT_WORLD_VISIT } from "@jcendal/digital-pet-fields/application/world.ts"
-import { REGION_BOSS_SLOTS } from "@jcendal/digital-pet-fields/data/bosses.ts"
+import { WEB_BOSS_SLOTS } from "@jcendal/digital-pet-fields/data/bosses.ts"
 import { beginJourney } from "../../../src/domain/adventure/journey.ts"
 import { drawTrip } from "../../../src/domain/adventure/preview.ts"
 import {
@@ -10,6 +10,7 @@ import {
   freshRoutes,
   PYRAMID,
   previousRoutes,
+  ROUTE_VERSION,
   regionalBranches,
   routeTargets,
   validRoutes,
@@ -48,9 +49,9 @@ const snapshot = (pet: WebPartner) =>
     },
   })
 it("draws every eligible immediate route exactly once, including regional and star routes", () => {
-  const regions = Object.keys(REGION_BOSS_SLOTS)
+  const regions = Object.keys(WEB_BOSS_SLOTS)
   const badges = new Set(regionalBranches.map((branch) => branch.origin))
-  const victories = Object.entries(REGION_BOSS_SLOTS).flatMap(([regionId, slots]) =>
+  const victories = Object.entries(WEB_BOSS_SLOTS).flatMap(([regionId, slots]) =>
     slots.map(({ nodeId }) => ({ regionId, nodeId, defeatedAt: new Date(now).toISOString() })),
   )
   const done = { ...freshRoutes(), care: 8, wins: regions, finales: regions }
@@ -77,7 +78,7 @@ it("draws every eligible immediate route exactly once, including regional and st
         expect(routeTargets(form, { ...freshRoutes(), target: route.id }, [], origin)).toEqual([])
     }
   }
-  expect([total, natural]).toEqual([1049, 458])
+  expect([total, natural]).toEqual([1050, 458])
 })
 
 it("uses the same draw for unmarked unlocked objectives and locks only a marked route", () => {
@@ -201,7 +202,7 @@ it("round-trips optional state, reads old saves, rejects invalid targets and pre
   expect(parsePortableSave(JSON.parse(JSON.stringify(save)))).toEqual(save)
   expect(() => parsePortableSave({ ...save, version: 5 })).toThrow()
   for (const bad of [
-    { version: 6 },
+    { version: ROUTE_VERSION + 1 },
     { target: "4-046" },
     { wins: ["invalid"] },
     { wins: ["digital-city", "digital-city"] },
@@ -298,7 +299,7 @@ it("lets old terminal forms opt in without losing mastery or saved objectives", 
   const pet = { ...old, xp: { ...old.xp, mastery: 4 }, routes: { ...old.routes, care: 7 } }
   expect(act(pet, { kind: "data", amount: 2 }).xp.mastery).toBe(5)
   const opted = act(pet, { kind: "follow", target: "7-003" })
-  expect(opted.routes).toMatchObject({ version: 5, target: "7-003", care: 7 })
+  expect(opted.routes).toMatchObject({ version: ROUTE_VERSION, target: "7-003", care: 7 })
   const file = snapshot(opted)
   expect(parsePortableSave(file)).toEqual(file)
   expect(act(opted, { kind: "data", amount: 2 }).xp).toMatchObject({ mastery: 4, gauge: 720, excess: 1 })
@@ -396,17 +397,30 @@ it("requires the named region and a different win, preserving v3 and checking th
   expect(routeTargets(node("3-026"), mark, stars, "dark")).toEqual([])
   expect(routeTargets(node("3-026"), mark, [], undefined, new Set(["dark"]))).toEqual(["4-035"])
   const goals = DIGIMON_CATALOG.nodes.flatMap((n) => evolutionRoutes(n).map((r) => r.goal))
-  expect(["regionalWin", "hunt", "badge"].map((g) => goals.filter((v) => v === g).length)).toEqual([42, 8, 27])
+  expect(["regionalWin", "hunt", "badge"].map((g) => goals.filter((v) => v === g).length)).toEqual([42, 8, 28])
 })
 
-it("keeps all v4 choices in order and distributes three optional badge routes per origin", () => {
+it("names Armagemon for Beelzebumon X and credits previous Wasteland victories in the same slot", () => {
+  const form = node("6-025")
+  const hunt = { ...freshRoutes(), target: "7-004", wins: ["wasteland"] }
+  const route = evolutionRoutes(form, hunt).find((r) => r.id === hunt.target)
+  expect(route?.conditions.find((c) => c.kind === "hunt")?.boss).toBe("7-002")
+  const targets = (nodeId: string) => {
+    const win = { regionId: "wasteland", nodeId, defeatedAt: new Date(now).toISOString() }
+    return routeTargets(form, hunt, [win])
+  }
+  for (const id of ["7-002", "7-031", "6-014"]) expect(targets(id)).toEqual([hunt.target])
+  for (const id of ["7-020", "6-017"]) expect(targets(id)).toEqual([])
+})
+
+it("keeps all v4 choices in order and distributes three optional badge routes per origin in v5", () => {
   const prior = { ...freshRoutes(), version: 4 as const }
   const distribution = new Map<string, number[]>()
   let changed = 0
   for (const form of DIGIMON_CATALOG.nodes) {
     if (!form.stage) continue
     const old = evolutionRoutes(form, prior)
-    const current = evolutionRoutes(form)
+    const current = evolutionRoutes(form, { ...freshRoutes(), version: 5 })
     expect(current.map((r) => r.id)).toEqual(old.map((r) => r.id))
     if (old.some((r) => r.goal === "natural")) expect(current.some((r) => r.goal === "natural")).toBe(true)
     for (const [i, route] of current.entries()) {
@@ -423,6 +437,33 @@ it("keeps all v4 choices in order and distributes three optional badge routes pe
   }
   expect(changed).toBe(189)
   for (const { origin } of regionalBranches) expect(distribution.get(origin)?.sort()).toEqual([3, 4, 5])
+})
+
+it("opens Lucemon X only with the Pyramid breeding badge and lets a former terminal opt in", () => {
+  const target = "7-027"
+  const source = node("6-079")
+  const old = { ...partner(719, source.id), routes: { ...freshRoutes(), version: 5 as const } }
+  expect(evolutionRoutes(source, old.routes)).toEqual([])
+  const award = { kind: "data" as const, amount: 2 }
+  expect(act(old, award).xp.mastery).toBe(1)
+  const opted = act(old, { kind: "follow", target })
+  expect(opted.routes).toMatchObject({ version: ROUTE_VERSION, target })
+  const locked = act(opted, award, stars)
+  expect(locked.currentNodeId).toBe(source.id)
+  expect(locked.xp).toMatchObject({ gauge: 720, excess: 1 })
+  expect(parsePortableSave(snapshot(locked))).toEqual(snapshot(locked))
+  expect(routeTargets(source, freshRoutes(), stars, "mystery", new Set(["dark"]))).toEqual([])
+  const retired = {
+    ...partner(0, "3-026"),
+    originEggId: "mystery",
+    events: ["2-023", "3-026"].map((currentNodeId) => ({ currentNodeId, createdAt: old.createdAt })),
+  }
+  expect(act({ ...locked, retiredPartners: [retired] }, { kind: "evolve", target })).toMatchObject({
+    currentNodeId: target,
+    xp: { gauge: 1 },
+  })
+  const unmarked = { ...old, routes: freshRoutes(), retiredPartners: [retired] }
+  expect(act(unmarked, award).currentNodeId).toBe(target)
 })
 
 it("preserves a tracked care goal until the next form and reads the new badge from team history", () => {

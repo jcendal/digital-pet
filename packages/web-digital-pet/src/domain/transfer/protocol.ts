@@ -137,7 +137,7 @@ const parseCurrentTransfer = (state: Record<string, unknown>): PetTransfer => {
         !isRecord(victory) ||
         typeof victory.regionId !== "string" ||
         !validNodeId(victory.nodeId) ||
-        !isRegionalBossId(victory.regionId, victory.nodeId) ||
+        !isRegionalBossId(victory.regionId, victory.nodeId, "web") ||
         !validDate(victory.defeatedAt)
       )
         throw new Error(IntlModule.translate("protocol.invalidBossVictories"))

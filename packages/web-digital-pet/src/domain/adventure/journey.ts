@@ -33,7 +33,8 @@ import type { JourneyOwner } from "../pet/experience-upgrade.ts"
 import { archivePartner } from "../pet/progress.ts"
 import type { RegionOrigin } from "../pet/regional-badges.ts"
 import { applyPartnerAction, formOf, tickPartner, WEB_EXPERIENCE, type WebPartner } from "../pet/web-experience.ts"
-import { chestCandidates, openChest } from "./chest.ts"
+import { type AdventureArea, duelBonus, isArea } from "./area.ts"
+import { CHEST_VERSION, type ChestVersion, chestCandidates, openChest } from "./chest.ts"
 import { type CombatVersion, interactive, isCombatVersion, journeyOdds, type TripPreview } from "./preview.ts"
 import type { RoundState } from "./round-state.ts"
 
@@ -74,11 +75,13 @@ export type StopReceipt = Readonly<{
   boostUsed: boolean
   star: boolean
   chestRecruit?: string
-  chestPool?: { version: 2 | 3; reserveId?: string }
+  chestPool?: { version: Exclude<ChestVersion, 1>; reserveId?: string }
   offer: boolean
 }>
 export type Journey = Readonly<{
   rules: 2
+  roster?: "web"
+  area?: AdventureArea
   combat?: CombatVersion
   id: string
   partnerId: string
@@ -138,6 +141,7 @@ export const beginJourney = (
   if (
     !id ||
     !isCombatVersion(preview.combat) ||
+    (preview.area !== undefined && (!isArea(preview.area) || preview.combat !== 3)) ||
     (preview.combat === 3 && preview.plan.layout !== "lanes") ||
     initial.revision !== preview.revision ||
     initial.partnerId !== preview.partnerId ||
@@ -160,6 +164,8 @@ export const beginJourney = (
     trip: {
       rules: 2,
       combat: preview.combat,
+      ...(preview.area ? { area: preview.area } : {}),
+      ...(preview.combat === 3 ? { roster: "web" as const } : {}),
       id,
       partnerId: partner.partnerId,
       nodeId: partner.currentNodeId,
@@ -208,7 +214,7 @@ export const choices = ({ trip, partner }: JourneyStart, now: number) => {
           automatic: false,
           bonus: option.kind === "reward" && trip.combat !== 3 ? legacyBonus(settled) : undefined,
         }
-      const odds = journeyOdds(trip.combat ?? 1)(formOf(settled), enemy(option))
+      const odds = journeyOdds(trip.combat ?? 1, trip.area)(formOf(settled), enemy(option))
       const price = quoteEncounter(
         battlePrice(odds, option.role === "boss"),
         trip.effects,
@@ -249,7 +255,7 @@ const settle = (
     option.kind === "fight" &&
     option.role === "boss" &&
     outcome === "player" &&
-    !defeatedBossSlot(trip.visit.regionId, trip.slot, state.victories)
+    !defeatedBossSlot(trip.visit.regionId, trip.slot, state.victories, "web")
   const offer =
     Boolean(chest?.recruit) ||
     (outcome === "player" &&
@@ -301,7 +307,7 @@ const settle = (
     ...(chest?.recruit
       ? {
           chestRecruit: chest.recruit,
-          chestPool: { version: 3 as const, ...(state.reserveNodeId ? { reserveId: state.reserveNodeId } : {}) },
+          chestPool: { version: CHEST_VERSION, ...(state.reserveNodeId ? { reserveId: state.reserveNodeId } : {}) },
         }
       : {}),
     offer,
@@ -358,7 +364,8 @@ const validRecruit = (owner: JourneyOwner, trip: Journey, last: StopReceipt, nod
     !!opener &&
     (last.changes.at(-1)?.to ?? last.nodeId) === owner.currentNodeId &&
     (!last.chestPool ||
-      ((last.chestPool.version === 2 || last.chestPool.version === 3) && last.chestPool.reserveId === reserveId)) &&
+      ((last.chestPool.version === 2 || last.chestPool.version === 3 || last.chestPool.version === CHEST_VERSION) &&
+        last.chestPool.reserveId === reserveId)) &&
     trip.combat === 3 &&
     last.option.kind === "reward" &&
     last.chestRecruit === nodeId &&
@@ -489,6 +496,7 @@ export const advanceJourney = (
               rival.combatStats,
               Math.floor(random() * 4294967296),
               trip.combat === 3 ? tacticsFor(rival) : undefined,
+              duelBonus(partner.currentNodeId, rival.id, trip.area),
             ),
             history: [],
             auto: false,

@@ -59,17 +59,43 @@ export const REGION_BOSS_SLOTS = Object.freeze({
   ],
 } satisfies Record<string, readonly { nodeId: string; legacyIds: readonly string[] }[]>)
 
-const slotsFor = (regionId: string) => REGION_BOSS_SLOTS[regionId as keyof typeof REGION_BOSS_SLOTS] ?? []
-export const REGION_BOSS_IDS: Readonly<Record<string, readonly string[]>> = Object.freeze(
-  Object.fromEntries(Object.entries(REGION_BOSS_SLOTS).map(([id, slots]) => [id, slots.map((slot) => slot.nodeId)])),
-)
+export type WorldEdition = "classic" | "web"
+type BossRegion = keyof typeof REGION_BOSS_SLOTS
+const webBosses = (region: BossRegion, replacements: readonly [string | null, string | null]) =>
+  REGION_BOSS_SLOTS[region].map((slot, index) => {
+    const nodeId = replacements[index]
+    return nodeId ? { nodeId, legacyIds: [...new Set([slot.nodeId, ...slot.legacyIds])] } : slot
+  })
+
+// Previous victories follow the same slot. Device games and old web maps keep the original roster.
+export const WEB_BOSS_SLOTS = Object.freeze({
+  ...REGION_BOSS_SLOTS,
+  "village-of-beginnings": webBosses("village-of-beginnings", ["4-004", "5-004"]),
+  "gear-savannah": webBosses("gear-savannah", [null, "6-020"]),
+  "digital-ocean": webBosses("digital-ocean", [null, "6-001"]),
+  "digital-forest": webBosses("digital-forest", [null, "6-047"]),
+  wasteland: webBosses("wasteland", ["7-020", "7-002"]),
+  "upside-down-pyramid": webBosses("upside-down-pyramid", ["7-043", null]),
+})
+
+const slotsFor = (regionId: string, edition: WorldEdition) =>
+  (edition === "web" ? WEB_BOSS_SLOTS : REGION_BOSS_SLOTS)[regionId as BossRegion] ?? []
+const bossIds = (roster: typeof REGION_BOSS_SLOTS): Readonly<Record<string, readonly string[]>> =>
+  Object.freeze(Object.fromEntries(Object.entries(roster).map(([id, slots]) => [id, slots.map((slot) => slot.nodeId)])))
+export const REGION_BOSS_IDS = bossIds(REGION_BOSS_SLOTS)
+export const WEB_BOSS_IDS = bossIds(WEB_BOSS_SLOTS)
 export const legacyRegionBossIds = (regionId: string): readonly string[] => [
-  ...new Set(slotsFor(regionId).flatMap((slot) => slot.legacyIds)),
+  ...new Set(slotsFor(regionId, "classic").flatMap((slot) => slot.legacyIds)),
 ]
-export const isRegionalBossId = (regionId: string, nodeId: string): boolean =>
-  slotsFor(regionId).some((slot) => slot.nodeId === nodeId || slot.legacyIds.includes(nodeId))
-export const defeatedBossSlot = (regionId: string, index: number, victories: readonly BossVictory[]): boolean => {
-  const slot = slotsFor(regionId)[index]
+export const isRegionalBossId = (regionId: string, nodeId: string, edition: WorldEdition = "classic"): boolean =>
+  slotsFor(regionId, edition).some((slot) => slot.nodeId === nodeId || slot.legacyIds.includes(nodeId))
+export const defeatedBossSlot = (
+  regionId: string,
+  index: number,
+  victories: readonly BossVictory[],
+  edition: WorldEdition = "classic",
+): boolean => {
+  const slot = slotsFor(regionId, edition)[index]
   return Boolean(
     slot &&
       victories.some(

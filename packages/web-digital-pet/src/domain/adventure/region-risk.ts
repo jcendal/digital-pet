@@ -16,9 +16,10 @@ export const regionRisks = (nodeId: string, rules: 1 | 2): RegionRisks => {
   const partner = DIGIMON_CATALOG.byId.get(nodeId)
   if (!partner?.stage) return {}
   const risks: Record<string, TravelRisk> = {}
+  const edition = rules === 2 ? "web" : "classic"
   for (const region of REGIONS) {
-    const residents = getRegionResidents(region.id, DIGIMON_CATALOG)
-    const bosses = getRegionBosses(region.id, DIGIMON_CATALOG)
+    const residents = getRegionResidents(region.id, DIGIMON_CATALOG, edition)
+    const bosses = getRegionBosses(region.id, DIGIMON_CATALOG, edition)
     const odds = (enemy: typeof partner) =>
       rules === 1
         ? combatOdds(partner.combatStats, adventureOpponentStats(partner, enemy))

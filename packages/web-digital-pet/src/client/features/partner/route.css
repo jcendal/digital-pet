@@ -124,6 +124,19 @@
   box-shadow: 0 3px var(--ink);
   padding: 2px 6px;
 }
+.route-row .route-tile {
+  position: relative;
+}
+.route-track .route-tile:has(> .attribute-icon) {
+  min-width: 78px;
+}
+.route-tile > .attribute-icon {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  margin: 0;
+  pointer-events: none;
+}
 .route-row div.route-tile {
   cursor: default;
 }
@@ -143,7 +156,7 @@
 }
 .route-panel .primary-action,
 .route-panel .route-tile[data-here],
-.route-panel button:not(.route-tile, .route-choice):hover {
+.route-panel button:not(.route-tile, .route-choice, :where(.area-picker button)):hover {
   background: var(--ink);
   color: var(--lcd);
 }
@@ -227,6 +240,9 @@
   }
   .route-track {
     --route-row-height: 49px;
+  }
+  .route-track .route-tile:has(> .attribute-icon) {
+    min-width: 66px;
   }
   .route-tile svg,
   .route-item {

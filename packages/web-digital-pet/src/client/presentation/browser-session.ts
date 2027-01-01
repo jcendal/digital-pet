@@ -218,7 +218,14 @@ export const history = async () => {
 export const world = async (regionId: string) => {
   const state = await readLocalState()
   return {
-    ...buildWorldPanelModel(regionId, archiveFor(state), DIGIMON_CATALOG, settingsFor(state), state.bossVictories),
+    ...buildWorldPanelModel(
+      regionId,
+      archiveFor(state),
+      DIGIMON_CATALOG,
+      settingsFor(state),
+      state.bossVictories,
+      state.webXP ? "web" : "classic",
+    ),
     primaryNodeId: state.currentNodeId,
     webXP: Boolean(state.webXP),
   }

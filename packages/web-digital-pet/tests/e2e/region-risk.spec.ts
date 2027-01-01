@@ -1,8 +1,8 @@
-import { REGION_BOSS_SLOTS } from "@jcendal/digital-pet-fields/data/bosses.ts"
+import { WEB_BOSS_SLOTS } from "@jcendal/digital-pet-fields/data/bosses.ts"
 import { expect, type Page, test } from "@playwright/test"
 
 const setPrimary = async (page: Page, nodeId: string, cleared = 0) => {
-  const wins = Object.entries(REGION_BOSS_SLOTS)
+  const wins = Object.entries(WEB_BOSS_SLOTS)
     .slice(0, cleared)
     .flatMap(([regionId, slots]) =>
       slots.map(({ nodeId }) => ({ regionId, nodeId, defeatedAt: new Date().toISOString() })),

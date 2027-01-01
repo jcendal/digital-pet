@@ -286,12 +286,14 @@ test("regions show increasing difficulty and the corresponding real boss tiers",
     "Difícil",
   ])
   await page.locator('[data-region="village-of-beginnings"]').click()
-  await expect(page.locator(".world-bosses .resident-row small")).toHaveText(["Perfecto", "Supremo"])
+  const bosses = page.locator(".world-bosses .resident-row")
+  await expect(bosses.locator("strong")).toHaveText(["Angemon", "Angewomon"])
+  await expect(bosses.locator("small")).toHaveText(["Adulto", "Perfecto"])
   await page.locator(".world-next").click()
   await expect(page.locator(".region-title")).toHaveText("Sabana Orientación")
   await page.locator("[data-world-back]").click()
   await page.locator('[data-region="wasteland"]').click()
-  await expect(page.locator(".world-bosses .resident-row small")).toHaveText(["Supremo II", "Supremo II"])
+  await expect(bosses.locator("small")).toHaveText(["Supremo II", "Supremo II"])
 })
 
 test("backup v8 exports both companions and restores them on another device", async ({ page, browser }) => {

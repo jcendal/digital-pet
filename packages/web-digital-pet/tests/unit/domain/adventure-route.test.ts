@@ -147,7 +147,7 @@ it("draws a single regional boss below 25%, prioritizes missing stars and otherw
     if (result.kind !== "ready") throw new Error("Missing route")
     expect(result.plan.finale).toBe(expected)
     expect(result.plan.stops.at(-1)?.options).toEqual(
-      expected === "reward" ? [{ kind: "reward" }] : [{ kind: "fight", role: "boss", nodeId: "6-017" }],
+      expected === "reward" ? [{ kind: "reward" }] : [{ kind: "fight", role: "boss", nodeId: "6-001" }],
     )
   }
 })
@@ -164,9 +164,9 @@ it("targets only a missing named boss for the active or reserve route without co
     if (preview.kind !== "ready") throw new Error("Missing route")
     return preview.plan.stops.at(-1)?.options[0]
   }
-  expect(draw(0.2)).toMatchObject({ nodeId: "6-017" })
+  expect(draw(0.2)).toMatchObject({ nodeId: "6-001" })
   expect(draw(0.2, tracked)).toMatchObject({ nodeId: "5-082" })
   expect(draw(0.2, partner(), tracked)).toMatchObject({ nodeId: "5-082" })
   expect(draw(0.25, tracked)).toMatchObject({ kind: "reward" })
-  expect(draw(0.2, tracked, undefined, true)).toMatchObject({ nodeId: "6-017" })
+  expect(draw(0.2, tracked, undefined, true)).toMatchObject({ nodeId: "6-001" })
 })

@@ -1,6 +1,6 @@
-import { accuracy, GUARD_RATE, GUARDS, HEAVY_RATE } from "./adventure-duel.ts"
+import { accuracy, duelChances, GUARD_RATE, GUARDS, HEAVY_RATE, type Pair } from "./adventure-duel.ts"
 import { AUTO_TACTICS, orderRates, type Tactics } from "./adventure-tactics.ts"
-import { COMBAT_POLICY, type CombatStats, hitProbability } from "./combat.ts"
+import { COMBAT_POLICY, type CombatStats } from "./combat.ts"
 import type { CombatOdds } from "./combat-odds.ts"
 
 // The graph is acyclic. Guard counts and attempts imply the round. Only a
@@ -69,15 +69,14 @@ const rates = (
 }
 
 const cache = new Map<string, CombatOdds>()
-export const duelOdds = (player: CombatStats, opponent: CombatStats, tactics?: Tactics): CombatOdds => {
-  const attack = hitProbability(player, opponent),
-    counter = hitProbability(opponent, player)
-  const key = [
-    player.strength - opponent.evasion,
-    opponent.strength - player.evasion,
-    tactics?.skill,
-    tactics?.style,
-  ].join("/")
+export const duelOdds = (
+  player: CombatStats,
+  opponent: CombatStats,
+  tactics?: Tactics,
+  bonus?: Pair<number>,
+): CombatOdds => {
+  const { player: attack, opponent: counter } = duelChances(player, opponent, bonus)
+  const key = [attack, counter, tactics?.skill, tactics?.style].join("/")
   const cached = cache.get(key)
   if (cached) return cached
   const { graph, root, live } = tactics?.skill === "smart" ? memory : basic

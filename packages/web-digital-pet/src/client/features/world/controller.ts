@@ -31,7 +31,7 @@ export const initBrowserWorld = async (): Promise<void> => {
   let renderedRegion: string | null = null
   let renderedMarkup = ""
   let revision = 0
-  let model: WorldPanelModel = { registeredIds: [], residents: [] }
+  let model: WorldPanelModel & { webXP?: boolean } = { registeredIds: [], residents: [] }
   const mapView = document.querySelector<HTMLElement>("#world-map-view")!
   const warning = document.querySelector<HTMLDialogElement>("#map-warning")!
   let risks: RegionRisks = {}
@@ -119,6 +119,7 @@ export const initBrowserWorld = async (): Promise<void> => {
           visit,
           (id) => webAsset(`/regions/${id}/scene.svg`),
           model.bossVictories,
+          model.webXP ? "web" : "classic",
         )
     if (markup !== renderedMarkup) {
       const expanded = sameRegion && content.querySelector(".resident-more[open]")

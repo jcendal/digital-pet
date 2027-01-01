@@ -4,6 +4,14 @@
 
 **Decision.** The player chose layout A, two guards per side per fight, and the three-command system below. This replaces the earlier optional single intervention and energy proposals for new web adventures. New web journeys use combat version 3 and policy 2. Existing combat version 2 adventures and web Social duels retain policy 1. Unversioned and version 1 routes finish with the original planner. The illustrated examples were prototypes. See the review log for runtime coverage.
 
+## Web adventure areas
+
+Offer two different areas, uniformly drawn without replacement after generating the itinerary. Preselect the first. Switching selection leaves the itinerary and hidden finale intact. Commit the selected area at departure. Recompute each side independently for each opponent and after evolving.
+
+- Vaccine beats Virus, Virus beats Data, Data beats Vaccine. The advantaged side gets four points.
+- The area adds two points to each matching fighter. Free is a neutral field and never matches an attribute. Other and absent attributes have no special matchups.
+- The target beside the score shows the active total including guards. Inspect the score during a manual turn to compare both fighters. The map uses the same adjusted duel odds for win estimates and XP prices. Route generation uses the original odds so changing fields cannot redraw paths.
+
 ## One encounter
 
 Use both catalog forms' existing strength and evasion. Start at zero hits, two available guards and zero pending accuracy boosts on each side. Draw one fair initiative coin and keep it throughout the fight. Every round each side chooses one order without seeing the current opposing choice. Both guards take effect before either shot. Attackers act in initiative order. A third hit ends the duel immediately, even on attempt 24. Otherwise 24 attacks without a winner draw. Each hit scores one. Misses and stopped attacks count as attempts. Guarding never counts as an attempt. A double guard advances the round with zero shots. At most four individual guards can be spent in a fight, so 14 rounds suffice for termination.
@@ -16,7 +24,7 @@ Use both catalog forms' existing strength and evasion. Start at zero hits, two a
 
 The cap is **two uses total per combatant per fight**. Attacking clears the pending bonus, never restores a guard. A third guard is invalid. The choice remains visible but disabled. A stale input must not turn into a different move. A penetrating hit does not destroy any additional guard. Under policy 1 a heavy can still miss against a guard. Neither action interacts with the separate journey shelter, which protects XP only on defeat.
 
-Use the existing unrounded `hitProbability(attacker, defender)` as p. With g guards since the last attempted attack, normal accuracy is `min(0.95, p + 0.08 * g)`. Heavy accuracy is `max(0.05, 0.8 * normal)`. Apply the cap before the multiplier. Resolve using full precision and a roll strictly below the threshold. Accuracy and pending bonuses stay internal. Keep the chance to win the entire fight on the route screen.
+For new web trips use the unrounded `hitProbability(attacker, defender)` plus the field and attribute points divided by 100 as p, capped at 0.95. Older trips without an area use the original probability. With g guards since the last attempted attack, normal accuracy is `min(0.95, p + 0.08 * g)`. Heavy accuracy is `max(0.05, 0.8 * normal)`. Apply the cap before the multiplier. Resolve using full precision and a roll strictly below the threshold. Keep the hit probability internal. Show the sum of active points beside the score before the cap and heavy multiplier. Keep the chance to win the entire fight on the route screen.
 
 ## Adventure opponents · combat 3
 

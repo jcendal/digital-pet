@@ -1,5 +1,5 @@
 import type { DigimonCatalog, DigimonNode } from "@jcendal/digital-pet-core/domain/digimon-node.ts"
-import { legacyRegionBossIds, REGION_BOSS_IDS } from "../data/bosses.ts"
+import { legacyRegionBossIds, REGION_BOSS_IDS, WEB_BOSS_IDS, type WorldEdition } from "../data/bosses.ts"
 import { FIELDS } from "../data/fields.ts"
 import { LOCATIONS, REGIONS } from "../data/regions.ts"
 import type { Field, Region, WorldLocation, WorldVisit } from "../domain/world.ts"
@@ -38,20 +38,38 @@ export const isWorldVisit = (value: unknown): value is WorldVisit => {
 export const resolveWorldVisit = (value: unknown): WorldVisit =>
   isWorldVisit(value) ? { regionId: value.regionId, locationId: value.locationId } : DEFAULT_WORLD_VISIT
 
-export const getRegionResidents = (regionId: string, catalog: DigimonCatalog): readonly DigimonNode[] =>
-  getRegion(regionId).residentIds.map((id) => {
+const residentIds = (region: Region, edition: WorldEdition) => {
+  const ids = region.residentIds
+  if (edition === "classic") return ids
+  if (region.id === "upside-down-pyramid") return [...new Set([...ids, "7-043"])].sort()
+  // The two Armagemon share a name and sprite. Keep the stronger one for the Wasteland boss.
+  if (region.id === "digital-ocean") return ids.filter((id) => id !== "7-002")
+  if (region.id === "wasteland") return ids.filter((id) => id !== "6-017")
+  return ids
+}
+
+export const getRegionResidents = (
+  regionId: string,
+  catalog: DigimonCatalog,
+  edition: WorldEdition = "classic",
+): readonly DigimonNode[] =>
+  residentIds(getRegion(regionId), edition).map((id) => {
     const node = catalog.byId.get(id)
     if (!node) throw new Error(IntlModule.translate("world.unknownResidentIn", { id: id, regionId: regionId }))
     return node
   })
-export const getResidentRegions = (nodeId: string): readonly Region[] =>
-  REGIONS.filter((region) => region.residentIds.includes(nodeId))
+export const getResidentRegions = (nodeId: string, edition: WorldEdition = "classic"): readonly Region[] =>
+  REGIONS.filter((region) => residentIds(region, edition).includes(nodeId))
 
-export const getRegionProgress = (regionId: string, registeredIds: ReadonlySet<string>) => {
-  const region = getRegion(regionId)
+export const getRegionProgress = (
+  regionId: string,
+  registeredIds: ReadonlySet<string>,
+  edition: WorldEdition = "classic",
+) => {
+  const ids = residentIds(getRegion(regionId), edition)
   return {
-    registered: region.residentIds.filter((id) => registeredIds.has(id)).length,
-    total: region.residentIds.length,
+    registered: ids.filter((id) => registeredIds.has(id)).length,
+    total: ids.length,
   }
 }
 
@@ -66,9 +84,14 @@ export const auditHabitatCoverage = (catalog: DigimonCatalog) => {
   }
 }
 
-export const getRegionBosses = (regionId: string, catalog: DigimonCatalog): readonly DigimonNode[] => {
+export const getRegionBosses = (
+  regionId: string,
+  catalog: DigimonCatalog,
+  edition: WorldEdition = "classic",
+): readonly DigimonNode[] => {
   getRegion(regionId)
-  return (REGION_BOSS_IDS[regionId] ?? []).map((id) => {
+  const ids = edition === "web" ? WEB_BOSS_IDS : REGION_BOSS_IDS
+  return (ids[regionId] ?? []).map((id) => {
     const node = catalog.byId.get(id)
     if (!node) throw new Error(IntlModule.translate("world.unknownResidentIn", { id, regionId }))
     return node

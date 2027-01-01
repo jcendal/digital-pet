@@ -2,6 +2,7 @@ import {
   type Duel,
   type Exchange,
   type Order,
+  type Pair,
   playRound,
   startDuel,
 } from "@jcendal/digital-pet-core/domain/adventure-duel.ts"
@@ -18,13 +19,19 @@ export type RoundState = Readonly<{
 
 // IndexedDB preserves the shape of the committed records. Rebuild them from
 // the locked probabilities and orders, including any interrupted exchange.
-export const checkRoundState = (duel: RoundState, player: CombatStats, opponent: CombatStats, tactics?: Tactics) => {
+export const checkRoundState = (
+  duel: RoundState,
+  player: CombatStats,
+  opponent: CombatStats,
+  tactics?: Tactics,
+  bonus?: Pair<number>,
+) => {
   const invalid = (): never => {
     throw new Error("Invalid saved round")
   }
   const { state, history, auto, pending } = duel
   if (!Array.isArray(history) || history.length >= 14 || typeof auto !== "boolean") return invalid()
-  const initial = startDuel(player, opponent, state.seed, tactics)
+  const initial = startDuel(player, opponent, state.seed, tactics, bonus)
   for (const side of ["player", "opponent"] as const) {
     if (!Number.isFinite(state.chance[side]) || Math.abs(initial.chance[side] - state.chance[side]) > 1e-10)
       return invalid()

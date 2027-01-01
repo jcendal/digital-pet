@@ -5,7 +5,7 @@ import { getStageLabel, getStageTranslationKey } from "@jcendal/digital-pet-core
 import type { BossVictory } from "@jcendal/digital-pet-core/domain/boss-victory.ts"
 import type { DigimonCatalog } from "@jcendal/digital-pet-core/domain/digimon-node.ts"
 import { getRegionBosses, getRegionResidents } from "@jcendal/digital-pet-fields/application/world.ts"
-import { defeatedBossSlot } from "@jcendal/digital-pet-fields/data/bosses.ts"
+import { defeatedBossSlot, type WorldEdition } from "@jcendal/digital-pet-fields/data/bosses.ts"
 import { artworkToCenteredPixelArt } from "../../shared/pixel-artwork.ts"
 
 export type WorldResident = {
@@ -30,6 +30,7 @@ export const buildWorldPanelModel = (
   catalog: DigimonCatalog,
   settings: ResolvedDigitalPetSettings,
   bossVictories: readonly BossVictory[] = [],
+  edition: WorldEdition = "classic",
 ): WorldPanelModel => {
   const registeredIds = new Set(
     archive.kind === "available"
@@ -52,10 +53,10 @@ export const buildWorldPanelModel = (
   return {
     registeredIds: [...registeredIds],
     bossVictories,
-    bosses: getRegionBosses(regionId, catalog).map((node, index) => ({
+    bosses: getRegionBosses(regionId, catalog, edition).map((node, index) => ({
       ...resident(node),
-      defeated: defeatedBossSlot(regionId, index, bossVictories),
+      defeated: defeatedBossSlot(regionId, index, bossVictories, edition),
     })),
-    residents: getRegionResidents(regionId, catalog).map(resident),
+    residents: getRegionResidents(regionId, catalog, edition).map(resident),
   }
 }
