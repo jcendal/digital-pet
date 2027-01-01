@@ -4,6 +4,13 @@ Changes to the browser site are recorded here. OpenCode and Cursor releases have
 
 ## [Unreleased]
 
+## [0.24.0] - 2027-01-01
+
+### Changed
+
+- feat(web): add daily training, adventure areas and attribute bonuses
+
+
 ## [0.23.0] - 2026-12-31
 
 ### Changed
